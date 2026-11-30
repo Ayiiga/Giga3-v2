@@ -142,9 +142,10 @@ function paragraphsFromJson(doc: DocJson | null | undefined, appearance: Documen
     if (n.type === "table") {
       const rows = (n.content ?? []).map(row => {
         const cells = (row as { content?: unknown[] }).content ?? [];
-        return new TableRow({ children: cells.map(cell => new TableCell({
-          children: [new Paragraph({ children: runsFromNode(cell, font) })],
-        })) });
+        return new TableRow({ children: cells.map(cell => {
+          const blocks = paragraphsFromJson({ type: "doc", content: (cell as { content?: unknown[] })?.content ?? [] }, appearance);
+          return new TableCell({ children: blocks.length ? blocks : [new Paragraph({})] });
+        }) });
       });
       if (rows.length) out.push(new Table({ rows, width: { size: 100, type: WidthType.PERCENTAGE } }));
       return;
