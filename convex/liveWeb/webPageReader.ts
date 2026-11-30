@@ -42,6 +42,19 @@ function extractPublicationDate(html: string): string | undefined {
   }
   return candidates.find(validDate);
 }
+/** Use explicit page author metadata only; never guess a byline from body text. */
+function extractAuthor(html: string): string | undefined {
+  for (const tag of html.match(/<meta\b[^>]*>/gi) ?? []) {
+    const attrs = new Map<string, string>();
+    for (const match of tag.matchAll(/([^\s=/>]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)) {
+      attrs.set(match[1].toLowerCase(), match[2] ?? match[3] ?? match[4] ?? "");
+    }
+    const key = (attrs.get("name") ?? attrs.get("property") ?? attrs.get("itemprop") ?? "").toLowerCase();
+    const value = decodeHtmlEntities(attrs.get("content") ?? "").replace(/[\r\n\t]+/g, " ").trim();
+    if (["author", "dc.creator", "citation_author"].includes(key) && value && value.length <= 200 && !/[<>]/.test(value) && !/^https?:/i.test(value)) return value;
+  }
+  return undefined;
+}
 function htmlToText(html:string):string{
   let text=html.replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<noscript[\s\S]*?<\/noscript>/gi," ").replace(/<header[\s\S]*?<\/header>/gi," ").replace(/<footer[\s\S]*?<\/footer>/gi," ").replace(/<nav[\s\S]*?<\/nav>/gi," ").replace(/<br\s*\/?>/gi,"\n").replace(/<\/p>/gi,"\n\n").replace(/<\/h[1-6]>/gi,"\n\n").replace(/<[^>]+>/g," ");
   text=decodeHtmlEntities(text);
@@ -67,7 +80,8 @@ export function createFetchPageReader():WebPageReader{
       const text=redactSensitivePatterns(htmlToText(html).slice(0,MAX_TEXT_CHARS));
       if(!text) throw new Error("No readable text on page");
       const publishedAt=extractPublicationDate(html);
-      return {uri:validated.url.toString(),title,domain:validated.domain,text,excerpt:buildExcerpt(text),accessedAt:Date.now(),...(publishedAt?{publishedAt}:{})} satisfies WebPageContent;
+      const author=extractAuthor(html);
+      return {uri:validated.url.toString(),title,domain:validated.domain,text,excerpt:buildExcerpt(text),accessedAt:Date.now(),...(publishedAt?{publishedAt}:{}),...(author?{author}:{})} satisfies WebPageContent;
     }catch(err){
       if(controller.signal.aborted||(err instanceof BrowseError&&err.code==="timeout")) throw new Error("Page fetch timed out after "+options.timeoutMs+"ms");
       if(err instanceof BrowseError) throw new Error(err.message);
