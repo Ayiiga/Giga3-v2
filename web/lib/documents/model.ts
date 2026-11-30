@@ -23,24 +23,53 @@ export function escapeHtml(s: string): string {
     .replace(/"/g, "&quot;");
 }
 
-function inlineToHtml(escaped: string): string {
+function formatInlineText(escaped: string): string {
   return escaped
     .replace(/\*\*\*([^*]+)\*\*\*/g, "<strong><em>$1</em></strong>")
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>")
-    .replace(/__([^_]+)__/g, "<u>$1</u>")
-    .replace(/`([^`]+)`/g, "<code>$1</code>")
-    .replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/gi, (match, label, rawHref) => {
-      const href = safeDocumentLink(rawHref.replace(/&amp;/g, "&"));
-      return href ? '<a href="' + escapeHtml(href) + '">' + label + "</a>" : match;
-    });
+    .replace(/__([^_]+)__/g, "<u>$1</u>");
+}
+
+function inlineToHtml(escaped: string): string {
+  const pattern = /`([^`]+)`|\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/gi;
+  let out = "";
+  let pos = 0;
+  for (const match of escaped.matchAll(pattern)) {
+    const index = match.index ?? 0;
+    out += formatInlineText(escaped.slice(pos, index));
+    if (match[1] !== undefined) {
+      out += "<code>" + match[1] + "</code>";
+    } else {
+      const href = safeDocumentLink(match[3].replace(/&amp;/g, "&"));
+      out += href ? '<a href="' + escapeHtml(href) + '">' + formatInlineText(match[2]) + "</a>" : match[0];
+    }
+    pos = index + match[0].length;
+  }
+  return out + formatInlineText(escaped.slice(pos));
+}
+
+function splitTableCells(line: string): string[] {
+  const body = line.trim().slice(1, -1);
+  const cells: string[] = [];
+  let cell = "";
+  for (let i = 0; i < body.length; i++) {
+    if (body[i] === "\\" && (body[i + 1] === "|" || body[i + 1] === "\\")) {
+      cell += body[++i];
+    } else if (body[i] === "|") {
+      cells.push(cell.trim());
+      cell = "";
+    } else cell += body[i];
+  }
+  cells.push(cell.trim());
+  return cells;
 }
 
 /** Convert markdown document body into sanitized HTML for TipTap. */
 export function markdownToEditorHtml(markdown: string): string {
   const lines = normalizeEncodedCitationMarkers(markdown).replace(/\r\n/g, "\n").split("\n");
   const out: string[] = [];
-  const cells = (line: string) => line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(cell => cell.trim());
+  const cells = splitTableCells;
   const tableRow = (line: string) => /^\|.*\|$/.test(line.trim());
   let i = 0;
   while (i < lines.length) {
@@ -60,7 +89,7 @@ export function markdownToEditorHtml(markdown: string): string {
       cells(lines[i + 1]).every(cell => /^:?-{3,}:?$/.test(cell))) {
       const headers = cells(line);
       const rowHtml = (values: string[], tag: "th" | "td") =>
-        "<tr>" + headers.map((_, col) => "<" + tag + "><p>" + inlineToHtml(escapeHtml(values[col] ?? "")) + "</p></" + tag + ">").join("") + "</tr>";
+        "<tr>" + Array.from({ length: Math.max(headers.length, values.length) }, (_, col) => "<" + tag + "><p>" + inlineToHtml(escapeHtml(values[col] ?? "")) + "</p></" + tag + ">").join("") + "</tr>";
       const header = rowHtml(headers, "th");
       const rows: string[] = [];
       i += 2;
@@ -186,7 +215,7 @@ export function tipTapJsonToMarkdown(doc: DocJson | null | undefined): string {
       case "table": {
         const rows = (n.content ?? []).map((row) => {
           const cells = (row as { content?: unknown[] }).content ?? [];
-          return cells.map((cell) => inlineText(cell).replace(/\|/g, "\\|").replace(/\n/g, " "));
+          return cells.map((cell) => inlineText(cell).replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/\n/g, " "));
         });
         if (rows.length && rows[0].length) {
           const rowText = (cells: string[]) => "| " + cells.join(" | ") + " |";
