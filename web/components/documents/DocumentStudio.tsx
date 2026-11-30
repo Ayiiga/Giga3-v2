@@ -16,6 +16,7 @@ import {
 } from "@/lib/documents/model";
 import { previewPageCss } from "@/lib/documents/paper";
 import { preparePassportPhoto } from "@/lib/documents/profilePhoto";
+import { openUnicodePrintPreview } from "@/lib/documents/unicodePrint";
 import {
   analyzePdfUnicodeCoverage,
   PDF_UNICODE_LIMITATION,
@@ -195,6 +196,19 @@ export function DocumentStudio({
     }
   }
 
+  function handleUnicodePrint() {
+    setError(null);
+    setStatus(null);
+    try {
+      const latest = { ...doc, markdown: editor ? tipTapJsonToMarkdown(editor.getJSON() as DocJson) : doc.markdown };
+      openUnicodePrintPreview(latest);
+      setPdfUnicodeConfirm(false);
+      setStatus("Print preview opened. Choose Save as PDF and review the result.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Print preview failed. Export Word to preserve the text.");
+    }
+  }
+
   async function handleSave() {
     setBusy("save");
     setError(null);
@@ -223,8 +237,9 @@ export function DocumentStudio({
         content: (editor?.getJSON() as DocJson) ?? doc.content,
         markdown: editor ? tipTapJsonToMarkdown(editor.getJSON() as DocJson) : doc.markdown,
       };
-      const result = await shareDocumentFile(latest, "pdf");
-      setStatus(result === "shared" ? "Shared." : "Downloaded for sharing.");
+      const format = analyzePdfUnicodeCoverage(latest.markdown).hasUnsupported ? "docx" : "pdf";
+      const result = await shareDocumentFile(latest, format);
+      setStatus((result === "shared" ? "Shared." : "Downloaded for sharing.") + (format === "docx" ? " Word format preserves the Unicode text." : ""));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Share failed.");
     } finally {
@@ -434,13 +449,17 @@ export function DocumentStudio({
           data-testid="pdf-unicode-confirm"
         >
           <p id="pdf-unicode-confirm-title" className="font-semibold">
-            PDF cannot keep every character
+            Choose how to preserve your text
           </p>
           <p className="text-muted">{PDF_UNICODE_LIMITATION}</p>
           <div className="flex flex-wrap gap-2">
+            <Button type="button" size="sm" className="min-h-11" disabled={busy !== null} onClick={handleUnicodePrint}>
+              Print / Save as PDF
+            </Button>
             <Button
               type="button"
               size="sm"
+              variant="secondary"
               className="min-h-11"
               disabled={busy !== null}
               onClick={() => void runExport("pdf", { acknowledgePdfUnicode: true })}
