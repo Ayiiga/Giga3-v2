@@ -24,7 +24,8 @@ import {
 import type { DocJson, DocPaperSize, GigaDocument } from "@/lib/documents/types";
 import { cn } from "@/lib/utils";
 import { FontSize } from "@/lib/documents/fontSize";
-import { Extension, type JSONContent } from "@tiptap/core";
+import { Extension, Mark, type JSONContent } from "@tiptap/core";
+import { safeDocumentLink } from "@/lib/documents/documentLinks";
 import Color from "@tiptap/extension-color";
 import FontFamily from "@tiptap/extension-font-family";
 import Placeholder from "@tiptap/extension-placeholder";
@@ -39,6 +40,22 @@ import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { FileDown, Loader2, Maximize2, Save, Share2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+
+const DocumentLink = Mark.create({
+  name: "link",
+  inclusive: false,
+  addAttributes() { return { href: { default: null } }; },
+  parseHTML() {
+    return [{ tag: "a[href]", getAttrs: element => {
+      const href = safeDocumentLink(typeof element === "string" ? null : element.getAttribute("href"));
+      return href ? { href } : false;
+    } }];
+  },
+  renderHTML({ HTMLAttributes }) {
+    const href = safeDocumentLink(HTMLAttributes.href);
+    return href ? ["a", { href, target: "_blank", rel: "noopener noreferrer" }, 0] : ["span", {}, 0];
+  },
+});
 
 const CvHeadingSection = Extension.create({
   name: "cvHeadingSection",
@@ -92,6 +109,7 @@ export function DocumentStudio({
     extensions: [
       StarterKit.configure({ heading: { levels: [1, 2, 3] } }),
       CvHeadingSection,
+      DocumentLink,
       Underline,
       TextStyle,
       Color,
