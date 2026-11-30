@@ -103,6 +103,14 @@ Ask for a BECE-style practice question on filtration.
     expect(tipTapJsonToMarkdown(json)).toContain("**Hello**");
   });
 
+  it("renders encoded citations and combined emphasis without interpreting escaped HTML", () => {
+    const html = markdownToEditorHtml("A claim &#91;P2&#93; with ***emphasis***. &lt;script&gt;");
+    expect(html).toContain("[P2]");
+    expect(html).toContain("<strong><em>emphasis</em></strong>");
+    expect(html).not.toContain("<script>");
+    expect(markdownToEditorHtml("`&#91;P2&#93;`")).toContain("&amp;#91;P2&amp;#93;");
+  });
+
   it("creates professional templates", () => {
     const cv = createDocumentFromTemplate("cv", "Professional CV (A4)");
     expect(cv.title).toMatch(/CV/i);
