@@ -181,7 +181,7 @@ Instructions for AI: Use a credible academic voice, keep the full thesis length 
     body: `# Research paper — {{DATE}}
 
 ## GigaResearch structure
-Use: 🔎 Research Overview → 📚 Key Findings → 💡 Analysis → ⚠️ Limitations (if needed) → 📖 Sources (only when used)
+Use topic-specific headings, findings, analysis and limitations only where useful. Cite actual evidence beside claims; include references only when used.
 
 ## Title
 
@@ -292,7 +292,7 @@ Instructions for AI: Tighten scope, improve persuasion, and align deliverables w
     body: `# Report — {{DATE}}
 
 ## GigaResearch structure
-Use: 🔎 Overview → 📚 Key Findings → 💡 Analysis → Recommendations → 📖 Sources (if used)
+Lead with substantive findings; add analysis, recommendations and references only where useful.
 
 ## Report title
 
