@@ -14,6 +14,10 @@ export type LiveWebSource = {
   excerpt?: string;
   accessedAt: number;
   publishedAt?: string;
+  author?: string;
+  articleRetrieved?: boolean;
+  searchResultOnly?: boolean;
+  publicationDateSource?: "search_metadata" | "page_metadata";
 };
 
 export type LiveWebResponseBasis =
