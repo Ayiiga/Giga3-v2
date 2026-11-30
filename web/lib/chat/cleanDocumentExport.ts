@@ -131,7 +131,7 @@ export function extractCleanDocumentContent(raw: string): string {
   return text;
 }
 
-/** Document title from first markdown H1, else a neutral default. */
+/** Prefer an explicit topic title; use a meaningful first section when no H1 exists. */
 export function inferDocumentTitle(markdown: string): string {
   const line = markdown
     .split("\n")
@@ -140,7 +140,10 @@ export function inferDocumentTitle(markdown: string): string {
   if (line) {
     return line.replace(/^#\s+/, "").replace(/\*\*/g, "").trim().slice(0, 120);
   }
-  return "Document";
+  const topic = markdown.split("\n").map((l) => l.trim()).find((l) =>
+    /^##\s+/.test(l) && !/^##\s+(?:[\p{Extended_Pictographic}\uFE0F]+\s*)?(?:research overview|overview|introduction|key findings|analysis|limitations|sources|references|conclusion|summary)\s*$/iu.test(l)
+  );
+  return topic ? topic.replace(/^##\s+/, "").replace(/\*\*/g, "").trim().slice(0, 120) : "Document";
 }
 
 export function buildCleanDocumentExportModel(
