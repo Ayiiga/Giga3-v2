@@ -1,6 +1,7 @@
 "use client";
 
 import { CodeBlock } from "@/components/chat/CodeBlock";
+import { InteractiveQuizBlock } from "@/components/chat/InteractiveQuizBlock";
 import { cn } from "@/lib/utils";
 import {
   parseInlineMarkdown,
@@ -93,6 +94,8 @@ function renderMarkdownBlock(
       return <VisualContentBlock key={key} specJson={block.specJson} />;
     case "chart":
       return <ChartVisualBlock key={key} specJson={block.specJson} />;
+    case "quiz":
+      return <InteractiveQuizBlock key={key} specJson={block.specJson} />;
     case "ul":
       return (
         <ul key={key} className="chat-md-ul">
