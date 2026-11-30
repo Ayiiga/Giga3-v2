@@ -304,6 +304,16 @@ When deploy uses **GitHub Actions** (this repo’s default), variables are injec
 
 Do **not** put `OPENAI_API_KEY` in the Next.js app — it belongs only on Convex.
 
+### Meta Model API owner pilot
+
+1. Confirm that the owner's Meta Model API account has Standard-mode access and billing for the intended region.
+2. In the Convex dashboard, set the server-side environment variable `META_MODEL_API_KEY` on the test deployment. Set `META_MODEL_PILOT_ENABLED=true` when ready to make billable test requests.
+3. Sign in as the Giga3 owner with adult age attestation and open **Admin dashboard → Muse Spark pilot**. Run a fixed benchmark and check the answer, latency and token usage.
+4. To disable the pilot, remove `META_MODEL_PILOT_ENABLED` or set it to `false`.
+
+The pilot sends only the bundled fictional prompts, uses the pinned Standard-mode model `muse-spark-1.3`, and permits six attempts per 15 minutes. Keep the key in Convex. Review Meta's [terms](https://dev.meta.ai/legal/terms-of-service) and [geographic policy](https://dev.meta.ai/legal/geographic-use-policy) before expanding access.
+
+
 ---
 
 ## GitHub Actions: Convex deploy
