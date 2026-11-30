@@ -75,7 +75,7 @@ import {
   USER_PROVIDED_CONTENT_GUIDANCE,
 } from "./newsEvidence/userContextRouting";
 import { prepareSourcesForUserPresentation, userRequestedSources } from "./newsEvidence/userPresentation";
-import { researchCitationContext, resolveResearchCitations } from "./liveWeb/researchCitations";
+import { researchCitationContext, resolveResearchCitations, hasLongEvidenceOverlap } from "./liveWeb/researchCitations";
 import {
   formatGiga3BlogContextBlock,
   matchGiga3BlogPosts,
@@ -1090,6 +1090,9 @@ export const processJob = internalAction({
           newsEvidence: newsEvidenceContext,
         });
         assistantContent = validated.content;
+        if (citationSources && hasLongEvidenceOverlap(assistantContent, citationSources)) {
+          assistantContent += "\n\nOriginality note: Some wording closely matches retrieved material. Review quotations, attribution and reuse permissions before publishing.";
+        }
         qualityReport = validated.report;
       }
 
