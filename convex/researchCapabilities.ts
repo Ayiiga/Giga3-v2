@@ -274,6 +274,8 @@ export function isConversationalChatQuery(query: string): boolean {
     return false;
   }
   if (CONVERSATIONAL_GREETING_RE.test(q)) return true;
+  // Capability questions without a topic need a conversation, not a paid lookup.
+  if (/^(?:(?:can|could|would|will) you (?:please )?(?:help|assist) me with (?:my )?research|can you (?:do|help with) research|i need help with (?:my )?research|help me with (?:my )?research)[\s!.,?]*$/i.test(q)) return true;
   if (q.length <= 28 && !TIME_SENSITIVE_RE.test(q) && !/\?/.test(q)) {
     return /^[\p{L}\p{N}\s'.,!-]+$/u.test(q);
   }
@@ -379,6 +381,11 @@ export function resolveResearchCapability(args: {
 
   const newsLookup = resolveNewsLookupCapability(q);
   if (newsLookup) return newsLookup;
+
+  // Explicit citation requests deserve retrieval even for timeless topics.
+  if (/\b(?:with (?:clear |credible |reliable |academic |verified )?(?:sources|citations|references)|cite (?:your |the )?sources|provide (?:clear |credible |reliable )?(?:sources|citations|references))\b/i.test(q)) {
+    return "live_web";
+  }
 
   if (shouldEnableCareerOrEducationResearch(q)) {
     return "live_web";

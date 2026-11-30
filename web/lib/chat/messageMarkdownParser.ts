@@ -332,7 +332,7 @@ function parseInline(text: string, depth: number): InlineNode[] {
   let buffer = "";
   const flush = () => {
     if (!buffer) return;
-    nodes.push({ type: "text", text: buffer });
+    nodes.push({ type: "text", text: buffer.replace(/&(?:amp;)?#(?:0*91|x0*5b);([PS]\d+)&(?:amp;)?#(?:0*93|x0*5d);/gi, "[$1]") });
     buffer = "";
   };
 
@@ -343,6 +343,16 @@ function parseInline(text: string, depth: number): InlineNode[] {
         flush();
         nodes.push({ type: "code", text: text.slice(i + 1, end) });
         i = end;
+        continue;
+      }
+    }
+
+    if (text.startsWith("***", i)) {
+      const end = text.indexOf("***", i + 3);
+      if (end > i + 3) {
+        flush();
+        nodes.push({ type: "strong", children: [{ type: "em", children: parseInline(text.slice(i + 3, end), depth + 1) }] });
+        i = end + 2;
         continue;
       }
     }

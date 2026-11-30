@@ -97,9 +97,29 @@ function stripTrailingWrappers(lines: string[]): string[] {
   return out;
 }
 
+/** Decode only encoded citation brackets, never HTML tags or arbitrary entities.
+ * Preserve fenced and inline code, where the encoded text may be intentional.
+ */
+export function normalizeEncodedCitationMarkers(markdown: string): string {
+  let fence: string | null = null;
+  return markdown.split("\n").map((line) => {
+    const marker = line.match(/^\s*(`{3,}|~{3,})/);
+    if (marker) {
+      const delimiter = marker[1];
+      if (!fence) fence = delimiter;
+      else if (delimiter[0] === fence[0] && delimiter.length >= fence.length && line.trim() === delimiter) fence = null;
+      return line;
+    }
+    if (fence) return line;
+    return line.split(/(`+[^`\n]*`+)/g).map((part, index) =>
+      index % 2 ? part : part.replace(/&(?:amp;)?#(?:0*91|x0*5b);([PS]\d+)&(?:amp;)?#(?:0*93|x0*5d);/gi, "[$1]")
+    ).join("");
+  }).join("\n");
+}
+
 /** Extract the main document body from an assistant reply. */
 export function extractCleanDocumentContent(raw: string): string {
-  const normalized = raw.replace(/\r\n/g, "\n").trim();
+  const normalized = normalizeEncodedCitationMarkers(raw.replace(/\r\n/g, "\n")).trim();
   if (!normalized) return "";
 
   let text = stripAttributionBlocks(normalized);
@@ -111,7 +131,7 @@ export function extractCleanDocumentContent(raw: string): string {
   return text;
 }
 
-/** Document title from first markdown H1, else a neutral default. */
+/** Prefer an explicit topic title; use a meaningful first section when no H1 exists. */
 export function inferDocumentTitle(markdown: string): string {
   const line = markdown
     .split("\n")
@@ -120,7 +140,10 @@ export function inferDocumentTitle(markdown: string): string {
   if (line) {
     return line.replace(/^#\s+/, "").replace(/\*\*/g, "").trim().slice(0, 120);
   }
-  return "Document";
+  const topic = markdown.split("\n").map((l) => l.trim()).find((l) =>
+    /^##\s+/.test(l) && !/^##\s+(?:[\p{Extended_Pictographic}\uFE0F]+\s*)?(?:research overview|overview|introduction|key findings|analysis|limitations|sources|references|conclusion|summary)\s*$/iu.test(l)
+  );
+  return topic ? topic.replace(/^##\s+/, "").replace(/\*\*/g, "").trim().slice(0, 120) : "Document";
 }
 
 export function buildCleanDocumentExportModel(
