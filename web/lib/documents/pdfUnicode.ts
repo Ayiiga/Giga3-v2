@@ -13,7 +13,7 @@
  */
 
 export const PDF_UNICODE_LIMITATION =
-  "PDF export uses standard PDF fonts (WinAnsi). Characters outside that set (for example Japanese, Chinese, Korean, or many emoji) are shown as “?” in the PDF. Export as Word to keep full Unicode. Latin letters, digits, and common Western European accents are preserved.";
+  "PDF export uses standard PDF fonts (WinAnsi). Characters outside that set (for example Japanese, Chinese, Korean, or many emoji) are shown as “?” in the PDF. Choose Print / Save as PDF to use your browser’s font coverage, or export as Word to preserve the original Unicode text. Latin letters, digits, and common Western European accents are preserved.";
 
 /** True if a code point cannot be encoded in WinAnsi (after smart-punct normalization). */
 export function isOutsideWinAnsi(codePoint: number): boolean {

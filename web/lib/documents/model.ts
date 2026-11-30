@@ -1,5 +1,6 @@
 import type { DocJson, DocumentTemplateKind, GigaDocument } from "@/lib/documents/types";
 import { defaultPaper } from "@/lib/documents/types";
+import { safeDocumentLink } from "@/lib/documents/documentLinks";
 import {
   extractCleanDocumentContent,
   inferDocumentTitle,
@@ -22,19 +23,54 @@ export function escapeHtml(s: string): string {
     .replace(/"/g, "&quot;");
 }
 
-function inlineToHtml(escaped: string): string {
+function formatInlineText(escaped: string): string {
   return escaped
     .replace(/\*\*\*([^*]+)\*\*\*/g, "<strong><em>$1</em></strong>")
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>")
-    .replace(/__([^_]+)__/g, "<u>$1</u>")
-    .replace(/`([^`]+)`/g, "<code>$1</code>");
+    .replace(/__([^_]+)__/g, "<u>$1</u>");
+}
+
+function inlineToHtml(escaped: string): string {
+  const pattern = /`([^`]+)`|\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/gi;
+  let out = "";
+  let pos = 0;
+  for (const match of escaped.matchAll(pattern)) {
+    const index = match.index ?? 0;
+    out += formatInlineText(escaped.slice(pos, index));
+    if (match[1] !== undefined) {
+      out += "<code>" + match[1] + "</code>";
+    } else {
+      const href = safeDocumentLink(match[3].replace(/&amp;/g, "&"));
+      out += href ? '<a href="' + escapeHtml(href) + '">' + formatInlineText(match[2]) + "</a>" : match[0];
+    }
+    pos = index + match[0].length;
+  }
+  return out + formatInlineText(escaped.slice(pos));
+}
+
+function splitTableCells(line: string): string[] {
+  const body = line.trim().slice(1, -1);
+  const cells: string[] = [];
+  let cell = "";
+  for (let i = 0; i < body.length; i++) {
+    if (body[i] === "\\" && (body[i + 1] === "|" || body[i + 1] === "\\")) {
+      cell += body[++i];
+    } else if (body[i] === "|") {
+      cells.push(cell.trim());
+      cell = "";
+    } else cell += body[i];
+  }
+  cells.push(cell.trim());
+  return cells;
 }
 
 /** Convert markdown document body into sanitized HTML for TipTap. */
 export function markdownToEditorHtml(markdown: string): string {
   const lines = normalizeEncodedCitationMarkers(markdown).replace(/\r\n/g, "\n").split("\n");
   const out: string[] = [];
+  const cells = splitTableCells;
+  const tableRow = (line: string) => /^\|.*\|$/.test(line.trim());
   let i = 0;
   while (i < lines.length) {
     const line = lines[i];
@@ -47,6 +83,21 @@ export function markdownToEditorHtml(markdown: string): string {
       }
       i += 1;
       out.push(`<pre><code>${escapeHtml(code.join("\n"))}</code></pre>`);
+      continue;
+    }
+    if (tableRow(line) && i + 1 < lines.length && tableRow(lines[i + 1]) &&
+      cells(lines[i + 1]).every(cell => /^:?-{3,}:?$/.test(cell))) {
+      const headers = cells(line);
+      const rowHtml = (values: string[], tag: "th" | "td") =>
+        "<tr>" + Array.from({ length: Math.max(headers.length, values.length) }, (_, col) => "<" + tag + "><p>" + inlineToHtml(escapeHtml(values[col] ?? "")) + "</p></" + tag + ">").join("") + "</tr>";
+      const header = rowHtml(headers, "th");
+      const rows: string[] = [];
+      i += 2;
+      while (i < lines.length && tableRow(lines[i])) {
+        rows.push(rowHtml(cells(lines[i]), "td"));
+        i += 1;
+      }
+      out.push("<table><thead>" + header + "</thead><tbody>" + rows.join("") + "</tbody></table>");
       continue;
     }
     const heading = line.match(/^(#{1,3})\s+(.+)$/);
@@ -89,6 +140,7 @@ export function markdownToEditorHtml(markdown: string): string {
       i < lines.length &&
       lines[i].trim() !== "" &&
       !lines[i].startsWith("```") &&
+      !tableRow(lines[i]) &&
       !/^(#{1,3})\s+/.test(lines[i]) &&
       !/^[-*+]\s+/.test(lines[i]) &&
       !/^\d+\.\s+/.test(lines[i])
@@ -108,7 +160,7 @@ export function tipTapJsonToMarkdown(doc: DocJson | null | undefined): string {
 
   function inlineText(node: unknown): string {
     if (!node || typeof node !== "object") return "";
-    const n = node as { type?: string; text?: string; marks?: Array<{ type: string }>; content?: unknown[] };
+    const n = node as { type?: string; text?: string; marks?: Array<{ type: string; attrs?: { href?: string } }>; content?: unknown[] };
     if (n.type === "text") {
       let t = n.text ?? "";
       const marks = new Set((n.marks ?? []).map((m) => m.type));
@@ -116,7 +168,8 @@ export function tipTapJsonToMarkdown(doc: DocJson | null | undefined): string {
       if (marks.has("bold") || marks.has("strong")) t = `**${t}**`;
       if (marks.has("italic") || marks.has("em")) t = `*${t}*`;
       if (marks.has("underline")) t = `__${t}__`;
-      return t;
+      const href = safeDocumentLink(n.marks?.find(m => m.type === "link")?.attrs?.href);
+      return href ? `[${t}](${href})` : t;
     }
     if (Array.isArray(n.content)) return n.content.map(inlineText).join("");
     return "";
@@ -157,6 +210,17 @@ export function tipTapJsonToMarkdown(doc: DocJson | null | undefined): string {
           i += 1;
         }
         parts.push("");
+        break;
+      }
+      case "table": {
+        const rows = (n.content ?? []).map((row) => {
+          const cells = (row as { content?: unknown[] }).content ?? [];
+          return cells.map((cell) => inlineText(cell).replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/\n/g, " "));
+        });
+        if (rows.length && rows[0].length) {
+          const rowText = (cells: string[]) => "| " + cells.join(" | ") + " |";
+          parts.push(rowText(rows[0]), rowText(rows[0].map(() => "---")), ...rows.slice(1).map(rowText), "");
+        }
         break;
       }
       case "horizontalRule":

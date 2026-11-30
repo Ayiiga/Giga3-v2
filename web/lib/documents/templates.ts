@@ -248,6 +248,76 @@ Yours sincerely,
 `,
   },
   {
+    kind: "lesson-notes",
+    title: "Interactive learning guide",
+    description: "A learner-centred guide with concrete materials, inquiry, practice and assessment",
+    design: "editorial",
+    markdown: `# [Learning topic]
+
+**Level:** [Class / age group]
+**Learning goal:** [Observable outcome]
+
+## Explore
+[Introduce a familiar real-world situation.]
+
+## Hands-on activity
+- Materials: [Safe, accessible items]
+- Steps: [Predict, observe, compare, explain]
+- Safety and accessibility: [Adapt as required]
+
+## Guided practice
+[Worked example, followed by an independent challenge.]
+
+## Check understanding
+[Original questions, expected answers and encouraging feedback.]
+
+## Teacher reflection
+[Record misconceptions and next steps.]`,
+  },
+  {
+    kind: "research-paper",
+    title: "Evidence and research brief",
+    description: "A concise, source-grounded academic brief with evidence limits",
+    design: "academic",
+    markdown: `# [Research question]
+
+## Key findings
+[State the answer and the evidence that supports it.]
+
+## Evidence comparison
+| Claim | Retrieved source | Limitations |
+| --- | --- | --- |
+| [Claim] | [Author/institution, title, date, link] | [Evidence gap] |
+
+## Interpretation
+[Separate facts, uncertainty and original analysis.]
+
+## References
+[Only sources actually retrieved or supplied.]`,
+  },
+  {
+    kind: "report",
+    title: "Creative project brief",
+    description: "An editorial planning document for original creative projects",
+    design: "editorial",
+    markdown: `# [Creative project name]
+
+## Purpose and audience
+[Define the intended outcome.]
+
+## Concept
+[Original creative direction and rationale.]
+
+## Deliverables
+- [Asset, format and owner]
+
+## Rights and attribution
+[Record source licences, permissions and credits; do not assume copyright clearance.]
+
+## Review and delivery
+[Quality criteria, accessibility and next steps.]`,
+  },
+  {
     kind: "meeting-minutes",
     title: "Meeting minutes",
     description: "Attendance, agenda, actions",

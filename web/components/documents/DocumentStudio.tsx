@@ -16,6 +16,7 @@ import {
 } from "@/lib/documents/model";
 import { previewPageCss } from "@/lib/documents/paper";
 import { preparePassportPhoto } from "@/lib/documents/profilePhoto";
+import { openUnicodePrintPreview } from "@/lib/documents/unicodePrint";
 import {
   analyzePdfUnicodeCoverage,
   PDF_UNICODE_LIMITATION,
@@ -23,7 +24,8 @@ import {
 import type { DocJson, DocPaperSize, GigaDocument } from "@/lib/documents/types";
 import { cn } from "@/lib/utils";
 import { FontSize } from "@/lib/documents/fontSize";
-import { Extension, type JSONContent } from "@tiptap/core";
+import { Extension, Mark, type JSONContent } from "@tiptap/core";
+import { safeDocumentLink } from "@/lib/documents/documentLinks";
 import Color from "@tiptap/extension-color";
 import FontFamily from "@tiptap/extension-font-family";
 import Placeholder from "@tiptap/extension-placeholder";
@@ -38,6 +40,22 @@ import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { FileDown, Loader2, Maximize2, Save, Share2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+
+const DocumentLink = Mark.create({
+  name: "link",
+  inclusive: false,
+  addAttributes() { return { href: { default: null } }; },
+  parseHTML() {
+    return [{ tag: "a[href]", getAttrs: element => {
+      const href = safeDocumentLink(typeof element === "string" ? null : element.getAttribute("href"));
+      return href ? { href } : false;
+    } }];
+  },
+  renderHTML({ HTMLAttributes }) {
+    const href = safeDocumentLink(HTMLAttributes.href);
+    return href ? ["a", { href, target: "_blank", rel: "noopener noreferrer" }, 0] : ["span", {}, 0];
+  },
+});
 
 const CvHeadingSection = Extension.create({
   name: "cvHeadingSection",
@@ -91,6 +109,7 @@ export function DocumentStudio({
     extensions: [
       StarterKit.configure({ heading: { levels: [1, 2, 3] } }),
       CvHeadingSection,
+      DocumentLink,
       Underline,
       TextStyle,
       Color,
@@ -195,6 +214,20 @@ export function DocumentStudio({
     }
   }
 
+  function handleUnicodePrint() {
+    setError(null);
+    setStatus(null);
+    try {
+      const content = (editor?.getJSON() as DocJson) ?? doc.content;
+      const latest = { ...doc, content, markdown: editor ? tipTapJsonToMarkdown(content) : doc.markdown };
+      openUnicodePrintPreview(latest);
+      setPdfUnicodeConfirm(false);
+      setStatus("Print preview opened. Choose Save as PDF and review the result.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Print preview failed. Export Word to preserve the text.");
+    }
+  }
+
   async function handleSave() {
     setBusy("save");
     setError(null);
@@ -223,8 +256,9 @@ export function DocumentStudio({
         content: (editor?.getJSON() as DocJson) ?? doc.content,
         markdown: editor ? tipTapJsonToMarkdown(editor.getJSON() as DocJson) : doc.markdown,
       };
-      const result = await shareDocumentFile(latest, "pdf");
-      setStatus(result === "shared" ? "Shared." : "Downloaded for sharing.");
+      const format = analyzePdfUnicodeCoverage(latest.markdown).hasUnsupported ? "docx" : "pdf";
+      const result = await shareDocumentFile(latest, format);
+      setStatus((result === "shared" ? "Shared." : "Downloaded for sharing.") + (format === "docx" ? " Word format preserves the Unicode text." : ""));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Share failed.");
     } finally {
@@ -434,13 +468,17 @@ export function DocumentStudio({
           data-testid="pdf-unicode-confirm"
         >
           <p id="pdf-unicode-confirm-title" className="font-semibold">
-            PDF cannot keep every character
+            Choose how to preserve your text
           </p>
           <p className="text-muted">{PDF_UNICODE_LIMITATION}</p>
           <div className="flex flex-wrap gap-2">
+            <Button type="button" size="sm" className="min-h-11" disabled={busy !== null} onClick={handleUnicodePrint}>
+              Print / Save as PDF
+            </Button>
             <Button
               type="button"
               size="sm"
+              variant="secondary"
               className="min-h-11"
               disabled={busy !== null}
               onClick={() => void runExport("pdf", { acknowledgePdfUnicode: true })}

@@ -12,6 +12,7 @@ export type MarkdownBlock =
   | { type: "mermaid"; code: string }
   | { type: "visual"; specJson: string }
   | { type: "chart"; specJson: string }
+  | { type: "quiz"; specJson: string }
   | { type: "ul"; items: MarkdownListItem[] }
   | { type: "ol"; items: MarkdownListItem[] }
   | { type: "table"; headers: string[]; rows: string[][] };
@@ -207,6 +208,10 @@ export function parseMarkdownDocument(text: string): MarkdownBlock[] {
       }
       if (/^(giga-chart|chart)$/i.test(fenceLang)) {
         blocks.push({ type: "chart", specJson: code });
+        continue;
+      }
+      if (/^giga-quiz$/i.test(fenceLang)) {
+        blocks.push({ type: "quiz", specJson: code });
         continue;
       }
       blocks.push({ type: "code", language: fenceLang, code });

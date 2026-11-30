@@ -54,13 +54,15 @@ function sourceFromSearch(row: {
     domain: row.domain,
     excerpt: sanitizeLiveWebSourceExcerpt(row.snippet),
     accessedAt: Date.now(),
+    searchResultOnly: true,
+    articleRetrieved: false,
     ...(row.publishedAt ? { publishedAt: row.publishedAt, publicationDateSource: row.publicationDateSource ?? "search_metadata" } : {}),
   };
 }
 
 function buildContextBlock(
   query: string,
-  pages: Array<{ title: string; domain: string; uri: string; text: string; publishedAt?: string }>,
+  pages: Array<{ title: string; domain: string; uri: string; text: string; publishedAt?: string; author?: string }>,
   searchSnippets: LiveWebSource[],
   capability?: ResearchCapabilityId
 ): string {
@@ -99,6 +101,7 @@ function buildContextBlock(
       lines.push(
         `[P${i + 1}] ${page.title} (${page.domain})`,
         page.uri,
+        page.author ? `Declared author: ${page.author}` : "Author: not established",
         page.publishedAt ? `Publication date (page metadata): ${page.publishedAt}` : "Publication date: not established from page metadata",
         redactSensitivePatterns(page.text.slice(0, 4000))
       );
@@ -143,7 +146,7 @@ export async function runWebResearch(args: {
   const searchProviders = resolveWebSearchProviders();
   const explicitUrls = extractUrlsFromText(args.query);
   const sources: LiveWebSource[] = [];
-  const pages: Array<{ title: string; domain: string; uri: string; text: string; publishedAt?: string }> = [];
+  const pages: Array<{ title: string; domain: string; uri: string; text: string; publishedAt?: string; author?: string }> = [];
 
   await args.onProgress?.("searching");
 
@@ -200,6 +203,7 @@ export async function runWebResearch(args: {
         domain: page.domain,
         uri: page.uri,
         text: page.text,
+        ...(page.author ? { author: page.author } : {}),
         ...(page.publishedAt ? { publishedAt: page.publishedAt } : {}),
       });
       const pageKey = canonicalSourceUri(page.uri);
@@ -210,6 +214,9 @@ export async function runWebResearch(args: {
         domain: page.domain,
         excerpt: sanitizeLiveWebSourceExcerpt(page.excerpt),
         accessedAt: page.accessedAt,
+        articleRetrieved: true,
+        searchResultOnly: false,
+        ...(page.author ? { author: page.author } : {}),
         ...(page.publishedAt ? { publishedAt: page.publishedAt, publicationDateSource: "page_metadata" as const } : {}),
       };
       if (existingSourceIndex >= 0) {

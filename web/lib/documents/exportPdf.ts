@@ -1,13 +1,14 @@
 import { signatureImageBytes } from "@/lib/documents/signature";
 import { documentAppearance } from "@/lib/documents/designs";
 import { cvHeadingStyle } from "@/lib/documents/cvLayouts";
-import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf-lib";
+import { PDFDocument, PDFString, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import type { DocJson, GigaDocument } from "@/lib/documents/types";
 import { DOC_TEXT_COLORS } from "@/lib/documents/types";
 import { mmToPt, paperDimensionsPt } from "@/lib/documents/paper";
 import { tipTapJsonToMarkdown } from "@/lib/documents/model";
 import { sanitizeForPdfExport } from "@/lib/documents/pdfUnicode";
 import { passportPhotoBytes } from "@/lib/documents/profilePhoto";
+import { safeDocumentLink } from "@/lib/documents/documentLinks";
 
 type Rgb = { r: number; g: number; b: number };
 
@@ -30,6 +31,7 @@ type Run = {
   underline?: boolean;
   color?: string;
   fontSize?: number;
+  href?: string;
 };
 
 type Block =
@@ -43,7 +45,7 @@ function collectRuns(node: unknown, inherited: Partial<Run> = {}): Run[] {
   const n = node as {
     type?: string;
     text?: string;
-    marks?: Array<{ type: string; attrs?: { color?: string } }>;
+    marks?: Array<{ type: string; attrs?: { color?: string; href?: string } }>;
     content?: unknown[];
   };
   if (n.type === "text") {
@@ -58,6 +60,7 @@ function collectRuns(node: unknown, inherited: Partial<Run> = {}): Run[] {
         marks.find((m) => m.type === "textStyle")?.attrs?.color ||
         undefined,
       fontSize: inherited.fontSize,
+      href: safeDocumentLink(marks.find(m => m.type === "link")?.attrs?.href) ?? undefined,
     };
     return run.text ? [run] : [];
   }
@@ -334,6 +337,13 @@ export async function exportDocumentPdf(doc: GigaDocument): Promise<Uint8Array> 
           font,
           color: rgb(c.r, c.g, c.b),
         });
+        if (run.href && run.width > 0) {
+          const annotation = pdf.context.obj({
+            Type: "Annot", Subtype: "Link", Rect: [x, y - size - 2, x + run.width, y],
+            Border: [0, 0, 0], A: { Type: "Action", S: "URI", URI: PDFString.of(run.href) },
+          });
+          page.node.addAnnot(pdf.context.register(annotation));
+        }
         if (run.underline) {
           page.drawLine({
             start: { x, y: y - size - 1 },
