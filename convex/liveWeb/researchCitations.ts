@@ -41,3 +41,20 @@ export function resolveResearchCitations(answer: string, sources: readonly LiveW
   }).join("\n");
   return unresolved ? output + "\n\nSome citation references could not be matched to retrieved sources; those claims need independent verification." : output;
 }
+
+/** Limited overlap screening against evidence already retrieved; not a plagiarism or licence verdict. */
+export function hasLongEvidenceOverlap(answer: string, sources: readonly LiveWebSource[]): boolean {
+  const words = (text: string) => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  const text = words(answer.slice(0, 40000));
+  const size = 20;
+  if (text.length < size) return false;
+  const windows = new Set<string>();
+  for (let i = 0; i + size <= text.length; i++) windows.add(text.slice(i, i + size).join(" "));
+  return sources.some(source => {
+    const excerpt = words((source.excerpt ?? "").slice(0, 4000));
+    for (let i = 0; i + size <= excerpt.length; i++) {
+      if (windows.has(excerpt.slice(i, i + size).join(" "))) return true;
+    }
+    return false;
+  });
+}
