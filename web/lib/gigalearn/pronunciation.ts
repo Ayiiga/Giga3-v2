@@ -5,6 +5,8 @@
  * English phonetic guide so production still makes a sound.
  */
 
+import { isExplicitEnglishVoice } from "@/lib/speech/gigaVoiceProfiles";
+
 export type AfricanLanguageKey = "twi" | "hausa" | "ga" | "ewe" | "yoruba" | "swahili";
 
 export type LocalWord = {
@@ -329,7 +331,7 @@ export function buildItemPronunciationPlan(
   voiceId: string | undefined
 ): PronunciationPart[] {
   const english = englishPronunciationLine(title);
-  const parts: PronunciationPart[] = [{ text: english, voiceId: "english" }];
+  const parts: PronunciationPart[] = [{ text: english, voiceId: voiceId && isExplicitEnglishVoice(voiceId) ? voiceId : "english" }];
   const key = languageKeyForVoice(voiceId);
   if (key === "english") return parts;
 
@@ -347,7 +349,7 @@ export function buildItemPronunciationPlan(
 
 export function buildVoiceSamplePlan(voiceId: string): PronunciationPart[] {
   const sample = VOICE_SAMPLES[voiceId] ?? VOICE_SAMPLES.english;
-  const parts: PronunciationPart[] = [{ text: sample.english, voiceId: "english" }];
+  const parts: PronunciationPart[] = [{ text: sample.english, voiceId: isExplicitEnglishVoice(voiceId) ? voiceId : "english" }];
   const key = languageKeyForVoice(voiceId);
   if (key === "english" || !sample.native) return parts;
   parts.push({

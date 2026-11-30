@@ -1,4 +1,7 @@
 import { stripMarkdownForSpeech } from "@/lib/chat/readAloud";
+import { readVoiceLanguageId } from "@/lib/chat/voiceLanguagePreference";
+import { GIGA_VOICE_LANG, isExplicitEnglishVoice } from "@/lib/speech/gigaVoiceProfiles";
+import { matchBrowserVoice, speechLangTag } from "@/lib/speech/matchBrowserVoice";
 
 export type BrowserVoiceOption = {
   uri: string;
@@ -59,10 +62,15 @@ export function playVoiceoverPreview(args: {
   utterance.pitch = args.pitch ?? 1;
 
   const voices = window.speechSynthesis.getVoices();
+  const preferred = readVoiceLanguageId();
+  const englishProfile = isExplicitEnglishVoice(preferred) ? preferred : "english-british";
   const match = args.voiceUri
-    ? voices.find((v) => v.voiceURI === args.voiceUri)
-    : voices.find((v) => v.lang.startsWith("en")) ?? voices[0];
-  if (match) utterance.voice = match;
+    ? voices.find((voice) => voice.voiceURI === args.voiceUri)
+    : matchBrowserVoice(voices, GIGA_VOICE_LANG[englishProfile]).voice;
+  if (match) {
+    utterance.voice = match;
+    utterance.lang = speechLangTag(match.lang, utterance.lang);
+  }
 
   utterance.onend = () => {
     if (activeUtterance === utterance) activeUtterance = null;

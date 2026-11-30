@@ -19,6 +19,7 @@ import {
 import {
   buildItemPronunciationPlan,
   buildVoiceSamplePlan,
+  languageKeyForVoice,
   lessonObjectForLevel,
   type PronunciationPart,
 } from "@/lib/gigalearn/pronunciation";
@@ -272,7 +273,7 @@ function LearningModes({
     setRhymePlaying(id);
     void speakPronunciationSequence([
       { text: english, voiceId: "english" },
-      ...(voiceId !== "english"
+      ...(languageKeyForVoice(voiceId) !== "english"
         ? [{ text: local, voiceId, requireNative: true as const }]
         : []),
     ]);
@@ -593,7 +594,7 @@ function LessonPreviewCard({
           onClick={() => {
             const fruit = lessonObjectForLevel(preview.level);
             void speakPronunciationSequence([
-              { text: `${preview.textEn}. ${preview.concreteAnswer}`, voiceId: "english" },
+              { ...buildItemPronunciationPlan(fruit.id, fruit.title, voiceId)[0]!, text: `${preview.textEn}. ${preview.concreteAnswer}` },
               ...buildItemPronunciationPlan(fruit.id, fruit.title, voiceId).slice(1),
             ]);
           }}

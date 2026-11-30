@@ -1,3 +1,4 @@
+import { ENGLISH_VOICE_PROFILES } from "@/lib/speech/gigaVoiceProfiles";
 /**
  * Concrete-objects catalog for lower grades (Creche–P3).
  * Real things first: fruits, vegetables, animals, shapes-as-objects,
@@ -306,10 +307,13 @@ export const GIGALEARN_VOICES: GigaLearnVoice[] = [
   {
     id: "english",
     name: "English",
-    language: "English · Warm male · clear for early years",
+    language: "English · Uses your read-aloud preference",
     flag: "🇬🇧",
     style: "Primary language",
   },
+  ...ENGLISH_VOICE_PROFILES.map(({ id, name, flag }) => ({
+    id, name, flag, language: "English", style: "Voice preference",
+  })),
   { id: "abena-twi", name: "Abena", language: "Twi · Female · slow & clear for KG", flag: "🇬🇭", style: "African language" },
   { id: "musa-hausa", name: "Musa", language: "Hausa · Male · warmer selection", flag: "🇳🇬", style: "African language" },
   { id: "naa-ga", name: "Naa", language: "Ga · Female", flag: "🇬🇭", style: "African language" },
@@ -324,7 +328,7 @@ export function getGigaLearnVoice(id: string): GigaLearnVoice | undefined {
 
 /** Offline speech preview (ON DEVICE, no credits, <2s) — best-effort on low-end phones. */
 export function previewGigaLearnVoice(text: string, voiceId?: string): void {
-  void speakWithGigaLearnVoice({ text, voiceId, rate: 0.9, pitch: 1.1 });
+  void speakWithGigaLearnVoice({ text, voiceId, rate: 0.9, pitch: 1 });
 }
 
 export const GES_STRANDS: { level: string; strands: string[] }[] = [

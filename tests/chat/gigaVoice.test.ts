@@ -82,6 +82,23 @@ describe("Giga3 shared voice layer", () => {
     expect(resolved.native).toBe(true);
   });
 
+  it("picks distinct male and female voices and ranks natural voices ahead of compact ones", () => {
+    const voices = [
+      mockVoice("Daniel Compact", "en-GB"),
+      mockVoice("Daniel Enhanced", "en-GB"),
+      mockVoice("Serena Natural", "en-GB"),
+    ];
+    expect(resolveBrowserVoiceForId(voices, "english-british-male").voice?.name).toBe("Daniel Enhanced");
+    expect(resolveBrowserVoiceForId(voices, "english-british-female").voice?.name).toBe("Serena Natural");
+  });
+
+  it("uses a local English fallback when the preferred voice is available only online", () => {
+    const online = mockVoice("Serena Natural", "en-GB");
+    online.localService = false;
+    const local = mockVoice("English US", "en-US");
+    expect(resolveBrowserVoiceForId([online, local], "english-british-female").voice).toBe(local);
+  });
+
   it("keeps a remote British voice when no local English voice exists", () => {
     const remote = mockVoice("Google UK English", "en-GB");
     remote.localService = false;

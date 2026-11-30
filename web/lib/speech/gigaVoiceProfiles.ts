@@ -12,9 +12,22 @@ export type GigaVoiceProfile = {
  * English is the playback stand-in when no native voice is installed,
  * and the utterance keeps the English voice's own lang tag.
  */
+export const ENGLISH_VOICE_PROFILES = [
+  { id: "english-british-female", name: "English · Female", flag: "🇬🇧", lang: "en-GB" },
+  { id: "english-british-male", name: "English · Male", flag: "🇬🇧", lang: "en-GB" },
+] as const;
+
+export function isExplicitEnglishVoice(id: string): boolean {
+  return ENGLISH_VOICE_PROFILES.some((voice) => voice.id === id);
+}
+
+const britishEnglish = { primary: "en-GB", fallbacks: ["en-US", "en-GH", "en"] };
+
 export const GIGA_VOICE_LANG: Record<string, VoiceLangConfig> = {
-  "english-british": { primary: "en-GB", fallbacks: ["en-US", "en-GH", "en"] },
-  english: { primary: "en-GB", fallbacks: ["en-US", "en-GH", "en"] },
+  "english-british": britishEnglish,
+  "english-british-female": { ...britishEnglish, preferredGender: "female" },
+  "english-british-male": { ...britishEnglish, preferredGender: "male" },
+  english: britishEnglish,
   "abena-twi": { primary: "ak-GH", fallbacks: ["ak", "tw-GH", "tw"] },
   "kwame-twi": { primary: "ak-GH", fallbacks: ["ak", "tw-GH", "tw"] },
   "aisha-hausa": { primary: "ha-NG", fallbacks: ["ha", "ha-GH"] },
@@ -30,7 +43,8 @@ export const GIGA_VOICE_LANG: Record<string, VoiceLangConfig> = {
 };
 
 export const GIGA_CHAT_VOICES: GigaVoiceProfile[] = [
-  { id: "english-british", name: "English (British)", flag: "🇬🇧", lang: "en-GB" },
+  { id: "english-british", name: "English · Automatic", flag: "🇬🇧", lang: "en-GB" },
+  ...ENGLISH_VOICE_PROFILES,
   { id: "abena-twi", name: "Abena · Twi (F)", flag: "🇬🇭", lang: "ak-GH" },
   { id: "kwame-twi", name: "Kwame · Twi (M)", flag: "🇬🇭", lang: "ak-GH" },
   { id: "aisha-hausa", name: "Aisha · Hausa (F)", flag: "🇳🇬", lang: "ha-NG" },

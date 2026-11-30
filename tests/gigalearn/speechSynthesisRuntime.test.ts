@@ -85,10 +85,16 @@ describe("GigaLearn speech runtime (mocked SpeechSynthesis)", () => {
     const { log, synth } = installSpeechMock();
     const { speakPronunciationSequence } = await import("../../web/lib/gigalearn/speechSynthesis");
 
-    await speakPronunciationSequence([
+    const onEnd = vi.fn();
+    const onCancel = vi.fn();
+    const { isGigaLearnVoiceSpeaking } = await import("../../web/lib/gigalearn/speechSynthesis");
+    const queued = await speakPronunciationSequence([
       { text: "Banana", voiceId: "english" },
       { text: "Kwadu", voiceId: "abena-twi", requireNative: true },
-    ]);
+    ], { onEnd, onCancel });
+    expect(queued).toBe(true);
+    expect(isGigaLearnVoiceSpeaking()).toBe(true);
+    expect(onEnd).not.toHaveBeenCalled();
     await new Promise((resolve) => setTimeout(resolve, 150));
 
     const spoken = () => log.filter((entry) => entry.type === "speak");
@@ -104,6 +110,13 @@ describe("GigaLearn speech runtime (mocked SpeechSynthesis)", () => {
     expect(spoken()[1]?.text).toBe("Kwadu");
     expect(spoken()[1]?.lang).toBe("ak-GH");
     expect(spoken()[1]?.voiceName).toBe("Akan Ghana");
+    expect(onEnd).not.toHaveBeenCalled();
+    const final = synth.speak.mock.calls[1]![0];
+    synth._finishSpeaking(final);
+    synth._finishSpeaking(final);
+    expect(onEnd).toHaveBeenCalledTimes(1);
+    expect(onCancel).not.toHaveBeenCalled();
+    expect(isGigaLearnVoiceSpeaking()).toBe(false);
   });
 
   it("cancels chat playback when GigaLearn pronunciation starts", async () => {
@@ -131,17 +144,23 @@ describe("GigaLearn speech runtime (mocked SpeechSynthesis)", () => {
     const { speakPronunciationSequence } = await import("../../web/lib/gigalearn/speechSynthesis");
     const { speakGigaVoice } = await import("../../web/lib/chat/gigaVoice");
 
+    const onEnd = vi.fn();
+    const onCancel = vi.fn();
     await speakPronunciationSequence([
       { text: "Dog", voiceId: "english" },
       { text: "Kare", voiceId: "musa-hausa", requireNative: true },
-    ]);
+    ], { onEnd, onCancel });
     await new Promise((resolve) => setTimeout(resolve, 150));
     expect(log.filter((entry) => entry.type === "speak")).toHaveLength(1);
 
+    const canceled = synth.speak.mock.calls[0]![0];
     log.length = 0;
     await speakGigaVoice({ text: "New chat read aloud.", voiceId: "english-british" });
     await new Promise((resolve) => setTimeout(resolve, 150));
     expect(log.map((entry) => entry.type)).toEqual(["cancel", "speak"]);
     expect(synth.speak.mock.calls.at(-1)?.[0]?.text).toBe("New chat read aloud.");
+    canceled.onend?.(new Event("end") as SpeechSynthesisEvent);
+    expect(onCancel).toHaveBeenCalledTimes(1);
+    expect(onEnd).not.toHaveBeenCalled();
   });
 });
