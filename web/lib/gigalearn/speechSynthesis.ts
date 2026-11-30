@@ -1,7 +1,8 @@
+import { readVoiceLanguageId } from "@/lib/chat/voiceLanguagePreference";
 import type { GigaLearnVoice } from "@/lib/gigalearn/concreteObjects";
 import type { PronunciationPart } from "@/lib/gigalearn/pronunciation";
 import { logSpeechDiagnostic } from "@/lib/speech/browserSpeechDiagnostics";
-import { GIGA_VOICE_LANG } from "@/lib/speech/gigaVoiceProfiles";
+import { ENGLISH_VOICE_PROFILES, GIGA_VOICE_LANG, isExplicitEnglishVoice } from "@/lib/speech/gigaVoiceProfiles";
 import {
   cancelBrowserSpeechSynthesis,
   currentSpeechGeneration,
@@ -34,6 +35,7 @@ import {
 
 const LEARN_VOICE_IDS = [
   "english",
+  ...ENGLISH_VOICE_PROFILES.map((voice) => voice.id),
   "abena-twi",
   "musa-hausa",
   "naa-ga",
@@ -42,8 +44,8 @@ const LEARN_VOICE_IDS = [
   "zawadi-swahili",
 ] as const;
 
-/** Male English / male African profiles ask for warmer browser voices; female ids unchanged. */
-const MALE_WARM_VOICE_IDS = new Set(["english", "musa-hausa", "kofi-ewe"]);
+/** Retain the existing male preference for these African-language profiles. */
+const MALE_WARM_VOICE_IDS = new Set(["musa-hausa", "kofi-ewe"]);
 
 /** GigaLearn voice ids reuse the shared chat BCP-47 map (no duplicate tags). */
 export const GIGALEARN_VOICE_LANG: Record<string, VoiceLangConfig> = Object.fromEntries(
@@ -67,6 +69,12 @@ export function resolveBrowserVoiceForProfile(
   return matchBrowserVoice(voices, config);
 }
 
+function pronunciationVoiceId(voiceId: string): string {
+  if (voiceId !== "english") return voiceId;
+  const preferred = readVoiceLanguageId();
+  return isExplicitEnglishVoice(preferred) ? preferred : voiceId;
+}
+
 export function resolvePronunciationParts(
   voices: SpeechSynthesisVoice[],
   parts: PronunciationPart[]
@@ -74,12 +82,12 @@ export function resolvePronunciationParts(
   const spoken: Array<{ text: string; lang: string; voice: SpeechSynthesisVoice | null; voiceUri: string | null }> = [];
 
   for (const part of parts) {
-    const config = GIGALEARN_VOICE_LANG[part.voiceId] ?? GIGALEARN_VOICE_LANG.english;
+    const config = GIGALEARN_VOICE_LANG[pronunciationVoiceId(part.voiceId)] ?? GIGALEARN_VOICE_LANG.english;
     const match = matchBrowserVoice(voices, config);
     if (part.requireNative && !match.native) {
       const fallback = part.phoneticFallback?.trim();
       if (!fallback) continue;
-      const english = matchBrowserVoice(voices, GIGALEARN_VOICE_LANG.english);
+      const english = matchBrowserVoice(voices, GIGALEARN_VOICE_LANG[pronunciationVoiceId("english")]);
       spoken.push({
         text: fallback,
         lang: english.lang,
@@ -105,6 +113,7 @@ export function resolvePronunciationParts(
 let retainedLearnUtterances: SpeechSynthesisUtterance[] = [];
 let learnPlaybackWatchdog: ReturnType<typeof setInterval> | null = null;
 let learnPlaybackActive = false;
+let cancelLearnRequest: (() => void) | undefined;
 
 function clearLearnPlaybackWatchdog(): void {
   if (learnPlaybackWatchdog == null) return;
@@ -118,9 +127,12 @@ function resetGigaLearnPlaybackState(): void {
   clearLearnPlaybackWatchdog();
 }
 
-if (typeof window !== "undefined") {
-  onSpeechCancel(resetGigaLearnPlaybackState);
-}
+onSpeechCancel(() => {
+  const cancel = cancelLearnRequest;
+  cancelLearnRequest = undefined;
+  resetGigaLearnPlaybackState();
+  cancel?.();
+});
 
 export function isGigaLearnVoiceSpeaking(): boolean {
   return learnPlaybackActive;
@@ -128,7 +140,6 @@ export function isGigaLearnVoiceSpeaking(): boolean {
 
 export function stopGigaLearnVoice(): void {
   cancelBrowserSpeechSynthesis();
-  resetGigaLearnPlaybackState();
 }
 
 function resolveLivePartVoice(
@@ -145,7 +156,7 @@ function queueUtterances(
   rate: number,
   pitch: number,
   session: number,
-  onEnd?: () => void
+  callbacks?: PlaybackCallbacks
 ): void {
   retainedLearnUtterances = [];
   learnPlaybackActive = true;
@@ -166,12 +177,14 @@ function queueUtterances(
     }, SPEECH_RESUME_WATCHDOG_MS);
 
     let index = 0;
-    let started = false;
+    let heardPart = false;
 
     const finish = () => {
       if (!isActiveSpeechGeneration(session)) return;
+      cancelLearnRequest = undefined;
       resetGigaLearnPlaybackState();
-      onEnd?.();
+      if (!heardPart && callbacks?.onError) callbacks.onError();
+      else callbacks?.onEnd?.();
     };
 
     const speakNext = (noVoiceForPart = false) => {
@@ -204,7 +217,7 @@ function queueUtterances(
       utter.pitch = pitch;
 
       let settled = false;
-      let retriedWithoutVoice = false;
+      let started = false;
       let onstartWatchdog: ReturnType<typeof setTimeout> | null = null;
 
       const clearOnstartWatchdog = () => {
@@ -229,11 +242,16 @@ function queueUtterances(
         });
       };
 
-      const advance = () => {
+      const advance = (completed = false) => {
         if (settled || !isActiveSpeechGeneration(session)) return;
         settled = true;
         clearOnstartWatchdog();
+        heardPart ||= completed;
         const nextIndex = index + 1;
+        if (nextIndex >= parts.length) {
+          finish();
+          return;
+        }
         scheduleSpeechAfterGap(
           () => {
             if (!isActiveSpeechGeneration(session)) return;
@@ -246,7 +264,7 @@ function queueUtterances(
       };
 
       utter.onstart = () => {
-        if (!isActiveSpeechGeneration(session)) return;
+        if (settled || !isActiveSpeechGeneration(session)) return;
         clearOnstartWatchdog();
         if (!started) {
           started = true;
@@ -255,7 +273,7 @@ function queueUtterances(
       };
       utter.onend = () => {
         logSpeechDiagnostic("speak_onend", { session, module: "gigalearn", chunk: index });
-        advance();
+        advance(true);
       };
       utter.onerror = (event) => {
         if (settled || !isActiveSpeechGeneration(session)) return;
@@ -263,20 +281,10 @@ function queueUtterances(
         const code = speechErrorCode(event);
         logSpeechDiagnostic("speak_onerror", { session, module: "gigalearn", chunk: index, code });
         if (isBenignSpeechError(code)) {
-          window.setTimeout(() => {
-            try {
-              if (settled || !isActiveSpeechGeneration(session)) return;
-              const live = window.speechSynthesis;
-              if (live?.speaking || live?.pending) return;
-              advance();
-            } catch {
-              /* ignore */
-            }
-          }, 200);
+          advance();
           return;
         }
-        if (!noVoiceForPart && !retriedWithoutVoice && part.voiceUri) {
-          retriedWithoutVoice = true;
+        if (!noVoiceForPart && part.voiceUri) {
           logSpeechDiagnostic("speak_retry", { session, module: "gigalearn", reason: "error", code });
           retryPartWithoutVoice();
           return;
@@ -310,8 +318,7 @@ function queueUtterances(
           return;
         }
         logSpeechDiagnostic("speak_retry", { session, module: "gigalearn", reason: "onstart_watchdog", chunk: index });
-        if (!noVoiceForPart && !retriedWithoutVoice && part.voiceUri) {
-          retriedWithoutVoice = true;
+        if (!noVoiceForPart && part.voiceUri) {
           retryPartWithoutVoice();
           return;
         }
@@ -330,41 +337,48 @@ function queueUtterances(
   });
 }
 
-/** Speak one line with language/voice selection from a GigaLearn profile. */
+/** Returns whether speech was queued. The completion callback runs after the final utterance. */
 export async function speakWithGigaLearnVoice(args: SpeakWithGigaLearnVoiceArgs): Promise<boolean> {
-  const voiceId = args.voiceId || "english";
-  // Slightly gentler defaults for male English only — female profiles keep prior defaults.
-  const maleWarm = voiceId === "english" || voiceId === "musa-hausa" || voiceId === "kofi-ewe";
+  const voiceId = pronunciationVoiceId(args.voiceId || "english");
   return speakPronunciationSequence(
     [{ text: args.text, voiceId }],
     {
-      rate: args.rate ?? (maleWarm ? 0.92 : undefined),
-      pitch: args.pitch ?? (maleWarm ? 1.05 : undefined),
+      rate: args.rate ?? 0.9,
+      pitch: args.pitch ?? 1,
       onEnd: args.onEnd,
+      onError: args.onError,
+      onCancel: args.onCancel,
     }
   );
 }
 
-export type SpeakWithGigaLearnVoiceArgs = {
+type PlaybackCallbacks = {
+  onEnd?: () => void;
+  onError?: () => void;
+  onCancel?: () => void;
+};
+
+export type SpeakWithGigaLearnVoiceArgs = PlaybackCallbacks & {
   text: string;
   voiceId?: string;
   rate?: number;
   pitch?: number;
-  onEnd?: () => void;
 };
 
 /** Speak English first, then a native African voice or an English phonetic guide. */
 export async function speakPronunciationSequence(
   parts: PronunciationPart[],
-  options?: { rate?: number; pitch?: number; onEnd?: () => void }
+  options?: PlaybackCallbacks & { rate?: number; pitch?: number }
 ): Promise<boolean> {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
+  if (typeof window === "undefined" || !window.speechSynthesis ||
+    typeof SpeechSynthesisUtterance !== "function") return false;
   const queued = parts.some((part) => part.text.trim() || part.phoneticFallback?.trim());
   if (!queued) return false;
 
   warmUpBrowserVoices();
   stopGigaLearnVoice();
   const session = currentSpeechGeneration();
+  cancelLearnRequest = options?.onCancel;
 
   logSpeechDiagnostic("speak_start", {
     session,
@@ -376,10 +390,14 @@ export async function speakPronunciationSequence(
     const voices = await loadBrowserVoices();
     if (!isActiveSpeechGeneration(session)) return false;
     const resolved = resolvePronunciationParts(voices, parts);
-    if (resolved.length === 0) return false;
-    queueUtterances(resolved, options?.rate ?? 0.9, options?.pitch ?? 1.05, session, options?.onEnd);
+    if (resolved.length === 0) {
+      cancelLearnRequest = undefined;
+      return false;
+    }
+    queueUtterances(resolved, options?.rate ?? 0.9, options?.pitch ?? 1, session, options);
     return true;
   } catch {
+    if (isActiveSpeechGeneration(session)) cancelLearnRequest = undefined;
     return false;
   }
 }

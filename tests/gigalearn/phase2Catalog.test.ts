@@ -137,9 +137,9 @@ describe("GigaLearn Phase 2 catalogue targets", () => {
   });
 });
 
-describe("GigaLearn male voice selection (female unchanged)", () => {
-  it("marks only male profiles with preferWarmMale", () => {
-    expect(GIGALEARN_VOICE_LANG.english?.preferWarmMale).toBe(true);
+describe("GigaLearn voice selection", () => {
+  it("keeps the male preference for existing Hausa and Ewe profiles", () => {
+    expect(GIGALEARN_VOICE_LANG.english?.preferWarmMale).toBeFalsy();
     expect(GIGALEARN_VOICE_LANG["musa-hausa"]?.preferWarmMale).toBe(true);
     expect(GIGALEARN_VOICE_LANG["kofi-ewe"]?.preferWarmMale).toBe(true);
     expect(GIGALEARN_VOICE_LANG["abena-twi"]?.preferWarmMale).toBeFalsy();
@@ -155,7 +155,7 @@ describe("GigaLearn male voice selection (female unchanged)", () => {
     expect(GIGALEARN_VOICES.find((v) => v.id === "naa-ga")?.language).toMatch(/Female/);
   });
 
-  it("selects a warmer male English voice when available", () => {
+  it("prefers a natural voice in automatic English mode", () => {
     const voices = [
       mockVoice("eSpeak Compact", "en-GB"),
       mockVoice("Google UK English Male", "en-GB"),
@@ -163,8 +163,7 @@ describe("GigaLearn male voice selection (female unchanged)", () => {
     ];
     expect(scoreWarmMaleVoice(voices[1]!)).toBeGreaterThan(scoreWarmMaleVoice(voices[0]!));
     const resolved = resolveBrowserVoiceForProfile(voices, "english");
-    expect(resolved.voice?.name).toMatch(/Neural|Male|Natural/i);
-    expect(resolved.voice?.name).not.toMatch(/eSpeak/i);
+    expect(resolved.voice?.name).toBe("Microsoft Aria Neural");
   });
 
   it("does not rewrite female Twi matching when a warm male English voice exists", () => {

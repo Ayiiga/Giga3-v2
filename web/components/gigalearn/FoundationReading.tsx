@@ -1,53 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { speakWithGigaLearnVoice, stopGigaLearnVoice } from "@/lib/gigalearn/speechSynthesis";
+import { useState } from "react";
+import { useFoundationNarration } from "./useFoundationNarration";
 
 const story = "Mansa had three mangoes. She put two in a bowl for her brother. She kept one to eat after school.";
 
 export function FoundationReading() {
   const [choice, setChoice] = useState<string | null>(null);
-  const [playing, setPlaying] = useState(false);
-  const [audioError, setAudioError] = useState(false);
-  const audioRequest = useRef<symbol | null>(null);
-
-  useEffect(() => () => {
-    if (audioRequest.current) stopGigaLearnVoice();
-    audioRequest.current = null;
-  }, []);
-
-  async function readStory() {
-    if (playing) {
-      audioRequest.current = null;
-      stopGigaLearnVoice();
-      setPlaying(false);
-      return;
-    }
-    const request = Symbol();
-    audioRequest.current = request;
-    setPlaying(true);
-    setAudioError(false);
-    const queued = await speakWithGigaLearnVoice({
-      text: story, voiceId: "english",
-      onEnd: () => {
-        if (audioRequest.current !== request) return;
-        audioRequest.current = null;
-        setPlaying(false);
-      },
-    }).catch(() => false);
-    if (!queued && audioRequest.current === request) {
-      audioRequest.current = null;
-      setPlaying(false);
-      setAudioError(true);
-    }
-  }
+  const { playing, audioError, toggle } = useFoundationNarration();
 
   return (
     <section className="space-y-4 rounded-3xl border border-border bg-card p-4 sm:p-6" aria-labelledby="foundation-reading">
       <h3 id="foundation-reading" className="text-xl font-bold">Mansa and the mangoes</h3>
       <p>Say the /m/ sound with your lips together. Listen for it at the start of Mansa and mangoes.</p>
       <p className="rounded-xl border border-border p-3 text-lg leading-relaxed">{story}</p>
-      <button type="button" className="gigalearn-control gigalearn-control--primary px-4" data-learn-tone="pink" onClick={() => void readStory()}>
+      <button type="button" className="gigalearn-control gigalearn-control--primary px-4" data-learn-tone="pink" onClick={() => void toggle(story)}>
         {playing ? "Stop reading" : "Read the story aloud"}
       </button>
       {audioError && <p role="status">Audio is unavailable on this device. You can read the story above with an adult.</p>}

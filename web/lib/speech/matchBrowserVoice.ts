@@ -6,6 +6,8 @@
  * engine does not reject the utterance.
  */
 
+type VoiceGender = "male" | "female";
+
 export type VoiceLangConfig = {
   primary: string;
   fallbacks: string[];
@@ -14,6 +16,7 @@ export type VoiceLangConfig = {
    * options. Female GigaLearn profiles must omit this so their matching is unchanged.
    */
   preferWarmMale?: boolean;
+  preferredGender?: VoiceGender;
 };
 
 export type MatchedBrowserVoice = {
@@ -66,47 +69,44 @@ function voicesForTag(voices: SpeechSynthesisVoice[], tag: string): SpeechSynthe
   return pool;
 }
 
-/** Score warmer natural male voices higher; keep female matching paths untouched. */
-export function scoreWarmMaleVoice(voice: SpeechSynthesisVoice): number {
-  const name = `${voice.name || ""} ${voice.voiceURI || ""}`.toLowerCase();
+function voiceGender(voice: SpeechSynthesisVoice): VoiceGender | undefined {
+  const label = `${voice.name} ${voice.voiceURI}`.toLowerCase();
+  if (/\b(female|woman|samantha|karen|zira|serena|hazel|libby|sonia|maisie|abena|naa)\b/.test(label)) return "female";
+  if (/\b(male|man|david|daniel|arthur|thomas|james|george|ryan|oliver|guy|onyx|musa|kofi)\b/.test(label)) return "male";
+  return undefined;
+}
+
+function scoreVoice(voice: SpeechSynthesisVoice, preferredGender?: VoiceGender): number {
+  const label = `${voice.name} ${voice.voiceURI}`.toLowerCase();
+  const gender = voiceGender(voice);
   let score = 0;
-  if (/(neural|natural|enhanced|premium|wavenet|studio|journey|onyx|echo)/.test(name)) score += 8;
-  if (/(male|man|david|daniel|arthur|thomas|james|google uk english male)/.test(name)) score += 4;
-  if (/(female|woman|samantha|karen|zira|google uk english female|abena|naa)/.test(name)) score -= 12;
-  if (/(espeak|compact|robot|mbrola)/.test(name)) score -= 6;
-  if (isLocalVoice(voice)) score += 2;
+  if (preferredGender && gender) score += gender === preferredGender ? 16 : -16;
+  if (/\b(neural|natural|enhanced|premium|wavenet|studio|journey)\b/.test(label)) score += 8;
+  if (/\b(espeak|compact|robot|mbrola)\b/.test(label)) score -= 6;
   return score;
 }
 
-function pickBest(
-  pool: SpeechSynthesisVoice[],
-  preferWarmMale: boolean
-): SpeechSynthesisVoice | undefined {
-  if (pool.length === 0) return undefined;
-  if (!preferWarmMale) return pool.find(isLocalVoice) ?? pool[0];
-  return [...pool].sort((a, b) => scoreWarmMaleVoice(b) - scoreWarmMaleVoice(a))[0];
-}
-
-function findVoice(
-  voices: SpeechSynthesisVoice[],
-  tag: string,
-  localOnly: boolean,
-  preferWarmMale: boolean
-): SpeechSynthesisVoice | undefined {
-  const pool = voicesForTag(voices, tag);
-  const scoped = localOnly ? pool.filter(isLocalVoice) : pool;
-  return pickBest(scoped, preferWarmMale);
+export function scoreWarmMaleVoice(voice: SpeechSynthesisVoice): number {
+  return scoreVoice(voice, "male");
 }
 
 function findFirst(
   voices: SpeechSynthesisVoice[],
   tags: string[],
-  localOnly = false,
-  preferWarmMale = false
+  preferredGender?: VoiceGender
 ): SpeechSynthesisVoice | undefined {
-  for (const tag of tags) {
-    const found = findVoice(voices, tag, localOnly, preferWarmMale);
-    if (found) return found;
+  const local = voices.filter(isLocalVoice);
+  for (const pool of [local, voices]) {
+    // Keep playback on-device if possible, even when gender must fall back.
+    for (const candidates of preferredGender
+      ? [pool.filter((voice) => voiceGender(voice) === preferredGender), pool]
+      : [pool]) {
+      for (const tag of tags) {
+        const best = voicesForTag(candidates, tag)
+          .sort((a, b) => scoreVoice(b, preferredGender) - scoreVoice(a, preferredGender))[0];
+        if (best) return best;
+      }
+    }
   }
   return undefined;
 }
@@ -117,12 +117,11 @@ export function matchBrowserVoice(
 ): MatchedBrowserVoice {
   const requested = config ? [config.primary, ...config.fallbacks] : ["en-GB", "en-US", "en"];
   const requestedEnglish = !config || isEnglishTag(config.primary);
-  const preferWarmMale = Boolean(config?.preferWarmMale);
+  const preferredGender = config?.preferredGender ?? (config?.preferWarmMale ? "male" : undefined);
   // On-device voices stay smooth on mobile data. A remote en-GB voice must not
   // beat a local en-US voice, or English playback stutters and drops.
   const nativeVoice =
-    findFirst(voices, requested, true, preferWarmMale) ??
-    findFirst(voices, requested, false, preferWarmMale);
+    findFirst(voices, requested, preferredGender);
 
   if (nativeVoice) {
     return {
@@ -134,8 +133,7 @@ export function matchBrowserVoice(
   }
 
   const english =
-    findFirst(voices, ENGLISH_PREFERENCE, true, preferWarmMale) ??
-    findFirst(voices, ENGLISH_PREFERENCE, false, preferWarmMale) ??
+    findFirst(voices, ENGLISH_PREFERENCE, preferredGender) ??
     voices.find((voice) => isEnglishTag(voice.lang || "")) ??
     null;
 

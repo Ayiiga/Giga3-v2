@@ -1,14 +1,22 @@
 "use client";
 
 import { Apple, Backpack, ChevronLeft, ChevronRight, Dog, Hand, Maximize2, Minimize2, PawPrint, Volume2 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { readVoiceLanguageId } from "@/lib/chat/voiceLanguagePreference";
+import { speakWithGigaLearnVoice, stopGigaLearnVoice } from "@/lib/gigalearn/speechSynthesis";
+import { isExplicitEnglishVoice } from "@/lib/speech/gigaVoiceProfiles";
 import { discoveryAudioPath, discoveryDecks, type DiscoveryDeck } from "./discoveryObjects";
 
 export function useDiscoveryAudio() {
   const player = useRef<HTMLAudioElement | null>(null);
+  const speech = useRef<symbol | null>(null);
   const [audioError, setAudioError] = useState(false);
 
   function release() {
+    if (speech.current !== null) {
+      speech.current = null;
+      stopGigaLearnVoice();
+    }
     const previous = player.current;
     player.current = null;
     if (!previous) return;
@@ -24,10 +32,9 @@ export function useDiscoveryAudio() {
     setAudioError(false);
   }
 
-  useEffect(() => () => release(), []);
+  useLayoutEffect(() => () => release(), []);
 
-  function play(cue: string) {
-    stop();
+  function playClip(cue: string) {
     const next = new Audio(`${discoveryAudioPath}/${cue}.mp3`);
     player.current = next;
     next.onended = () => {
@@ -45,6 +52,28 @@ export function useDiscoveryAudio() {
       fail();
     }
   }
+  function play(cue: string, text?: string) {
+    stop();
+    const voiceId = readVoiceLanguageId();
+    if (!text || !isExplicitEnglishVoice(voiceId)) {
+      playClip(cue);
+      return;
+    }
+
+    const id = Symbol();
+    speech.current = id;
+    function finish() {
+      if (speech.current !== id) return false;
+      speech.current = null;
+      return true;
+    }
+    function fallback() {
+      if (finish()) playClip(cue);
+    }
+    void speakWithGigaLearnVoice({ text, voiceId, onEnd: finish, onCancel: finish, onError: fallback })
+      .then((queued) => { if (!queued) fallback(); }, fallback);
+  }
+
   return { play, stop, audioError };
 }
 
@@ -107,14 +136,14 @@ export function DiscoveryPictureLesson({ onPlay }: { onPlay: () => void }) {
         <button className={control} type="button" aria-label="Previous picture" disabled={index === 0} onClick={() => resetCard(index - 1)}>
           <ChevronLeft aria-hidden />
         </button>
-        <button className={control} type="button" data-learn-tone="blue" onClick={() => play("guess")}>
+        <button className={control} type="button" data-learn-tone="blue" onClick={() => play("guess", "What can you see?")}>
           <Volume2 aria-hidden className="h-4 w-4" /> Hear question
         </button>
         <button
           className={control + " gigalearn-control--primary"}
           data-learn-tone="green"
           type="button"
-          onClick={() => { setRevealed(true); play(picture.id); }}
+          onClick={() => { setRevealed(true); play(picture.id, picture.name); }}
         >
           <Volume2 aria-hidden className="h-5 w-5" /> {revealed ? "Hear again" : "Hear name"}
         </button>

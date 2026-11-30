@@ -1,8 +1,8 @@
 "use client";
 
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Bot, Volume2 } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { speakWithGigaLearnVoice, stopGigaLearnVoice } from "@/lib/gigalearn/speechSynthesis";
+import { useState, type ReactNode } from "react";
+import { useFoundationNarration } from "./useFoundationNarration";
 import { LearningAward } from "./LearningAward";
 
 const control = "gigalearn-control px-3 py-2";
@@ -95,6 +95,8 @@ function SentenceBuilder() {
   const [picked, setPicked] = useState<number[]>([]);
   const [result, setResult] = useState<"correct" | "retry" | null>(null);
   const sentence = sentences[round];
+  const spokenSentence = picked.map((index) => sentence.tokens[index]).join(" ");
+  const narration = useFoundationNarration();
   const done = result === "correct" && round === sentences.length - 1;
 
   return (
@@ -102,25 +104,30 @@ function SentenceBuilder() {
       <p>Tap the words in order. Start with a capital letter and end with a full stop.</p>
       <p className="font-semibold">{sentence.prompt}</p>
       <p className="gigalearn-practical-results min-h-14 text-lg" aria-live="polite">
-        {picked.length ? picked.map((index) => sentence.tokens[index]).join(" ") : "Your sentence"}
+        {spokenSentence || "Your sentence"}
       </p>
       <div className="flex flex-wrap gap-2">
         {sentence.tokens.map((word, index) => (
           <button type="button" className={control} key={word} disabled={picked.includes(index) || result === "correct"}
-            onClick={() => { setPicked([...picked, index]); setResult(null); }}>{word}</button>
+            onClick={() => { narration.stop(); setPicked([...picked, index]); setResult(null); }}>{word}</button>
         ))}
       </div>
       <div className="flex flex-wrap gap-2">
         <button type="button" className={control} disabled={!picked.length || result === "correct"}
-          onClick={() => { setPicked(picked.slice(0, -1)); setResult(null); }}>Undo word</button>
+          onClick={() => { narration.stop(); setPicked(picked.slice(0, -1)); setResult(null); }}>Undo word</button>
         <button type="button" className={primary} disabled={picked.length !== sentence.order.length || result === "correct"}
           onClick={() => setResult(sentence.order.every((index, position) => picked[position] === index) ? "correct" : "retry")}>Check sentence</button>
+        <button type="button" className={control} disabled={picked.length !== sentence.order.length}
+          onClick={() => void narration.toggle(spokenSentence)}>
+          {narration.playing ? "Stop sentence" : "Hear my sentence"}
+        </button>
         {result === "correct" && !done && <button type="button" className={control}
-          onClick={() => { setRound(round + 1); setPicked([]); setResult(null); }}>Next sentence</button>}
+          onClick={() => { narration.stop(); setRound(round + 1); setPicked([]); setResult(null); }}>Next sentence</button>}
       </div>
+      {narration.audioError && <p role="status">Ask a grown-up to read your sentence aloud with you.</p>}
       {result && <p role="status">{result === "correct" ? "Brilliant! Your sentence makes sense." : "Check who does the action, then put the doing word next."}</p>}
       {done && <LearningAward title="Sentence Builder award" detail="You put three sentences in order." tone="pink" />}
-      {done && <button type="button" className={control} onClick={() => { setRound(0); setPicked([]); setResult(null); }}>Play again</button>}
+      {done && <button type="button" className={control} onClick={() => { narration.stop(); setRound(0); setPicked([]); setResult(null); }}>Play again</button>}
     </Card>
   );
 }
@@ -147,49 +154,22 @@ const soundTasks = {
 function SoundPractice({ task }: { task: (typeof soundTasks)[keyof typeof soundTasks] }) {
   const [round, setRound] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
-  const [audioError, setAudioError] = useState(false);
-  const audioRequest = useRef<symbol | null>(null);
+  const { playing, audioError, toggle, stop } = useFoundationNarration();
   const lesson = task.lessons[round];
   const correct = picked === lesson.answer;
   const done = correct && round === task.lessons.length - 1;
 
-  useEffect(() => () => {
-    const active = audioRequest.current !== null;
-    audioRequest.current = null;
-    if (active) stopGigaLearnVoice();
-  }, []);
-
-  async function hearWords() {
-    const request = Symbol();
-    audioRequest.current = request;
-    setAudioError(false);
-    const queued = await speakWithGigaLearnVoice({
-      text: `${lesson.cue} ${lesson.choices.join(". ")}.`,
-      voiceId: "english",
-      onEnd: () => {
-        if (audioRequest.current === request) audioRequest.current = null;
-      },
-    }).catch(() => false);
-    if (!queued && audioRequest.current === request) {
-      audioRequest.current = null;
-      setAudioError(true);
-    }
-  }
-
   function goTo(nextRound: number) {
-    const active = audioRequest.current !== null;
-    audioRequest.current = null;
-    if (active) stopGigaLearnVoice();
+    stop();
     setRound(nextRound);
     setPicked(null);
-    setAudioError(false);
   }
 
   return (
     <Card title={task.title} tone="pink">
       <p className="text-lg font-semibold">{lesson.prompt}</p>
-      <button type="button" className={primary} onClick={() => void hearWords()}>
-        <Volume2 className="h-5 w-5" aria-hidden /> Hear the words
+      <button type="button" className={primary} onClick={() => void toggle(`${lesson.cue} ${lesson.choices.join(". ")}.`)}>
+        <Volume2 className="h-5 w-5" aria-hidden /> {playing ? "Stop audio" : "Hear the words"}
       </button>
       {audioError && <p role="status">Ask a grown-up to read the words aloud with you.</p>}
       <div className="gigalearn-experiment-choices">

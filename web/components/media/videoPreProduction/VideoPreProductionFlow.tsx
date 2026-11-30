@@ -734,7 +734,7 @@ export const VideoPreProductionFlow = memo(function VideoPreProductionFlow({
                 });
               }}
             >
-              <option value="">System default (English)</option>
+              <option value="">Read-aloud preference (English)</option>
               {englishVoices.map((v) => (
                 <option key={v.uri} value={v.uri}>
                   {v.name} ({v.lang})

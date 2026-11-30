@@ -41,8 +41,8 @@ export function LanguagePreferencesSettings() {
       <section className="rounded-2xl border border-border bg-card p-4">
         <h2 className="text-sm font-semibold text-foreground">Read-aloud voice</h2>
         <p className="mt-1 text-xs text-muted">
-          Choose the voice used when you tap Read aloud on chat messages. Voice
-          selection is only available here — not in the chat thread.
+          Choose a voice for read-aloud. GigaLearn English narration uses your English voice preference.
+          Available voices vary by device.
         </p>
         <div className="mt-3 space-y-2">
           {GIGA_CHAT_VOICES.map((voice) => {
@@ -70,8 +70,7 @@ export function LanguagePreferencesSettings() {
           })}
         </div>
         <p className="mt-2 text-[11px] text-muted">
-          On-device read-aloud is free offline. Studio TTS uses 1 credit / 500 chars when
-          selected elsewhere.
+          Installed voices work offline. Studio TTS uses 1 credit per 500 characters.
         </p>
       </section>
 

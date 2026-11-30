@@ -19,6 +19,16 @@ describe("GigaLearn speech synthesis voice resolution", () => {
     expect(GIGALEARN_VOICE_LANG["zawadi-swahili"]?.primary).toBe("sw-KE");
   });
 
+  it("keeps the selected English voice when previewing or naming a learning object", async () => {
+    const { buildItemPronunciationPlan, buildVoiceSamplePlan } = await import("../../web/lib/gigalearn/pronunciation");
+    const { resolvePronunciationParts } = await import("../../web/lib/gigalearn/speechSynthesis");
+    const voices = [mockVoice("Daniel Enhanced", "en-GB"), mockVoice("Serena Natural", "en-GB")];
+    const female = buildItemPronunciationPlan("mango", "Mango", "english-british-female");
+    const male = buildVoiceSamplePlan("english-british-male");
+    expect(resolvePronunciationParts(voices, female).map((part) => part.voice?.name)).toEqual(["Serena Natural"]);
+    expect(resolvePronunciationParts(voices, male).map((part) => part.voice?.name)).toEqual(["Daniel Enhanced"]);
+  });
+
   it("prefers an installed voice matching the selected profile language", () => {
     const voices = [
       mockVoice("English US", "en-US"),

@@ -47,7 +47,7 @@ export function DiscoveryPlay({ onPractise }: { onPractise: () => void }) {
             type="button"
             className="gigalearn-control gigalearn-control--primary w-full px-3 py-2"
             data-learn-tone="blue"
-            onClick={() => play(`find-${target.id}`)}
+            onClick={() => play(`find-${target.id}`, `Find the ${target.name.toLowerCase()}.`)}
           >
             <Volume2 className="h-5 w-5" aria-hidden /> Find the {target.name.toLowerCase()}
           </button>
@@ -63,7 +63,8 @@ export function DiscoveryPlay({ onPractise }: { onPractise: () => void }) {
                 disabled={correct}
                 onClick={() => {
                   setPicked(fruit.id);
-                  play(fruit.id === target.id ? target.id : "try-again");
+                  if (fruit.id === target.id) play(target.id, target.name);
+                  else play("try-again", "Try again.");
                 }}
               >
                 <img src={fruit.image} alt="" width="320" height="320" />
