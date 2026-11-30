@@ -52,6 +52,24 @@ describe("research document integrity", () => {
     expect(await zip.file("word/document.xml")?.async("string")).toContain("<w:tbl>");
   });
 
+  it("preserves separate paragraphs and blank lines inside Word table cells", async () => {
+    const doc = documentFromMarkdown("# Results");
+    doc.content = { type: "doc", content: [{
+      type: "table", content: [{ type: "tableRow", content: [{ type: "tableCell", content: [
+        { type: "paragraph", content: [{ type: "text", text: "12" }] },
+        { type: "paragraph" },
+        { type: "paragraph", content: [{ type: "text", text: "34" }] },
+      ] }] }]
+    }] };
+    const zip = await JSZip.loadAsync(await exportDocumentDocx(doc));
+    const xml = (await zip.file("word/document.xml")?.async("string")) ?? "";
+    const cell = xml.match(/<w:tc>[\s\S]*?<\/w:tc>/)?.[0] ?? "";
+    const paragraphs = cell.match(/<w:p(?:\s[^>]*)?>[\s\S]*?<\/w:p>|<w:p\s*\/>/g) ?? [];
+    expect(paragraphs).toHaveLength(3);
+    expect(paragraphs[0]).toContain(">12</w:t>");
+    expect(paragraphs[2]).toContain(">34</w:t>");
+  });
+
   it("does not turn opening prose into a title; offers new template variants", () => {
     const raw = "Yes, I can help you plan the research.\n\n" + "Start with a focused question and choose relevant evidence. ".repeat(4);
     expect(splitAssistantResponseDisplay(raw)).toEqual({ title: null, content: raw });
