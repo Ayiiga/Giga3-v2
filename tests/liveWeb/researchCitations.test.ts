@@ -1,9 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { researchCitationContext, resolveResearchCitations, hasLongEvidenceOverlap } from "../../convex/liveWeb/researchCitations";
+import { researchCitationContext, resolveResearchCitations, hasLongEvidenceOverlap, matchedResearchCitationCount } from "../../convex/liveWeb/researchCitations";
+import { prepareAnswerQualityContext, validateAnswerQuality } from "../../convex/answerQuality";
 import type { LiveWebSource } from "../../convex/liveWeb/types";
 
 const source: LiveWebSource = { title: "Official measurement guide", uri: "https://example.org/guide", domain: "example.org", accessedAt: 1, excerpt: "The original source contains a substantial passage with enough words for a deterministic local matching check to identify repeated source wording in an answer." };
 describe("research citation integrity", () => {
+  it("recognizes retrieved citations in high-stakes validation but not mismatched URLs", () => {
+    const context = prepareAnswerQualityContext({ mode: "general", query: "What dosage of this drug should I take for my symptoms?" });
+    const answer = "The example report describes 2 measurements and 3 observations. Discuss the findings with a clinician. [W1]";
+    const resolved = resolveResearchCitations(answer, [source]);
+    const good = validateAnswerQuality({ answer: resolved, context, researchCitationSources: [source] });
+    expect(good.report.flags).not.toContain("high_stakes_unverified");
+    expect(good.report.citationCount).toBe(1);
+    expect(good.content).toContain("[Source 1](https://example.org/guide)");
+    const wrong = resolved.replace("example.org/guide", "example.org/unretrieved");
+    expect(matchedResearchCitationCount(wrong, [source])).toBe(0);
+    expect(validateAnswerQuality({ answer: wrong, context, researchCitationSources: [source] }).report.flags).toContain("high_stakes_unverified");
+  });
   it("resolves only identifiers in the retrieval snapshot and flags unmatched references", () => {
     const result = resolveResearchCitations("A claim [W1]. Another &#91;W1&#93;. Unmatched [W4].", [source]);
     expect(result).toContain("[Source 1](https://example.org/guide)");
