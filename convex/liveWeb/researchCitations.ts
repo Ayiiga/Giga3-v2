@@ -58,3 +58,16 @@ export function hasLongEvidenceOverlap(answer: string, sources: readonly LiveWeb
     return false;
   });
 }
+
+/** Count only links whose reference number AND destination match the retrieved snapshot. */
+export function matchedResearchCitationCount(answer: string, sources: readonly LiveWebSource[]): number {
+  const ids = new Set<number>();
+  const prose = answer.replace(/^\s*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\s*\1\s*$/gm, "").replace(/`+[^`\n]*`+/g, "");
+  for (const match of prose.matchAll(/\[Source (\d+)\]\((https?:\/\/[^\s)]+)\)/g)) {
+    const id = Number(match[1]);
+    const source = sources[id - 1];
+    const result = source && validatePublicHttpUrl(source.uri);
+    if (result?.ok && result.url.toString().replace(/\(/g, "%28").replace(/\)/g, "%29") === match[2]) ids.add(id);
+  }
+  return ids.size;
+}
