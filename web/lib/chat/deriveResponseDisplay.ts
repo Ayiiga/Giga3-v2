@@ -47,42 +47,5 @@ export function splitAssistantResponseDisplay(raw: string): ResponseDisplayParts
     }
   }
 
-  if (lines.length >= 2 && firstLine.length >= 8 && firstLine.length <= 96) {
-    const rest = stripLeadingBlankLines(lines.slice(1).join("\n"));
-    if (rest.length >= 50 && !firstLine.endsWith(",")) {
-      return { title: cleanDisplayTitle(firstLine), content: rest };
-    }
-  }
-
-  if (
-    lines.length >= 3 &&
-    lines[1].trim() === "" &&
-    firstLine.length >= 8 &&
-    firstLine.length <= 96
-  ) {
-    const rest = stripLeadingBlankLines(lines.slice(2).join("\n"));
-    if (rest.length >= 50) {
-      return { title: cleanDisplayTitle(firstLine), content: rest };
-    }
-  }
-
-  const firstParagraphEnd = trimmed.search(/\n\n/);
-  if (firstParagraphEnd > 0) {
-    const firstParagraph = trimmed.slice(0, firstParagraphEnd).trim();
-    const rest = trimmed.slice(firstParagraphEnd).trim();
-    if (
-      firstParagraph.length >= 12 &&
-      firstParagraph.length <= 90 &&
-      rest.length >= 60 &&
-      firstParagraph.split(/\s+/).length >= 3 &&
-      !firstParagraph.includes("```")
-    ) {
-      return {
-        title: cleanDisplayTitle(firstParagraph.replace(/[.!?]+$/, "")),
-        content: rest,
-      };
-    }
-  }
-
   return { title: null, content: raw };
 }
