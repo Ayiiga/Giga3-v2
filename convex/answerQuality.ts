@@ -1,3 +1,5 @@
+import { matchedResearchCitationCount } from "./liveWeb/researchCitations";
+import type { LiveWebSource } from "./liveWeb/types";
 import { missingPersonPlaceholderIndex, MISSING_PERSON_PLACEHOLDER_FALLBACK, isUndeliveredMissingPersonPosterReply } from "./posterPlaceholder";
 import { isPosterRedesignRequest, isImageCommentaryOrInstruction } from "./imageRequestIntent";
 import type { AiModeId } from "./aiModes";
@@ -1141,12 +1143,15 @@ export function validateAnswerQuality(params: {
   answer: string;
   context: AnswerQualityContext;
   newsEvidence?: NewsEvidenceContext | null;
+  researchCitationSources?: readonly LiveWebSource[];
 }): ValidatedAnswer {
   const originalAnswer = params.answer.trim();
   const isNewsRetrieval = detectNewsRetrievalIntent(params.context.query);
   const citationIds = extractCitationIds(originalAnswer);
   const claimDensity = estimateClaimDensity(originalAnswer);
   const hasUrlCitations = hasExternalSourceCitations(originalAnswer);
+  const retrievedCitationCount = matchedResearchCitationCount(originalAnswer, params.researchCitationSources ?? []);
+  const hasRetrievedCitations = retrievedCitationCount > 0;
   const uncertaintyDisclosure =
     hasUncertaintyDisclosure(originalAnswer) ||
     (isNewsRetrieval && hasNewsStatusLabels(originalAnswer));
@@ -1173,7 +1178,7 @@ export function validateAnswerQuality(params: {
   }
 
   if (params.context.requiresCitation && citedKnownSourceIds.length === 0) {
-    const newsHasUrlCitations = isNewsRetrieval && hasUrlCitations;
+    const newsHasUrlCitations = (isNewsRetrieval && hasUrlCitations) || hasRetrievedCitations;
     if (!newsHasUrlCitations) {
       confidence -= 0.22;
       flags.push("missing_citations");
@@ -1183,7 +1188,7 @@ export function validateAnswerQuality(params: {
   if (params.context.responseMode === "high_stakes" && claimDensity >= 2) {
     confidence -= 0.1;
     if (citedKnownSourceIds.length === 0) {
-      const newsHasUrlCitations = isNewsRetrieval && hasUrlCitations;
+      const newsHasUrlCitations = (isNewsRetrieval && hasUrlCitations) || hasRetrievedCitations;
       if (!newsHasUrlCitations) {
         confidence -= 0.16;
         flags.push("unsupported_claims");
@@ -1351,7 +1356,7 @@ export function validateAnswerQuality(params: {
     verificationVisible: verificationVisibility,
     queryClass: params.context.queryClass,
     requiresCitation: params.context.requiresCitation,
-    citationCount: citedKnownSourceIds.length,
+    citationCount: citedKnownSourceIds.length + retrievedCitationCount,
     sourceCount: params.context.rankedSources.length,
     flags,
   };
