@@ -25,6 +25,19 @@ import {
 import { MTN_HEROES_OF_CHANGE_FIXTURE } from "../newsEvidence/userContextRouting.test";
 
 describe("research capability routing", () => {
+  it("answers research capability questions without a live lookup", () => {
+    const query = "Can you help me with research?";
+    const capability = resolveResearchCapability({ query, explicit: "deep_research", liveWebEnabled: true });
+    expect(capability).toBe("general");
+    expect(queryNeedsLiveWeb({ query, capability, mode: "research" })).toBe(false);
+  });
+
+  it("routes explicit requests for clear sources to live retrieval", () => {
+    const query = "Research this with clear sources: g";
+    const capability = resolveResearchCapability({ query, liveWebEnabled: false });
+    expect(capability).toBe("live_web");
+    expect(queryNeedsLiveWeb({ query, capability })).toBe(true);
+  });
   it("auto-enables live web for time-sensitive queries", () => {
     expect(shouldAutoEnableLiveWeb("What is the latest news today?")).toBe(true);
     expect(shouldAutoEnableLiveWeb("Explain photosynthesis")).toBe(false);
