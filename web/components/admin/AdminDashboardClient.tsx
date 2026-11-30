@@ -10,6 +10,7 @@ import { AdminPhase6ControlsPanel } from "@/components/admin/AdminPhase6Controls
 import { AdminPhase6OpsPanel } from "@/components/admin/AdminPhase6OpsPanel";
 import { AdminFoundingMembersPanel } from "@/components/admin/AdminFoundingMembersPanel";
 import { AdminPlatformOverview } from "@/components/admin/AdminPlatformOverview";
+import { AdminMetaModelPilotPanel } from "@/components/admin/AdminMetaModelPilotPanel";
 import { AdminSecurityHealthPanel } from "@/components/admin/AdminSecurityHealthPanel";
 import { AdminAwardsPanel } from "@/components/admin/AdminAwardsPanel";
 import { AdminSocialEconomyPanel } from "@/components/admin/AdminSocialEconomyPanel";
@@ -126,6 +127,7 @@ function AdminInner() {
       )}
 
       <AdminPlatformOverview adminCreds={adminCreds} />
+      <AdminMetaModelPilotPanel />
       <GigaSeoAdminPanel adminCreds={adminCreds} />
       <AdminFoundingMembersPanel adminCreds={adminCreds} />
 

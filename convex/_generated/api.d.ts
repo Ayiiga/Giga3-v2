@@ -9,6 +9,7 @@
  */
 
 import type * as githubRepository from "../githubRepository.js";
+import type * as metaModelPilot from "../metaModelPilot.js";
 import type * as monitoring from "../monitoring.js";
 import type * as monitoringPlans from "../monitoringPlans.js";
 import type * as monitoringWorker from "../monitoringWorker.js";
@@ -357,6 +358,7 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   githubRepository: typeof githubRepository;
+  metaModelPilot: typeof metaModelPilot;
   monitoring: typeof monitoring;
   monitoringPlans: typeof monitoringPlans;
   monitoringWorker: typeof monitoringWorker;
