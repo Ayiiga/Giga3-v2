@@ -1,5 +1,6 @@
 import type { DocJson, DocumentTemplateKind, GigaDocument } from "@/lib/documents/types";
 import { defaultPaper } from "@/lib/documents/types";
+import { safeDocumentLink } from "@/lib/documents/documentLinks";
 import {
   extractCleanDocumentContent,
   inferDocumentTitle,
@@ -28,7 +29,11 @@ function inlineToHtml(escaped: string): string {
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>")
     .replace(/__([^_]+)__/g, "<u>$1</u>")
-    .replace(/`([^`]+)`/g, "<code>$1</code>");
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/gi, (match, label, rawHref) => {
+      const href = safeDocumentLink(rawHref.replace(/&amp;/g, "&"));
+      return href ? '<a href="' + escapeHtml(href) + '">' + label + "</a>" : match;
+    });
 }
 
 /** Convert markdown document body into sanitized HTML for TipTap. */
@@ -126,7 +131,7 @@ export function tipTapJsonToMarkdown(doc: DocJson | null | undefined): string {
 
   function inlineText(node: unknown): string {
     if (!node || typeof node !== "object") return "";
-    const n = node as { type?: string; text?: string; marks?: Array<{ type: string }>; content?: unknown[] };
+    const n = node as { type?: string; text?: string; marks?: Array<{ type: string; attrs?: { href?: string } }>; content?: unknown[] };
     if (n.type === "text") {
       let t = n.text ?? "";
       const marks = new Set((n.marks ?? []).map((m) => m.type));
@@ -134,7 +139,8 @@ export function tipTapJsonToMarkdown(doc: DocJson | null | undefined): string {
       if (marks.has("bold") || marks.has("strong")) t = `**${t}**`;
       if (marks.has("italic") || marks.has("em")) t = `*${t}*`;
       if (marks.has("underline")) t = `__${t}__`;
-      return t;
+      const href = safeDocumentLink(n.marks?.find(m => m.type === "link")?.attrs?.href);
+      return href ? `[${t}](${href})` : t;
     }
     if (Array.isArray(n.content)) return n.content.map(inlineText).join("");
     return "";
