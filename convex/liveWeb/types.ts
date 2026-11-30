@@ -26,6 +26,7 @@ export type WebPageContent = {
   excerpt: string;
   accessedAt: number;
   publishedAt?: string;
+  author?: string;
 };
 
 export type LiveWebSource = {
@@ -35,6 +36,7 @@ export type LiveWebSource = {
   excerpt?: string;
   accessedAt: number;
   publishedAt?: string;
+  author?: string;
   publicationDateSource?: "search_metadata" | "page_metadata";
   tier?: 1 | 2 | 3 | 4;
   articleRetrieved?: boolean;
