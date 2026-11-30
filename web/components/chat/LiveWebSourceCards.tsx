@@ -86,6 +86,8 @@ export const LiveWebSourceCards = memo(function LiveWebSourceCards({
                       <div className="min-w-0">
                         <p className="truncate font-medium text-foreground">{source.title}</p>
                         <p className="text-xs text-muted">{source.domain}</p>
+                        {source.author ? <p className="break-words text-xs text-muted">Author: {source.author}</p> : null}
+                        {source.articleRetrieved ? <p className="text-xs text-muted">Page retrieved</p> : source.searchResultOnly ? <p className="text-xs text-muted">Search snippet only</p> : null}
                       </div>
                       <a
                         href={source.uri}
@@ -107,7 +109,7 @@ export const LiveWebSourceCards = memo(function LiveWebSourceCards({
                     ) : null}
                     {source.publishedAt ? (
                       <p className="mt-1 text-[11px] text-muted/80">
-                        Published {source.publishedAt}
+                        Published {source.publishedAt}{source.publicationDateSource === "search_metadata" ? " (search metadata)" : ""}
                       </p>
                     ) : null}
                     <p className="mt-1 text-[11px] text-muted/80">
