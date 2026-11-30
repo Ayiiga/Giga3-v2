@@ -218,11 +218,11 @@ function queueUtterances(
 
       let settled = false;
       let started = false;
-      let onstartWatchdog: ReturnType<typeof setTimeout> | null = null;
+      let onstartWatchdog: number | null = null;
 
       const clearOnstartWatchdog = () => {
         if (onstartWatchdog == null) return;
-        clearTimeout(onstartWatchdog);
+        window.clearTimeout(onstartWatchdog);
         onstartWatchdog = null;
       };
 
