@@ -10,6 +10,12 @@ import { createDocumentFromTemplate } from "../../web/lib/documents/templates";
 import { splitAssistantResponseDisplay } from "../../web/lib/chat/deriveResponseDisplay";
 
 describe("research document integrity", () => {
+  it("keeps escaped pipes and formatting characters in source URLs intact", () => {
+    const html = markdownToEditorHtml("| Name | Value |\n| --- | --- |\n| A \\| B | 42 |\n\n[**Python module**](https://github.com/org/repo/blob/main/__init__.py)");
+    expect(html).toContain("<td><p>A | B</p></td><td><p>42</p></td>");
+    expect(html).toContain('href="https://github.com/org/repo/blob/main/__init__.py"');
+    expect(html).toContain("<strong>Python module</strong>");
+  });
   it("preserves Unicode, safe links and tables in the browser print preview", () => {
     const doc = documentFromMarkdown("# Science and Twi\n\nΓ, ɛ, ɔ, ₉ and 日本語.\n\n[Reference](https://example.org/page)\n\n| Name | Value |\n| --- | --- |\n| G | 9.8 |\n\n<script>alert(1)</script>");
     doc.paper.orientation = "landscape";
