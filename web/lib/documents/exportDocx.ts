@@ -9,6 +9,11 @@ import {
   Packer,
   Paragraph,
   TextRun,
+  ExternalHyperlink,
+  Table,
+  TableCell,
+  TableRow,
+  WidthType,
   BorderStyle,
   convertInchesToTwip,
 } from "docx";
@@ -16,6 +21,7 @@ import type { DocJson, GigaDocument } from "@/lib/documents/types";
 import { DOC_TEXT_COLORS } from "@/lib/documents/types";
 import { tipTapJsonToMarkdown } from "@/lib/documents/model";
 import { passportPhotoBytes } from "@/lib/documents/profilePhoto";
+import { safeDocumentLink } from "@/lib/documents/documentLinks";
 
 function alignOf(value?: string) {
   switch (value) {
@@ -38,19 +44,19 @@ function colorHex(value?: string): string {
   return "18181B";
 }
 
-function runsFromNode(node: unknown, font: string, heading?: { color: string; size: number }): TextRun[] {
+function runsFromNode(node: unknown, font: string, heading?: { color: string; size: number }): Array<TextRun | ExternalHyperlink> {
   if (!node || typeof node !== "object") return [];
   const n = node as {
     type?: string;
     text?: string;
-    marks?: Array<{ type: string; attrs?: { color?: string } }>;
+    marks?: Array<{ type: string; attrs?: { color?: string; href?: string } }>;
     content?: unknown[];
   };
   if (n.type === "hardBreak") return [new TextRun({ break: 1 })];
   if (n.type === "text") {
     const marks = n.marks ?? [];
-    return [
-      new TextRun({
+    const href = safeDocumentLink(marks.find(m => m.type === "link")?.attrs?.href);
+    const run = new TextRun({
         text: n.text ?? "",
         bold: Boolean(heading) || marks.some((m) => m.type === "bold"),
         italics: marks.some((m) => m.type === "italic"),
@@ -58,15 +64,15 @@ function runsFromNode(node: unknown, font: string, heading?: { color: string; si
         color: colorHex(heading?.color === "#ffffff" ? heading.color : marks.find((m) => m.type === "textStyle")?.attrs?.color ?? heading?.color),
         font,
         size: heading?.size ?? 22,
-      }),
-    ];
+      });
+    return [href ? new ExternalHyperlink({ link: href, children: [new TextRun({ text: n.text ?? "", style: "Hyperlink", font })] }) : run];
   }
   if (Array.isArray(n.content)) return n.content.flatMap((child) => runsFromNode(child, font, heading));
   return [];
 }
 
-function paragraphsFromJson(doc: DocJson | null | undefined, appearance: DocumentAppearance): Paragraph[] {
-  const out: Paragraph[] = [];
+function paragraphsFromJson(doc: DocJson | null | undefined, appearance: DocumentAppearance): Array<Paragraph | Table> {
+  const out: Array<Paragraph | Table> = [];
   const font = appearance.serif ? "Georgia" : "Calibri";
   if (!doc?.content || !Array.isArray(doc.content)) return out;
 
@@ -131,6 +137,16 @@ function paragraphsFromJson(doc: DocJson | null | undefined, appearance: Documen
         i += 1;
       }
       void i;
+      return;
+    }
+    if (n.type === "table") {
+      const rows = (n.content ?? []).map(row => {
+        const cells = (row as { content?: unknown[] }).content ?? [];
+        return new TableRow({ children: cells.map(cell => new TableCell({
+          children: [new Paragraph({ children: runsFromNode(cell, font) })],
+        })) });
+      });
+      if (rows.length) out.push(new Table({ rows, width: { size: 100, type: WidthType.PERCENTAGE } }));
       return;
     }
     if (n.type === "horizontalRule") {
