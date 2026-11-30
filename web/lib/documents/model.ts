@@ -3,6 +3,7 @@ import { defaultPaper } from "@/lib/documents/types";
 import {
   extractCleanDocumentContent,
   inferDocumentTitle,
+  normalizeEncodedCitationMarkers,
 } from "@/lib/chat/cleanDocumentExport";
 
 function newId(): string {
@@ -23,6 +24,7 @@ export function escapeHtml(s: string): string {
 
 function inlineToHtml(escaped: string): string {
   return escaped
+    .replace(/\*\*\*([^*]+)\*\*\*/g, "<strong><em>$1</em></strong>")
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>")
     .replace(/__([^_]+)__/g, "<u>$1</u>")
@@ -31,7 +33,7 @@ function inlineToHtml(escaped: string): string {
 
 /** Convert markdown document body into sanitized HTML for TipTap. */
 export function markdownToEditorHtml(markdown: string): string {
-  const lines = markdown.replace(/\r\n/g, "\n").split("\n");
+  const lines = normalizeEncodedCitationMarkers(markdown).replace(/\r\n/g, "\n").split("\n");
   const out: string[] = [];
   let i = 0;
   while (i < lines.length) {
