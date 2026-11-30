@@ -35,6 +35,8 @@ function inlineToHtml(escaped: string): string {
 export function markdownToEditorHtml(markdown: string): string {
   const lines = normalizeEncodedCitationMarkers(markdown).replace(/\r\n/g, "\n").split("\n");
   const out: string[] = [];
+  const cells = (line: string) => line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(cell => cell.trim());
+  const tableRow = (line: string) => /^\|.*\|$/.test(line.trim());
   let i = 0;
   while (i < lines.length) {
     const line = lines[i];
@@ -47,6 +49,21 @@ export function markdownToEditorHtml(markdown: string): string {
       }
       i += 1;
       out.push(`<pre><code>${escapeHtml(code.join("\n"))}</code></pre>`);
+      continue;
+    }
+    if (tableRow(line) && i + 1 < lines.length && tableRow(lines[i + 1]) &&
+      cells(lines[i + 1]).every(cell => /^:?-{3,}:?$/.test(cell))) {
+      const headers = cells(line);
+      const rowHtml = (values: string[], tag: "th" | "td") =>
+        "<tr>" + headers.map((_, col) => "<" + tag + "><p>" + inlineToHtml(escapeHtml(values[col] ?? "")) + "</p></" + tag + ">").join("") + "</tr>";
+      const header = rowHtml(headers, "th");
+      const rows: string[] = [];
+      i += 2;
+      while (i < lines.length && tableRow(lines[i])) {
+        rows.push(rowHtml(cells(lines[i]), "td"));
+        i += 1;
+      }
+      out.push("<table><thead>" + header + "</thead><tbody>" + rows.join("") + "</tbody></table>");
       continue;
     }
     const heading = line.match(/^(#{1,3})\s+(.+)$/);
@@ -89,6 +106,7 @@ export function markdownToEditorHtml(markdown: string): string {
       i < lines.length &&
       lines[i].trim() !== "" &&
       !lines[i].startsWith("```") &&
+      !tableRow(lines[i]) &&
       !/^(#{1,3})\s+/.test(lines[i]) &&
       !/^[-*+]\s+/.test(lines[i]) &&
       !/^\d+\.\s+/.test(lines[i])
@@ -157,6 +175,17 @@ export function tipTapJsonToMarkdown(doc: DocJson | null | undefined): string {
           i += 1;
         }
         parts.push("");
+        break;
+      }
+      case "table": {
+        const rows = (n.content ?? []).map((row) => {
+          const cells = (row as { content?: unknown[] }).content ?? [];
+          return cells.map((cell) => inlineText(cell).replace(/\|/g, "\\|").replace(/\n/g, " "));
+        });
+        if (rows.length && rows[0].length) {
+          const rowText = (cells: string[]) => "| " + cells.join(" | ") + " |";
+          parts.push(rowText(rows[0]), rowText(rows[0].map(() => "---")), ...rows.slice(1).map(rowText), "");
+        }
         break;
       }
       case "horizontalRule":
