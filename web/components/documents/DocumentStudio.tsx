@@ -218,7 +218,8 @@ export function DocumentStudio({
     setError(null);
     setStatus(null);
     try {
-      const latest = { ...doc, markdown: editor ? tipTapJsonToMarkdown(editor.getJSON() as DocJson) : doc.markdown };
+      const content = (editor?.getJSON() as DocJson) ?? doc.content;
+      const latest = { ...doc, content, markdown: editor ? tipTapJsonToMarkdown(content) : doc.markdown };
       openUnicodePrintPreview(latest);
       setPdfUnicodeConfirm(false);
       setStatus("Print preview opened. Choose Save as PDF and review the result.");
