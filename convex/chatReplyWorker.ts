@@ -74,7 +74,8 @@ import {
   classifyInformationRequest,
   USER_PROVIDED_CONTENT_GUIDANCE,
 } from "./newsEvidence/userContextRouting";
-import { prepareSourcesForUserPresentation } from "./newsEvidence/userPresentation";
+import { prepareSourcesForUserPresentation, userRequestedSources } from "./newsEvidence/userPresentation";
+import { researchCitationContext, resolveResearchCitations } from "./liveWeb/researchCitations";
 import {
   formatGiga3BlogContextBlock,
   matchGiga3BlogPosts,
@@ -688,6 +689,7 @@ export const processJob = internalAction({
       }
 
       let liveWebSources: import("./liveWeb/types").LiveWebSource[] = [];
+      let citationSources: import("./liveWeb/types").LiveWebSource[] | null = null;
       let liveWebProviderId: string | null = null;
       let liveWebUsed = false;
       let liveWebBasis = responseBasisForCapability("general", false);
@@ -730,7 +732,8 @@ export const processJob = internalAction({
       const requestedGrounding =
         queryContainsPublicUrl(job.content) ||
         job.researchCapability === "live_web" ||
-        researchCapability === "deep_research";
+        researchCapability === "deep_research" ||
+        (researchCapability === "live_web" && userRequestedSources(job.content));
       const allowResearch = blogPopularityReply === null && (!writingCraft || requestedGrounding);
       const capabilityPrompt = !allowResearch
         ? ""
@@ -838,6 +841,9 @@ export const processJob = internalAction({
           jobId: args.jobId,
         });
         liveWebSources = research.sources;
+        if (researchCapability === "deep_research" || (researchCapability === "live_web" && userRequestedSources(job.content))) {
+          citationSources = research.sources.slice();
+        }
         liveWebProviderId = research.providerId;
         liveWebUsed = research.usedLiveSearch || research.sources.length > 0;
         liveWebBasis = responseBasisForCapability(researchCapability, liveWebUsed);
@@ -886,6 +892,9 @@ export const processJob = internalAction({
 
         if (research.contextBlock) {
           systemPrompt += `\n\n${research.contextBlock}`;
+        }
+        if (citationSources?.length) {
+          systemPrompt += `\n\n${researchCitationContext(citationSources)}`;
         }
         if (research.warnings.length) {
           systemPrompt += `\n\nLive web notes:\n${research.warnings.join("\n")}`;
@@ -1076,7 +1085,7 @@ export const processJob = internalAction({
         assistantContent = engineResult.content;
       } else {
         const validated = validateAnswerQuality({
-          answer: engineResult.content,
+          answer: citationSources ? resolveResearchCitations(engineResult.content, citationSources) : engineResult.content,
           context: qualityContext,
           newsEvidence: newsEvidenceContext,
         });
