@@ -1086,6 +1086,7 @@ export const processJob = internalAction({
       } else {
         const validated = validateAnswerQuality({
           answer: citationSources ? resolveResearchCitations(engineResult.content, citationSources) : engineResult.content,
+          researchCitationSources: citationSources ?? undefined,
           context: qualityContext,
           newsEvidence: newsEvidenceContext,
         });
