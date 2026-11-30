@@ -43,7 +43,7 @@ function QuizSession({ quiz }: { quiz: InteractiveQuiz }) {
             <div className="space-y-2" role="status">
               <p className="font-semibold">{selected === question.correctIndex ? "Correct!" : "Not quite. Correct answer: " + question.options[question.correctIndex]}</p>
               <p className="break-words">{question.explanation}</p>
-              <button type="button" className="min-h-11 rounded-xl border border-border px-4 py-2" onClick={() => setIndex(i => Math.min(i + 1, quiz.questions.length))}>{index + 1 === quiz.questions.length ? "See result" : "Next question"}</button>
+              <button type="button" className="min-h-11 rounded-xl border border-border px-4 py-2" onClick={() => setIndex(Math.min(index + 1, quiz.questions.length))}>{index + 1 === quiz.questions.length ? "See result" : "Next question"}</button>
             </div>
           ) : null}
         </>
