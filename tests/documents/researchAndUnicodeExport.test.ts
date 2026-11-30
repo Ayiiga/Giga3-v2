@@ -70,6 +70,23 @@ describe("research document integrity", () => {
     expect(paragraphs[2]).toContain(">34</w:t>");
   });
 
+  it("prints structured Unicode cells without flattening paragraphs or injecting markup", () => {
+    const doc = documentFromMarkdown("# Stale markdown");
+    doc.content = { type: "doc", content: [{
+      type: "table", content: [{ type: "tableRow", content: [{ type: "tableCell", content: [
+        { type: "paragraph", content: [{ type: "text", text: "12" }] },
+        { type: "paragraph" },
+        { type: "paragraph", content: [{ type: "text", text: "34ɔ" }] },
+        { type: "paragraph", content: [{ type: "text", text: "<script>alert(1)</script>", marks: [{ type: "link", attrs: { href: "javascript:alert(1)" } }] }] },
+      ] }] }]
+    }] };
+    const html = buildUnicodePrintHtml(doc);
+    expect(html).toContain("<td><p>12</p><p><br></p><p>34ɔ</p>");
+    expect(html).not.toContain("<script>");
+    expect(html).not.toContain('href="javascript:');
+    expect(html).not.toContain("<h1>Stale markdown</h1>");
+  });
+
   it("does not turn opening prose into a title; offers new template variants", () => {
     const raw = "Yes, I can help you plan the research.\n\n" + "Start with a focused question and choose relevant evidence. ".repeat(4);
     expect(splitAssistantResponseDisplay(raw)).toEqual({ title: null, content: raw });
