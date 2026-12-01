@@ -11,7 +11,7 @@ function mockVoice(name: string, lang: string): SpeechSynthesisVoice {
 
 describe("GigaLearn speech synthesis voice resolution", () => {
   it("maps English first and African voices to real BCP-47 tags", () => {
-    expect(GIGALEARN_VOICE_LANG.english?.primary).toBe("en-GB");
+    expect(GIGALEARN_VOICE_LANG.english?.primary).toBe("en-GH");
     expect(GIGALEARN_VOICE_LANG["abena-twi"]?.primary).toBe("ak-GH");
     expect(GIGALEARN_VOICE_LANG["naa-ga"]?.primary).toBe("gaa-GH");
     expect(GIGALEARN_VOICE_LANG["musa-hausa"]?.primary).toBe("ha-NG");

@@ -1,6 +1,6 @@
 "use client";
 
-import { Headphones, Music2, RotateCcw, Volume2 } from "lucide-react";
+import { Headphones, Maximize2, Minimize2, Music2, RotateCcw, Volume2 } from "lucide-react";
 import { useState } from "react";
 import { LearningAward } from "./LearningAward";
 import { useDiscoveryAudio } from "./DiscoveryPictureLesson";
@@ -13,6 +13,7 @@ const basketCount = Math.ceil(gameFruits.length / basketSize);
 const leftTargets = new Set([1, 3]);
 
 export function DiscoveryPlay({ onPractise }: { onPractise: () => void }) {
+  const [expanded, setExpanded] = useState(false);
   const [basket, setBasket] = useState(0);
   const [round, setRound] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
@@ -39,8 +40,11 @@ export function DiscoveryPlay({ onPractise }: { onPractise: () => void }) {
   const choices = target && distractor ? (leftTargets.has(round) ? [target, distractor] : [distractor, target]) : [];
 
   return (
-    <section className="gigalearn-play-panel space-y-3" aria-labelledby="fruit-finder">
-      <h3 className="text-xl font-bold" id="fruit-finder">Fruit Finder</h3>
+    <section className="gigalearn-play-panel gigalearn-fruit-finder space-y-3" data-expanded={expanded} aria-labelledby="fruit-finder">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-xl font-bold" id="fruit-finder">Fruit Finder</h3>
+        <button type="button" className="gigalearn-control px-3" aria-pressed={expanded} onClick={() => setExpanded(value => !value)}>{expanded ? <Minimize2 aria-hidden className="h-4 w-4" /> : <Maximize2 aria-hidden className="h-4 w-4" />}{expanded ? "Smaller pictures" : "Larger pictures"}</button>
+      </div>
       {target ? (
         <>
           <button
@@ -51,7 +55,7 @@ export function DiscoveryPlay({ onPractise }: { onPractise: () => void }) {
           >
             <Volume2 className="h-5 w-5" aria-hidden /> Find the {target.name.toLowerCase()}
           </button>
-          <div className="grid grid-cols-2 gap-2" role="group" aria-label="Fruit pictures">
+          <div className="gigalearn-fruit-choices grid grid-cols-2 gap-2" role="group" aria-label="Fruit pictures">
             {choices.map((fruit) => (
               <button
                 key={fruit.id}

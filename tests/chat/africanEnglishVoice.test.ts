@@ -39,6 +39,18 @@ describe("African English voice preferences",()=>{
  const remote={...gh,localService:false};
  expect(resolveBrowserVoiceForId([remote,gbFemale],"english-african-female").voice).toBe(gbFemale);
  });
+ it("migrates the retired automatic preference for existing users",()=>{
+ localStorage.setItem("giga3_voice_language_id","english-british");
+ expect(readVoiceLanguageId()).toBe("english-african-female");
+ expect(localStorage.getItem("giga3_voice_language_id")).toBe("english-african-female");
+ writeVoiceLanguageId("english-british");
+ expect(readVoiceLanguageId()).toBe("english-african-female");
+ const gh=voice("English Ghana","en-GH");
+ const uk=voice("Serena Natural","en-GB");
+ expect(resolveBrowserVoiceForId([uk,gh]).voice).toBe(gh);
+ expect(resolveBrowserVoiceForId([uk,gh],"english-british").voice).toBe(gh);
+ expect(resolveBrowserVoiceForProfile([uk,gh],"english").voice).toBe(gh);
+ });
  it("uses available English fallback without changing its language tag",()=>{
  const v=voice("English US","en-US");
  expect(resolveBrowserVoiceForId([v],"english-african-female").lang).toBe("en-US");
