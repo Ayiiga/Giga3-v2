@@ -71,9 +71,9 @@ describe("global suggested prompts", () => {
 });
 
 describe("African reader voices", () => {
-  it("defaults to English (British) first with male and female African voices", () => {
+  it("defaults to African English female with male and female African voices", () => {
     expect(GIGA_CHAT_VOICES.length).toBeGreaterThanOrEqual(11);
-    expect(GIGA_CHAT_VOICES[0].id).toBe("english-british");
+    expect(GIGA_CHAT_VOICES[0].id).toBe("english-african-female");
     expect(GIGA_CHAT_VOICES.some((v) => v.name.includes("(M)"))).toBe(true);
     expect(GIGA_CHAT_VOICES.some((v) => v.name.includes("(F)"))).toBe(true);
   });
