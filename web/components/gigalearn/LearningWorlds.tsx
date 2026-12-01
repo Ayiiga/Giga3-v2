@@ -19,6 +19,7 @@ import { ShapePractice } from "./ShapePractice";
 import { WorldReviewCheck } from "./WorldReviewCheck";
 import { WorldPractical } from "./WorldPractical";
 import { PhonicsAdventure, CreativeProjects } from "./PhonicsAdventure";
+import { LiteracyReview } from "./LiteracyReview";
 
 const buttonStyle = "gigalearn-control px-4 py-2";
 const primaryButton = "gigalearn-control gigalearn-control--primary px-4 py-2";
@@ -75,6 +76,7 @@ function FoundationActivities({ owner }: { owner: string | null }) {
         {starter && <button type="button" className={buttonStyle} aria-pressed={active === starter.id}
           onClick={() => setActive(starter.id)}>{starter.label}</button>}
         {subject === "reading" && <button type="button" className={buttonStyle} aria-pressed={active === "phonics-adventure"} onClick={() => setActive("phonics-adventure")}>Phonics Adventure</button>}
+        {subject === "reading" && <button type="button" className={buttonStyle} data-learn-tone="violet" aria-pressed={active === "sound-garden"} onClick={() => setActive("sound-garden")}>Sound Garden</button>}
         {subject === "arts" && <button type="button" className={buttonStyle} aria-pressed={active === "create-discover"} onClick={() => setActive("create-discover")}>Create &amp; Discover</button>}
         {catalogue.map(({ id, label }) => (
           <button key={id} type="button" className={buttonStyle} aria-pressed={active === id}
@@ -89,6 +91,7 @@ function FoundationActivities({ owner }: { owner: string | null }) {
       {active === "math" && <><CountingGroups /><WorldReviewCheck key={owner} world="foundation" owner={owner} /></>}
       {active === "reading" && <FoundationReading />}
       {active === "phonics-adventure" && <PhonicsAdventure />}
+      {active === "sound-garden" && <LiteracyReview key={owner ?? "guest"} owner={owner} />}
       {active === "create-discover" && <CreativeProjects world="foundation" />}
       <FoundationPractical key={active} activity={active} />
       {WORLD_PRACTICALS.foundation.filter(({ id }) => id === active).map((lesson) => (
@@ -139,7 +142,7 @@ function SchoolWorldActivities({ world, owner }: { world: keyof typeof schoolWor
 }
 
 function DiscoveryActivity({ owner }: { owner: string | null }) {
-  const [audience, setAudience] = useState<"look" | "creche" | "kg" | "fruit" | "music" | "phonics" | "create">("look");
+  const [audience, setAudience] = useState<"look" | "creche" | "kg" | "fruit" | "music" | "phonics" | "create" | "sound-garden">("look");
   return (
     <div className="space-y-4">
       <div className="gigalearn-discovery-tabs" role="group" aria-label="Discovery activities">
@@ -148,6 +151,7 @@ function DiscoveryActivity({ owner }: { owner: string | null }) {
         <button className={buttonStyle} type="button" data-learn-tone="pink" aria-label="Songs and rhymes" aria-pressed={audience === "music"} onClick={() => setAudience("music")}><Music2 aria-hidden /> Rhythms</button>
       </div>
       {audience === "phonics" && <PhonicsAdventure early />}
+      {audience === "sound-garden" && <LiteracyReview key={owner ?? "guest"} owner={owner} />}
       {audience === "create" && <CreativeProjects world="discovery" />}
       {audience === "look" && <DiscoveryPictureLesson onPlay={() => setAudience("fruit")} />}
       {audience === "fruit" && <DiscoveryPlay onPractise={() => setAudience("look")} />}
@@ -158,6 +162,7 @@ function DiscoveryActivity({ owner }: { owner: string | null }) {
           <button className={buttonStyle} type="button" data-learn-tone="gold" aria-pressed={audience === "creche"} onClick={() => setAudience("creche")}>Crèche caregiver activity</button>
           <button className={buttonStyle} type="button" data-learn-tone="green" aria-pressed={audience === "kg"} onClick={() => setAudience("kg")}>KG shape activity</button>
           <button type="button" className={buttonStyle} aria-pressed={audience === "phonics"} onClick={() => setAudience("phonics")}>KG Phonics Adventure</button>
+          <button type="button" className={buttonStyle} data-learn-tone="violet" aria-pressed={audience === "sound-garden"} onClick={() => setAudience("sound-garden")}>KG Sound Garden</button>
           <button type="button" className={buttonStyle} aria-pressed={audience === "create"} onClick={() => setAudience("create")}>Create &amp; Discover</button>
         </div>
         <a className="mt-3 inline-block text-sm underline" href="/gigalearn/media/discovery/credits.html">Picture credits</a>
