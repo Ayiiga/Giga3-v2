@@ -10,10 +10,11 @@ function mockVoice(name: string, lang: string): SpeechSynthesisVoice {
 }
 
 describe("Giga3 shared voice layer", () => {
-  it("exposes English (British) primary plus African chat voice profiles", () => {
+  it("exposes African English female first and retires the old automatic option", () => {
     const ids = GIGA_CHAT_VOICES.map((v) => v.id);
-    expect(ids[0]).toBe("english-british");
-    expect(GIGA_VOICE_LANG["english-british"]?.primary).toBe("en-GB");
+    expect(ids[0]).toBe("english-african-female");
+    expect(ids).not.toContain("english-british");
+    expect(GIGA_VOICE_LANG["english-british"]?.primary).toBe("en-GH");
     expect(ids).toContain("abena-twi");
     expect(ids).toContain("musa-hausa");
     expect(ids).toContain("naa-ga");
@@ -30,12 +31,12 @@ describe("Giga3 shared voice layer", () => {
     expect(GIGA_VOICE_LANG["zawadi-swahili"]?.primary).toBe("sw-KE");
   });
 
-  it("prefers British English when English (British) profile is selected", () => {
+  it("prefers British English when an explicit British profile is selected", () => {
     const voices = [
       mockVoice("English US", "en-US"),
       mockVoice("English UK", "en-GB"),
     ];
-    const resolved = resolveBrowserVoiceForId(voices, "english-british");
+    const resolved = resolveBrowserVoiceForId(voices, "english-british-female");
     expect(resolved.voice?.lang).toBe("en-GB");
   });
 
