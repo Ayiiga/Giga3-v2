@@ -13,7 +13,7 @@ export type GigaVoiceProfile = {
  * and the utterance keeps the English voice's own lang tag.
  */
 export const ENGLISH_VOICE_PROFILES = [
-  { id: "english-african-female", name: "African English · Female preference", flag: "🇬🇭", lang: "en-GH" },
+  { id: "english-african-female", name: "African English · Female (Automatic)", flag: "🇬🇭", lang: "en-GH" },
   { id: "english-african-male", name: "African English · Male preference", flag: "🇬🇭", lang: "en-GH" },
   { id: "english-british-female", name: "English · Female", flag: "🇬🇧", lang: "en-GB" },
   { id: "english-british-male", name: "English · Male", flag: "🇬🇧", lang: "en-GB" },
@@ -25,15 +25,18 @@ export function isExplicitEnglishVoice(id: string): boolean {
 
 const britishEnglish = { primary: "en-GB", fallbacks: ["en-US", "en-GH", "en"] };
 
+export const DEFAULT_ENGLISH_VOICE_ID = "english-african-female";
+
 const africanEnglish = { primary: "en-GH", fallbacks: ["en-NG", "en-KE", "en-ZA", "en-TZ", "en-GB", "en-US", "en"], priorityLocales: ["en-GH", "en-NG", "en-KE", "en-ZA", "en-TZ"] };
 
 export const GIGA_VOICE_LANG: Record<string, VoiceLangConfig> = {
   "english-african-female": { ...africanEnglish, preferredGender: "female" },
   "english-african-male": { ...africanEnglish, preferredGender: "male" },
-  "english-british": britishEnglish,
+  // Compatibility alias for the retired automatic option.
+  "english-british": { ...africanEnglish, preferredGender: "female" },
   "english-british-female": { ...britishEnglish, preferredGender: "female" },
   "english-british-male": { ...britishEnglish, preferredGender: "male" },
-  english: britishEnglish,
+  english: { ...africanEnglish, preferredGender: "female" },
   "abena-twi": { primary: "ak-GH", fallbacks: ["ak", "tw-GH", "tw"] },
   "kwame-twi": { primary: "ak-GH", fallbacks: ["ak", "tw-GH", "tw"] },
   "aisha-hausa": { primary: "ha-NG", fallbacks: ["ha", "ha-GH"] },
@@ -49,7 +52,6 @@ export const GIGA_VOICE_LANG: Record<string, VoiceLangConfig> = {
 };
 
 export const GIGA_CHAT_VOICES: GigaVoiceProfile[] = [
-  { id: "english-british", name: "English · Automatic", flag: "🇬🇧", lang: "en-GB" },
   ...ENGLISH_VOICE_PROFILES,
   { id: "abena-twi", name: "Abena · Twi (F)", flag: "🇬🇭", lang: "ak-GH" },
   { id: "kwame-twi", name: "Kwame · Twi (M)", flag: "🇬🇭", lang: "ak-GH" },
