@@ -43,6 +43,14 @@ describe("live editorial sitemap", () => {
     expect(response.headers.get("Cache-Control")).toBe("no-store");
     expect(await response.text()).not.toContain(article("first"));
   });
+  it("keeps the public editorial index in an otherwise empty sitemap", async () => {
+    vi.stubGlobal("fetch",vi.fn().mockResolvedValue(result({page:[],isDone:true})));
+    const response=await onRequest(context());
+    expect(response.status).toBe(200);
+    const xml=await response.text();
+    expect(xml).toContain("<url><loc>"+site+"/blog/editorial/</loc></url>");
+    expect(xml.match(/<url>/g)).toHaveLength(1);
+  });
   it("serves HEAD without a body", async () => {
     vi.stubGlobal("fetch",vi.fn().mockResolvedValue(result({page:[{url:article("first")}],isDone:true})));
     const response=await onRequest(context(sitemap,"HEAD"));
