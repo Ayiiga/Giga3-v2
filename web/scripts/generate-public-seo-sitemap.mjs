@@ -575,6 +575,8 @@ async function main() {
     }
   }
 
+  // Runtime sitemap is served by Cloudflare middleware, not a static export.
+  childSitemaps.push({ loc: `${siteOrigin}/sitemap-editorial.xml`, lastmod: null });
   writeSitemapIndex("sitemap.xml", childSitemaps);
   ensureRobotsSitemapIndex();
 
