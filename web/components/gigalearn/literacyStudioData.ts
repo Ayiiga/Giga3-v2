@@ -2,7 +2,7 @@ export const readers = [
  {title:"Pat and Nan",group:1,text:"Pat sat. Nan sat.",help:[],question:"Who sat with Pat?",choices:["Nan","Sam","Dan"],answer:0,create:"Act out sitting and standing with a partner."},
  {title:"The red hat",group:2,text:"Sam had a red hat. Pat had a hat.",help:["a"],question:"What colour was Sam's hat?",choices:["Pink","Red","Green"],answer:1,create:"Draw a hat and tell someone about its colour."},
  {title:"A bag",group:3,text:"A dog sat. A cat hid in a bag.",help:["a"],question:"Where did the cat hide?",choices:["In a cup","On a mat","In a bag"],answer:2,create:"Draw a new hiding place and explain your choice."},
- {title:"Rain",group:4,text:"It is rain. A goat can sit. A tree is wet.",help:["a","is"],question:"What is wet?",choices:["A tree","A hat","A bag"],answer:0,create:"Tell a partner what changes when rain falls."},
+ {title:"Rain",group:4,text:"Rain! A goat can sit. A tree is wet.",help:["a","is"],question:"What is wet?",choices:["A tree","A hat","A bag"],answer:0,create:"Tell a partner what changes when rain falls."},
  {title:"The book",group:5,text:"Sam took a book. Nan took a book. Sam can read.",help:["a","read"],question:"What did Nan take?",choices:["A ball","A book","A bag"],answer:1,create:"Make a drawing for a new book."},
  {title:"The ship",group:6,text:"A ship is big. A fish is in the sea.",help:["a","is","the","sea"],question:"What is in the sea?",choices:["A goat","A cat","A fish"],answer:2,create:"Invent a different sea adventure."},
  {title:"A coin",group:7,text:"A coin is in a bag. Sam can count it. Sam has a blue bag.",help:["a","is","has"],question:"What colour is the bag?",choices:["Blue","Red","Pink"],answer:0,create:"Draw two ways to use a pretend coin."},
