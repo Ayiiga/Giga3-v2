@@ -17,6 +17,8 @@ export type VoiceLangConfig = {
    */
   preferWarmMale?: boolean;
   preferredGender?: VoiceGender;
+  /** Exhaust these exact locale tags before considering other English fallbacks within each local/remote tier. */
+  priorityLocales?: readonly string[];
 };
 
 export type MatchedBrowserVoice = {
@@ -93,11 +95,24 @@ export function scoreWarmMaleVoice(voice: SpeechSynthesisVoice): number {
 function findFirst(
   voices: SpeechSynthesisVoice[],
   tags: string[],
-  preferredGender?: VoiceGender
+  preferredGender?: VoiceGender,
+  priorityLocales?: readonly string[]
 ): SpeechSynthesisVoice | undefined {
   const local = voices.filter(isLocalVoice);
   for (const pool of [local, voices]) {
-    // Keep playback on-device if possible, even when gender must fall back.
+    // Preserve local-first playback. Within a local/remote tier, exhaust African locales first.
+    if (priorityLocales?.length) {
+      const african = pool.filter(voice => priorityLocales.some(tag => normalize(voice.lang || "") === normalize(tag)));
+      const ranked = findFirstInPool(african, [...priorityLocales], preferredGender);
+      if (ranked) return ranked;
+    }
+    const ranked = findFirstInPool(pool, tags, preferredGender);
+    if (ranked) return ranked;
+  }
+  return undefined;
+}
+
+function findFirstInPool(pool: SpeechSynthesisVoice[], tags: string[], preferredGender?: VoiceGender): SpeechSynthesisVoice | undefined {
     for (const candidates of preferredGender
       ? [pool.filter((voice) => voiceGender(voice) === preferredGender), pool]
       : [pool]) {
@@ -107,7 +122,6 @@ function findFirst(
         if (best) return best;
       }
     }
-  }
   return undefined;
 }
 
@@ -121,7 +135,7 @@ export function matchBrowserVoice(
   // On-device voices stay smooth on mobile data. A remote en-GB voice must not
   // beat a local en-US voice, or English playback stutters and drops.
   const nativeVoice =
-    findFirst(voices, requested, preferredGender);
+    findFirst(voices, requested, preferredGender, config?.priorityLocales);
 
   if (nativeVoice) {
     return {
