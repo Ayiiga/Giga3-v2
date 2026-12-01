@@ -13,6 +13,8 @@ export type GigaVoiceProfile = {
  * and the utterance keeps the English voice's own lang tag.
  */
 export const ENGLISH_VOICE_PROFILES = [
+  { id: "english-african-female", name: "African English · Female preference", flag: "🇬🇭", lang: "en-GH" },
+  { id: "english-african-male", name: "African English · Male preference", flag: "🇬🇭", lang: "en-GH" },
   { id: "english-british-female", name: "English · Female", flag: "🇬🇧", lang: "en-GB" },
   { id: "english-british-male", name: "English · Male", flag: "🇬🇧", lang: "en-GB" },
 ] as const;
@@ -23,7 +25,11 @@ export function isExplicitEnglishVoice(id: string): boolean {
 
 const britishEnglish = { primary: "en-GB", fallbacks: ["en-US", "en-GH", "en"] };
 
+const africanEnglish = { primary: "en-GH", fallbacks: ["en-NG", "en-KE", "en-ZA", "en-TZ", "en-GB", "en-US", "en"] };
+
 export const GIGA_VOICE_LANG: Record<string, VoiceLangConfig> = {
+  "english-african-female": { ...africanEnglish, preferredGender: "female" },
+  "english-african-male": { ...africanEnglish, preferredGender: "male" },
   "english-british": britishEnglish,
   "english-british-female": { ...britishEnglish, preferredGender: "female" },
   "english-british-male": { ...britishEnglish, preferredGender: "male" },
