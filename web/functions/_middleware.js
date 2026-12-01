@@ -1,7 +1,7 @@
 /** Cloudflare Pages middleware — canonical host, offline shell, 404 status, GigaSocial OG. */
 
 import { apexToWwwRedirect } from "./canonicalHost.js";
-import { editorialBlogResponse } from "./editorialBlog.js";
+import { editorialBlogResponse, editorialSitemapResponse } from "./editorialBlog.js";
 import { OFFLINE_PAGE_HTML } from "./offlinePageHtml.js";
 
 // Serve share cards to social preview agents. Search crawlers use the public page.
@@ -125,6 +125,9 @@ export async function onRequest(context) {
     }
     return serveOfflineHtml();
   }
+
+  const editorialSitemap = await editorialSitemapResponse(context, url.pathname);
+  if (editorialSitemap) return editorialSitemap;
 
   const editorialResponse = await editorialBlogResponse(context, url.pathname);
   if (editorialResponse) return editorialResponse;
