@@ -57,6 +57,36 @@ async function queryEditorial(context, functionName, args) {
   return result.value;
 }
 
+export async function editorialSitemapResponse(context, pathname) {
+  if (pathname !== "/sitemap-editorial.xml" || !["GET", "HEAD"].includes(context.request.method)) return null;
+  try {
+    const urls = new Map();
+    let cursor = null;
+    let complete = false;
+    for (let i = 0; i < 500; i++) {
+      const result = await queryEditorial(context, "listPublishedArticleSitemap", { paginationOpts: { numItems: 100, cursor } });
+      if (!Array.isArray(result?.page)) throw new Error("Invalid sitemap source");
+      for (const post of result.page) {
+        if (typeof post.url !== "string" || !post.url.startsWith(SITE + BASE)) continue;
+        const path = post.url.slice(SITE.length);
+        if (!ARTICLE_PATH.test(path) || !path.endsWith("/") || urls.has(post.url)) continue;
+        const lastmod = Number.isFinite(post.updatedAt) ? new Date(post.updatedAt).toISOString() : "";
+        urls.set(post.url, lastmod);
+      }
+      if (result.isDone) { complete = true; break; }
+      if (!result.continueCursor || result.continueCursor === cursor) throw new Error("Invalid sitemap cursor");
+      cursor = result.continueCursor;
+    }
+    if (!complete || urls.size > 49999) throw new Error("Editorial sitemap exceeds supported limit");
+    const rows = [...urls].map(([loc, lastmod]) => "<url><loc>" + escapeHtml(loc) + "</loc>" + (lastmod ? "<lastmod>" + lastmod + "</lastmod>" : "") + "</url>");
+    rows.unshift("<url><loc>" + SITE + BASE + "</loc></url>");
+    const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + rows.join("\n") + "</urlset>";
+    return new Response(context.request.method === "HEAD" ? null : xml, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=60" } });
+  } catch {
+    return new Response(context.request.method === "HEAD" ? null : "Editorial sitemap temporarily unavailable.", { status: 503, headers: { "Cache-Control": "no-store", "Retry-After": "60", "Content-Type": "text/plain; charset=utf-8" } });
+  }
+}
+
 export async function editorialBlogResponse(context, pathname) {
   const article = ARTICLE_PATH.exec(pathname);
   const isIndex = pathname === BASE || pathname === BASE.slice(0, -1);
@@ -66,7 +96,7 @@ export async function editorialBlogResponse(context, pathname) {
     let html;
     if (article) {
       const post = await queryEditorial(context, "getPublishedArticle", { slug: article[1] });
-      if (!post?.markdown) return null;
+      if (!post?.markdown) return new Response(context.request.method === "HEAD" ? null : "Article not found.", { status: 404, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex", "Content-Type": "text/plain; charset=utf-8" } });
       html = page(post.title, post.description, pathname, markdownHtml(post.markdown));
     } else {
       const posts = await queryEditorial(context, "listPublishedArticles", {});

@@ -160,12 +160,15 @@ describe("GigaSEO Convex workflow", () => {
     await t.mutation(api.gigaSeo.approveDraft, { adminKey, planId });
     expect(await t.query(api.gigaSeo.getPublishedArticle, { slug })).toBeNull();
     expect(await t.query(api.gigaSeo.listPublishedArticles, {})).toEqual([]);
+    expect((await t.query(api.gigaSeo.listPublishedArticleSitemap, { paginationOpts: { numItems: 100, cursor: null } })).page).toEqual([]);
     const url = await t.mutation(api.gigaSeo.publishDraft, { adminKey, planId });
     expect(await t.mutation(api.gigaSeo.publishDraft, { adminKey, planId })).toBe(url);
     expect(await t.query(api.gigaSeo.getPublishedArticle, { slug })).toMatchObject({ markdown: markdown.trim(), url });
     expect(await t.query(api.gigaSeo.listPublishedArticles, {})).toEqual([
       expect.objectContaining({ url, title: "Community garden checklist" }),
     ]);
+    const sitemap = await t.query(api.gigaSeo.listPublishedArticleSitemap, { paginationOpts: { numItems: 100, cursor: null } });
+    expect(sitemap.page).toEqual([{ url, updatedAt: expect.any(Number) }]);
     await expect(t.mutation(api.gigaSeo.importDraft, { adminKey, planId, markdown, metaDescription: "A different description for this article." })).rejects.toThrow("Published articles cannot be overwritten");
   });
 

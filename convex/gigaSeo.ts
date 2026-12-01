@@ -1,7 +1,7 @@
 import { action, internalAction, internalMutation, internalQuery, mutation, query } from "./_generated/server";
 import type { ActionCtx, MutationCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
-import { makeFunctionReference } from "convex/server";
+import { makeFunctionReference, paginationOptsValidator } from "convex/server";
 
 // Keep this module's backend type-check independent of the repository-wide generated API map.
 const saveKeywordIdeasRef = makeFunctionReference<"mutation">("gigaSeo:saveKeywordIdeas");
@@ -417,5 +417,14 @@ export const listPublishedArticles = query({
     return plans.filter((plan) => plan.publishedUrl?.startsWith(EDITORIAL_BASE)).map((plan) => ({
       title: plan.title, description: plan.metaDescription, url: plan.publishedUrl, updatedAt: plan.updatedAt,
     }));
+  },
+});
+
+// Public sitemap projection: no draft content or private planning metadata.
+export const listPublishedArticleSitemap = query({
+  args: { paginationOpts: paginationOptsValidator },
+  handler: async (ctx, { paginationOpts }) => {
+    const result = await ctx.db.query("gigaSeoContentPlans").withIndex("by_status_updated", (q) => q.eq("status", "published")).order("desc").paginate({ ...paginationOpts, numItems: Math.min(100, paginationOpts.numItems) });
+    return { ...result, page: result.page.filter((plan) => plan.publishedUrl === EDITORIAL_BASE + plan.slug + "/" && plan.slug.length <= 90 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(plan.slug) && plan.draftContent?.trim() && plan.metaDescription?.trim()).map((plan) => ({ url: plan.publishedUrl, updatedAt: plan.updatedAt })) };
   },
 });
