@@ -729,11 +729,10 @@ html:fullscreen:has([data-social-fullscreen]) .marketing-site-header {display:no
 .gigalearn-fruit-finder .gigalearn-big-fruit { padding: 0.2rem; }
 .gigalearn-fruit-finder .gigalearn-big-fruit img { object-fit: contain; background: #fffbeb; }
 .gigalearn-fruit-finder[data-expanded="true"] .gigalearn-fruit-choices { grid-template-columns: minmax(0, 1fr); }
-.gigalearn-fruit-finder[data-expanded="true"] .gigalearn-big-fruit img { aspect-ratio: auto; height: clamp(10rem, 32svh, 20rem); }
+.gigalearn-fruit-finder[data-expanded="true"] .gigalearn-big-fruit img { width: 100%; height: auto; aspect-ratio: 1; }
 @media (max-width: 640px) {
   .gigalearn-fruit-finder { margin-inline: -0.65rem; padding-inline: 0.5rem; }
   .gigalearn-fruit-finder .gigalearn-big-fruit img { aspect-ratio: 1; }
-  .gigalearn-fruit-finder[data-expanded="true"] .gigalearn-big-fruit img { aspect-ratio: auto; }
 }
 
 .gigalearn-material-card {
