@@ -8,6 +8,7 @@ import {
   type ResponseLanguageId,
 } from "@/lib/i18n/languagePreferences";
 import {
+  DEFAULT_VOICE_ID,
   readVoiceLanguageId,
   subscribeVoiceLanguageId,
   writeVoiceLanguageId,
@@ -17,7 +18,7 @@ import { useEffect, useState } from "react";
 export function LanguagePreferencesSettings() {
   const [language, setLanguage] = useState<ResponseLanguageId>("english");
   const [voiceId, setVoiceId] = useState(() =>
-    typeof window === "undefined" ? "english-british" : readVoiceLanguageId()
+    typeof window === "undefined" ? DEFAULT_VOICE_ID : readVoiceLanguageId()
   );
 
   useEffect(() => {
@@ -42,7 +43,7 @@ export function LanguagePreferencesSettings() {
         <h2 className="text-sm font-semibold text-foreground">Read-aloud voice</h2>
         <p className="mt-1 text-xs text-muted">
           Choose a voice for read-aloud. GigaLearn English narration uses your English voice preference.
-          Available voices vary by device.
+          African English preferences look for Ghanaian and other African English voices, then use an available English fallback. Actual accent, gender and perceived age depend on installed voices.
         </p>
         <div className="mt-3 space-y-2">
           {GIGA_CHAT_VOICES.map((voice) => {
