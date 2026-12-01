@@ -25,7 +25,7 @@ export function isExplicitEnglishVoice(id: string): boolean {
 
 const britishEnglish = { primary: "en-GB", fallbacks: ["en-US", "en-GH", "en"] };
 
-const africanEnglish = { primary: "en-GH", fallbacks: ["en-NG", "en-KE", "en-ZA", "en-TZ", "en-GB", "en-US", "en"] };
+const africanEnglish = { primary: "en-GH", fallbacks: ["en-NG", "en-KE", "en-ZA", "en-TZ", "en-GB", "en-US", "en"], priorityLocales: ["en-GH", "en-NG", "en-KE", "en-ZA", "en-TZ"] };
 
 export const GIGA_VOICE_LANG: Record<string, VoiceLangConfig> = {
   "english-african-female": { ...africanEnglish, preferredGender: "female" },
