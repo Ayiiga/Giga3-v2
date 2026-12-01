@@ -131,7 +131,7 @@ it("cancels reading during setup and ignores its late result", async () => {
 
 it("retains Discovery media until ended and ignores stale errors after switching", async () => {
   // Exercise the bundled-clip path explicitly now that the default is a speech profile.
-  writeVoiceLanguageId("english-british");
+  writeVoiceLanguageId("abena-twi");
   const players: FakeAudio[] = [];
   class FakeAudio {
     onended: (() => void) | null = null;
