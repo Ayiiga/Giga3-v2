@@ -118,6 +118,24 @@ export function Footer() {
           </a>
         </div>
 
+        <div className="mt-5 flex justify-center" aria-label="LaunchIt startup listing">
+          <a
+            href="https://launchit.fast"
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            className="inline-flex max-w-full items-center justify-center rounded-md transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          >
+            <img
+              src="https://launchit.fast/img/launching.svg"
+              alt="Featured on LaunchIt"
+              width={180}
+              height={40}
+              decoding="async"
+              className="h-auto max-w-full"
+            />
+          </a>
+        </div>
+
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 text-sm text-muted sm:flex-row">
           <p>© {year} {siteConfig.name}. All rights reserved.</p>
           <p>Built for Cloudflare Pages · PWA ready</p>
