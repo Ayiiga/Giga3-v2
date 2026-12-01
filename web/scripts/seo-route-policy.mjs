@@ -106,9 +106,11 @@ function normalizeTrailingSlash(pathname) {
 /** Redirect apex host to the canonical www origin. Returns null when already canonical. */
 export function apexToWwwRedirect(requestUrl) {
   const url = new URL(requestUrl);
-  if (url.hostname !== APEX_HOST) return null;
+  if (url.hostname !== APEX_HOST && url.hostname !== CANONICAL_HOST) return null;
+  const cleanPath = url.pathname.replace(/\/{2,}/g, "/");
+  if (url.hostname === CANONICAL_HOST && url.protocol === "https:" && cleanPath === url.pathname) return null;
   url.hostname = CANONICAL_HOST;
   url.protocol = "https:";
-  url.pathname = normalizeTrailingSlash(url.pathname);
+  url.pathname = normalizeTrailingSlash(cleanPath);
   return url.toString();
 }
