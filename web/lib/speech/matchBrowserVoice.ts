@@ -71,8 +71,8 @@ function voicesForTag(voices: SpeechSynthesisVoice[], tag: string): SpeechSynthe
 
 function voiceGender(voice: SpeechSynthesisVoice): VoiceGender | undefined {
   const label = `${voice.name} ${voice.voiceURI}`.toLowerCase();
-  if (/\b(female|woman|samantha|karen|zira|serena|hazel|libby|sonia|maisie|abena|naa)\b/.test(label)) return "female";
-  if (/\b(male|man|david|daniel|arthur|thomas|james|george|ryan|oliver|guy|onyx|musa|kofi)\b/.test(label)) return "male";
+  if (/\b(female|woman|samantha|karen|zira|serena|hazel|libby|sonia|maisie|abena|naa|ezinne|asilia|leah|efua|ama)\b/.test(label)) return "female";
+  if (/\b(male|man|david|daniel|arthur|thomas|james|george|ryan|oliver|guy|onyx|musa|kofi|abeo|chilemba|luke|kwame|tunde)\b/.test(label)) return "male";
   return undefined;
 }
 
