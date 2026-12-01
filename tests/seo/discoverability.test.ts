@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { apexToWwwRedirect as edgeRedirect } from "../../web/functions/canonicalHost.js";
 import {
   apexToWwwRedirect,
   canonicalLoc,
@@ -96,6 +97,27 @@ describe("IndexNow diff", () => {
 });
 
 describe("canonical host redirect", () => {
+  it("normalizes duplicate separators in one hop without losing queries or changing assets", () => {
+    const cases = [
+      ["https://www.giga3ai.com///", "https://www.giga3ai.com/"],
+      ["http://giga3ai.com//blog///deepai-guide?ref=one", "https://www.giga3ai.com/blog/deepai-guide/?ref=one"],
+      ["https://www.giga3ai.com//sitemap.xml", "https://www.giga3ai.com/sitemap.xml"],
+      ["http://www.giga3ai.com/pricing/", "https://www.giga3ai.com/pricing/"],
+      ["https://example.com//blog/", null],
+    ];
+    for (const [input, expected] of cases) {
+      expect(apexToWwwRedirect(input)).toBe(expected);
+      expect(edgeRedirect(input)).toBe(expected);
+      if (expected) expect(edgeRedirect(expected)).toBeNull();
+    }
+  });
+
+  it("redirects both historical social aliases directly to the public hub", () => {
+    const redirects = readFileSync(resolve(root, "web/public/_redirects"), "utf8");
+    expect(redirects).toMatch(/^\/social\s+\/gigasocial\/\s+301$/m);
+    expect(redirects).toMatch(/^\/social\/\s+\/gigasocial\/\s+301$/m);
+  });
+
   it("sends the apex host to www over https and leaves www alone", () => {
     expect(apexToWwwRedirect("https://giga3ai.com/pricing/")).toBe(
       "https://www.giga3ai.com/pricing/"

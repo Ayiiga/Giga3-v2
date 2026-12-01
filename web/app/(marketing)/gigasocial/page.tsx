@@ -3,6 +3,7 @@ import { ProductSeoHeader } from "@/components/seo/ProductSeoHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { withChunkRetryLoader } from "@/lib/pwa/dynamicWithChunkRetry";
 import { publicMetadata } from "@/lib/seo/publicMetadata";
+import { PublicPostDirectory } from "@/components/gigasocial/PublicPostDirectory";
 import dynamic from "next/dynamic";
 import { Suspense } from "react";
 
@@ -22,7 +23,7 @@ export const metadata = publicMetadata({
     "GigaSocial by Giga3 AI is a community for creators to connect, share posts, discover topics, and publish directly to their audience.",
 });
 
-export default function GigaSocialPage() {
+export default async function GigaSocialPage() {
   return (
     <>
       <JsonLd
@@ -45,6 +46,7 @@ export default function GigaSocialPage() {
           </Suspense>
         </Container>
       </div>
+      <PublicPostDirectory />
     </>
   );
 }

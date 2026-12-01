@@ -119,6 +119,14 @@ const IMPORTANT_PUBLIC_ROUTES = new Set([
   "/ai-for-schools-ghana/",
   "/ai-for-bece-wassce-ghana/",
   "/gigalearn/",
+  "/gigalearn/exam/",
+  "/gigalearn/exam/bece/",
+  "/gigalearn/exam/wassce/",
+  "/gigalearn/exam/promotion/",
+  "/gigalearn/exam/practice/",
+  "/gigasocial/",
+  "/blog/deepai-guide/",
+  "/blog/category/gigasocial-awards/",
   "/features/",
   "/pricing/",
   "/about/",
@@ -270,6 +278,19 @@ try {
   }
 } catch {
   err("/blog/", "blog index.html missing from build output");
+}
+
+// Every exported public post needs an ordinary link from the public hub.
+try {
+  const socialHtml = readFileSync(join(outDir, "gigasocial", "index.html"), "utf8");
+  const linkedPosts = new Set([...socialHtml.matchAll(/href="(\/gigasocial\/post\/[^"?#]+\/)"/g)].map((m) => m[1]));
+  for (const route of sitemapRoutes) {
+    if (route.startsWith("/gigasocial/post/") && !linkedPosts.has(route)) {
+      err("/gigasocial/", `public post has no crawlable hub link: ${route}`);
+    }
+  }
+} catch {
+  err("/gigasocial/", "public hub HTML missing from build output");
 }
 
 try {

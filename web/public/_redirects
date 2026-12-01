@@ -21,6 +21,8 @@
 /account/settings/  /settings/                   301
 
 # Legacy /learn aliases used in chat markdown and old shares → GigaLearn hub
+/social             /gigasocial/                 301
+/social/            /gigasocial/                 301
 /learn              /gigalearn/                  301
 /learn/             /gigalearn/                  301
 
