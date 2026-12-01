@@ -23,6 +23,7 @@ export function LanguagePreferencesSettings() {
 
   useEffect(() => {
     setLanguage(readResponseLanguage());
+    setVoiceId(readVoiceLanguageId());
   }, []);
 
   useEffect(() => subscribeVoiceLanguageId(setVoiceId), []);
@@ -42,7 +43,7 @@ export function LanguagePreferencesSettings() {
       <section className="rounded-2xl border border-border bg-card p-4">
         <h2 className="text-sm font-semibold text-foreground">Read-aloud voice</h2>
         <p className="mt-1 text-xs text-muted">
-          Choose a voice for read-aloud. GigaLearn English narration uses your English voice preference.
+          African English Female is the automatic read-aloud voice. Choose another voice at any time. GigaLearn English narration follows your English voice preference.
           African English preferences look for Ghanaian and other African English voices, then use an available English fallback. Actual accent, gender and perceived age depend on installed voices.
         </p>
         <div className="mt-3 space-y-2">
