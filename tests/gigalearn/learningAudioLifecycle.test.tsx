@@ -130,6 +130,8 @@ it("cancels reading during setup and ignores its late result", async () => {
 });
 
 it("retains Discovery media until ended and ignores stale errors after switching", async () => {
+  // Exercise the bundled-clip path explicitly now that the default is a speech profile.
+  writeVoiceLanguageId("english-british");
   const players: FakeAudio[] = [];
   class FakeAudio {
     onended: (() => void) | null = null;
@@ -171,7 +173,7 @@ it("uses the Discovery voice preference and falls back to the offline clip after
     this.load = vi.fn();
   });
   vi.stubGlobal("Audio", makeAudio);
-  writeVoiceLanguageId("english-british-female");
+  writeVoiceLanguageId("english-african-female");
   speak.mockResolvedValue(true);
   function Probe() {
     const { play } = useDiscoveryAudio();
@@ -181,7 +183,7 @@ it("uses the Discovery voice preference and falls back to the offline clip after
   try {
     await act(async () => root.render(<Probe />));
     await act(async () => fireEvent.click(screen.getByText("Mango")));
-    expect(speak).toHaveBeenCalledWith(expect.objectContaining({ text: "Mango", voiceId: "english-british-female" }));
+    expect(speak).toHaveBeenCalledWith(expect.objectContaining({ text: "Mango", voiceId: "english-african-female" }));
     expect(makeAudio).not.toHaveBeenCalled();
     const first = speak.mock.calls[0]![0];
     await act(async () => fireEvent.click(screen.getByText("Mango")));
