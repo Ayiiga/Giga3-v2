@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useFoundationNarration } from "./useFoundationNarration";
 import { phonicsGroups, phonicsPicture, trickyWords, creativeProjects, type SoundCard } from "./phonicsAdventureData";
 import { LearningAward } from "./LearningAward";
+import { LiteracyStudio } from "./LiteracyStudio";
 
 const control = "gigalearn-control px-3 py-2 min-h-12";
 const primary = control + " gigalearn-control--primary";
@@ -91,17 +92,18 @@ function TrickyWordPractice() {
 export function PhonicsAdventure({ early = false }: { early?: boolean }) {
   const [group, setGroup] = useState(0);
   const [index, setIndex] = useState(0);
-  const [tricky, setTricky] = useState(false);
+  const [mode, setMode] = useState<"sounds" | "tricky" | "studio">("sounds");
   return <div className="space-y-4">
     <header className="rounded-3xl bg-violet-700 p-4 text-white">
       <h3 className="text-2xl font-bold">Phonics &amp; Reading Adventure</h3>
       <p>{early ? "KG guided learning. For toddlers, explore objects and sounds together without tests." : "Choose a sound, investigate, practise and create."}</p>
     </header>
     <div role="group" aria-label="Literacy path" className="flex flex-wrap gap-2">
-      <button type="button" className={control} aria-pressed={!tricky} onClick={() => setTricky(false)}>Sound groups</button>
-      <button type="button" className={control} aria-pressed={tricky} onClick={() => setTricky(true)}>Tricky words</button>
+      <button type="button" className={control} aria-pressed={mode === "sounds"} onClick={() => setMode("sounds")}>Sound groups</button>
+      <button type="button" className={control} aria-pressed={mode === "tricky"} onClick={() => setMode("tricky")}>Tricky words</button>
+      <button type="button" className={control} aria-pressed={mode === "studio"} onClick={() => setMode("studio")}>Literacy studio</button>
     </div>
-    {tricky ? <TrickyWordPractice /> : <>
+    {mode === "studio" ? <LiteracyStudio /> : mode === "tricky" ? <TrickyWordPractice /> : <>
       <div className="flex flex-wrap gap-2" role="group" aria-label="Sound groups">{phonicsGroups.map((_,i) => <button type="button" className={control} key={i} aria-pressed={group===i} onClick={() => {setGroup(i);setIndex(0);}}>Group {i+1}</button>)}</div>
       <div className="grid grid-cols-3 gap-2" role="group" aria-label="Sounds">{phonicsGroups[group].map((sound,i) => <button key={sound.id} type="button" className={control + " min-h-16 text-xl font-bold"} aria-pressed={index===i} aria-label={sound.letters + ", as in " + sound.example} onClick={() => setIndex(i)}>{sound.letters}{sound.id.startsWith("oo-") || sound.id.startsWith("th-") ? <span className="block text-xs font-normal">{sound.example}</span> : null}</button>)}</div>
       <SoundLesson key={phonicsGroups[group][index].id} sound={phonicsGroups[group][index]} />
