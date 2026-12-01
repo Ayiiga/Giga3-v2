@@ -21,7 +21,7 @@ export function LiteracyReview({owner}:{owner:string|null}){
  function answer(i:number){
  if(picked!==null)return;
  narration.stop();setPicked(i);
- const next=advanceLiteracyReview(reviews[group],i===item.answer,hint);
+ const next={...advanceLiteracyReview(reviews[group],i===item.answer,hint),nextVariant:(variant+1)%2};
  setReviews(old=>old.map((r,j)=>j===group?next:r));
  setSaved(owner?saveLiteracyReview(owner,group,next):null);
  }
@@ -33,7 +33,7 @@ export function LiteracyReview({owner}:{owner:string|null}){
  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3" role="group" aria-label="Choose a review group">{literacyPalette.map((p,i)=><button type="button" key={p.name} onClick={()=>choose(i)} aria-pressed={group===i} className="min-h-24 rounded-2xl border-2 p-3 text-left" style={{backgroundColor:p.light,color:p.bg,borderColor:group===i?p.bg:"transparent"}}><span className="block font-bold">Group {i+1}{group===i?" • Selected":""}</span><span className="block text-lg font-bold">{phonicsGroups[i].map(s=>s.letters).join(" · ")}</span><span className="text-sm">{reviews[i]===null?"Explore":reviews[i]!.dueAt<=Date.now()?"Ready to review":"Practised"}</span></button>)}</div>
  {suggested!==null&&<button type="button" className={btn} onClick={()=>choose(suggested)}>Suggested practice: Group {suggested+1}</button>}
  <h4 className="text-xl font-bold">{item.prompt}</h4>
- <button type="button" className={btn+" gigalearn-control--primary"} onClick={()=>void narration.toggle(item.cue+". "+item.options.join(". "))}>{narration.playing?"Stop audio":"Hear the words"}</button>
+ <button type="button" className={btn+" gigalearn-control--primary"} onClick={()=>void narration.toggle(item.prompt+" "+item.options.join(". "))}>{narration.playing?"Stop audio":"Hear the words"}</button>
  {narration.audioError&&<p role="status">Ask an adult to say the words slowly.</p>}
  <div className="grid gap-2 sm:grid-cols-3">{item.options.map((option,i)=><button type="button" key={option} className={btn+" text-xl"} aria-pressed={picked===i} disabled={picked!==null} onClick={()=>answer(i)}>{option}</button>)}</div>
  {picked===null&&<button type="button" className={btn} disabled={hint} onClick={()=>setHint(true)}>Show a hint</button>}
