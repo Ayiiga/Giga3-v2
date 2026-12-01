@@ -79,7 +79,7 @@ export async function editorialSitemapResponse(context, pathname) {
     }
     if (!complete || urls.size > 49999) throw new Error("Editorial sitemap exceeds supported limit");
     const rows = [...urls].map(([loc, lastmod]) => "<url><loc>" + escapeHtml(loc) + "</loc>" + (lastmod ? "<lastmod>" + lastmod + "</lastmod>" : "") + "</url>");
-    if (rows.length) rows.unshift("<url><loc>" + SITE + BASE + "</loc></url>");
+    rows.unshift("<url><loc>" + SITE + BASE + "</loc></url>");
     const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + rows.join("\n") + "</urlset>";
     return new Response(context.request.method === "HEAD" ? null : xml, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=60" } });
   } catch {
