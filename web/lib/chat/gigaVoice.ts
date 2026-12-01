@@ -28,6 +28,7 @@ import {
   warmUpBrowserVoices,
 } from "@/lib/speech/loadBrowserVoices";
 import {
+  DEFAULT_ENGLISH_VOICE_ID,
   GIGA_CHAT_VOICES,
   GIGA_VOICE_LANG,
   type GigaVoiceProfile,
@@ -61,7 +62,7 @@ export function resolveBrowserVoiceForId(
 ): ResolvedGigaVoice {
   const config =
     (voiceId && GIGA_VOICE_LANG[voiceId]) ||
-    GIGA_VOICE_LANG["english-british"];
+    GIGA_VOICE_LANG[DEFAULT_ENGLISH_VOICE_ID];
   return matchBrowserVoice(voices, config);
 }
 
