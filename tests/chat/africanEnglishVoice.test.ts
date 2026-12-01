@@ -28,6 +28,17 @@ describe("African English voice preferences",()=>{
  writeVoiceLanguageId("english-african-male");
  expect(resolvePronunciationParts(voices,[{text:"Hello",voiceId:"english"}])[0].voice?.name).toBe("Abeo Neural");
  });
+ it("exhausts local African English before a recognized-gender British fallback",()=>{
+ const gh=voice("English Ghana","en-GH");
+ const gbFemale=voice("Serena Natural","en-GB");
+ const gbMale=voice("Daniel Enhanced","en-GB");
+ for(const id of ["english-african-female","english-african-male"]){
+ expect(resolveBrowserVoiceForId([gbFemale,gbMale,gh],id).voice).toBe(gh);
+ expect(resolveBrowserVoiceForProfile([gbFemale,gbMale,gh],id).voice).toBe(gh);
+ }
+ const remote={...gh,localService:false};
+ expect(resolveBrowserVoiceForId([remote,gbFemale],"english-african-female").voice).toBe(gbFemale);
+ });
  it("uses available English fallback without changing its language tag",()=>{
  const v=voice("English US","en-US");
  expect(resolveBrowserVoiceForId([v],"english-african-female").lang).toBe("en-US");
