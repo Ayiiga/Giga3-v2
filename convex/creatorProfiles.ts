@@ -77,6 +77,7 @@ export const upsertProfile = mutation({
     bio: v.optional(v.string()),
     avatarUrl: v.optional(v.string()),
     website: v.optional(v.string()),
+    businessLocation: v.optional(v.object({ town: v.string(), region: v.string(), address: v.string(), publishAddress: v.boolean() })),
   },
   handler: async (ctx, args) => {
     const email = await requireSession(args.sessionToken);
@@ -100,6 +101,15 @@ export const upsertProfile = mutation({
       throw new Error("Handle is already taken.");
     }
 
+    const businessLocation = args.businessLocation ? {
+      town: args.businessLocation.town.trim().slice(0, 100),
+      region: args.businessLocation.region.trim().slice(0, 100),
+      address: args.businessLocation.address.trim().slice(0, 240),
+      publishAddress: args.businessLocation.publishAddress,
+    } : undefined;
+    if (businessLocation?.publishAddress && (!businessLocation.address || !businessLocation.town || !businessLocation.region)) {
+      throw new Error("Enter a business address, town and region before publishing your address.");
+    }
     const now = Date.now();
     if (existing) {
       await ctx.db.patch(existing._id, {
@@ -108,6 +118,7 @@ export const upsertProfile = mutation({
         bio: args.bio?.trim().slice(0, 500),
         avatarUrl: args.avatarUrl,
         website: args.website?.trim().slice(0, 200),
+        ...(businessLocation ? { businessLocation } : {}),
         updatedAt: now,
       });
       return existing._id;
@@ -120,6 +131,7 @@ export const upsertProfile = mutation({
       bio: args.bio?.trim().slice(0, 500),
       avatarUrl: args.avatarUrl,
       website: args.website?.trim().slice(0, 200),
+      ...(businessLocation ? { businessLocation } : {}),
       verified: false,
       verificationStatus: "none",
       totalSales: 0,
