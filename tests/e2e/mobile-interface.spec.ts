@@ -524,3 +524,36 @@ test("Social media stage loops photos and keeps manual controls on screen", asyn
   await expect(page.getByRole("navigation", { name: "Feed navigation" }).getByText("Create")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test("Discover keeps Marketplace browsing controls compact and usable on a 360px screen", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 760 });
+  await page.goto("/marketplace/");
+  await expect(page.getByRole("heading", { level: 1, name: "Discover. Buy. Sell." })).toBeVisible();
+  const shortcuts = page.getByRole("navigation", { name: "Marketplace shortcuts" });
+  await expect(shortcuts.getByRole("link", { name: "My purchases" })).toHaveAttribute("href", /\/marketplace\/purchases\/?$/);
+  await expect(shortcuts.getByRole("link", { name: "Business tools" })).toHaveAttribute("href", /\/marketplace\/sell\/?$/);
+  await page.getByText("Digital checkout · Physical items: enquiry only", { exact: true }).click();
+  await expect(page.getByText(/does not yet process physical-item checkout/)).toBeVisible();
+  await page.getByText("Digital checkout · Physical items: enquiry only", { exact: true }).click();
+
+  const catalog = page.locator("#marketplace-catalogue");
+  const search = catalog.getByRole("searchbox", { name: "Search marketplace" });
+  await search.fill("learning");
+  await catalog.getByRole("button", { name: "Clear search" }).click();
+  await expect(search).toHaveValue("");
+  const physical = catalog.getByRole("button", { name: "Physical goods" });
+  await physical.click();
+  await expect(physical).toHaveAttribute("aria-pressed", "true");
+  const prices = catalog.getByRole("combobox", { name: "Price filter" });
+  await expect(prices).toBeHidden();
+  await catalog.getByText("Filters & sort", { exact: true }).click();
+  await prices.selectOption("under-20");
+  await catalog.getByRole("combobox", { name: "Sort" }).selectOption("price-low");
+  await catalog.getByRole("checkbox", { name: "Verified only" }).check();
+  await expect(catalog.getByText("3 active")).toBeVisible();
+  await catalog.getByRole("button", { name: "Clear filters" }).click();
+  await expect(catalog.getByRole("button", { name: "All products" })).toHaveAttribute("aria-pressed", "true");
+  await expect(prices).toHaveValue("");
+  await expect(catalog.getByRole("checkbox", { name: "Verified only" })).not.toBeChecked();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

@@ -18,7 +18,7 @@ describe("marketplace physical item links work between static exports", () => {
   it("uses the query fallback only for physical items in browse and product sharing", () => {
     const browse = readFileSync(resolve(__dirname, "../../web/components/marketplace/MarketplaceBrowseClient.tsx"), "utf8");
     const share = readFileSync(resolve(__dirname, "../../web/components/marketplace/ProductPromotionPanel.tsx"), "utf8");
-    expect(browse).toContain('item.productType === "physical_item" ? marketplacePhysicalItemPath(item._id)');
+    expect(browse).toContain('physical ? marketplacePhysicalItemPath(item._id)');
     expect(share).toContain('listing.productType === "physical_item" ? marketplacePhysicalItemUrl(listing._id)');
     expect(share).toContain("marketplaceItemUrl(listing._id)");
   });

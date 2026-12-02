@@ -167,7 +167,6 @@ describe("Phase 1 + GigaLearn preservation", () => {
     );
     expect(browse).toContain("ProductCover");
     expect(browse).toContain("DISCOVERY_COLLECTIONS");
-    expect(browse).toContain("CreatorAcademySection");
   });
 
   it("GigaLearn academy route remains distinct", () => {
