@@ -39,8 +39,13 @@ describe("Business shop privacy and commercial disclosure", () => {
     const schema = source("convex/schema.ts");
     const query = source("convex/marketplacePhysicalInquiries.ts").split("export const getMyInquiries")[1];
     expect(schema).toContain('.index("by_buyer_updated", ["buyerId", "updatedAt"])');
-    expect(query).toMatch(/withIndex\("by_buyer_updated"[\s\S]*?\.order\("desc"\)\s*\.take\(100\)/);
+    expect(query).toMatch(/withIndex\("by_buyer_updated"[\s\S]*?\.order\("desc"\)\s*\.paginate\(args\.paginationOpts\)/);
     expect(query).not.toContain("rows.sort");
+    expect(source("web/components/marketplace/MarketplacePurchasesClient.tsx")).toContain("loadMoreInquiries(20)");
+  });
+  it("checks session revocation before changing address settings", () => {
+    const mutation = source("convex/creatorProfiles.ts").split("export const upsertProfile")[1].split("export const")[0];
+    expect(mutation).toContain("requireSession(args.sessionToken, ctx)");
   });
   it("scopes enquiry tracking to the authenticated buyer and does not promise shipment", () => {
     const src = source("convex/marketplacePhysicalInquiries.ts").split("export const getMyInquiries")[1];
