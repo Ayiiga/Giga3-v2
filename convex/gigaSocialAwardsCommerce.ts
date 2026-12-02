@@ -123,7 +123,8 @@ export const myCandidateStats = query({
     if (!candidate || candidate.creatorUserId !== userId) throw new Error("Only the applicant can access these totals.");
     const values = await readAwardsLedger(ctx, `candidate:${candidate._id}`);
     const growth = await readAwardsLedger(ctx, growthScope(candidate.seasonId, userId));
-    return { totalVotes: candidate.voteCount, freeVotes: candidate.voteCount - (values.paidVotes ?? 0), paidVotes: values.paidVotes ?? 0, values, verifiedReferrals: growth.qualifiedReferrals ?? 0 };
+    const season = await ctx.db.get(candidate.seasonId);
+    return { rulesVersion: season?.rulesVersion ?? 1, totalVotes: candidate.voteCount, freeVotes: candidate.voteCount - (values.paidVotes ?? 0), paidVotes: values.paidVotes ?? 0, values, verifiedReferrals: growth.qualifiedReferrals ?? 0 };
   },
 });
 
@@ -132,7 +133,7 @@ export const myCandidates = query({
   handler: async (ctx, args) => {
     const userId = await tryRequireSession(args.sessionToken, ctx);
     if (!userId) return [];
-    return (await ctx.db.query("awardsCandidates").withIndex("by_creator", q => q.eq("creatorUserId", userId)).collect()).map(c => ({ displayCode: c.displayCode, displayName: c.displayName, status: c.status }));
+    return (await ctx.db.query("awardsCandidates").withIndex("by_creator", q => q.eq("creatorUserId", userId)).collect()).map(c => ({ candidateId: c._id, displayCode: c.displayCode, displayName: c.displayName, status: c.status }));
   },
 });
 
@@ -174,23 +175,30 @@ export const refreshFee = internalMutation({
   args: { reference: v.string(), providerJson: v.string() },
   handler: async (ctx, args) => {
     const row = await ctx.db.query("awardsOrders").withIndex("by_reference", q => q.eq("reference", args.reference)).unique();
-    if (!row || row.feePesewas !== undefined || row.status === "refunded" || !row.settledAt) return;
+    if (!row || row.feePesewas !== undefined || !row.settledAt) return;
     const data = JSON.parse(args.providerJson);
-    if (data.status !== "success" || data.reference !== row.reference || data.currency !== "GHS" || data.amount !== row.amountPesewas || !Number.isSafeInteger(data.fees) || data.fees < 0 || data.fees > row.amountPesewas) return;
+    if (!["success", "reversed", "reversal_pending"].includes(data.status) || data.reference !== row.reference || data.currency !== "GHS" || data.amount !== row.amountPesewas || !Number.isSafeInteger(data.fees) || data.fees < 0 || data.fees > row.amountPesewas) return;
     await ctx.db.patch(row._id, { feePesewas: data.fees });
     for (const scope of [`season:${row.seasonId}`, `candidate:${row.candidateId}`]) await bumpAwardsLedger(ctx, scope, { feePesewas: data.fees, unverifiedFeeGrossPesewas: -(row.amountPesewas - (row.refundedPesewas ?? 0)), knownNetPesewas: row.fundsApplied ? row.amountPesewas - data.fees - (row.refundedPesewas ?? 0) : 0 });
   },
 });
 
 export const markRefundRequested = internalMutation({
-  args: { reference: v.string(), refundReference: v.optional(v.string()) },
+  args: { reference: v.string(), refundReference: v.optional(v.string()), amountPesewas: v.optional(v.number()), fromProvider: v.optional(v.boolean()) },
   handler: async (ctx, args) => {
     const row = await ctx.db.query("awardsOrders").withIndex("by_reference", q => q.eq("reference", args.reference)).unique();
     if (!row || !["paid", "refund_required", "refund_requested"].includes(row.status)) throw new Error("Only settled award payments can be refunded.");
-    const refundReference = row.activeRefundReference ?? args.refundReference ?? `rf_${row.reference}_${row.refundAttempt ?? 0}_${row.refundedPesewas ?? 0}`;
-    if (row.status === "paid") for (const scope of [`season:${row.seasonId}`, `candidate:${row.candidateId}`]) await bumpAwardsLedger(ctx, scope, { refundLiabilityPesewas: row.amountPesewas - (row.refundedPesewas ?? 0) });
-    await ctx.db.patch(row._id, { status: "refund_requested", activeRefundReference: refundReference });
-    return { refundReference, amountPesewas: row.amountPesewas - (row.refundedPesewas ?? 0) };
+    const remaining = row.amountPesewas - (row.refundedPesewas ?? 0);
+    if (row.activeRefundReference && args.refundReference && row.activeRefundReference !== args.refundReference) return { refundReference: row.activeRefundReference, amountPesewas: row.refundRequestedPesewas ?? remaining };
+    const requested = args.amountPesewas ?? row.refundRequestedPesewas ?? remaining;
+    if (!Number.isSafeInteger(requested) || requested < 1 || requested > remaining) throw new Error("Invalid requested refund amount.");
+    const unknownProviderRequest = args.fromProvider || (row.status === "refund_requested" && row.refundRequestedPesewas !== undefined && !row.activeRefundReference);
+    const refundReference = row.activeRefundReference ?? args.refundReference ?? (unknownProviderRequest ? undefined : `rf_${row.reference}_${row.refundAttempt ?? 0}_${row.refundedPesewas ?? 0}`);
+    const previousLiability = row.status === "refund_requested" ? (row.fundsApplied ? row.refundRequestedPesewas ?? remaining : remaining) : row.status === "refund_required" ? remaining : 0;
+    const nextLiability = row.fundsApplied ? requested : remaining;
+    for (const scope of [`season:${row.seasonId}`, `candidate:${row.candidateId}`]) await bumpAwardsLedger(ctx, scope, { refundLiabilityPesewas: nextLiability - previousLiability });
+    await ctx.db.patch(row._id, { status: "refund_requested", activeRefundReference: refundReference, refundRequestedPesewas: requested });
+    return { refundReference: refundReference ?? null, amountPesewas: requested };
   },
 });
 
@@ -201,9 +209,9 @@ export const releaseFailedRefund = internalMutation({
     if (!row || row.status !== "refund_requested") return;
     if (row.activeRefundReference && args.refundReference !== row.activeRefundReference) return;
     if (row.fundsApplied) {
-      for (const scope of [`season:${row.seasonId}`, `candidate:${row.candidateId}`]) await bumpAwardsLedger(ctx, scope, { refundLiabilityPesewas: -(row.amountPesewas - (row.refundedPesewas ?? 0)) });
+      for (const scope of [`season:${row.seasonId}`, `candidate:${row.candidateId}`]) await bumpAwardsLedger(ctx, scope, { refundLiabilityPesewas: -(row.refundRequestedPesewas ?? row.amountPesewas - (row.refundedPesewas ?? 0)) });
     }
-    await ctx.db.patch(row._id, { status: row.fundsApplied ? "paid" : "refund_required", activeRefundReference: undefined, refundAttempt: (row.refundAttempt ?? 0) + 1 });
+    await ctx.db.patch(row._id, { status: row.fundsApplied ? "paid" : "refund_required", activeRefundReference: undefined, refundRequestedPesewas: undefined, refundAttempt: (row.refundAttempt ?? 0) + 1 });
   },
 });
 
@@ -220,11 +228,15 @@ export const completeRefund = internalMutation({
     if (!aliases.length) throw new Error("A provider reference is required to deduplicate partial refunds.");
     const providerKey = `${row.reference}:${aliases[0]}`;
     const priorRefunds = await ctx.db.query("awardsRefundEvents").withIndex("by_order", q => q.eq("orderId", row._id)).collect();
-    if (priorRefunds.some(r => (r.aliases ?? [r.providerKey.slice(row.reference.length + 1)]).some(a => aliases.includes(a)))) return;
+    const matching = priorRefunds.find(r => (r.aliases ?? [r.providerKey.slice(row.reference.length + 1)]).some(a => aliases.includes(a)));
+    if (matching) {
+      await ctx.db.patch(matching._id, { aliases: [...new Set([...(matching.aliases ?? [matching.providerKey.slice(row.reference.length + 1)]), ...aliases])] });
+      return;
+    }
     const totalRefund = (row.refundedPesewas ?? 0) + amount;
     if (totalRefund > row.amountPesewas) throw new Error("Refund exceeds the original payment.");
     const refundedVotes = row.kind === "vote" && row.fundsApplied ? Math.min(row.quantity, Math.ceil(totalRefund / 100)) : 0;
-    const completesAttempt = Boolean(row.activeRefundReference && aliases.includes(row.activeRefundReference));
+    const completesAttempt = Boolean(row.activeRefundReference ? aliases.includes(row.activeRefundReference) : row.status === "refund_requested" && row.refundRequestedPesewas === amount);
     const removeVotes = refundedVotes - (row.refundedVotes ?? 0);
     const candidate = await ctx.db.get(row.candidateId);
     if (removeVotes && candidate) await ctx.db.patch(candidate._id, { voteCount: Math.max(0, candidate.voteCount - removeVotes), updatedAt: Date.now() });
@@ -237,9 +249,9 @@ export const completeRefund = internalMutation({
       paidVotes: -removeVotes, refundedPesewas: amount,
       knownNetPesewas: row.fundsApplied && row.feePesewas !== undefined ? -amount : 0,
       unverifiedFeeGrossPesewas: row.feePesewas === undefined ? -amount : 0,
-      refundLiabilityPesewas: row.status === "refund_requested" && row.fundsApplied && completesAttempt ? -(row.amountPesewas - (row.refundedPesewas ?? 0)) : ["refund_required", "refund_requested"].includes(row.status) ? -amount : 0,
+      refundLiabilityPesewas: row.fundsApplied ? (row.status === "refund_requested" && (completesAttempt || totalRefund === row.amountPesewas) ? -(row.refundRequestedPesewas ?? row.amountPesewas - (row.refundedPesewas ?? 0)) : 0) : ["refund_required", "refund_requested"].includes(row.status) ? -amount : 0,
     });
     await ctx.db.insert("awardsRefundEvents", { providerKey, aliases, orderId: row._id, amountPesewas: amount, createdAt: Date.now() });
-    await ctx.db.patch(row._id, { status: totalRefund === row.amountPesewas ? "refunded" : completesAttempt ? (row.fundsApplied ? "paid" : "refund_required") : row.status, ...(completesAttempt || totalRefund === row.amountPesewas ? { activeRefundReference: undefined } : {}), votesApplied: row.fundsApplied && row.kind === "vote" && refundedVotes < row.quantity, refundedPesewas: totalRefund, refundedVotes });
+    await ctx.db.patch(row._id, { status: totalRefund === row.amountPesewas ? "refunded" : completesAttempt ? (row.fundsApplied ? "paid" : "refund_required") : row.status, ...(completesAttempt || totalRefund === row.amountPesewas ? { activeRefundReference: undefined, refundRequestedPesewas: undefined } : {}), votesApplied: row.fundsApplied && row.kind === "vote" && refundedVotes < row.quantity, refundedPesewas: totalRefund, refundedVotes });
   },
 });

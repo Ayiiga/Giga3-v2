@@ -69,7 +69,7 @@ export function AdminAwardsPanel({
 
       {error ? <p className="text-sm text-red-600">{error}</p> : null}
       {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
-      {overview.season ? <AdminAwardsFinance adminSessionToken={adminSessionToken} seasonId={overview.season.seasonId} draft={overview.season.status === "draft"} /> : null}
+      {overview.season ? <AdminAwardsFinance adminSessionToken={adminSessionToken} seasonId={overview.season.seasonId} draft={overview.season.status === "draft"} rulesVersion={overview.season.rulesVersion} /> : null}
 
       <div className="flex flex-wrap gap-2">
         <Button

@@ -1028,6 +1028,7 @@ export const refundAwardsPayment = action({
     if (!['paid', 'refund_required', 'refund_requested'].includes(row.status)) throw new Error("Only settled award payments can be refunded.");
     const attempt = await ctx.runMutation(internal.gigaSocialAwardsCommerce.markRefundRequested, { reference: row.reference });
     const refundReference = attempt.refundReference;
+    if (!refundReference) throw new Error("A refund is already processing at Paystack. Wait for its provider reference or review the existing case in Paystack.");
     const existing = await paystackGet(`/refund?reference=${encodeURIComponent(refundReference)}`);
     let provider = Array.isArray(existing.data) ? existing.data.find((r: { reference: string }) => r.reference === refundReference) : undefined;
     if (!provider) provider = (await paystackPost('/refund', { transaction: row.reference, reference: refundReference, amount: attempt.amountPesewas, currency: 'GHS' })).data;
@@ -1046,8 +1047,12 @@ export const verifyAwardsReceiptAsAdmin = action({
     await ensureAdminAccess(args);
     const order = await ctx.runQuery(internal.gigaSocialAwardsCommerce.getOrder, { reference: args.reference });
     if (!order) throw new Error("Award payment not found.");
-    await verifyAndFulfill(ctx, args.reference);
-    return { status: "verified" };
+    const verified = await paystackGet(`/transaction/verify/${encodeURIComponent(args.reference)}`);
+    if (verified.data?.reference !== order.reference || verified.data?.currency !== "GHS" || verified.data?.amount !== order.amountPesewas) throw new Error("Award payment verification mismatch.");
+    if (verified.data?.status === "success") await ctx.runMutation(internal.paystack.fulfillPayment, { reference: args.reference, paystackResponse: JSON.stringify(verified.data) });
+    else if (!["reversed", "reversal_pending"].includes(verified.data?.status)) throw new Error("Payment is not yet settled by Paystack.");
+    await ctx.runMutation(internal.gigaSocialAwardsCommerce.refreshFee, { reference: args.reference, providerJson: JSON.stringify(verified.data) });
+    return { status: verified.data.status };
   },
 });
 
@@ -1111,7 +1116,7 @@ export const processWebhookPayload = internalMutation({
   handler: async (ctx, args) => {
     const event = JSON.parse(args.payload) as {
       event?: string;
-      data?: { reference?: string; refund_reference?: string; status?: string; transaction_reference?: string; transaction?: { reference?: string } };
+      data?: { reference?: string; refund_reference?: string; amount?: string | number; status?: string; transaction_reference?: string; transaction?: { reference?: string } };
     };
 
     if (event.event?.startsWith("refund.")) {
@@ -1122,9 +1127,9 @@ export const processWebhookPayload = internalMutation({
       if (event.event === "refund.processed") {
         await ctx.runMutation(internal.gigaSocialAwardsCommerce.completeRefund, { reference: refundTransaction, providerJson: JSON.stringify({ ...event.data, transaction_reference: refundTransaction }) });
       } else if (event.event === "refund.failed") {
-        await ctx.runMutation(internal.gigaSocialAwardsCommerce.releaseFailedRefund, { reference: refundTransaction, refundReference: event.data?.refund_reference });
+        await ctx.runMutation(internal.gigaSocialAwardsCommerce.releaseFailedRefund, { reference: refundTransaction, refundReference: typeof event.data?.refund_reference === "string" ? event.data.refund_reference : undefined });
       } else if (["refund.pending", "refund.processing", "refund.needs-attention"].includes(event.event) && awardOrder.status !== "refunded") {
-        await ctx.runMutation(internal.gigaSocialAwardsCommerce.markRefundRequested, { reference: refundTransaction, refundReference: event.data?.refund_reference });
+        await ctx.runMutation(internal.gigaSocialAwardsCommerce.markRefundRequested, { reference: refundTransaction, refundReference: typeof event.data?.refund_reference === "string" ? event.data.refund_reference : undefined, amountPesewas: event.data?.amount === undefined ? undefined : Number(event.data.amount), fromProvider: true });
       }
       return { handled: true, reference: refundTransaction, outcome: event.event };
     }

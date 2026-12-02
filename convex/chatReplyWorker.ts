@@ -1,4 +1,5 @@
 "use node";
+import { isQualifyingAwardsReply } from "./chatConversationalAcceptance";
 
 import { internalAction } from "./_generated/server";
 import { api, internal } from "./_generated/api";
@@ -1206,7 +1207,7 @@ export const processJob = internalAction({
       await ctx.runMutation(internal.platformStatsRecorder.recordAiRequestInternal, {
         latencyMs,
         failed: false,
-        userId: job.userId,
+        userId: isQualifyingAwardsReply(engineResult, assistantContent === UNSAFE_OUTPUT_FALLBACK_MESSAGE) ? job.userId : undefined,
       });
 
       const title =

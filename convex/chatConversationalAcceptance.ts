@@ -17,3 +17,8 @@ export function shouldAcceptConversationalEngineResult(input: {
   // usedFallback is informational (secondary provider won) — still accept.
   return true;
 }
+
+/** Award activity requires a delivered provider answer, not an outage or policy notice. */
+export function isQualifyingAwardsReply(input: { providerId: string; content: string; usedFallback?: boolean }, blocked = false): boolean {
+  return !blocked && input.providerId !== "policy" && shouldAcceptConversationalEngineResult(input);
+}

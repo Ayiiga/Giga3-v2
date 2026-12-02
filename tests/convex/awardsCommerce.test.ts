@@ -8,6 +8,7 @@ import { createSessionToken } from "../../convex/sessionAuth";
 import { executeConversationalReply } from "../../convex/chatConversationalCore";
 import type { ActionCtx } from "../../convex/_generated/server";
 import { getFunctionName } from "convex/server";
+import { isQualifyingAwardsReply } from "../../convex/chatConversationalAcceptance";
 vi.mock("../../convex/chatEngine", async importOriginal => ({
   ...await importOriginal<typeof import("../../convex/chatEngine")>(),
   completeChatWithFailover: vi.fn(async () => ({ providerId: "openai", content: "Hello! How can I help you today?", usedFallback: false })),
@@ -36,6 +37,40 @@ async function order(s: Awaited<ReturnType<typeof setup>>, quantity = 3, kind: "
 function provider(reference: string, amount: number, changes = {}) { return JSON.stringify({ reference, amount, currency: "GHS", status: "success", fees: 10, ...changes }); }
 
 describe("awards payment and privacy boundaries", () => {
+  it("merges discovered refund aliases across three different webhook representations", async () => {
+    const s = await setup(), row = await order(s);
+    await s.t.mutation(internal.paystack.fulfillPayment, { reference: row.reference, paystackResponse: provider(row.reference, 300) });
+    for (const extra of [{ id: 42 }, { id: 42, refund_reference: "refund-42" }, { refund_reference: "refund-42" }]) {
+      await s.t.mutation(internal.gigaSocialAwardsCommerce.completeRefund, { reference: row.reference, providerJson: JSON.stringify({ transaction_reference: row.reference, amount: 100, currency: "GHS", status: "processed", ...extra }) });
+    }
+    const stats = await s.t.query(api.gigaSocialAwardsCommerce.myCandidateStats, { sessionToken: s.ownerToken, candidateId: s.candidateId });
+    expect(stats?.values.refundedPesewas).toBe(100);
+    expect(stats?.totalVotes).toBe(3);
+  });
+
+  it("tracks a partial provider refund's actual liability and clears it when processed", async () => {
+    const s = await setup(), row = await order(s);
+    await s.t.mutation(internal.paystack.fulfillPayment, { reference: row.reference, paystackResponse: provider(row.reference, 300) });
+    await s.t.mutation(internal.paystack.processWebhookPayload, { payload: JSON.stringify({ event: "refund.pending", data: { transaction_reference: row.reference, refund_reference: null, amount: "100", currency: "GHS", status: "pending" } }) });
+    const stats = () => s.t.query(api.gigaSocialAwardsCommerce.myCandidateStats, { sessionToken: s.ownerToken, candidateId: s.candidateId });
+    expect((await stats())?.values.refundLiabilityPesewas).toBe(100);
+    vi.stubEnv("PLATFORM_STATS_ADMIN_KEY", "awards-admin");
+    await expect(s.t.action(api.paystack.refundAwardsPayment, { adminKey: "awards-admin", reference: row.reference, confirm: true })).rejects.toThrow("already processing");
+    await s.t.mutation(internal.paystack.processWebhookPayload, { payload: JSON.stringify({ event: "refund.processed", data: { transaction_reference: row.reference, refund_reference: "provider-partial", amount: "100", currency: "GHS", status: "processed" } }) });
+    expect((await stats())?.values.refundLiabilityPesewas).toBe(0);
+    expect((await s.t.query(api.gigaSocialAwardsCommerce.myReceipts, { sessionToken: s.token }))[0].status).toBe("paid");
+  });
+
+  it("refreshes missing fees after a fully refunded transaction through the admin verifier", async () => {
+    const s = await setup(), row = await order(s);
+    await s.t.mutation(internal.paystack.fulfillPayment, { reference: row.reference, paystackResponse: provider(row.reference, 300, { fees: null }) });
+    await s.t.mutation(internal.gigaSocialAwardsCommerce.completeRefund, { reference: row.reference, providerJson: JSON.stringify({ transaction_reference: row.reference, refund_reference: "full-refund", amount: 300, currency: "GHS", status: "processed" }) });
+    vi.stubEnv("PAYSTACK_SECRET_KEY", "sk_live_test_fixture"); vi.stubEnv("PLATFORM_STATS_ADMIN_KEY", "awards-admin");
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ status: true, data: JSON.parse(provider(row.reference, 300, { status: "reversed" })) }))));
+    await s.t.action(api.paystack.verifyAwardsReceiptAsAdmin, { adminKey: "awards-admin", reference: row.reference });
+    const stats = await s.t.query(api.gigaSocialAwardsCommerce.myCandidateStats, { sessionToken: s.ownerToken, candidateId: s.candidateId });
+    expect(stats?.values.feePesewas).toBe(10); expect(stats?.values.knownNetPesewas).toBe(-10);
+  });
   it("retries a definitively rejected initialization immediately with a fresh order", async () => {
     vi.stubEnv("PAYSTACK_SECRET_KEY", "sk_live_test_fixture");
     const fetchMock = vi.fn(async () => new Response(JSON.stringify({ status: false, message: "Initialization rejected" }), { status: 400 }));
@@ -224,6 +259,28 @@ describe("awards payment and privacy boundaries", () => {
 });
 
 describe("new active referrals and stage gates", () => {
+  it.each([
+    [{ providerId: "local_fallback", content: "The service could not create your image." }, false],
+    [{ providerId: "policy", content: "This request is blocked." }, false],
+    [{ providerId: "gemini", content: "Here is an explanation of fractions.", usedFallback: true }, true],
+  ] as const)("only counts successful delivered replies: %j", (reply, expected) => {
+    expect(isQualifyingAwardsReply(reply)).toBe(expected);
+  });
+
+  it("preserves legacy assessment eligibility without referral gates", async () => {
+    const s = await setup(); vi.stubEnv("PLATFORM_STATS_ADMIN_KEY", "awards-admin");
+    await s.t.run(({ db }) => db.patch(s.seasonId, { rulesVersion: undefined }));
+    await expect(s.t.mutation(api.gigaSocialAwardsAdmin.submitAssessmentScore, { adminKey: "awards-admin", candidateId: s.candidateId, assessorUserId: "assessor", stage: "semi_final", scoresJson: '{"quality":80}' })).resolves.toMatchObject({ ok: true });
+    expect((await s.t.query(api.gigaSocialAwardsCommerce.myCandidateStats, { sessionToken: s.ownerToken, candidateId: s.candidateId }))?.rulesVersion).toBe(1);
+  });
+
+  it("keeps an inactive applicant's authenticated dashboard independent of their public page", async () => {
+    const s = await setup();
+    await s.t.run(({ db }) => db.patch(s.candidateId, { status: "withdrawn" }));
+    expect(await s.t.query(api.gigaSocialAwards.getPublicCandidate, { displayCode: "GSA-2026-00001" })).toMatchObject({ unavailable: true });
+    expect((await s.t.query(api.gigaSocialAwardsCommerce.myCandidates, { sessionToken: s.ownerToken }))[0]).toMatchObject({ candidateId: s.candidateId, status: "withdrawn" });
+    expect(await s.t.query(api.gigaSocialAwardsCommerce.myCandidateStats, { sessionToken: s.ownerToken, candidateId: s.candidateId })).toMatchObject({ totalVotes: 0 });
+  });
   it("qualifies referrals through real conversational-success accounting on two days", async () => {
     const s = await setup();
     await s.t.mutation(api.gigaSocialAwardsGrowth.claimReferral, { sessionToken: s.token, candidateId: s.candidateId });

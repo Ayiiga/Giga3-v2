@@ -2477,6 +2477,7 @@ export default defineSchema({
     refundedVotes: v.optional(v.number()),
     refundAttempt: v.optional(v.number()),
     activeRefundReference: v.optional(v.string()),
+    refundRequestedPesewas: v.optional(v.number()),
     createdAt: v.number(),
     settledAt: v.optional(v.number()),
   }).index("by_reference", ["reference"])
