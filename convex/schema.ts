@@ -852,6 +852,7 @@ export default defineSchema({
 
   creatorProfiles: defineTable({
     userId: v.string(),
+    businessLocation: v.optional(v.object({ town: v.string(), region: v.string(), address: v.string(), publishAddress: v.boolean() })),
     displayName: v.string(),
     handle: v.string(),
     bio: v.optional(v.string()),
