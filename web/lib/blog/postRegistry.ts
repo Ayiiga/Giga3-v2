@@ -17,7 +17,7 @@ export const BLOG_POST_REGISTRY: readonly BlogPost[] = [
   },
   {
     slug: "gigalearn-primary-science-experiments",
-    title: "Three Primary Science Practicals in GigaLearn Exploration World",
+    title: "Three Primary Science Experiments in GigaLearn",
     description: "Teach Basic 4–6 learners to predict, test and compare with sink or float, shadows and the paper bridge challenge.",
     excerpt: "Help learners make a prediction, record what they see and explain their results in three short science investigations.",
     category: "Education",

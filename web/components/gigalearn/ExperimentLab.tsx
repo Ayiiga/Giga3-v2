@@ -2,7 +2,7 @@
 
 import { Activity, Box, Cog, Droplets, FlaskConical, Lightbulb, Magnet, RotateCcw } from "lucide-react";
 import { useState } from "react";
-import { EXPERIMENTS, type Experiment } from "@/lib/gigalearn/experimentLab";
+import { EXPERIMENTS, type Experiment, type LabTopic } from "@/lib/gigalearn/experimentLab";
 import { useGuidedGrading } from "./GuidedPractice";
 import { LearningAward } from "./LearningAward";
 
