@@ -35,6 +35,13 @@ describe("Business shop privacy and commercial disclosure", () => {
     expect(sell).toContain('["Monthly", 60]');
     expect(sell).toContain('["Yearly", 720]');
   });
+  it("selects latest buyer enquiries before applying the limit", () => {
+    const schema = source("convex/schema.ts");
+    const query = source("convex/marketplacePhysicalInquiries.ts").split("export const getMyInquiries")[1];
+    expect(schema).toContain('.index("by_buyer_updated", ["buyerId", "updatedAt"])');
+    expect(query).toMatch(/withIndex\("by_buyer_updated"[\s\S]*?\.order\("desc"\)\s*\.take\(100\)/);
+    expect(query).not.toContain("rows.sort");
+  });
   it("scopes enquiry tracking to the authenticated buyer and does not promise shipment", () => {
     const src = source("convex/marketplacePhysicalInquiries.ts").split("export const getMyInquiries")[1];
     expect(src).toContain("requireSession(args.sessionToken, ctx)");
