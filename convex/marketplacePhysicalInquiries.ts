@@ -139,3 +139,29 @@ export const replyToInquiry = mutation({
     return { ok: true as const };
   }
 });
+
+
+/** Buyer-owned enquiry history, not a paid order or shipment. */
+export const getMyInquiries = query({
+  args: { sessionToken: v.string() },
+  handler: async (ctx, args) => {
+    const buyerId = await requireSession(args.sessionToken, ctx);
+    const rows = await ctx.db.query("marketplacePhysicalInquiries")
+      .withIndex("by_buyer_listing", q => q.eq("buyerId", buyerId))
+      .take(100);
+    rows.sort((a, b) => b.updatedAt - a.updatedAt);
+    return await Promise.all(rows.map(async row => {
+      const listing = await ctx.db.get(row.listingId);
+      return {
+        _id: row._id,
+        listingId: row.listingId,
+        listingTitle: listing?.title ?? "Archived listing",
+        status: row.status,
+        response: row.response ?? null,
+        quotedShippingFeeGhs: row.quotedShippingFeeGhs ?? null,
+        quotedDeliveryDays: row.quotedDeliveryDays ?? null,
+        updatedAt: row.updatedAt,
+      };
+    }));
+  },
+});
