@@ -36,7 +36,7 @@ export type PublicCreatorProfile = Pick<
   | "verified"
   | "totalSales"
   | "createdAt"
->;
+> & { publicBusinessLocation?: { town: string; region: string; address: string } };
 
 /**
  * Sync public projection — does not refresh Convex storage URLs.
@@ -94,6 +94,11 @@ export function toPublicCreatorProfile(
     verified: profile.verified,
     totalSales: profile.totalSales,
     createdAt: profile.createdAt,
+    ...(profile.businessLocation?.publishAddress ? { publicBusinessLocation: {
+      town: profile.businessLocation.town,
+      region: profile.businessLocation.region,
+      address: profile.businessLocation.address,
+    } } : {}),
   };
 }
 
