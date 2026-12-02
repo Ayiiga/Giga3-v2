@@ -1,3 +1,4 @@
+import { paginationOptsValidator } from "convex/server";
 import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
 import { requireSession } from "./auth";
@@ -143,14 +144,14 @@ export const replyToInquiry = mutation({
 
 /** Buyer-owned enquiry history, not a paid order or shipment. */
 export const getMyInquiries = query({
-  args: { sessionToken: v.string() },
+  args: { sessionToken: v.string(), paginationOpts: paginationOptsValidator },
   handler: async (ctx, args) => {
     const buyerId = await requireSession(args.sessionToken, ctx);
-    const rows = await ctx.db.query("marketplacePhysicalInquiries")
+    const result = await ctx.db.query("marketplacePhysicalInquiries")
       .withIndex("by_buyer_updated", q => q.eq("buyerId", buyerId))
       .order("desc")
-      .take(100);
-    return await Promise.all(rows.map(async row => {
+      .paginate(args.paginationOpts);
+    const page = await Promise.all(result.page.map(async row => {
       const listing = await ctx.db.get(row.listingId);
       return {
         _id: row._id,
@@ -163,5 +164,6 @@ export const getMyInquiries = query({
         updatedAt: row.updatedAt,
       };
     }));
+    return { ...result, page };
   },
 });
