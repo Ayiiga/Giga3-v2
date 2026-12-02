@@ -226,6 +226,8 @@ export const listPublishedByHandle = query({
   args: {
     handle: v.string(),
     limit: v.optional(v.number()),
+    search: v.optional(v.string()),
+    offset: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
     const handle = args.handle
@@ -234,12 +236,12 @@ export const listPublishedByHandle = query({
       .replace(/[^a-z0-9_-]+/g, "-")
       .replace(/^-+|-+$/g, "")
       .slice(0, 32);
-    if (!handle) return { profile: null, listings: [] as const };
+    if (!handle) return { profile: null, listings: [] as const, hasMore: false };
     const profile = await ctx.db
       .query("creatorProfiles")
       .withIndex("by_handle", (q) => q.eq("handle", handle))
       .first();
-    if (!profile) return { profile: null, listings: [] as const };
+    if (!profile) return { profile: null, listings: [] as const, hasMore: false };
 
     const cap = clampStorefrontLimit(args.limit);
     // Published-only index stream — drafts/archived never consume the result budget.
@@ -251,9 +253,13 @@ export const listPublishedByHandle = query({
       .order("desc")
       .collect();
 
+    const search = args.search?.trim().toLowerCase().slice(0, 200) ?? "";
+    const offset = Math.max(0, Math.min(Number.isFinite(args.offset) ? Math.floor(args.offset!) : 0, publishedRows.length));
+    const eligible = publishedRows.filter(row => isMarketplaceListingVisible(row) &&
+      (!search || [row.title, row.description, row.category].join(" ").toLowerCase().includes(search)));
     const listings = await Promise.all(
       pickEligibleStorefrontListings(
-        publishedRows,
+        eligible.slice(offset),
         cap,
         isMarketplaceListingVisible
       ).map(async (listing) => {
@@ -269,7 +275,27 @@ export const listPublishedByHandle = query({
     return {
       profile: toPublicCreatorProfile(profile),
       listings,
+      hasMore: offset + cap < eligible.length,
     };
+  },
+});
+
+/** Resolve saved physical basket IDs independently of the displayed catalogue page. */
+export const resolveStorefrontBasket = query({
+  args: { handle: v.string(), listingIds: v.array(v.string()) },
+  handler: async (ctx, args) => {
+    const handle = args.handle.trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 32);
+    const profile = await ctx.db.query("creatorProfiles").withIndex("by_handle", q => q.eq("handle", handle)).first();
+    if (!profile) return [];
+    const ids = [...new Set(args.listingIds.slice(0, 200))];
+    return await Promise.all(ids.map(async key => {
+      const id = ctx.db.normalizeId("marketplaceListings", key);
+      const row = id ? await ctx.db.get(id) : null;
+      if (!row || row.creatorId !== profile.userId || !isPhysicalMarketplaceListing(row) || !isMarketplaceListingVisible(row)) {
+        return { key, item: null };
+      }
+      return { key, item: { _id: row._id, title: row.title, priceGhs: row.priceGhs } };
+    }));
   },
 });
 
