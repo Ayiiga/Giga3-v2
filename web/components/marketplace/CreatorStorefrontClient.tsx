@@ -13,7 +13,7 @@ import { useQuery } from "convex/react";
 import { BadgeCheck, Link2, Store, ShoppingBasket, Share2 } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { parseEnquiryBasket, enquiryBasketStorageKey } from "@/lib/marketplace/enquiryBasket";
 
 function CreatorStorefrontInner() {
@@ -23,17 +23,18 @@ function CreatorStorefrontInner() {
 }
 
 function Storefront({ handle }: { handle: string }) {
-  const storefront = useQuery(
-    api.marketplace.listPublishedByHandle,
-    handle ? { handle, limit: 48 } : "skip"
-  );
+
   const [copied, setCopied] = useState(false);
   const [shareNotice, setShareNotice] = useState("");
   const [search, setSearch] = useState("");
+  const [offset, setOffset] = useState(0);
   const [basket, setBasket] = useState<Record<string, number>>({});
   const [basketReady, setBasketReady] = useState(false);
   const [storageAvailable, setStorageAvailable] = useState(true);
   const basketKey = enquiryBasketStorageKey(handle);
+  const storefront = useQuery(api.marketplace.listPublishedByHandle, handle ? { handle, limit: 48, search, offset } : "skip");
+  const listingIds = useMemo(() => Object.keys(basket).sort(), [basket]);
+  const resolvedBasket = useQuery(api.marketplace.resolveStorefrontBasket, handle && listingIds.length ? { handle, listingIds } : "skip");
 
   useEffect(() => {
     try {
@@ -82,9 +83,11 @@ function Storefront({ handle }: { handle: string }) {
 
   const shopUrl = `https://www.giga3ai.com${sharePath}`;
   const shopCaption = `Discover products from ${profile.displayName} on Giga3 AI Marketplace.`;
-  const filteredListings = listings.filter(item => [item.title, item.description, item.category].join(" ").toLowerCase().includes(search.trim().toLowerCase()));
-  const basketItems = listings.filter(item => item.productType === "physical_item" && (basket[item._id] ?? 0) > 0);
-  const basketCount = basketItems.reduce((sum, item) => sum + (basket[item._id] ?? 0), 0);
+  const filteredListings = listings;
+  const basketItems = (resolvedBasket ?? []).flatMap(row => row.item ? [row.item] : []);
+  const unavailableIds = resolvedBasket ? listingIds.filter(id => !basketItems.some(item => item._id === id)) : [];
+  const basketCount = Object.values(basket).reduce((sum, count) => sum + count, 0);
+  const basketLoading = listingIds.length > 0 && resolvedBasket === undefined;
   const subtotal = basketItems.reduce((sum, item) => sum + Math.round(item.priceGhs * 100) * (basket[item._id] ?? 0), 0) / 100;
 
   function changeQuantity(id: string, delta: number) {
@@ -93,7 +96,7 @@ function Storefront({ handle }: { handle: string }) {
       const next = { ...previous };
       const quantity = Math.min(99, Math.max(0, (previous[id] ?? 0) + delta));
       if (quantity === 0) delete next[id];
-      else next[id] = quantity;
+      else if (previous[id] || Object.keys(previous).length < 200) next[id] = quantity;
       return next;
     });
   }
@@ -200,7 +203,7 @@ function Storefront({ handle }: { handle: string }) {
       </div>
       <label className="block space-y-1 text-sm font-medium">
         Search this shop
-        <input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Product name or category" className="w-full rounded-xl border border-border bg-card px-4 py-3" />
+        <input type="search" value={search} onChange={e => { setSearch(e.target.value); setOffset(0); }} maxLength={200} placeholder="Product name or category" className="w-full rounded-xl border border-border bg-card px-4 py-3" />
       </label>
 
       <section aria-labelledby="storefront-listings-heading">
@@ -210,8 +213,8 @@ function Storefront({ handle }: { handle: string }) {
         {listings.length === 0 ? (
           <EmptyState
             icon={Store}
-            title="No published products yet"
-            description="This seller has not published any purchasable listings."
+            title={search ? "No matching products" : "No products on this page"}
+            description={search ? "Try another search." : "Browse another page or return to the Marketplace."}
           />
         ) : (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
@@ -244,12 +247,16 @@ function Storefront({ handle }: { handle: string }) {
             ))}
           </div>
         )}
-        {listings.length > 0 && filteredListings.length === 0 ? <p className="text-sm text-muted">No matching products. Try another search.</p> : null}
+        {offset > 0 || storefront.hasMore ? <div className="flex items-center justify-between gap-2">
+          <button type="button" disabled={offset === 0} onClick={() => setOffset(n => Math.max(0, n - 48))} className="min-h-11 rounded-xl border px-4 disabled:opacity-50">Previous</button>
+          <span className="text-sm text-muted">Page {Math.floor(offset / 48) + 1}</span>
+          <button type="button" disabled={!storefront.hasMore} onClick={() => setOffset(n => n + 48)} className="min-h-11 rounded-xl border px-4 disabled:opacity-50">Next</button>
+        </div> : null}
       </section>
       <section id="enquiry-basket" aria-label="Enquiry basket" className="space-y-3 rounded-2xl border border-border bg-card p-4 sm:p-6">
         <h2 className="flex items-center gap-2 text-lg font-semibold"><ShoppingBasket className="h-5 w-5" aria-hidden /> Enquiry basket ({basketCount})</h2>
         <p className="text-sm text-muted">Plan your purchase. Quantities and prices are estimates; stock, delivery fees and any applicable tax must be confirmed before purchase. No order or payment is created here. {storageAvailable ? "Basket saved on this device; prices and availability are checked against the current shop listings." : "Browser storage unavailable; basket is kept only while this page is open."}</p>
-        {basketItems.length === 0 ? <p className="text-sm text-muted">Add physical products to start your basket.</p> : basketItems.map(item => (
+        {basketLoading ? <p role="status" className="text-sm text-muted">Checking saved basket items…</p> : basketCount === 0 ? <p className="text-sm text-muted">Add physical products to start your basket.</p> : basketItems.map(item => (
           <div key={item._id} className="space-y-2 rounded-xl border border-border p-3">
             <p className="font-semibold">{item.title}</p>
             <p className="text-sm tabular-nums">{formatGhs(item.priceGhs)} each · {formatGhs(Math.round(item.priceGhs * 100) * (basket[item._id] ?? 0) / 100)}</p>
@@ -262,7 +269,8 @@ function Storefront({ handle }: { handle: string }) {
             </div>
           </div>
         ))}
-        <p className="flex justify-between gap-2 font-semibold" aria-live="polite"><span>Estimated subtotal (delivery and applicable tax excluded)</span><span className="tabular-nums">{formatGhs(subtotal)}</span></p>
+        {unavailableIds.map(id => <div key={id} className="flex items-center justify-between gap-2 rounded-xl border p-3"><span className="text-sm">Saved product unavailable ({basket[id]} selected)</span><button type="button" onClick={() => setBasket(prev => { const next = { ...prev }; delete next[id]; return next; })} className="min-h-11 px-2 text-sm underline">Remove</button></div>)}
+        <p className="flex justify-between gap-2 font-semibold" aria-live="polite"><span>Estimated subtotal for available items (delivery and applicable tax excluded)</span><span className="tabular-nums">{basketLoading ? "Checking…" : formatGhs(subtotal)}</span></p>
         {basketCount > 0 ? <button type="button" onClick={() => setBasket({})} className="min-h-11 px-2 text-sm underline">Clear basket</button> : null}
       </section>
     </div>
