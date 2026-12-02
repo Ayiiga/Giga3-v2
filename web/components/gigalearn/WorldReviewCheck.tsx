@@ -8,9 +8,12 @@ import {
   saveWorldReview,
 } from "@/lib/gigalearn/worldReview";
 
+import { useGuidedGrading } from "./GuidedPractice";
+
 const optionStyle = "gigalearn-control gigalearn-control--choice px-4 py-2";
 
 export function WorldReviewCheck({ world, owner }: { world: WorldId; owner: string | null }) {
+  const grade = useGuidedGrading();
   const [review, setReview] = useState(() => owner ? loadWorldReview(owner, world) : null);
   const [variant, setVariant] = useState(review?.nextVariant ?? 0);
   const [choice, setChoice] = useState<number | null>(null);
@@ -18,9 +21,10 @@ export function WorldReviewCheck({ world, owner }: { world: WorldId; owner: stri
   const [result, setResult] = useState<{ correct: boolean; saved: boolean } | null>(null);
   const question = worldCheck(world, variant);
 
-  function submit() {
-    if (choice === null || result) return;
-    const correct = choice === question.answer;
+  function submit(selected: number | null) {
+    if (selected === null || (result && (!grade || result.correct))) return;
+    const correct = selected === question.answer;
+    grade?.(correct);
     const next = nextWorldReview(review, { correct, usedHint: hintCount > 0 });
     setReview(next);
     setResult({ correct, saved: owner ? saveWorldReview(owner, world, next) : false });
@@ -45,8 +49,8 @@ export function WorldReviewCheck({ world, owner }: { world: WorldId; owner: stri
               type="button"
               key={option}
               aria-pressed={choice === index}
-              disabled={result !== null}
-              onClick={() => setChoice(index)}
+              disabled={grade ? result?.correct : result !== null}
+              onClick={() => { setChoice(index); if (grade) submit(index); }}
             >
               {option}
             </button>
@@ -57,20 +61,20 @@ export function WorldReviewCheck({ world, owner }: { world: WorldId; owner: stri
             className="gigalearn-control px-4 py-2"
             data-learn-tone="gold"
             type="button"
-            disabled={result !== null || hintCount === question.hints.length}
-            onClick={() => setHintCount((count) => Math.min(count + 1, question.hints.length))}
+            disabled={(grade ? result?.correct : result !== null) || hintCount === question.hints.length}
+            onClick={() => { if (grade) setResult(null); setHintCount((count) => Math.min(count + 1, question.hints.length)); }}
           >
             {hintCount === 0 ? "Show a hint" : "Show another hint"}
           </button>
-          <button
+          {!grade && <button
             className="gigalearn-control gigalearn-control--primary px-4 py-2"
             data-learn-tone="green"
             type="button"
             disabled={choice === null || result !== null}
-            onClick={submit}
+            onClick={() => submit(choice)}
           >
             Check answer
-          </button>
+          </button>}
         </div>
       </fieldset>
       <div aria-live="polite">
@@ -90,7 +94,7 @@ export function WorldReviewCheck({ world, owner }: { world: WorldId; owner: stri
           </div>
         )}
       </div>
-      {result && <button type="button" className={optionStyle} onClick={retry}>Try another example</button>}
+      {!grade && result && <button type="button" className={optionStyle} onClick={retry}>Try another example</button>}
       {!owner && <p className="text-sm text-muted">Sign in to save review dates on this device.</p>}
     </section>
   );

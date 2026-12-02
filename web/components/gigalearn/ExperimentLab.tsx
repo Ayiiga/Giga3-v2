@@ -3,6 +3,7 @@
 import { Activity, Box, Cog, Droplets, FlaskConical, Lightbulb, Magnet, RotateCcw } from "lucide-react";
 import { useState } from "react";
 import { EXPERIMENTS, type Experiment, type LabTopic } from "@/lib/gigalearn/experimentLab";
+import { useGuidedGrading } from "./GuidedPractice";
 import { LearningAward } from "./LearningAward";
 
 const control = "gigalearn-control px-3 py-2";
@@ -68,7 +69,9 @@ function ModelStage({ experiment, value, maximum }: { experiment: Experiment; va
   );
 }
 
-function ExperimentWorkbench({ experiment }: { experiment: Experiment }) {
+export function ExperimentWorkbench({ experiment }: { experiment: Experiment }) {
+  const grade = useGuidedGrading();
+  const [answer, setAnswer] = useState<number | null>(null);
   const [prediction, setPrediction] = useState<number | null>(null);
   const [setting, setSetting] = useState(0);
   const [last, setLast] = useState<number | null>(null);
@@ -77,6 +80,7 @@ function ExperimentWorkbench({ experiment }: { experiment: Experiment }) {
   const maximum = Math.max(...values);
   const best = experiment.goal === "min" ? Math.min(...values) : maximum;
   const complete = runs.length === experiment.settings.length;
+  const correct = answer !== null && values[answer] === best;
 
   function run() {
     if (prediction === null) return;
@@ -85,6 +89,7 @@ function ExperimentWorkbench({ experiment }: { experiment: Experiment }) {
   }
 
   function reset() {
+    setAnswer(null);
     setPrediction(null);
     setSetting(0);
     setLast(null);
@@ -108,13 +113,13 @@ function ExperimentWorkbench({ experiment }: { experiment: Experiment }) {
         <div className="gigalearn-experiment-choices">
           {experiment.settings.map(({ label }, index) => (
             <button key={label} type="button" className={control} data-learn-tone="blue" aria-pressed={setting === index}
-              onClick={() => setSetting(index)}>{label}</button>
+              disabled={!!grade && correct} onClick={() => setSetting(index)}>{label}</button>
           ))}
         </div>
       </fieldset>
       <ModelStage experiment={experiment} value={last === null ? undefined : values[last]} maximum={maximum} />
       <button type="button" className={control + " gigalearn-control--primary"} data-learn-tone="green"
-        disabled={prediction === null} onClick={run}>
+        disabled={prediction === null || (!!grade && correct)} onClick={run}>
         <FlaskConical className="h-5 w-5" aria-hidden /> Run model
       </button>
       {last !== null && (
@@ -135,7 +140,19 @@ function ExperimentWorkbench({ experiment }: { experiment: Experiment }) {
           </dl>
         </div>
       )}
-      {complete && prediction !== null && (
+      {complete && grade && (
+        <fieldset className="space-y-2">
+          <legend className="font-semibold">Which setting answers the question? Use your recorded results.</legend>
+          <div className="gigalearn-experiment-choices">
+            {experiment.settings.map(({ label }, index) => (
+              <button key={label} type="button" className={control} aria-pressed={answer === index} disabled={correct}
+                onClick={() => { setAnswer(index); grade(values[index] === best); }}>{label}</button>
+            ))}
+          </div>
+          {answer !== null && <p role="status">{correct ? `Correct! ${experiment.explanation}` : "Try again. Compare the recorded results before choosing."}</p>}
+        </fieldset>
+      )}
+      {complete && prediction !== null && (!grade || correct) && (
         <>
           <p><strong>{values[prediction] === best ? "Excellent prediction!" : "Good investigating!"}</strong> {experiment.explanation}</p>
           <LearningAward title="Brilliant Investigator award" detail="You tested every setting and compared the results." tone="blue" />
@@ -145,7 +162,7 @@ function ExperimentWorkbench({ experiment }: { experiment: Experiment }) {
         <summary className="font-semibold">Classroom investigation</summary>
         <p className="mt-2">{experiment.classroom}</p>
       </details>
-      {prediction !== null && (
+      {prediction !== null && !(grade && correct) && (
         <button type="button" className={control} onClick={reset}><RotateCcw aria-hidden className="h-4 w-4" /> Start again</button>
       )}
     </section>
@@ -153,28 +170,23 @@ function ExperimentWorkbench({ experiment }: { experiment: Experiment }) {
 }
 
 export function ExperimentLab() {
-  const [topic, setTopic] = useState<LabTopic>("Motion");
-  const [selection, setSelection] = useState(EXPERIMENTS.find((experiment) => experiment.topic === "Motion")!);
+  const [selection, setSelection] = useState(EXPERIMENTS[0]);
   return (
     <div className="space-y-4">
       <div className="gigalearn-practical space-y-3" data-learn-tone="blue">
         <h3 className="text-xl font-bold">Experiment Lab</h3>
         <p>{EXPERIMENTS.length} models to predict, test and compare.</p>
-        <div className="gigalearn-experiment-choices" role="group" aria-label="Experiment topics">
-          {topics.map((item) => (
-            <button key={item} className={control} type="button" aria-pressed={topic === item} onClick={() => {
-              setTopic(item);
-              setSelection(EXPERIMENTS.find((experiment) => experiment.topic === item)!);
-            }}>{item}</button>
-          ))}
-        </div>
         <label className="grid gap-1 font-semibold">
           Choose an experiment
           <select className="gigalearn-experiment-select" value={selection.id} onChange={(event) => {
             setSelection(EXPERIMENTS.find((experiment) => experiment.id === event.target.value)!);
           }}>
-            {EXPERIMENTS.filter((experiment) => experiment.topic === topic).map((experiment) => (
-              <option key={experiment.id} value={experiment.id}>{experiment.title}</option>
+            {topics.map((topic) => (
+              <optgroup key={topic} label={topic}>
+                {EXPERIMENTS.filter((experiment) => experiment.topic === topic).map((experiment) => (
+                  <option key={experiment.id} value={experiment.id}>{experiment.title}</option>
+                ))}
+              </optgroup>
             ))}
           </select>
         </label>

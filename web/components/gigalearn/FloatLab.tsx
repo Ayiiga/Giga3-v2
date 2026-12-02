@@ -2,6 +2,7 @@
 
 import { Droplets, FlaskConical } from "lucide-react";
 import { useState } from "react";
+import { useGuidedGrading, usePracticeAdvance } from "./GuidedPractice";
 import { LearningAward } from "./LearningAward";
 
 const materials = [
@@ -19,12 +20,18 @@ function ObjectModel({ id }: { id: Material["id"] }) {
 }
 
 export function FloatLab() {
+  const grade = useGuidedGrading();
   const [object, setObject] = useState<Material>(materials[0]);
   const [prediction, setPrediction] = useState<Prediction | null>(null);
   const [trial, setTrial] = useState<Trial | null>(null);
   const [observations, setObservations] = useState<Partial<Record<Material["id"], Prediction>>>({});
   const run = trial?.material === object.id ? trial : null;
   const completed = Object.keys(observations).length;
+  const mastered = !!grade && run?.prediction === object.outcome;
+  usePracticeAdvance(mastered && completed < materials.length, () => {
+    const next = materials.find((material) => !observations[material.id]);
+    if (next) select(next);
+  });
 
   function select(material: Material) {
     if (material.id === object.id) return;
@@ -34,9 +41,11 @@ export function FloatLab() {
   }
 
   function testMaterial() {
-    if (!prediction) return;
+    if (!prediction || mastered) return;
     setTrial({ material: object.id, sequence: (trial?.sequence ?? 0) + 1, prediction });
-    setObservations((rows) => ({ ...rows, [object.id]: prediction }));
+    const correct = prediction === object.outcome;
+    if (!grade || correct) setObservations((rows) => ({ ...rows, [object.id]: prediction }));
+    grade?.(correct, completed + 1 === materials.length);
   }
 
   return (
@@ -45,7 +54,7 @@ export function FloatLab() {
         <Droplets className="mt-1 h-6 w-6 shrink-0 text-sky-600" aria-hidden />
         <div>
           <h3 className="text-xl font-bold">Will it sink or float?</h3>
-          <p className="text-sm">Pick an object, predict, then drop it into the model tank.</p>
+          <p className="text-sm">{grade ? "Predict what happens to each object and test it in the tank." : "Pick an object, predict, then drop it into the model tank."}</p>
         </div>
       </header>
 
@@ -59,7 +68,7 @@ export function FloatLab() {
               key={material.id}
               data-learn-tone={material.id === "wood" ? "gold" : material.id === "stone" ? "violet" : "blue"}
               aria-pressed={object.id === material.id}
-              onClick={() => select(material)}
+              disabled={!!grade} onClick={() => select(material)}
             >
               <ObjectModel id={material.id} />
               <span>{material.label}</span>
@@ -90,7 +99,7 @@ export function FloatLab() {
               data-learn-tone={choice === "floats" ? "blue" : "violet"}
               className="gigalearn-control px-3"
               aria-pressed={prediction === choice}
-              onClick={() => setPrediction(choice)}
+              disabled={mastered} onClick={() => setPrediction(choice)}
             >
               {choice === "floats" ? "Floats" : "Sinks"}
             </button>
@@ -99,7 +108,7 @@ export function FloatLab() {
             type="button"
             className="gigalearn-control gigalearn-control--primary px-3"
             data-learn-tone="green"
-            disabled={!prediction}
+            disabled={!prediction || mastered}
             onClick={testMaterial}
           >
             <FlaskConical className="h-4 w-4" aria-hidden /> Test in the model
@@ -110,7 +119,7 @@ export function FloatLab() {
       <div className="gigalearn-play-message" role="status">
         {run ? (
           <p>
-            <strong>{run.prediction === object.outcome ? "Good prediction! " : "Good investigating! "}</strong>
+            <strong>{run.prediction === object.outcome ? "Correct! " : grade ? "Try again. " : "Good investigating! "}</strong>
             You predicted it {run.prediction}. In the model, it {object.outcome}. {object.explanation}
           </p>
         ) : <p>The {object.label.toLowerCase()} is ready above the water.</p>}

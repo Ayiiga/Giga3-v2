@@ -1,6 +1,12 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 test.use({ serviceWorkers: "block" });
+
+async function browseActivity(page: Page, activity: string) {
+  const browse = page.getByRole("button", { name: "Browse activities", exact: true });
+  if (await browse.getAttribute("aria-pressed") !== "true") await browse.click();
+  await page.getByRole("combobox", { name: "Choose an activity", exact: true }).selectOption({ label: activity });
+}
 
 test("Learn exposes each school band, the university pathway and searchable tools", async ({ page }) => {
   await page.goto("/gigalearn/");
@@ -20,38 +26,38 @@ test("Learn exposes each school band, the university pathway and searchable tool
 test("Learn exposes working starter activities in all four worlds", async ({ page }) => {
   await page.goto("/gigalearn/");
   await page.getByRole("link", { name: /Discovery World/ }).click();
-  await page.getByText("Caregiver and KG activities", { exact: true }).click();
-  const caregiver = page.getByRole("button", { name: "Crèche caregiver activity" });
-  await caregiver.click();
-  await expect(caregiver).toHaveAttribute("aria-pressed", "true");
-  await expect(caregiver).toHaveCSS("color", "rgb(255, 255, 255)");
+  await page.getByRole("button", { name: "Play & practise", exact: true }).click();
+  const discovery = page.getByRole("combobox", { name: "Discovery activity" });
+  await discovery.selectOption("creche");
   await expect(page.getByRole("heading", { name: "Roll and take turns" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Sphere" })).toHaveCount(0);
-  await page.getByRole("button", { name: "KG shape activity" }).click();
+  await discovery.selectOption("kg");
   const shapes = page.getByRole("region", { name: "Flat and solid shapes" });
   await shapes.getByRole("button", { name: "Sphere", exact: true }).click();
   await expect(shapes.getByRole("status")).toContainText("Correct");
 
   await page.getByRole("link", { name: "Back to Learn" }).click();
   await page.getByRole("link", { name: /Foundation World/ }).click();
-  const subjects = page.getByRole("group", { name: "Foundation subjects" });
-  const math = subjects.getByRole("button", { name: "Mathematics" });
-  const readingTab = subjects.getByRole("button", { name: "Reading" });
-  await expect(math).toHaveAttribute("aria-pressed", "true");
-  await expect(math).not.toHaveCSS("background-image", "none");
-  await page.getByRole("button", { name: "Counting groups", exact: true }).click();
+  const subjects = page.getByRole("combobox", { name: "Subject", exact: true });
+  await expect(subjects).toHaveValue("math");
+  await expect(page.getByRole("group", { name: "Activity mode" }).getByRole("button")).toHaveCount(2);
   await page.getByRole("button", { name: "Add a counter" }).click();
   await page.getByRole("button", { name: "Add a counter" }).click();
+  await page.getByRole("button", { name: "4", exact: true }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Start at three" })).toBeVisible();
   await page.getByRole("button", { name: "5", exact: true }).click();
   await expect(page.getByRole("status").filter({ hasText: "Count on from three" })).toBeVisible();
-  await readingTab.click();
-  await expect(readingTab).toHaveAttribute("aria-pressed", "true");
-  await expect(math).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByRole("heading", { name: "Make Ten", exact: true })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Make Ten", exact: true })).toBeVisible();
+  await expect(page.getByText("1 of 7 completed", { exact: true })).toBeVisible();
+  await subjects.selectOption("reading");
+  await browseActivity(page, "Story time");
   const reading = page.getByRole("region", { name: "Mansa and the mangoes" });
   await reading.getByRole("button", { name: "To share them with her brother" }).click();
   await expect(reading.getByRole("status")).toContainText("The second sentence");
-  await page.getByRole("button", { name: "Mathematics", exact: true }).click();
-  await page.getByRole("button", { name: "Counting groups", exact: true }).click();
+  await subjects.selectOption("math");
+  await browseActivity(page, "Try a new example");
   const review = page.getByRole("region", { name: "Practice and review" });
   await expect(review.getByRole("button", { name: "Check answer" })).toBeDisabled();
   await review.getByRole("button", { name: "Show a hint" }).click();
@@ -64,6 +70,7 @@ test("Learn exposes working starter activities in all four worlds", async ({ pag
 
   await page.getByRole("link", { name: "Back to Learn" }).click();
   await page.getByRole("link", { name: /Exploration World/ }).click();
+  await browseActivity(page, "Sink or float");
   const model = page.getByRole("region", { name: "Sink or float simulation" });
   await expect(model.getByRole("button", { name: "Test in the model" })).toBeDisabled();
   await model.getByRole("button", { name: "Dense solid stone" }).click();
@@ -83,6 +90,36 @@ test("Learn exposes working starter activities in all four worlds", async ({ pag
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
+test("Learn exposes guided experiments that wait for a correct conclusion", async ({ page }) => {
+  await page.goto("/gigalearn/?world=exploration");
+  const tank = page.getByRole("region", { name: "Sink or float simulation" });
+  const testModel = tank.getByRole("button", { name: "Test in the model" });
+  await tank.getByRole("button", { name: "Sinks", exact: true }).click();
+  await testModel.click();
+  await expect(tank.getByRole("status")).toContainText("Try again");
+  await expect(tank.getByRole("button", { name: "Dry wooden block" })).toHaveAttribute("aria-pressed", "true");
+
+  for (const [object, answer] of [["Dry wooden block", "Floats"], ["Dense solid stone", "Sinks"], ["Sealed empty plastic bottle", "Floats"]]) {
+    await expect(tank.getByRole("button", { name: object })).toHaveAttribute("aria-pressed", "true");
+    await tank.getByRole("button", { name: answer, exact: true }).click();
+    await testModel.click();
+  }
+  await expect(tank.getByText("Water Investigator award")).toBeVisible();
+  const shadow = page.getByRole("region", { name: "Shadow Lab" });
+  await expect(shadow).toBeVisible();
+  await shadow.getByRole("button", { name: "20 cm from the light", exact: true }).click();
+  await shadow.getByRole("button", { name: "Test 20 cm from the light" }).click();
+  await shadow.getByRole("button", { name: "Test 40 cm from the light" }).click();
+  await shadow.getByRole("button", { name: "Moving the object farther from the light" }).click();
+  await expect(shadow.getByText("Try again.", { exact: false })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Paper Bridge Challenge" })).toHaveCount(0);
+  await shadow.getByRole("button", { name: "Moving the object closer to the light" }).click();
+  await expect(shadow.getByText("Excellent Light Investigator award")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Paper Bridge Challenge" })).toBeVisible();
+  await page.getByText("My progress · 2/20", { exact: true }).click();
+  await expect(page.getByText("Shadow Lab · Completed · 2 checks · 1 retry", { exact: true })).toBeVisible();
+});
+
 test("Learn exposes six practicals with recorded comparisons and earned awards", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   const activities = [
@@ -97,7 +134,7 @@ test("Learn exposes six practicals with recorded comparisons and earned awards",
   for (const [world, title, first, second, result, wrong, right, award] of activities) {
     if (world !== previousWorld) await page.goto(`/gigalearn/?world=${world}`);
     previousWorld = world;
-    await page.getByRole("button", { name: title, exact: true }).tap();
+    await browseActivity(page, title);
     const lab = page.getByRole("region", { name: title, exact: true });
     const firstTest = lab.getByRole("button", { name: `Test ${first}`, exact: true });
     const secondTest = lab.getByRole("button", { name: `Test ${second}`, exact: true });
@@ -122,34 +159,30 @@ test("Learn exposes six practicals with recorded comparisons and earned awards",
 test("Learn exposes 16 runnable experiments and records three settings in each", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/gigalearn/?world=exploration");
-  await page.getByRole("button", { name: "Experiment Lab", exact: true }).tap();
+  await browseActivity(page, "Experiment Lab");
   const picker = page.getByRole("combobox", { name: "Choose an experiment", exact: true });
-  const topics = page.getByRole("group", { name: "Experiment topics" });
   const visited = new Set<string>();
-  for (const topic of ["Motion", "Light and sound", "Materials and energy"]) {
-    await topics.getByRole("button", { name: topic, exact: true }).tap();
-    const titles = await picker.locator("option").allTextContents();
-    for (const title of titles) {
-      visited.add(title);
-      await picker.selectOption({ label: title });
-      const lab = page.getByRole("region", { name: title, exact: true });
-      const run = lab.getByRole("button", { name: "Run model", exact: true });
-      await expect(run).toBeDisabled();
-      await lab.getByRole("group").first().getByRole("button").first().tap();
-      for (const choice of await lab.getByRole("group", { name: "Change the test setting" }).getByRole("button").all()) {
-        await choice.tap();
-        await run.tap();
-      }
-      await expect(lab.getByText("Recorded results · 3 of 3")).toBeVisible();
-      await expect(lab.getByText("Brilliant Investigator award", { exact: true })).toBeVisible();
-      if (title === "Sliding Block") await expect(lab.getByText("40 cm", { exact: true })).toBeVisible();
-      if (title === "Light the Circuit") {
-        await expect(lab.getByText("Yes", { exact: true })).toBeVisible();
-        await expect(lab.getByText("No", { exact: true })).toHaveCount(2);
-      }
-      await lab.getByRole("button", { name: "Start again", exact: true }).tap();
-      await expect(run).toBeDisabled();
+  const titles = await picker.locator("option").allTextContents();
+  for (const title of titles) {
+    visited.add(title);
+    await picker.selectOption({ label: title });
+    const lab = page.getByRole("region", { name: title, exact: true });
+    const run = lab.getByRole("button", { name: "Run model", exact: true });
+    await expect(run).toBeDisabled();
+    await lab.getByRole("group").first().getByRole("button").first().tap();
+    for (const choice of await lab.getByRole("group", { name: "Change the test setting" }).getByRole("button").all()) {
+      await choice.tap();
+      await run.tap();
     }
+    await expect(lab.getByText("Recorded results · 3 of 3")).toBeVisible();
+    await expect(lab.getByText("Brilliant Investigator award", { exact: true })).toBeVisible();
+    if (title === "Sliding Block") await expect(lab.getByText("40 cm", { exact: true })).toBeVisible();
+    if (title === "Light the Circuit") {
+      await expect(lab.getByText("Yes", { exact: true })).toBeVisible();
+      await expect(lab.getByText("No", { exact: true })).toHaveCount(2);
+    }
+    await lab.getByRole("button", { name: "Start again", exact: true }).tap();
+    await expect(run).toBeDisabled();
   }
   expect(visited.size).toBe(16);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -158,10 +191,9 @@ test("Learn exposes 16 runnable experiments and records three settings in each",
 test("Learn exposes Foundation counters, words, code and colour activities", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/gigalearn/?world=foundation");
-  const subjects = page.getByRole("group", { name: "Foundation subjects" });
-  const chooser = page.getByRole("group", { name: "Foundation activities" });
+  const subjects = page.getByRole("combobox", { name: "Subject", exact: true });
   async function activity(name: string) {
-    await chooser.getByRole("button", { name, exact: true }).tap();
+    await browseActivity(page, name);
     return page.getByRole("region", { name, exact: true });
   }
   for (const [name, counts, award] of [
@@ -179,7 +211,7 @@ test("Learn exposes Foundation counters, words, code and colour activities", asy
     await expect(task.getByText(award, { exact: true })).toBeVisible();
   }
 
-  await subjects.getByRole("button", { name: "Reading", exact: true }).tap();
+  await subjects.selectOption("reading");
   const sentence = await activity("Sentence Builder");
   for (const words of [["Mansa", "counts", "mangoes."], ["Kofi", "opens", "the", "bag."], ["Ama", "sings", "a", "song."]]) {
     for (const word of words) await sentence.getByRole("button", { name: word, exact: true }).tap();
@@ -202,7 +234,7 @@ test("Learn exposes Foundation counters, words, code and colour activities", asy
     await expect(task.getByText(award, { exact: true })).toBeVisible();
   }
 
-  await subjects.getByRole("button", { name: "Computing", exact: true }).tap();
+  await subjects.selectOption("computing");
   const route = await activity("Robot Routes");
   await route.getByRole("button", { name: "Add left" }).tap();
   await route.getByRole("button", { name: "Run commands" }).tap();
@@ -217,7 +249,7 @@ test("Learn exposes Foundation counters, words, code and colour activities", asy
   await sorting.getByRole("button", { name: "Check filter" }).tap();
   await expect(sorting.getByText("Rule Maker award", { exact: true })).toBeVisible();
 
-  await subjects.getByRole("button", { name: "Creative Arts", exact: true }).tap();
+  await subjects.selectOption("arts");
   const patterns = await activity("Colour Patterns");
   for (const colour of ["Blue", "Green", "Pink"]) {
     await patterns.getByRole("button", { name: colour, exact: true }).tap();
@@ -231,6 +263,7 @@ test("Learn exposes Foundation counters, words, code and colour activities", asy
 test("Learn exposes the Maths Path and unlocks operations only after number mastery", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/gigalearn/?world=foundation");
+  await browseActivity(page, "Maths Path");
   const chooser = page.getByRole("group", { name: "Choose a maths stage" });
   const stages = ["One-digit multiplication", "Two-digit multiplication", "Three-digit multiplication", "Addition", "Subtraction", "Division"];
   const stageButton = (name: string) => chooser.getByRole("button", { name, exact: true });
@@ -260,6 +293,7 @@ test("Learn exposes the Maths Path and unlocks operations only after number mast
   for (const stage of ["Addition", "Subtraction", "Division"]) await expect(stageButton(stage)).toBeEnabled();
 
   await page.reload();
+  await browseActivity(page, "Maths Path");
   await expect(page.getByRole("region", { name: "One-digit multiplication", exact: true })).toBeVisible();
   const one = await finish("One-digit multiplication", [6, 15, 10, 28, 21]);
   await one.getByRole("button", { name: "Continue to Two-digit multiplication", exact: true }).tap();
@@ -356,7 +390,7 @@ test("Learn exposes fruit play, audio tracks and lab awards", async ({ page }) =
   await expect(game.getByText("Fruit Finder award")).toBeVisible();
   await expect(game.getByText("You matched all 20 fruits!")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.getByRole("button", { name: "Songs and rhymes" }).tap();
+  await page.getByRole("combobox", { name: "Discovery activity" }).selectOption("music");
   const music = page.getByRole("region", { name: "Songs and rhymes" });
   const audio = music.locator("audio");
   const song = await audio.getAttribute("src");
@@ -369,6 +403,7 @@ test("Learn exposes fruit play, audio tracks and lab awards", async ({ page }) =
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/gigalearn/?world=exploration");
+  await browseActivity(page, "Sink or float");
   const model = page.getByRole("region", { name: "Sink or float simulation" });
   for (const [name, position] of [["Dry wooden block", "floats"], ["Dense solid stone", "sinks"], ["Sealed empty plastic bottle", "floats"]]) {
     await model.getByRole("button", { name }).tap();

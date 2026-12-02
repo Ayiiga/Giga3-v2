@@ -3,6 +3,7 @@
 import { BarChart3, Beaker, ClipboardList, Paperclip, RotateCcw } from "lucide-react";
 import { useState } from "react";
 import type { WorldPractical as Practical } from "@/lib/gigalearn/worldPracticals";
+import { useGuidedGrading } from "./GuidedPractice";
 import { LearningAward } from "./LearningAward";
 
 const control = "gigalearn-control px-3 py-2";
@@ -13,6 +14,7 @@ const marketGoods = [
 ] as const;
 
 export function WorldPractical({ lesson }: { lesson: Practical }) {
+  const grade = useGuidedGrading();
   const [prediction, setPrediction] = useState<0 | 1 | null>(null);
   const [tested, setTested] = useState([false, false]);
   const [answer, setAnswer] = useState<0 | 1 | null>(null);
@@ -97,10 +99,10 @@ export function WorldPractical({ lesson }: { lesson: Practical }) {
             <legend className="font-semibold">{lesson.challenge}</legend>
             {options.map((index) => (
               <button key={index} type="button" aria-pressed={answer === index} className={control + " gigalearn-control--choice w-full"}
-                onClick={() => setAnswer(index)}>{lesson.choices[index]}</button>
+                disabled={!!grade && correct} onClick={() => { setAnswer(index); grade?.(index === lesson.answer); }}>{lesson.choices[index]}</button>
             ))}
           </fieldset>
-          {answer !== null && <p role="status">{correct ? lesson.explanation : lesson.hint}</p>}
+          {answer !== null && <p role="status">{correct ? `Correct! ${lesson.explanation}` : `Try again. ${lesson.hint}`}</p>}
         </div>
       )}
       {correct && (
@@ -110,7 +112,7 @@ export function WorldPractical({ lesson }: { lesson: Practical }) {
         <summary className="font-semibold">Try it away from the screen</summary>
         <p className="mt-2 flex gap-2"><ClipboardList aria-hidden className="h-5 w-5 shrink-0" />{lesson.mission}</p>
       </details>
-      {prediction !== null && (
+      {prediction !== null && !(grade && correct) && (
         <button type="button" className={control} onClick={reset}><RotateCcw aria-hidden className="h-4 w-4" /> Start again</button>
       )}
     </section>

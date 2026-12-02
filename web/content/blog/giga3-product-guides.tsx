@@ -165,3 +165,42 @@ export const DollarToCediGuide = productGuide(
   ],
   { href: "/blog/how-to-make-money-as-a-content-creator-in-ghana/", label: "Read the Ghana content creator earnings guide" },
 );
+
+export const GigaLearnFoundationPracticals = productGuide(
+  "Start a Foundation World practical with something a learner can count, group, move or explain. The activities below use familiar materials to help Basic 1–3 learners connect the digital task with what they can do in class or at home.",
+  [
+    { id: "counting", label: "Join two groups and count on", paragraphs: [
+      "Put three counters on a mat and lay two nearby. Ask the learner to add the two, one at a time, and say the total. If they answer four, ask them to touch each of the added counters while counting on from three. Repeat with a different starting group to check that they have understood the idea.",
+      "For a place-value follow-up, make two bundles of ten paper strips and put four loose strips beside them. Ask how many strips there are, and then ask the learner to show the tens and ones separately.",
+    ] },
+    { id: "measuring", label: "Measure without changing the unit", paragraphs: [
+      "Compare two books using equal paper strips or large identical counters. Start at the edge of each book and leave no gaps. Ask the learner why different-sized units would make the counts hard to compare.",
+      "For a market exercise, give a learner seven model cedis. Offer three oranges at GH₵2 each or two mangoes at GH₵4 each. Ask which basket they can afford and have them show both totals.",
+    ] },
+    { id: "feedback", label: "Use feedback to choose the next activity", paragraphs: [
+      "In Foundation World, choose a subject and open Guided path. A correct final check advances to the next activity after the feedback appears. If an answer needs work, use the hint and let the learner try the same activity again.",
+      "Open My progress to see the activities completed and the number of checks. A learner can copy their summary and show it to a teacher or caregiver. Use it to choose one example to practise again together.",
+    ] },
+  ],
+  { title: "Try Foundation World", description: "Start with counting or choose a different subject.", href: "/gigalearn/?world=foundation", label: "Open Foundation World" },
+  [null, null],
+);
+
+export const GigaLearnSciencePracticals = productGuide(
+  "A good classroom practical gives learners a prediction to make, an observation to record and a conclusion they can explain. Start with these three experiments in GigaLearn Exploration World or try the corresponding tabletop activities with a teacher.",
+  [
+    { id: "water", label: "Sink or float", paragraphs: [
+      "Predict what will happen to a wooden block, a dense stone and an empty sealed plastic bottle. In the digital tank, test each object and compare the result with your prediction. For a classroom version, use a shallow container with adult supervision. Use objects large enough to handle safely, and wipe up any spills.",
+      "Ask why an empty sealed bottle behaves differently from a bottle filled with water. The air inside the empty bottle lowers the average density of the whole object.",
+    ] },
+    { id: "shadows", label: "Move the object and compare its shadow", paragraphs: [
+      "Place a torch and a sheet of paper a fixed distance apart. Use the same object in two positions between them. Predict which position will produce the taller shadow, then measure and compare. Keep the torch and screen in the same places and avoid shining the torch at anyone’s eyes.",
+    ] },
+    { id: "bridges", label: "Test a flat bridge and a folded bridge", paragraphs: [
+      "Span the same gap between two books with a flat sheet and an accordion-folded sheet. Use paper of the same size. Add identical light counters one at a time and record how many each bridge holds before it collapses. Repeat the comparison and look for a pattern.",
+      "In Exploration World, Guided path moves from one practical to the next after a correct check. In the experiment workbench, use recorded measurements to answer the conclusion question. My progress lets the learner show a teacher the activities they completed and which ones they are still working on.",
+    ] },
+  ],
+  { title: "Try Exploration World", description: "Predict, run the model and explain what the results show.", href: "/gigalearn/?world=exploration", label: "Open Exploration World" },
+  [null, null],
+);
