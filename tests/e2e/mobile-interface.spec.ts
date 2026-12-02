@@ -524,3 +524,41 @@ test("Social media stage loops photos and keeps manual controls on screen", asyn
   await expect(page.getByRole("navigation", { name: "Feed navigation" }).getByText("Create")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test("Learn exposes mobile curriculum aids with sourced images and readable labels", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto("/gigalearn/resources/");
+  const search = page.getByRole("searchbox", { name: "Search teaching materials" });
+  await search.fill("urinary");
+  await page.getByRole("button", { name: "Open labelled aid" }).click();
+  const panel = page.getByRole("region", { name: "Selected illustrated learning aid" });
+  await expect(panel.getByRole("heading", { name: "The urinary system" })).toBeFocused();
+  await expect(panel.getByText("Ureters", { exact: true })).toBeVisible();
+  await expect(panel.getByRole("link", { name: /National Institute of Diabetes/ })).toBeVisible();
+
+  const zoom = panel.getByRole("button", { name: /Zoom illustration/ });
+  await zoom.click();
+  const dialog = panel.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("button", { name: "Zoom in" }).click();
+  await expect(dialog.getByRole("img")).toHaveAttribute("style", "width: 150%;");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(zoom).toBeFocused();
+
+  await search.fill("reproductive");
+  await page.getByRole("button", { name: "Open labelled aid" }).click();
+  await expect(panel.getByText("Fallopian tubes (oviducts)", { exact: true })).toBeVisible();
+  await panel.getByRole("button", { name: "Male anatomy" }).click();
+  await expect(panel.getByText("Vas deferens (sperm duct)", { exact: true })).toBeVisible();
+
+  await search.fill("monitor");
+  await page.getByLabel("Subject", { exact: true }).selectOption("Computing");
+  await page.getByRole("button", { name: "Open aid: From keypress to screen" }).click();
+  const guide = page.getByRole("region", { name: "Selected curriculum learning aid" });
+  await expect(guide.getByText("Output", { exact: true })).toBeVisible();
+  await expect(guide.getByRole("link", { name: "NaCCA JHS curriculum" })).toBeVisible();
+  await guide.getByText(/Show the answer/).click();
+  await expect(guide.getByText("Output. The monitor presents information to the user.")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

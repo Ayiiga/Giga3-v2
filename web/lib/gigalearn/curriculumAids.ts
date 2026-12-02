@@ -1,0 +1,185 @@
+export const RESOURCE_SUBJECTS = [
+  "Integrated Science", "Computing", "Mathematics", "STEM Education", "Visual Arts",
+  "Biology", "Chemistry", "Physics", "Agricultural Science", "Career Technology",
+  "Technical and Vocational Education", "Home Economics", "Geography",
+  "Music and Performing Arts", "English Language", "Social Studies",
+  "Religious and Moral Education", "Ghanaian Language", "French", "Arabic", "Physical Education and Health",
+] as const;
+
+type Subject = (typeof RESOURCE_SUBJECTS)[number];
+type Part = readonly [label: string, example: string, explanation: string];
+export const NACCA_JHS = "https://nacca.gov.gh/common-core-programme-ccp/";
+export const NACCA_SHS = "https://nacca.gov.gh/secondary-education-curriculum/";
+export const WAEC_BECE = "https://waecgh.org/bece-guidelines-scheme-and-structure/";
+export const WAEC_WASSCE = "https://waecgh.org/home/wassce-school/";
+
+export type CurriculumAid = {
+  slug: string;
+  subject: Subject;
+  level: "jhs" | "shs";
+  title: string;
+  topic: string;
+  format: "Worked example" | "Labelling guide" | "Process guide" | "Field guide";
+  parts: readonly Part[];
+  prompt: string;
+  answer: string;
+  language?: string;
+  exam?: "BECE" | "WASSCE";
+};
+
+function aid(slug: string, subject: Subject, level: CurriculumAid["level"], title: string,
+  topic: string, format: CurriculumAid["format"], parts: readonly Part[], prompt: string,
+  answer: string, exam?: CurriculumAid["exam"], language?: string): CurriculumAid {
+  return { slug, subject, level, title, topic, format, parts, prompt, answer, exam, language };
+}
+
+export const curriculumAids: readonly CurriculumAid[] = [
+  aid("ratio-market", "Mathematics", "jhs", "Ratio at the market", "Number · Ratios and proportion", "Worked example", [
+    ["First quantity", "8 oranges", "Write the quantity named first on the left."],
+    ["Second quantity", "12 mangoes", "Use the same order in the ratio."],
+    ["Common factor", "8 ÷ 4 and 12 ÷ 4", "Divide both terms by their highest common factor."],
+    ["Simplest ratio", "2 : 3", "For every two oranges, there are three mangoes."],
+  ], "Simplify the ratio of 15 exercise books to 20 pencils.", "3 : 4. Divide both terms by 5.", "BECE"),
+  aid("argument-paragraph", "English Language", "jhs", "Build an argument paragraph", "Writing · Argumentative writing", "Worked example", [
+    ["Claim", "Our school should harvest rainwater.", "State one clear position."],
+    ["Reason", "Stored rainwater can supply the school garden.", "Explain how the proposal would help."],
+    ["Supporting detail", "A covered tank can supply water between rainy days.", "Add a concrete detail that supports the reason."],
+    ["Closing sentence", "A rainwater tank would help the garden during dry spells.", "Connect back to the claim."],
+  ], "Which sentence states the position that the other sentences support?", "The claim in the first sentence.", "BECE"),
+  aid("ipc-keyboard", "Computing", "jhs", "From keypress to screen", "Computing systems · Input, processing and output", "Process guide", [
+    ["Input", "Keyboard", "The key supplies data to the computer."],
+    ["Processing", "Processor", "It executes instructions that interpret the keypress."],
+    ["Output", "Monitor", "The display shows the resulting character."],
+    ["Storage", "Saved file", "Saving keeps the text for later use."],
+  ], "When you read the character on the monitor, which stage is happening?", "Output. The monitor presents information to the user.", "BECE"),
+  aid("settlement-services", "Social Studies", "jhs", "Community sanitation roles", "Environment · Environmental sanitation", "Process guide", [
+    ["Household", "Sort and contain waste", "Use suitable containers and avoid littering."],
+    ["Collection", "Approved collection service", "Moves waste from homes or collection points to a managed facility."],
+    ["Local authority", "District or municipal assembly", "Organises and enforces local sanitation services and rules."],
+    ["Community", "Report an overflowing public bin", "Explain where the issue is and follow up through the local channel."],
+  ], "What can learners do when a public waste container is overflowing?", "Tell a responsible adult or report its location through the local sanitation channel.", "BECE"),
+  aid("twi-sentences", "Ghanaian Language", "jhs", "Asante Twi · Akyia ne mmuae", "Kasa · Akyia", "Worked example", [
+    ["Anɔpa", "Maakye.", "Sɛ ɛyɛ anɔpa a, wubetumi de saa asɛm yi akyia obi."],
+    ["Awia", "Maaha.", "Sɛ ɛyɛ awia a, wubetumi de saa asɛm yi akyia obi."],
+    ["Anwummere", "Maadwo.", "Sɛ ɛyɛ anwummere a, wubetumi de saa asɛm yi akyia obi."],
+  ], "Sɛ ɛyɛ anwummere a, wobɛkyia dɛn?", "Maadwo.", "BECE", "tw"),
+  aid("french-introduction", "French", "jhs", "Se présenter", "Communication orale · Présentations", "Worked example", [
+    ["Salutation", "Bonjour !", "Pour saluer quelqu’un."],
+    ["Prénom", "Je m’appelle Ama.", "Pour donner son prénom."],
+    ["Lieu de résidence", "J’habite à Kumasi.", "Pour dire où l’on habite."],
+    ["Question", "Comment t’appelles-tu ?", "Pour demander le prénom de quelqu’un."],
+  ], "Que dis-tu pour indiquer où tu habites ?", "J’habite à…, suivi du nom de ta ville ou de ton village.", "BECE", "fr"),
+  aid("arabic-greetings", "Arabic", "jhs", "Greeting and introducing yourself", "Oral language · Greetings and introductions", "Worked example", [
+    ["Greeting", "السَّلَامُ عَلَيْكُمْ", "Say “peace be upon you” as a greeting."],
+    ["Reply", "وَعَلَيْكُمُ السَّلَامُ", "Return the greeting."],
+    ["Introduction", "اسْمِي أَمِينَةُ", "Say “My name is Amina.”"],
+  ], "Which expression replies to السَّلَامُ عَلَيْكُمْ?", "وَعَلَيْكُمُ السَّلَامُ", "BECE"),
+  aid("rme-honesty", "Religious and Moral Education", "jhs", "Honesty in an everyday decision", "Moral life · Responsible behaviour", "Process guide", [
+    ["Situation", "You find someone else’s exercise book.", "Identify what has happened and who might be affected."],
+    ["Choice", "Hand the book to the teacher.", "Return something that belongs to another person."],
+    ["Value", "Honesty and responsibility", "Explain why the choice respects the owner."],
+  ], "How can you respond honestly if someone gives you too much change?", "Tell the person and return the extra amount.", "BECE"),
+  aid("design-pattern", "Visual Arts", "jhs", "The anatomy of a repeat pattern", "Creative Art and Design · Design and pattern", "Labelling guide", [
+    ["Motif", "▲", "A shape or form that is repeated."],
+    ["Repeat unit", "▲ ●", "The smallest group that repeats in this design."],
+    ["Arrangement", "▲ ● ▲ ● ▲ ●", "The repeat unit is arranged at equal intervals."],
+    ["Variation", "▲ ● / ● ▲", "Changing the order creates a new visual rhythm."],
+  ], "What repeats in ▲ ■ ● ▲ ■ ●?", "The unit ▲ ■ ●.", "BECE"),
+  aid("music-beat", "Music and Performing Arts", "jhs", "Count the beat and read the rhythm", "Creative Art and Design · Performing arts and rhythm", "Worked example", [
+    ["Pulse", "1   2   3   4", "Tap at a steady rate as you count."],
+    ["Crotchet", "♩", "In this example the crotchet lasts one beat."],
+    ["Paired quavers", "♫", "Clap two equally spaced sounds in one beat."],
+    ["Crotchet rest", "𝄽", "Keep counting during a one-beat silence."],
+  ], "Clap ♩ ♫ ♩ 𝄽 while tapping four beats. How many claps do you hear?", "Four claps. The second beat has two claps and the fourth beat is silent.", "BECE"),
+  aid("fitness-session", "Physical Education and Health", "jhs", "Recognise the parts of a fitness session", "Physical activity · Fitness and movement", "Process guide", [
+    ["Warm-up", "Easy walking and gentle movement", "Start with low-intensity activity."],
+    ["Main activity", "Teacher-led relay", "Practise the skill or movement planned for the session."],
+    ["Cool-down", "Slower walking", "Reduce the intensity gradually."],
+  ], "Where should the easy walking go before a teacher-led relay?", "In the warm-up. It prepares you for the main activity."),
+  aid("measuring-workpiece", "Career Technology", "jhs", "Read a ruler and mark a workpiece", "Tools and equipment · Measuring and marking out", "Process guide", [
+    ["Reference edge", "Straight edge of the workpiece", "Take each measurement from the same reference."],
+    ["Zero mark", "0 mm", "Align zero with the starting point, not the end of the ruler."],
+    ["Marking point", "45 mm", "Make one fine mark at the measured position."],
+    ["Square line", "90° to the reference edge", "Use a try square to carry the measurement across."],
+  ], "If the edge starts at the 10 mm mark and ends at 55 mm, what is the measured length?", "45 mm. Subtract the starting reading from the ending reading.", "BECE"),
+  aid("fair-test", "STEM Education", "jhs", "Set up a fair paper-bridge test", "Science and design · Testing a design", "Process guide", [
+    ["Independent variable", "Flat or folded paper", "Choose the one factor to change."],
+    ["Dependent variable", "Number of identical counters held", "Record the outcome you measure."],
+    ["Control variables", "Sheet size, gap, counter size and placement", "Keep these factors the same for both designs."],
+    ["Comparison", "Repeat both trials", "Compare results without changing the test conditions."],
+  ], "Why should both bridges cross the same gap?", "Changing the gap could affect how many counters each bridge holds."),
+  aid("science-circuit", "Integrated Science", "jhs", "Trace a complete electric circuit", "Forces and energy · Electricity and electronics", "Labelling guide", [
+    ["Source", "Low-voltage cell", "Provides a potential difference."],
+    ["Control", "Switch", "Opens or closes the conducting path."],
+    ["Load", "Lamp", "Transfers electrical energy into light and heat."],
+    ["Path", "Connecting wires", "Join the parts into a complete loop when the switch is closed."],
+  ], "The lamp goes out when the switch opens. Why?", "The switch breaks the conducting loop and the current stops.", "BECE"),
+  aid("flower-parts", "Biology", "shs", "Parts of a flowering plant’s flower", "Plant biology · Reproduction in flowering plants", "Labelling guide", [
+    ["Anther", "End of the stamen", "Produces pollen."],
+    ["Stigma", "Tip of the carpel", "Receives pollen."],
+    ["Ovary", "Base of the carpel", "Contains ovules."],
+    ["Petal", "Outside the reproductive organs", "Often helps attract pollinators."],
+  ], "Which part receives pollen during pollination?", "The stigma.", "WASSCE"),
+  aid("neutralisation", "Chemistry", "shs", "Read an acid–base equation", "Acids, bases and salts · Neutralisation", "Worked example", [
+    ["Acid", "HCl(aq)", "Hydrochloric acid supplies hydrogen ions in solution."],
+    ["Base", "NaOH(aq)", "Sodium hydroxide supplies hydroxide ions."],
+    ["Products", "NaCl(aq) + H₂O(l)", "Sodium chloride remains in solution, and water forms."],
+    ["Net ionic equation", "H⁺(aq) + OH⁻(aq) → H₂O(l)", "Show only the species that change in this reaction."],
+  ], "Which two ions combine to form water?", "Hydrogen and hydroxide ions.", "WASSCE"),
+  aid("motion-graph", "Physics", "shs", "Read a distance–time graph", "Mechanics · Motion", "Worked example", [
+    ["Horizontal axis", "Time, t (s)", "Read time from left to right."],
+    ["Vertical axis", "Distance travelled, d (m)", "Read total distance from the origin upward."],
+    ["Two plotted points", "(0 s, 0 m) and (4 s, 12 m)", "A straight segment between these points represents steady speed."],
+    ["Gradient", "12 m ÷ 4 s = 3 m/s", "Divide the change in distance by the elapsed time."],
+  ], "What does a horizontal stretch of this distance–time graph mean?", "The object is stationary because its distance travelled does not increase.", "WASSCE"),
+  aid("soil-horizons", "Agricultural Science", "shs", "Read a soil profile", "Soil science · Soil horizons", "Field guide", [
+    ["A horizon", "Topsoil", "Mineral soil mixed with organic matter, where many roots are found."],
+    ["B horizon", "Subsoil", "May accumulate clay or minerals from higher layers."],
+    ["C horizon", "Weathered parent material", "Contains less developed soil and rock fragments."],
+  ], "Which of these three layers usually contains the most organic matter?", "The A horizon. Profiles vary, and some soils have a separate organic layer above it.", "WASSCE"),
+  aid("orthographic-views", "Technical and Vocational Education", "shs", "Read an orthographic drawing", "Design Communication Technology · Orthographic projection", "Labelling guide", [
+    ["Front elevation", "Width × height", "Shows the object as seen from the front."],
+    ["Plan", "Width × depth", "Shows the object as seen from above."],
+    ["Side elevation", "Depth × height", "Shows the object as seen from one side."],
+    ["Dimensions", "80 mm × 40 mm × 30 mm", "State lengths in millimetres. Placement of views follows the specified projection convention."],
+  ], "Which view shows depth and height together?", "The side elevation."),
+  aid("stitching-sample", "Home Economics", "shs", "Read the parts of a plain seam", "Clothing and Textiles · Sewing processes", "Labelling guide", [
+    ["Right sides", "Fabric faces placed together", "These faces will be outside when the seam is opened."],
+    ["Stitching line", "The sewn line", "It joins the fabric layers."],
+    ["Seam allowance", "Space between stitching and raw edge", "Use the allowance specified by the pattern or teacher."],
+    ["Raw edge", "Cut edge of the fabric", "Use a suitable finish to reduce fraying."],
+  ], "Where do you measure the seam allowance?", "From the stitching line to the cut edge.", "WASSCE"),
+  aid("map-elements", "Geography", "shs", "Read the parts of a map", "Map work · Direction, scale and symbols", "Field guide", [
+    ["Title", "School grounds", "Identifies the area and purpose of the map."],
+    ["Key", "Blue line = stream", "Explains what each symbol stands for."],
+    ["North arrow", "N ↑", "Gives a reference for direction."],
+    ["Scale", "1 : 10,000", "One centimetre on this map represents 100 metres on the ground."],
+  ], "What ground distance is represented by 3 cm on this map?", "300 metres, using the stated scale.", "WASSCE"),
+  aid("linear-equation", "Mathematics", "shs", "Label the terms in a linear equation", "Algebra · Linear equations in one variable", "Worked example", [
+    ["Equation", "3x − 5 = 10", "Both sides represent the same value."],
+    ["Variable and coefficient", "x and 3", "The coefficient multiplies the unknown."],
+    ["Inverse operation", "3x = 15", "Add five to both sides."],
+    ["Solution", "x = 5", "Divide both sides by three. Substitute five to check."],
+  ], "What is x if 4x − 3 = 13?", "x = 4. Add three to both sides, then divide by four.", "WASSCE"),
+  aid("summary-evidence", "English Language", "shs", "Extract a main point for a summary", "Reading and writing · Summary", "Worked example", [
+    ["Source statement", "The school's garden supplies vegetables and gives pupils a place to practise planting.", "Identify the two benefits in the source."],
+    ["Point 1", "The garden provides vegetables.", "Keep the point clear and concise."],
+    ["Point 2", "Pupils practise planting in the garden.", "Express the second benefit in a complete sentence."],
+  ], "If the question asks for a learning benefit only, which point should you use?", "Pupils practise planting in the garden.", "WASSCE"),
+  aid("civic-participation", "Social Studies", "shs", "From community concern to civic action", "Governance · Citizenship and participation", "Process guide", [
+    ["Issue", "A damaged footbridge", "Describe the risk and identify who uses the bridge."],
+    ["Evidence", "Location and observations", "Gather facts from a safe position."],
+    ["Participation", "Report the concern to the assembly", "Choose a responsible civic channel."],
+    ["Follow-up", "Ask for updates and share verified information", "Track the response without spreading rumours."],
+  ], "Why include the location in the report?", "It helps the responsible authority identify the bridge and investigate.", "WASSCE"),
+];
+
+export function filterCurriculumAids(search: string, subject: string, level: string) {
+  const terms = search.trim().toLowerCase().split(/\s+/);
+  return curriculumAids.filter(aid =>
+    (subject === "all" || aid.subject === subject) &&
+    (level === "all" || aid.level === level) &&
+    terms.every(term => [aid.title, aid.topic, aid.subject, ...aid.parts.flat()]
+      .some(text => text.toLowerCase().includes(term))),
+  );
+}
