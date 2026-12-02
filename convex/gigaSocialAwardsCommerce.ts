@@ -188,6 +188,16 @@ export const markRefundRequested = internalMutation({
   handler: async (ctx, args) => {
     const row = await ctx.db.query("awardsOrders").withIndex("by_reference", q => q.eq("reference", args.reference)).unique();
     if (!row || !["paid", "refund_required", "refund_requested"].includes(row.status)) throw new Error("Only settled award payments can be refunded.");
+    if (args.fromProvider) {
+      const completed = await ctx.db.query("awardsRefundEvents").withIndex("by_order", q => q.eq("orderId", row._id)).collect();
+      if (args.refundReference && completed.some(r => (r.aliases ?? [r.providerKey.slice(row.reference.length + 1)]).includes(args.refundReference!))) {
+        return { refundReference: null, amountPesewas: 0, alreadyCompleted: true };
+      }
+      // After a partial refund, a notice with no identifier cannot distinguish
+      // an old replay from a new attempt. Wait for the provider's stable identity
+      // rather than reopening a completed request or inventing a liability.
+      if (!args.refundReference && completed.length && !row.activeRefundReference) return { refundReference: null, amountPesewas: 0, deferredUntilIdentified: true };
+    }
     const remaining = row.amountPesewas - (row.refundedPesewas ?? 0);
     if (row.activeRefundReference && args.refundReference && row.activeRefundReference !== args.refundReference) return { refundReference: row.activeRefundReference, amountPesewas: row.refundRequestedPesewas ?? remaining };
     const requested = args.amountPesewas ?? row.refundRequestedPesewas ?? remaining;

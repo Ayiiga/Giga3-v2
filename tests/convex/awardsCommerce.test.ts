@@ -61,6 +61,20 @@ describe("awards payment and privacy boundaries", () => {
     expect((await s.t.query(api.gigaSocialAwardsCommerce.myReceipts, { sessionToken: s.token }))[0].status).toBe("paid");
   });
 
+  it("does not reopen a completed partial refund when pending notices arrive late", async () => {
+    const s = await setup(), row = await order(s);
+    await s.t.mutation(internal.paystack.fulfillPayment, { reference: row.reference, paystackResponse: provider(row.reference, 300) });
+    await s.t.mutation(internal.paystack.processWebhookPayload, { payload: JSON.stringify({ event: "refund.processed", data: { transaction_reference: row.reference, refund_reference: "completed-partial", amount: "100", currency: "GHS", status: "processed" } }) });
+    for (const refundReference of ["completed-partial", null]) {
+      for (const state of ["pending", "processing"]) await s.t.mutation(internal.paystack.processWebhookPayload, { payload: JSON.stringify({ event: `refund.${state}`, data: { transaction_reference: row.reference, refund_reference: refundReference, amount: "100", currency: "GHS", status: state } }) });
+    }
+    const stats = await s.t.query(api.gigaSocialAwardsCommerce.myCandidateStats, { sessionToken: s.ownerToken, candidateId: s.candidateId });
+    expect(stats?.values.refundLiabilityPesewas ?? 0).toBe(0);
+    expect((await s.t.query(api.gigaSocialAwardsCommerce.myReceipts, { sessionToken: s.token }))[0].status).toBe("paid");
+    const next = await s.t.mutation(internal.gigaSocialAwardsCommerce.markRefundRequested, { reference: row.reference });
+    expect(next.amountPesewas).toBe(200); expect(next.refundReference).toBeTruthy();
+  });
+
   it("refreshes missing fees after a fully refunded transaction through the admin verifier", async () => {
     const s = await setup(), row = await order(s);
     await s.t.mutation(internal.paystack.fulfillPayment, { reference: row.reference, paystackResponse: provider(row.reference, 300, { fees: null }) });
