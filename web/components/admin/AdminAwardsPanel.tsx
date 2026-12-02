@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { api } from "convex/_generated/api";
 import { useMutation, useQuery } from "convex/react";
 import { useState } from "react";
+import { AdminAwardsFinance } from "./AdminAwardsFinance";
 
 export function AdminAwardsPanel({
   adminSessionToken,
@@ -68,6 +69,7 @@ export function AdminAwardsPanel({
 
       {error ? <p className="text-sm text-red-600">{error}</p> : null}
       {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+      {overview.season ? <AdminAwardsFinance adminSessionToken={adminSessionToken} seasonId={overview.season.seasonId} draft={overview.season.status === "draft"} /> : null}
 
       <div className="flex flex-wrap gap-2">
         <Button
@@ -97,7 +99,7 @@ export function AdminAwardsPanel({
                   () =>
                     setStatus({
                       ...creds,
-                      seasonId: selectedAnnouncementSeason!.seasonId,
+                      seasonId: overview.season!.seasonId,
                       status: "nominations_open",
                       confirm: true,
                     }),

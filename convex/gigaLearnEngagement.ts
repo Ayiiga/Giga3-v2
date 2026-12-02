@@ -11,6 +11,7 @@ import { sessionArgs } from "./validators";
 import { adminCredentialArgs, ensureAdminAccess } from "./adminAccess";
 import { todayKey } from "./creditsConfig";
 import { getBuiltinAcademyCourse } from "../web/lib/gigalearn/academy/courseCatalog";
+import { recordAwardsUsage } from "./gigaSocialAwardsGrowth";
 import {
   assessmentIsUnlocked,
   getBuiltinAssessment,
@@ -79,6 +80,7 @@ export const bumpLearnerEventInternal = internalMutation({
     const key = GIGALEARN_ENGAGEMENT_EVENTS[event];
     if (!key) return { ok: false as const };
     await bumpPlatformCounter(ctx, key);
+    if (event === "assessment_submit") await recordAwardsUsage(ctx, args.userId);
     await ctx.runMutation(internal.platformStatsRecorder.recordUserActivityInternal, {
       userId: args.userId,
     });

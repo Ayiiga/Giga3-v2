@@ -13,6 +13,8 @@ import {
   writeAudit,
 } from "./gigaSocialAwards";
 import { assertWeightsSane } from "./gigaSocialAwardsMath";
+import { AWARDS_RULES } from "./awardsRules";
+import { assertAwardsEntry, assertAwardsFinalEligibility, growthScope, readAwardsLedger } from "./gigaSocialAwardsGrowth";
 import {
   parseAndClampRubricScores,
   seasonStatusLocksFormula,
@@ -78,8 +80,8 @@ export const bootstrapSeason = mutation({
       status: "draft",
       promoPaymentsEnabled: false,
       tipsEnabled: false,
-      publicRulesMarkdown:
-        "## Rules\n\n- Free nominations and free voting.\n- Packages never generate votes or change scores.\n- Tips are voluntary and do not affect rankings.\n- Prizes are only shown when funded or contractually guaranteed.\n",
+      rulesVersion: 2,
+      publicRulesMarkdown: AWARDS_RULES,
       operatorDisclosure: OPERATOR_DISCLOSURE,
       createdAt: t,
       updatedAt: t,
@@ -177,9 +179,14 @@ export const setSeasonStatus = mutation({
       }
     }
 
+    if (season.rulesVersion === 2 && args.status === "results_published") {
+      const candidates = await ctx.db.query("awardsCandidates").withIndex("by_season_category", q => q.eq("seasonId", season._id)).collect();
+      for (const candidate of candidates.filter(c => c.status === "finalist" || c.status === "winner")) await assertAwardsFinalEligibility(ctx, candidate);
+    }
+
     await ctx.db.patch(season._id, {
       status: args.status,
-      nominationOpensAt: args.nominationOpensAt ?? season.nominationOpensAt,
+      nominationOpensAt: args.nominationOpensAt ?? season.nominationOpensAt ?? (args.status === "nominations_open" ? t : undefined),
       nominationClosesAt: args.nominationClosesAt ?? season.nominationClosesAt,
       votingOpensAt: args.votingOpensAt ?? season.votingOpensAt,
       votingClosesAt: args.votingClosesAt ?? season.votingClosesAt,
@@ -359,6 +366,7 @@ export const approveNomination = mutation({
 
     const season = await ctx.db.get(nomination.seasonId);
     if (!season) throw new Error("Season not found.");
+    if (season.rulesVersion === 2) await assertAwardsEntry(ctx, nomination.nomineeUserId);
 
     const existing = await ctx.db
       .query("awardsCandidates")
@@ -675,12 +683,18 @@ export const submitAssessmentScore = mutation({
     candidateId: v.id("awardsCandidates"),
     assessorUserId: v.string(),
     scoresJson: v.string(),
+    stage: v.optional(v.union(v.literal("qualification"), v.literal("semi_final"))),
     notes: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
     await ensureAdminAccess(args);
     const candidate = await ctx.db.get(args.candidateId);
     if (!candidate) throw new Error("Candidate not found.");
+    const season = await ctx.db.get(candidate.seasonId);
+    if (season?.rulesVersion === 2) {
+      const growth = await readAwardsLedger(ctx, growthScope(candidate.seasonId, candidate.creatorUserId));
+      if ((growth.qualifiedReferrals ?? 0) < (args.stage === "semi_final" ? 25 : 5)) throw new Error("The verified-referral threshold for this assessment stage has not been reached.");
+    }
     const scoresJson = parseAndClampRubricScores(args.scoresJson);
     const t = now();
     const assessorUserId = args.assessorUserId.trim();
@@ -836,6 +850,7 @@ export const getAdminSeasonOverview = query({
         status: season.status,
         promoPaymentsEnabled: season.promoPaymentsEnabled,
         tipsEnabled: season.tipsEnabled,
+        rulesVersion: season.rulesVersion ?? 1,
       },
       nominations: nominations
         .sort((a, b) => b.createdAt - a.createdAt)
@@ -884,6 +899,19 @@ export const getAdminSeasonOverview = query({
   },
 });
 
+export const adoptGrowthVotingRules = mutation({
+  args: { ...adminCredentialArgs, seasonId: v.id("awardsSeasons"), confirm: v.literal(true) },
+  handler: async (ctx, args) => {
+    await ensureAdminAccess(args);
+    const season = await ctx.db.get(args.seasonId);
+    if (!season || season.status !== "draft") throw new Error("New rules can only be adopted before nominations open.");
+    const nominations = await ctx.db.query("awardsNominations").withIndex("by_season_status", q => q.eq("seasonId", args.seasonId)).first();
+    if (nominations) throw new Error("Create a new season: existing entrants must keep their accepted rules.");
+    await ctx.db.patch(season._id, { rulesVersion: 2, publicRulesMarkdown: AWARDS_RULES, updatedAt: Date.now() });
+    await writeAudit(ctx, { seasonId: season._id, actor: "admin", action: "growth_voting_rules_adopted", entityType: "awardsSeasons", entityId: season._id });
+  },
+});
+
 export const getProvisionalRankings = query({
   args: {
     ...adminCredentialArgs,
@@ -913,6 +941,8 @@ export const publishFinalists = mutation({
     for (const id of args.candidateIds) {
       const c = await ctx.db.get(id);
       if (!c || c.categoryId !== category._id) continue;
+      if (c.status === "withdrawn" || c.status === "disqualified") throw new Error("Inactive candidates cannot advance.");
+      await assertAwardsFinalEligibility(ctx, c);
       await ctx.db.patch(c._id, { status: "finalist", updatedAt: t });
     }
     await writeAudit(ctx, {

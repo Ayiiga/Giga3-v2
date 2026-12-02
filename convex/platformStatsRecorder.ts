@@ -1,6 +1,7 @@
 import { internalMutation } from "./_generated/server";
 import { v } from "convex/values";
 import { todayKey } from "./creditsConfig";
+import { recordAwardsUsage } from "./gigaSocialAwardsGrowth";
 
 type DailyPatch = Partial<{
   messages: number;
@@ -69,10 +70,12 @@ export const recordConversationCreatedInternal = internalMutation({
 
 export const recordAiRequestInternal = internalMutation({
   args: {
+    userId: v.optional(v.string()),
     latencyMs: v.optional(v.number()),
     failed: v.optional(v.boolean()),
   },
   handler: async (ctx, args) => {
+    if (args.userId && !args.failed) await recordAwardsUsage(ctx, args.userId);
     await bumpDaily(ctx, {
       aiRequests: 1,
       aiFailures: args.failed ? 1 : 0,

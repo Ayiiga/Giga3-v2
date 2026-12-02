@@ -40,7 +40,7 @@ export const GigaSocialAwardsGuide = productGuide(
     ] },
     { id: "vote", label: "Share the candidate link and vote", paragraphs: [
       "Once a candidate page is visible, share its official link so supporters can check the category and see the creator’s work. Tell people why you support the creator and let them decide. A message such as “Her short lessons helped my class understand fractions” gives people a reason to open the page.",
-      "Nominations and voting are free. Optional promotional packages pay for visibility. Votes are cast separately through the awards page. Check the current event page for participation rules, deadlines and any prize information.",
+      "Nominations are free. Version 2 seasons offer one initial free vote per category and GH₵1 additional votes; legacy seasons retain their accepted rules. Promotional packages do not generate votes. Check the awards page for the applicable rules, private applicant totals, deadlines and confirmed prizes.",
     ] },
     { id: "check", label: "Before you submit or share", paragraphs: [
       "Open the link on a phone and confirm that the creator’s name, category and example are clear. If you post the link in a group, add a short description so people know where it leads and why you shared it.",

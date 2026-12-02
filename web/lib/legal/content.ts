@@ -68,6 +68,7 @@ export const legalDocuments: readonly LegalDocument[] = [
         title: "6. Payments",
         paragraphs: [
           "Payments are processed by Paystack, a third-party payment provider. Card details are entered on Paystack's secure checkout and never on Giga3 AI servers.",
+          "For GigaSocial Awards seasons adopting version 2 before nominations open, each registered person receives one free vote per category per season, then additional votes cost GH₵1 each. Cash contributions labelled Support the Awards Fund generate no votes. Net paid-vote receipts and fund contributions support the awards fund after processing fees and refunds; creator tips remain separate. Detailed totals are restricted to the relevant applicant and authorised administrators, while voters retain access to their own receipts. Season-specific eligibility, judging, deadlines and refund rules are published on the Awards page. Previously accepted season rules remain applicable to existing entrants.",
           "To support automatic renewal, Paystack may return a tokenised payment authorisation which we store to charge future periods. This token is not your card number; you can delete it at any time from your Wallet, which also turns off automatic renewal.",
         ],
       },
@@ -153,6 +154,7 @@ export const legalDocuments: readonly LegalDocument[] = [
           "Account information such as your name, email address, and profile details.",
           "Chat prompts and responses to provide and improve our AI services.",
           "Subscription and payment information processed securely by our payment providers. Giga3 AI does not store your full payment card details.",
+          "Awards applicants can see aggregate totals for their own candidacy, not competitors’ private totals or voters’ payment details. Authorised administrators can access payment and referral records for administration, fraud review and reconciliation. Voters can access their own receipts. Live vote totals and revenue are not publicly disclosed.",
           "Device information, browser type, operating system, IP address, and usage analytics.",
           "Files and images you upload for AI processing.",
         ],

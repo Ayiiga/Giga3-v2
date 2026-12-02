@@ -273,6 +273,11 @@ jobs:
           ./scripts/report-rollouts-deployment.sh bootstrap
           ./scripts/report-rollouts-deployment.sh start
 
+      - name: Verify awards backend readiness
+        env:
+          NEXT_PUBLIC_CONVEX_URL: ${{ env.RESOLVED_CONVEX_URL }}
+        run: node scripts/verify-awards-backend.mjs
+
       - name: Deploy to Cloudflare Pages
         id: cf_pages_deploy
         working-directory: web

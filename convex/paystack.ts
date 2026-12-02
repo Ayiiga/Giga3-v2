@@ -34,6 +34,7 @@ import {
 } from "./platformRevenue";
 import { withRetries } from "./mediaUtils";
 import { getCreatorTipTier } from "./gigaSocialEconomy";
+import { adminCredentialArgs, ensureAdminAccess } from "./adminAccess";
 import { extractReusableAuthorization } from "./subscriptionRenewalLogic";
 import {
   FOUNDING_MEMBERS_PRODUCT_ID,
@@ -305,6 +306,8 @@ export const createPendingPayment = internalMutation({
       v.literal("marketplace"),
       v.literal("creator_gift"),
       v.literal("boost_campaign"),
+      v.literal("awards_vote"),
+      v.literal("awards_fund"),
       v.literal("exam_founding_premium")
     ),
     amountGhs: v.number(),
@@ -407,7 +410,11 @@ export const fulfillPayment = internalMutation({
       }
     }
 
-    if (record.type === "subscription" && record.planId) {
+    if (record.type === "awards_vote" || record.type === "awards_fund") {
+      await ctx.runMutation(internal.gigaSocialAwardsCommerce.fulfill, {
+        reference: record.reference, paystackResponse: args.paystackResponse,
+      });
+    } else if (record.type === "subscription" && record.planId) {
       const planId = record.planId as PaidPlanId;
       const creditsToGrant =
         record.creditsGranted ?? getPlanMonthlyCredits(planId);
@@ -539,6 +546,12 @@ export const markPaymentFailed = internalMutation({
       .withIndex("by_reference", (q) => q.eq("reference", args.reference))
       .first();
     if (!record || record.status === "success") return { updated: false as const };
+    if (record.type === "awards_vote" || record.type === "awards_fund") {
+      const response = JSON.parse(args.paystackResponse);
+      const state = (response.data ?? response).status;
+      if (["pending", "processing", "ongoing", "queued"].includes(state)) return { updated: false as const };
+      await ctx.runMutation(internal.gigaSocialAwardsCommerce.markFailed, { reference: args.reference });
+    }
     await ctx.db.patch(record._id, {
       status: "failed",
       paystackResponse: args.paystackResponse,
@@ -673,9 +686,11 @@ async function verifyAndFulfill(
     paystackResponse: JSON.stringify(verified.data),
   });
 
-  return await ctx.runQuery(internal.paystack.getPaymentByReferenceInternal, {
+  const record = await ctx.runQuery(internal.paystack.getPaymentByReferenceInternal, {
     reference,
   });
+  if (record?.type === "awards_vote" || record?.type === "awards_fund") await ctx.runMutation(internal.gigaSocialAwardsCommerce.refreshFee, { reference, providerJson: JSON.stringify(verified.data) });
+  return record;
 }
 
 export const initializeMarketplacePayment = action({
@@ -945,6 +960,63 @@ export const initializeBoostPayment = action({
   },
 });
 
+/** GH₵1 paid votes and separately labelled cash contributions; never creator tips. */
+export const initializeAwardsPayment = action({
+  args: { sessionToken: v.string(), candidateId: v.id("awardsCandidates"), kind: v.union(v.literal("vote"), v.literal("fund")), quantity: v.number(), amountGhs: v.optional(v.number()), acceptRules: v.literal(true) },
+  handler: async (ctx, args): Promise<{ authorizationUrl: string; reference: string; amountGhs: number }> => {
+    assertPaystackProductionReady();
+    if (getPaystackMode() !== "live" && /giga3ai\.com/i.test(process.env.FRONTEND_URL ?? "")) throw new Error("Live Paystack configuration is required for awards checkout on the production site.");
+    const userId = await requireSession(args.sessionToken, ctx);
+    const user = await ctx.runQuery(api.users.getUser, { sessionToken: args.sessionToken });
+    const email = user?.email?.trim();
+    if (!email?.includes("@")) throw new Error("A valid account email is required for checkout.");
+    const order = await ctx.runMutation(internal.gigaSocialAwardsCommerce.prepare, { userId, candidateId: args.candidateId, kind: args.kind, quantity: args.quantity, amountGhs: args.amountGhs });
+    if (order.reused && !order.authorizationUrl) throw new Error("Your checkout is pending. Check your payment reference before trying again.");
+    if (order.authorizationUrl) return { authorizationUrl: order.authorizationUrl, reference: order.reference, amountGhs: order.amountPesewas / 100 };
+    const frontend = process.env.FRONTEND_URL ?? "https://www.giga3ai.com";
+    const init = await paystackPost("/transaction/initialize", {
+      email, amount: order.amountPesewas, currency: "GHS", reference: order.reference,
+      channels: [...PAYSTACK_CHANNELS],
+      callback_url: `${frontend}/payment/success/?reference=${encodeURIComponent(order.reference)}&awards=1`,
+      metadata: { productId: `awards_${args.kind}_${args.candidateId}`, userId, awardsKind: args.kind, rulesVersion: 2 },
+    });
+    const authorizationUrl = init.data?.authorization_url;
+    if (typeof authorizationUrl !== "string") throw new Error("Checkout is pending. Check your payment reference before retrying.");
+    await ctx.runMutation(internal.gigaSocialAwardsCommerce.storeCheckout, { reference: order.reference, authorizationUrl });
+    return { authorizationUrl, reference: order.reference, amountGhs: order.amountPesewas / 100 };
+  },
+});
+
+/** Only admins initiate full refunds; provider references make retries idempotent. */
+export const refundAwardsPayment = action({
+  args: { ...adminCredentialArgs, reference: v.string(), confirm: v.literal(true) },
+  handler: async (ctx, args): Promise<{ status: string }> => {
+    await ensureAdminAccess(args);
+    const row = await ctx.runQuery(internal.gigaSocialAwardsCommerce.getOrder, { reference: args.reference });
+    if (!row) throw new Error("Award payment not found.");
+    if (row.status === "refunded") return { status: "refunded" };
+    if (!['paid', 'refund_required', 'refund_requested'].includes(row.status)) throw new Error("Only settled award payments can be refunded.");
+    const refundReference = `refund_${row.reference}_${row.refundedPesewas ?? 0}`;
+    const existing = await paystackGet(`/refund?reference=${encodeURIComponent(refundReference)}`);
+    let provider = Array.isArray(existing.data) ? existing.data.find((r: { reference: string }) => r.reference === refundReference) : undefined;
+    await ctx.runMutation(internal.gigaSocialAwardsCommerce.markRefundRequested, { reference: row.reference });
+    if (!provider) provider = (await paystackPost('/refund', { transaction: row.reference, reference: refundReference, amount: row.amountPesewas - (row.refundedPesewas ?? 0), currency: 'GHS' })).data;
+    if (provider?.status === 'processed') await ctx.runMutation(internal.gigaSocialAwardsCommerce.completeRefund, { reference: row.reference, providerJson: JSON.stringify({ ...provider, refund_reference: refundReference, transaction_reference: row.reference }) });
+    return { status: provider?.status ?? "pending" };
+  },
+});
+
+export const verifyAwardsReceiptAsAdmin = action({
+  args: { ...adminCredentialArgs, reference: v.string() },
+  handler: async (ctx, args): Promise<{ status: string }> => {
+    await ensureAdminAccess(args);
+    const order = await ctx.runQuery(internal.gigaSocialAwardsCommerce.getOrder, { reference: args.reference });
+    if (!order) throw new Error("Award payment not found.");
+    await verifyAndFulfill(ctx, args.reference);
+    return { status: "verified" };
+  },
+});
+
 export const verifyPayment = action({
   args: {
     reference: v.string(),
@@ -1005,8 +1077,21 @@ export const processWebhookPayload = internalMutation({
   handler: async (ctx, args) => {
     const event = JSON.parse(args.payload) as {
       event?: string;
-      data?: { reference?: string; status?: string };
+      data?: { reference?: string; status?: string; transaction_reference?: string; transaction?: { reference?: string } };
     };
+
+    if (event.event?.startsWith("refund.")) {
+      const refundTransaction = event.data?.transaction_reference ?? event.data?.transaction?.reference;
+      if (!refundTransaction) return { handled: false, reason: "missing_refund_transaction" };
+      const awardOrder = await ctx.db.query("awardsOrders").withIndex("by_reference", q => q.eq("reference", refundTransaction)).unique();
+      if (!awardOrder) return { handled: false, reason: "not_awards_refund" };
+      if (event.event === "refund.processed") {
+        await ctx.runMutation(internal.gigaSocialAwardsCommerce.completeRefund, { reference: refundTransaction, providerJson: JSON.stringify({ ...event.data, transaction_reference: refundTransaction }) });
+      } else if (["refund.pending", "refund.processing", "refund.needs-attention"].includes(event.event) && awardOrder.status !== "refunded") {
+        await ctx.runMutation(internal.gigaSocialAwardsCommerce.markRefundRequested, { reference: refundTransaction });
+      }
+      return { handled: true, reference: refundTransaction, outcome: event.event };
+    }
 
     const reference = event.data?.reference;
     if (!reference) {

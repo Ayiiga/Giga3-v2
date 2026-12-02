@@ -1206,6 +1206,7 @@ export const processJob = internalAction({
       await ctx.runMutation(internal.platformStatsRecorder.recordAiRequestInternal, {
         latencyMs,
         failed: false,
+        userId: job.userId,
       });
 
       const title =

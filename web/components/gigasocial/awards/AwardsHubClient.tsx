@@ -1,6 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { getSessionToken } from "@/lib/auth";
+import { AwardsApplicantLinks, AwardsPaymentReceipts } from "./AwardsPrivatePanels";
 import { useQuery } from "convex/react";
 import { api } from "convex/_generated/api";
 import { ConvexAppShell } from "@/components/providers/ConvexAppShell";
@@ -8,6 +11,8 @@ import { LoadingState } from "@/components/ui/LoadingState";
 import { AWARDS_PATHS, PACKAGE_DISCLAIMER } from "@/lib/gigasocial/awards/constants";
 
 function HubInner() {
+  const [sessionToken, setSessionToken] = useState<string | null>(null);
+  useEffect(() => { setSessionToken(getSessionToken()); }, []);
   const seasons = useQuery(api.gigaSocialAwards.listPublicSeasons, {});
   const slug = seasons?.[0]?.slug;
   const season = useQuery(
@@ -18,6 +23,7 @@ function HubInner() {
     api.gigaSocialAwards.listPublicAnnouncements,
     slug ? { seasonSlug: slug } : "skip"
   );
+  const candidates = useQuery(api.gigaSocialAwards.listPublicCandidates, slug ? { seasonSlug: slug } : "skip");
 
   if (seasons === undefined) return <LoadingState label="Loading awards…" />;
 
@@ -25,18 +31,22 @@ function HubInner() {
     return (
       <div className="space-y-3">
         <p className="text-sm text-muted">
-          No live GigaSocial Awards season is published yet. Free nominations and voting will appear
+          No live GigaSocial Awards season is published yet. Nominations and the applicable voting rules will appear
           here when administrators open a season.
         </p>
         <Link href="/gigasocial/?tab=creator" className="text-sm text-accent underline">
           Back to creator tools
         </Link>
+        {sessionToken ? <><AwardsApplicantLinks sessionToken={sessionToken} /><AwardsPaymentReceipts sessionToken={sessionToken} /></> : null}
       </div>
     );
   }
 
   return (
     <div className="awards-collection space-y-6">
+      <section className="rounded-xl border border-border p-4"><h2 className="font-semibold">This season’s participation rules</h2><p className="mt-2 whitespace-pre-line text-sm">{season.votingRules?.replace(/^##\s*/gm, "")}</p></section>
+      <section><h2 className="font-semibold">Candidates</h2><ul className="mt-2 grid gap-3 sm:grid-cols-2">{candidates?.map(c => <li key={c.candidateId} className="rounded-xl border border-border p-4"><Link className="font-semibold underline" href={`/gigasocial/awards/candidate/?code=${encodeURIComponent(c.displayCode)}`}>{c.displayName}</Link><p className="text-sm">{c.displayCode} · {c.status}</p></li>)}</ul></section>
+      {sessionToken ? <><AwardsApplicantLinks sessionToken={sessionToken} /><AwardsPaymentReceipts sessionToken={sessionToken} /></> : null}
       <section className="space-y-2">
         <h2 className="text-xl font-semibold text-foreground">{season.title}</h2>
         <p className="text-sm text-muted">Status: {season.status.replaceAll("_", " ")}</p>

@@ -22,6 +22,7 @@ type VerifyResult = {
 };
 
 function successMessage(res: VerifyResult, isMarketplace: boolean): string {
+  if (res.type === "awards_vote" || res.type === "awards_fund") return "Payment received. Check your private awards receipt for vote fulfilment or refund-review status.";
   if (res.type === "boost_campaign") return "Boost payment confirmed. View your campaign in GigaSocial.";
   if (res.type === "marketplace" || isMarketplace) {
     return "Purchase confirmed. Your download is ready in My purchases.";
@@ -207,6 +208,8 @@ function PaymentSuccessPageContent() {
       />
     );
   }
+
+  if (params.get("awards") === "1") return <PaymentSuccess title="Awards payment received" message={message} reference={reference} primaryHref="/gigasocial/awards/" primaryLabel="View my awards receipts" secondaryHref="/contact/" secondaryLabel="Payment review" />;
 
   if (isBoost) {
     return <PaymentSuccess
