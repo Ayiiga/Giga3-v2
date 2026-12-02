@@ -160,7 +160,6 @@ export function ProductPromotionPanel({
       void track("copy");
     } else {
       setError("Sharing is unavailable. Select and copy the caption below manually.");
-      setCaption(baseCaption);
     }
   }
 
