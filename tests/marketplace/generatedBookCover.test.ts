@@ -34,7 +34,7 @@ describe("generated book cover page", () => {
       "utf8"
     );
     expect(cover).not.toContain("generatedBookCoverDataUrl");
-    expect(cover).toContain('data-cover-state="fallback"');
+    expect(cover).toContain('pending ? "pending-art" : "fallback"');
     expect(cover).toContain('data-cover-state="image"');
     expect(cover).toContain("productType");
   });

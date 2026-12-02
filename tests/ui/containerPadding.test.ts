@@ -43,7 +43,7 @@ describe("mobile edge padding + marketplace book cover", () => {
     expect(cover).toContain("export function isBookLikeProduct");
     expect(cover).toContain('data-testid="product-cover-image"');
     expect(cover).toContain('alt={`${title} cover`}');
-    expect(cover).toContain('data-cover-state="fallback"');
+    expect(cover).toContain('pending ? "pending-art" : "fallback"');
     expect(cover).not.toContain("generatedBookCoverDataUrl");
   });
 });

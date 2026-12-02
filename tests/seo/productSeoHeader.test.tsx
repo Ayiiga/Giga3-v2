@@ -90,7 +90,7 @@ describe("ProductSeoHeader compact Learn more", () => {
     expect(page).toContain("PublicProductPageShell");
   });
 
-  it("keeps Marketplace actions in the catalogue and the SEO shell below", () => {
+  it("renders one Marketplace hero with shortcuts and preserves the SEO shell below", () => {
     const page = readFileSync(
       resolve(__dirname, "../../web/app/(marketing)/marketplace/page.tsx"),
       "utf8"
@@ -100,7 +100,10 @@ describe("ProductSeoHeader compact Learn more", () => {
     expect(page).toContain("<MarketplaceBrowseClient />");
     expect(catalogue).toContain('id="marketplace-catalogue"');
     expect(catalogue).toContain("/marketplace/sell");
-    expect(page).toMatch(/ProductSeoHeader[\s\S]*compact/);
+    expect(page).toContain('aria-label="Marketplace shortcuts"');
+    expect(page).toContain('href="/marketplace/purchases"');
+    expect(page).toContain('href="/marketplace/sell"');
+    expect(page.match(/<h1[ >]/g)).toHaveLength(1);
     expect(page).toContain("MARKETPLACE_PAGE_SHELL");
     expect(page).toContain("Digital Products, Clothing, Shoes and More");
     expect(page).toContain("seller-provided shipping quotes");
