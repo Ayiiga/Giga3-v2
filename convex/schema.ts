@@ -962,6 +962,7 @@ export default defineSchema({
     updatedAt: v.number(),
   })
     .index("by_buyer_listing", ["buyerId", "listingId"])
+    .index("by_buyer_updated", ["buyerId", "updatedAt"])
     .index("by_seller", ["sellerId", "createdAt"])
     .index("by_listing", ["listingId"]),
 
