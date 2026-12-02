@@ -630,6 +630,16 @@ function MarketplaceSellInner() {
         ) : null}
         </div>
 
+        <section aria-label="Proposed business shop pricing" className="rounded-2xl border border-border bg-card p-4 sm:p-6">
+          <h2 className="text-lg font-semibold">Business Shop — planned subscription</h2>
+          <div className="mt-3 grid gap-2 sm:grid-cols-3">
+            {[["Setup (once)", 150], ["Monthly", 60], ["Yearly", 720]].map(([label, amount]) => (
+              <div key={label} className="rounded-xl border border-border p-3"><p className="text-sm text-muted">{label}</p><p className="text-xl font-bold">{formatGhs(Number(amount))}</p></div>
+            ))}
+          </div>
+          <p className="mt-3 text-sm font-medium">Prices exclude applicable taxes. Payment processing and delivery charges are separate.</p>
+          <p className="mt-1 text-xs text-muted">Subscription billing is not active. No payment is collected here. Payout requests remain manual; do not enter bank details or Mobile Money PINs in your public profile or enquiry messages.</p>
+        </section>
         <section id="seller-profile" className="scroll-mt-24 rounded-2xl border bg-card p-6">
           <h2 className="text-lg font-semibold">Store profile</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
