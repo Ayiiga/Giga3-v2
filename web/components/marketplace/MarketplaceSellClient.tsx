@@ -50,6 +50,8 @@ function MarketplaceSellInner() {
   const promoteListingId = searchParams.get("promote")?.trim() || null;
   const [sessionToken] = useState<string | null>(() => getSessionToken());
   const profileHydrated = useRef(false);
+  const [businessLocation, setBusinessLocation] = useState({ town: "", region: "", address: "", publishAddress: false });
+  const [profileSaving, setProfileSaving] = useState(false);
 
   useEffect(() => {
     if (!sessionToken) {
@@ -166,6 +168,7 @@ function MarketplaceSellInner() {
     setDisplayName(profile.displayName);
     setHandle(profile.handle);
     setBio(profile.bio ?? "");
+    if (profile.businessLocation) setBusinessLocation(profile.businessLocation);
     if (profile.latitude != null && profile.longitude != null) {
       setCoordinates({
         latitude: profile.latitude,
@@ -181,13 +184,15 @@ function MarketplaceSellInner() {
 
   async function saveProfile() {
     setError(null);
-    await upsertProfile({
-      sessionToken,
-      displayName,
-      handle,
-      bio,
-    });
-    setMessage("Profile saved.");
+    setProfileSaving(true);
+    try {
+      await upsertProfile({ sessionToken, displayName, handle, bio, businessLocation });
+      setMessage("Profile saved.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not save profile.");
+    } finally {
+      setProfileSaving(false);
+    }
   }
 
   async function uploadVerificationDocument(file: File): Promise<Id<"_storage">> {
@@ -648,8 +653,21 @@ function MarketplaceSellInner() {
             placeholder="Bio"
             className="mt-4 w-full rounded-xl border px-4 py-3"
           />
+          <fieldset className="mt-4 space-y-3 rounded-xl border border-border p-3">
+            <legend className="px-1 text-sm font-semibold">Business address</legend>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {(["town", "region", "address"] as const).map(field => (
+                <label key={field} className="block space-y-1 text-sm capitalize">
+                  <span>{field === "address" ? "Shop address / GhanaPost GPS" : field}</span>
+                  <input value={businessLocation[field]} maxLength={field === "address" ? 240 : 100} onChange={e => setBusinessLocation(prev => ({ ...prev, [field]: e.target.value }))} className="w-full rounded-xl border border-border bg-card px-3 py-3" />
+                </label>
+              ))}
+            </div>
+            <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" checked={businessLocation.publishAddress} onChange={e => setBusinessLocation(prev => ({ ...prev, publishAddress: e.target.checked }))} /> Publish my commercial shop address on my storefront</label>
+            <p className="text-xs text-muted">Private by default. Do not publish a residential address. Identity-verification GPS remains private.</p>
+          </fieldset>
           <div className="mt-4 flex flex-wrap gap-3">
-            <Button onClick={saveProfile}>Save profile</Button>
+            <Button onClick={saveProfile} disabled={profileSaving}>{profileSaving ? "Saving…" : "Save profile"}</Button>
             {profile?.handle ? (
               <ButtonLink href={`/creator/?handle=${encodeURIComponent(profile.handle)}`} variant="secondary">
                 View storefront
