@@ -1,6 +1,6 @@
 "use client";
 
-import { Apple, Beaker, BookOpen, Eye, Music2 } from "lucide-react";
+import { Eye } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { WORLD_PRACTICALS } from "@/lib/gigalearn/worldPracticals";
@@ -10,7 +10,9 @@ import { offlineProgressOwner } from "@/lib/gigalearn/offlineProgressOwner";
 import { DiscoveryPictureLesson } from "./DiscoveryPictureLesson";
 import { DiscoveryMusic, DiscoveryPlay } from "./DiscoveryPlay";
 import { FloatLab } from "./FloatLab";
-import { ExperimentLab } from "./ExperimentLab";
+import { EXPERIMENTS } from "@/lib/gigalearn/experimentLab";
+import { GuidedPractice, useGuidedGrading, type PracticeStep } from "./GuidedPractice";
+import { ExperimentLab, ExperimentWorkbench } from "./ExperimentLab";
 import { FOUNDATION_ACTIVITIES, FoundationPractical } from "./FoundationPracticals";
 import { LearningAward } from "./LearningAward";
 import { FoundationReading } from "./FoundationReading";
@@ -38,135 +40,124 @@ export function LearningWorlds({ worldId }: { worldId: string | null }) {
         <h2 id="world-title" className="text-3xl font-bold">{world.title}</h2>
       </header>
       {world.id === "discovery" && <DiscoveryActivity owner={owner} />}
-      {world.id === "foundation" && <FoundationActivities owner={owner} />}
-      {(world.id === "exploration" || world.id === "mastery") && <SchoolWorldActivities key={world.id} world={world.id} owner={owner} />}
+      {world.id === "foundation" && <FoundationActivities key={owner ?? "guest"} owner={owner} />}
+      {(world.id === "exploration" || world.id === "mastery") && <SchoolWorldActivities key={`${world.id}:${owner ?? "guest"}`} world={world.id} owner={owner} />}
     </section>
   );
 }
 
-const foundationSubjects = [
-  { id: "math", label: "Mathematics", tone: "blue", starter: "maths-path" },
-  { id: "reading", label: "Reading", tone: "pink", starter: "reading" },
-  { id: "computing", label: "Computing", tone: "green", starter: "route" },
-  { id: "arts", label: "Creative Arts", tone: "gold", starter: "pattern" },
-] as const;
+const subjects = { math: "Mathematics", reading: "Reading", computing: "Computing", arts: "Creative Arts" } as const;
+
+function review(world: "discovery" | "foundation" | "exploration" | "mastery", owner: string | null): PracticeStep {
+  return { id: "review", title: "Try a new example", render: () => <WorldReviewCheck world={world} owner={owner} /> };
+}
+
+function PathPicker({ entries, path, owner, subject, browse }: {
+  entries: PracticeStep[]; path: string; owner: string | null; subject: string; browse?: PracticeStep[];
+}) {
+  const [mode, setMode] = useState<"guided" | "browse">("guided");
+  const [selection, setSelection] = useState(entries[0].id);
+  const options = browse ?? entries;
+  const activity = options.find(({ id }) => id === selection) ?? options[0];
+  return (
+    <div className="space-y-3">
+      <div className="grid grid-cols-2 gap-2" role="group" aria-label="Activity mode">
+        <button type="button" className={buttonStyle} aria-pressed={mode === "guided"} onClick={() => setMode("guided")}>Guided path</button>
+        <button type="button" className={buttonStyle} aria-pressed={mode === "browse"} onClick={() => setMode("browse")}>Browse activities</button>
+      </div>
+      {mode === "guided" ? (
+        <GuidedPractice key={path} path={path} owner={owner} subject={subject} steps={entries} />
+      ) : (
+        <>
+          <label className="grid gap-1 font-semibold">Choose an activity
+            <select className="gigalearn-experiment-select" value={activity.id} onChange={(event) => setSelection(event.target.value)}>
+              {options.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
+            </select>
+          </label>
+          <div key={activity.id}>{activity.render()}</div>
+        </>
+      )}
+    </div>
+  );
+}
 
 function FoundationActivities({ owner }: { owner: string | null }) {
-  const [subject, setSubject] = useState<keyof typeof FOUNDATION_ACTIVITIES>("math");
-  const [active, setActive] = useState("maths-path");
-  const catalogue = FOUNDATION_ACTIVITIES[subject];
-  const starter = subject === "math" ? { id: "math", label: "Counting groups" }
-    : subject === "reading" ? { id: "reading", label: "Story time" } : null;
-
+  const [subject, setSubject] = useState<keyof typeof subjects>("math");
+  const entries: PracticeStep[] = FOUNDATION_ACTIVITIES[subject].map(({ id, label }) => ({
+    id, title: label, render: () => <FoundationPractical activity={id} />,
+  }));
+  const browse: PracticeStep[] = [];
+  if (subject === "math") {
+    entries.unshift({ id: "counting", title: "Counting groups", render: () => <CountingGroups /> });
+    entries.push(...WORLD_PRACTICALS.foundation.map((lesson) => ({
+      id: lesson.id, title: lesson.title, render: () => <WorldPractical lesson={lesson} />,
+    })), review("foundation", owner));
+    browse.push({ id: "maths-path", title: "Maths Path", render: () => <FoundationMathPath owner={owner} /> });
+  }
+  if (subject === "reading") {
+    browse.push(
+      { id: "story", title: "Story time", render: () => <FoundationReading /> },
+      { id: "phonics-adventure", title: "Phonics Adventure", render: () => <PhonicsAdventure /> },
+      { id: "garden", title: "Sound Garden", render: () => <LiteracyReview owner={owner} /> },
+    );
+  }
+  if (subject === "arts") browse.push({ id: "create", title: "Create & Discover", render: () => <CreativeProjects world="foundation" /> });
   return (
-    <div className="space-y-4">
-      <div className="gigalearn-school-activities" role="group" aria-label="Foundation subjects">
-        {foundationSubjects.map(({ id, label, tone, starter: first }) => (
-          <button key={id} type="button" className={buttonStyle} data-learn-tone={tone}
-            aria-pressed={subject === id} onClick={() => { setSubject(id); setActive(first); }}>
-            <BookOpen aria-hidden className="h-4 w-4 shrink-0" /> {label}
-          </button>
-        ))}
-      </div>
-      <div className="gigalearn-school-activities" role="group" aria-label="Foundation activities">
-        {subject === "math" && (
-          <button type="button" className={buttonStyle} data-learn-tone="green"
-            aria-pressed={active === "maths-path"} onClick={() => setActive("maths-path")}>Maths Path</button>
-        )}
-        {starter && <button type="button" className={buttonStyle} aria-pressed={active === starter.id}
-          onClick={() => setActive(starter.id)}>{starter.label}</button>}
-        {subject === "reading" && <button type="button" className={buttonStyle} aria-pressed={active === "phonics-adventure"} onClick={() => setActive("phonics-adventure")}>Phonics Adventure</button>}
-        {subject === "reading" && <button type="button" className={buttonStyle} data-learn-tone="violet" aria-pressed={active === "sound-garden"} onClick={() => setActive("sound-garden")}>Sound Garden</button>}
-        {subject === "arts" && <button type="button" className={buttonStyle} aria-pressed={active === "create-discover"} onClick={() => setActive("create-discover")}>Create &amp; Discover</button>}
-        {catalogue.map(({ id, label }) => (
-          <button key={id} type="button" className={buttonStyle} aria-pressed={active === id}
-            onClick={() => setActive(id)}>{label}</button>
-        ))}
-        {subject === "math" && WORLD_PRACTICALS.foundation.map(({ id, title, tone }) => (
-          <button key={id} type="button" className={buttonStyle} data-learn-tone={tone}
-            aria-pressed={active === id} onClick={() => setActive(id)}>{title}</button>
-        ))}
-      </div>
-      {active === "maths-path" && <FoundationMathPath key={owner ?? "guest"} owner={owner} />}
-      {active === "math" && <><CountingGroups /><WorldReviewCheck key={owner} world="foundation" owner={owner} /></>}
-      {active === "reading" && <FoundationReading />}
-      {active === "phonics-adventure" && <PhonicsAdventure />}
-      {active === "sound-garden" && <LiteracyReview key={owner ?? "guest"} owner={owner} />}
-      {active === "create-discover" && <CreativeProjects world="foundation" />}
-      <FoundationPractical key={active} activity={active} />
-      {WORLD_PRACTICALS.foundation.filter(({ id }) => id === active).map((lesson) => (
-        <WorldPractical key={lesson.id} lesson={lesson} />
-      ))}
+    <div className="space-y-3">
+      <label className="grid gap-1 font-semibold">Subject
+        <select className="gigalearn-experiment-select" value={subject} onChange={(event) => setSubject(event.target.value as keyof typeof subjects)}>
+          {Object.entries(subjects).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+        </select>
+      </label>
+      <PathPicker key={subject} path={`foundation-${subject}`} owner={owner} subject={subjects[subject]} entries={entries} browse={[...entries, ...browse]} />
     </div>
   );
 }
 
-const schoolWorldTabs = {
-  exploration: { id: "float", label: "Sink or float", tone: "blue" },
-  mastery: { id: "evidence", label: "Check evidence", tone: "violet" },
+function SchoolWorldActivities({ world, owner }: { world: "exploration" | "mastery"; owner: string | null }) {
+  const starter = world === "exploration"
+    ? { id: "float", title: "Sink or float", render: () => <FloatLab /> }
+    : { id: "evidence", title: "Check evidence", render: () => <EvidencePractice /> };
+  const practicals = WORLD_PRACTICALS[world].map((lesson) => ({
+    id: lesson.id, title: lesson.title, render: () => <WorldPractical lesson={lesson} />,
+  }));
+  const entries = [
+    starter, ...practicals,
+    ...EXPERIMENTS.map((experiment) => ({ id: experiment.id, title: experiment.title, render: () => <ExperimentWorkbench experiment={experiment} /> })),
+    review(world, owner),
+  ];
+  return <PathPicker path={world} owner={owner} subject="Science" entries={entries} browse={[
+    starter, ...practicals, { id: "lab", title: "Experiment Lab", render: () => <ExperimentLab /> },
+    { id: "create", title: "Create & Discover", render: () => <CreativeProjects world={world} /> },
+    review(world, owner),
+  ]} />;
+}
+
+const discoveryOptions = {
+  fruit: "Fruit Finder", music: "Songs and rhymes", kg: "KG shape activity",
+  phonics: "KG Phonics Adventure", "sound-garden": "KG Sound Garden",
+  create: "Create & Discover", creche: "Crèche caregiver activity",
 } as const;
 
-function SchoolWorldActivities({ world, owner }: { world: keyof typeof schoolWorldTabs; owner: string | null }) {
-  const starter = schoolWorldTabs[world];
-  const practicals = WORLD_PRACTICALS[world];
-  const [active, setActive] = useState<string>(starter.id);
-  const lesson = practicals.find(({ id }) => id === active);
-
-  return (
-    <div className="space-y-4">
-      <div className="gigalearn-school-activities" role="group" aria-label={`${world} activities`}>
-        <button className={buttonStyle} type="button" data-learn-tone={starter.tone}
-          aria-pressed={active === starter.id} onClick={() => setActive(starter.id)}>
-          <BookOpen aria-hidden className="h-4 w-4 shrink-0" /> {starter.label}
-        </button>
-        <button className={buttonStyle} type="button" data-learn-tone="green"
-          aria-pressed={active === "lab"} onClick={() => setActive("lab")}>
-          <Beaker aria-hidden className="h-4 w-4 shrink-0" /> Experiment Lab
-        </button>
-        <button type="button" className={buttonStyle} aria-pressed={active === "create-discover"} onClick={() => setActive("create-discover")}>Create &amp; Discover</button>
-        {practicals.map(({ id, title, tone }) => (
-          <button key={id} className={buttonStyle} type="button" data-learn-tone={tone}
-            aria-pressed={active === id} onClick={() => setActive(id)}>
-            <Beaker aria-hidden className="h-4 w-4 shrink-0" /> {title}
-          </button>
-        ))}
-      </div>
-      {active === "float" && <FloatLab />}
-      {active === "evidence" && <EvidencePractice />}
-      {active === "lab" && <ExperimentLab />}
-      {active === "create-discover" && <CreativeProjects world={world} />}
-      {lesson && <WorldPractical key={lesson.id} lesson={lesson} />}
-      {active === starter.id && <WorldReviewCheck key={owner} world={world} owner={owner} />}
-    </div>
-  );
-}
-
 function DiscoveryActivity({ owner }: { owner: string | null }) {
-  const [audience, setAudience] = useState<"look" | "creche" | "kg" | "fruit" | "music" | "phonics" | "create" | "sound-garden">("look");
+  const [audience, setAudience] = useState<"look" | keyof typeof discoveryOptions>("look");
   return (
     <div className="space-y-4">
-      <div className="gigalearn-discovery-tabs" role="group" aria-label="Discovery activities">
-        <button className={buttonStyle} type="button" data-learn-tone="green" aria-pressed={audience === "look"} onClick={() => setAudience("look")}><Eye aria-hidden /> Look &amp; say</button>
-        <button className={buttonStyle} type="button" data-learn-tone="blue" aria-label="Fruit Finder game" aria-pressed={audience === "fruit"} onClick={() => setAudience("fruit")}><Apple aria-hidden /> Fruit Finder</button>
-        <button className={buttonStyle} type="button" data-learn-tone="pink" aria-label="Songs and rhymes" aria-pressed={audience === "music"} onClick={() => setAudience("music")}><Music2 aria-hidden /> Rhythms</button>
+      <div className="grid grid-cols-2 gap-2" role="group" aria-label="Discovery activities">
+        <button className={buttonStyle} type="button" data-learn-tone="green" aria-pressed={audience === "look"} onClick={() => setAudience("look")}><Eye aria-hidden className="h-4 w-4 shrink-0" /> Look &amp; say</button>
+        <button className={buttonStyle} type="button" data-learn-tone="blue" aria-pressed={audience !== "look"} onClick={() => { if (audience === "look") setAudience("fruit"); }}>Play &amp; practise</button>
       </div>
+      {audience !== "look" && <label className="grid gap-1 font-semibold">Discovery activity
+        <select className="gigalearn-experiment-select" value={audience} onChange={(event) => setAudience(event.target.value as keyof typeof discoveryOptions)}>
+          {Object.entries(discoveryOptions).map(([id, title]) => <option key={id} value={id}>{title}</option>)}
+        </select>
+      </label>}
       {audience === "phonics" && <PhonicsAdventure early />}
       {audience === "sound-garden" && <LiteracyReview key={owner ?? "guest"} owner={owner} />}
       {audience === "create" && <CreativeProjects world="discovery" />}
       {audience === "look" && <DiscoveryPictureLesson onPlay={() => setAudience("fruit")} />}
       {audience === "fruit" && <DiscoveryPlay onPractise={() => setAudience("look")} />}
       {audience === "music" && <DiscoveryMusic />}
-      <details className="gigalearn-play-details">
-        <summary className="font-semibold">Caregiver and KG activities</summary>
-        <div className="mt-2 flex flex-wrap gap-2">
-          <button className={buttonStyle} type="button" data-learn-tone="gold" aria-pressed={audience === "creche"} onClick={() => setAudience("creche")}>Crèche caregiver activity</button>
-          <button className={buttonStyle} type="button" data-learn-tone="green" aria-pressed={audience === "kg"} onClick={() => setAudience("kg")}>KG shape activity</button>
-          <button type="button" className={buttonStyle} aria-pressed={audience === "phonics"} onClick={() => setAudience("phonics")}>KG Phonics Adventure</button>
-          <button type="button" className={buttonStyle} data-learn-tone="violet" aria-pressed={audience === "sound-garden"} onClick={() => setAudience("sound-garden")}>KG Sound Garden</button>
-          <button type="button" className={buttonStyle} aria-pressed={audience === "create"} onClick={() => setAudience("create")}>Create &amp; Discover</button>
-        </div>
-        <a className="mt-3 inline-block text-sm underline" href="/gigalearn/media/discovery/credits.html">Picture credits</a>
-      </details>
       {audience === "creche" && (
         <section className={panelStyle} aria-label="Caregiver activity">
           <h3 className="text-xl font-bold">Roll and take turns</h3>
@@ -175,16 +166,18 @@ function DiscoveryActivity({ owner }: { owner: string | null }) {
         </section>
       )}
       {audience === "kg" && (
-        <>
-          <ShapePractice />
-          <WorldReviewCheck key={owner} world="discovery" owner={owner} />
-        </>
+        <PathPicker key={owner ?? "guest"} path="discovery-shapes" subject="Mathematics" owner={owner} entries={[
+          { id: "shapes", title: "Flat and solid shapes", render: () => <ShapePractice /> },
+          review("discovery", owner),
+        ]} />
       )}
+      <a className="inline-block text-sm underline" href="/gigalearn/media/discovery/credits.html">Picture credits</a>
     </div>
   );
 }
 
 function CountingGroups() {
+  const grade = useGuidedGrading();
   const [moved, setMoved] = useState(0);
   const [total, setTotal] = useState<number | null>(null);
   return (
@@ -213,7 +206,7 @@ function CountingGroups() {
           <legend className="font-semibold">3 + 2 = ?</legend>
           <div className="flex gap-2">
             {[4, 5, 6].map((choice) => (
-              <button type="button" key={choice} aria-pressed={total === choice} className={buttonStyle} onClick={() => setTotal(choice)}>{choice}</button>
+              <button type="button" key={choice} aria-pressed={total === choice} className={buttonStyle} disabled={!!grade && total === 5} onClick={() => { setTotal(choice); grade?.(choice === 5); }}>{choice}</button>
             ))}
           </div>
           {total !== null && (
@@ -227,6 +220,7 @@ function CountingGroups() {
 }
 
 function EvidencePractice() {
+  const grade = useGuidedGrading();
   const [picked, setPicked] = useState<number | null>(null);
   const options = [
     "A popular post says shade always makes soil cooler.",
@@ -239,7 +233,7 @@ function EvidencePractice() {
       <p>Someone claims that shade makes the soil cooler at midday. Choose the source you would examine first to investigate that claim.</p>
       <div className="grid gap-2">
         {options.map((option, index) => (
-          <button type="button" key={option} aria-pressed={picked === index} className={buttonStyle + " gigalearn-control--choice"} onClick={() => setPicked(index)}>{option}</button>
+          <button type="button" key={option} aria-pressed={picked === index} className={buttonStyle + " gigalearn-control--choice"} disabled={!!grade && picked === 1} onClick={() => { setPicked(index); grade?.(index === 1); }}>{option}</button>
         ))}
       </div>
       <p role="status" className="min-h-12">

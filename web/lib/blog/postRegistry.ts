@@ -3,6 +3,32 @@ import type { BlogPost } from "./types";
 /** Metadata-only registry — article bodies live in web/content/blog/*.tsx */
 export const BLOG_POST_REGISTRY: readonly BlogPost[] = [
   {
+    slug: "gigalearn-foundation-practicals",
+    title: "GigaLearn Foundation World: Basic 1–3 Maths Practicals",
+    description: "Try original Basic 1–3 activities for counting, place value, measuring and model prices. Use GigaLearn feedback to see what to practise next.",
+    excerpt: "Use familiar objects to teach counting and measuring, then see how learners can check and share their progress.",
+    category: "Education",
+    tags: ["GigaLearn", "Basic 1–3", "maths practicals"],
+    author: "Giga3 AI Editorial Team",
+    publishedAt: "2026-12-02",
+    featuredImage: "/images/blog/support-teacher-planning.jpg",
+    featuredImageAlt: "Teacher preparing a lesson at a desk",
+    keywords: ["Basic 1–3 maths practicals", "GigaLearn Foundation World", "counting activities"],
+  },
+  {
+    slug: "gigalearn-primary-science-experiments",
+    title: "Three Primary Science Practicals in GigaLearn Exploration World",
+    description: "Teach Basic 4–6 learners to predict, test and compare with sink or float, shadows and the paper bridge challenge.",
+    excerpt: "Help learners make a prediction, record what they see and explain their results in three short science investigations.",
+    category: "Education",
+    tags: ["GigaLearn", "primary science", "classroom experiments"],
+    author: "Giga3 AI Editorial Team",
+    publishedAt: "2026-12-02",
+    featuredImage: "/images/blog/support-team-project-build.jpg",
+    featuredImageAlt: "A team collaborating on a practical project",
+    keywords: ["primary science experiments", "Basic 4–6 practicals", "GigaLearn Exploration World"],
+  },
+  {
     slug: "dollar-to-cedi-usd-ghs-conversion-guide",
     title: "Dollar to Cedi: How Much Is $100 in Ghana Cedis?",
     description: "Check the Bank of Ghana’s USD to GHS reference rate, convert dollars to cedis, and compare what you’ll receive after fees.",

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { useGuidedGrading, usePracticeAdvance } from "./GuidedPractice";
+import { LearningAward } from "./LearningAward";
 
 const questions = [
   {
@@ -24,6 +26,7 @@ const questions = [
 ];
 
 export function ShapePractice() {
+  const grade = useGuidedGrading();
   const [step, setStep] = useState(0);
   const [choice, setChoice] = useState<string | null>(null);
   const question = questions[step];
@@ -33,6 +36,8 @@ export function ShapePractice() {
     setChoice(null);
     setStep(question ? step + 1 : 0);
   }
+
+  usePracticeAdvance(!!grade && correct && step < questions.length - 1, advance);
 
   return (
     <section
@@ -50,7 +55,7 @@ export function ShapePractice() {
                 key={answer}
                 type="button"
                 aria-pressed={choice === answer}
-                onClick={() => setChoice(answer)}
+                disabled={!!grade && correct} onClick={() => { setChoice(answer); grade?.(answer === question.answer, step === questions.length - 1); }}
                 className="gigalearn-control px-2"
                 data-learn-tone="green"
               >
@@ -61,14 +66,15 @@ export function ShapePractice() {
           <p role="status" className="min-h-12 text-sm">
             {choice && <><strong>{correct ? "Correct. " : "Try again. "}</strong>{question.explanation}</>}
           </p>
-          <button
+          {!!grade && correct && step === questions.length - 1 && <LearningAward title="Shape Explorer award" detail="You identified all three solid shapes." />}
+          {!grade && <button
             type="button"
             disabled={!correct}
             onClick={advance}
             className="gigalearn-control gigalearn-control--primary px-4"
           >
             {step === questions.length - 1 ? "See the home activity" : "Next question"}
-          </button>
+          </button>}
         </fieldset>
       ) : (
         <div className="space-y-3">

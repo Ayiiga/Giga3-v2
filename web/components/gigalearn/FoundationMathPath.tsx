@@ -6,6 +6,7 @@ import {
   foundationMathQuestions, MATH_STAGES, mathStageUnlocked, validMathProgress,
   type MathStage, type MathStageId,
 } from "@/lib/gigalearn/foundationMathPath";
+import { usePracticeAdvance } from "./GuidedPractice";
 import { LearningAward } from "./LearningAward";
 
 const control = "gigalearn-control px-3 py-2";
@@ -62,6 +63,11 @@ function MathsCheck({ stage, onMastered, nextStage, onNext }: {
     setMissed(false);
     setFinished(false);
   }
+
+  usePracticeAdvance(correct && !finished, moveOn);
+  usePracticeAdvance(finished && !missed && !!nextStage, () => {
+    if (nextStage) onNext(nextStage.id);
+  });
 
   return (
     <section className="gigalearn-practical space-y-4" data-learn-tone={stage.tone} aria-label={stage.label}>

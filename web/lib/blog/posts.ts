@@ -35,6 +35,8 @@ import { GeminiAiLoginGuideBody } from "@/content/blog/gemini-ai-login-guide";
 import {
   GigaSocialAwardsGuide,
   GigaLearnAcademyGuide,
+  GigaLearnFoundationPracticals,
+  GigaLearnSciencePracticals,
   Giga3ExamRevisionGuide,
   GhanaCreatorEarningsGuide,
   DollarToCediGuide,
@@ -57,6 +59,8 @@ const BODY_BY_SLUG: Record<string, { Body: ComponentType<BlogArticleBodyProps>; 
     "how-to-make-money-as-a-content-creator-in-ghana": GhanaCreatorEarningsGuide,
     "gigasocial-awards-nomination-voting-guide": GigaSocialAwardsGuide,
     "gigalearn-academy-courses-guide": GigaLearnAcademyGuide,
+    "gigalearn-foundation-practicals": GigaLearnFoundationPracticals,
+    "gigalearn-primary-science-experiments": GigaLearnSciencePracticals,
     "bece-wassce-25-minute-practice-routine": Giga3ExamRevisionGuide,
     "best-ai-tools-in-ghana-2026": BestAiToolsInGhana2026Body,
     "ai-for-bece-wassce-preparation-ghana": AiForBeceWassceBody,
