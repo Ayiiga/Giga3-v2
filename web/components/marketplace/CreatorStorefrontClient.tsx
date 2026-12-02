@@ -13,11 +13,16 @@ import { useQuery } from "convex/react";
 import { BadgeCheck, Link2, Store, ShoppingBasket, Share2 } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
+import { parseEnquiryBasket, enquiryBasketStorageKey } from "@/lib/marketplace/enquiryBasket";
 
 function CreatorStorefrontInner() {
   const params = useSearchParams();
-  const handle = (params.get("handle") ?? "").trim();
+  const handle = (params.get("handle") ?? "").trim().toLowerCase();
+  return <Storefront key={handle} handle={handle} />;
+}
+
+function Storefront({ handle }: { handle: string }) {
   const storefront = useQuery(
     api.marketplace.listPublishedByHandle,
     handle ? { handle, limit: 48 } : "skip"
@@ -26,6 +31,27 @@ function CreatorStorefrontInner() {
   const [shareNotice, setShareNotice] = useState("");
   const [search, setSearch] = useState("");
   const [basket, setBasket] = useState<Record<string, number>>({});
+  const [basketReady, setBasketReady] = useState(false);
+  const [storageAvailable, setStorageAvailable] = useState(true);
+  const basketKey = enquiryBasketStorageKey(handle);
+
+  useEffect(() => {
+    try {
+      setBasket(parseEnquiryBasket(window.localStorage.getItem(basketKey)));
+    } catch {
+      setStorageAvailable(false);
+    }
+    setBasketReady(true);
+  }, [basketKey]);
+
+  useEffect(() => {
+    if (!basketReady) return;
+    try {
+      window.localStorage.setItem(basketKey, JSON.stringify(basket));
+    } catch {
+      setStorageAvailable(false);
+    }
+  }, [basket, basketKey, basketReady]);
 
   if (!handle) {
     return (
@@ -62,7 +88,14 @@ function CreatorStorefrontInner() {
   const subtotal = basketItems.reduce((sum, item) => sum + Math.round(item.priceGhs * 100) * (basket[item._id] ?? 0), 0) / 100;
 
   function changeQuantity(id: string, delta: number) {
-    setBasket(previous => ({ ...previous, [id]: Math.min(99, Math.max(0, (previous[id] ?? 0) + delta)) }));
+    if (!basketReady) return;
+    setBasket(previous => {
+      const next = { ...previous };
+      const quantity = Math.min(99, Math.max(0, (previous[id] ?? 0) + delta));
+      if (quantity === 0) delete next[id];
+      else next[id] = quantity;
+      return next;
+    });
   }
 
   async function shareShop() {
@@ -161,6 +194,10 @@ function CreatorStorefrontInner() {
           <a key={channel} href={buildShareDestination(channel, { title: profile.displayName, text: shopCaption, url: shopUrl })} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-xl border border-border bg-card px-3 text-sm capitalize">Share on {channel}</a>
         ))}
       </div>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <a href="#enquiry-basket" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border bg-card px-4 text-sm font-semibold"><ShoppingBasket className="h-4 w-4" aria-hidden /> Basket ({basketCount})</a>
+        <ButtonLink href="/marketplace/purchases/" variant="secondary" size="sm">Track enquiries</ButtonLink>
+      </div>
       <label className="block space-y-1 text-sm font-medium">
         Search this shop
         <input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Product name or category" className="w-full rounded-xl border border-border bg-card px-4 py-3" />
@@ -201,7 +238,7 @@ function CreatorStorefrontInner() {
                 <p className="mt-2 text-sm font-bold tabular-nums">{formatGhs(item.priceGhs)}</p>
               </Link>
               {item.productType === "physical_item" ? (
-                <button type="button" onClick={() => changeQuantity(item._id, 1)} disabled={(basket[item._id] ?? 0) >= 99} className="mt-3 min-h-11 rounded-xl bg-emerald-800 px-2 text-sm font-semibold text-white disabled:opacity-50">Add to enquiry basket</button>
+                <button type="button" onClick={() => changeQuantity(item._id, 1)} disabled={!basketReady || (basket[item._id] ?? 0) >= 99} className="mt-3 min-h-11 rounded-xl bg-emerald-800 px-2 text-sm font-semibold text-white disabled:opacity-50">{(basket[item._id] ?? 0) > 0 ? `Add another (${basket[item._id]} selected)` : "Add to basket"}</button>
               ) : null}
               </article>
             ))}
@@ -209,9 +246,9 @@ function CreatorStorefrontInner() {
         )}
         {listings.length > 0 && filteredListings.length === 0 ? <p className="text-sm text-muted">No matching products. Try another search.</p> : null}
       </section>
-      <section aria-label="Enquiry basket" className="space-y-3 rounded-2xl border border-border bg-card p-4 sm:p-6">
+      <section id="enquiry-basket" aria-label="Enquiry basket" className="space-y-3 rounded-2xl border border-border bg-card p-4 sm:p-6">
         <h2 className="flex items-center gap-2 text-lg font-semibold"><ShoppingBasket className="h-5 w-5" aria-hidden /> Enquiry basket ({basketCount})</h2>
-        <p className="text-sm text-muted">Plan your purchase. Quantities and prices are estimates; stock, delivery fees and any applicable tax must be confirmed before purchase. No order or payment is created here. Basket is kept only while this page is open.</p>
+        <p className="text-sm text-muted">Plan your purchase. Quantities and prices are estimates; stock, delivery fees and any applicable tax must be confirmed before purchase. No order or payment is created here. {storageAvailable ? "Basket saved on this device; prices and availability are checked against the current shop listings." : "Browser storage unavailable; basket is kept only while this page is open."}</p>
         {basketItems.length === 0 ? <p className="text-sm text-muted">Add physical products to start your basket.</p> : basketItems.map(item => (
           <div key={item._id} className="space-y-2 rounded-xl border border-border p-3">
             <p className="font-semibold">{item.title}</p>
@@ -220,7 +257,7 @@ function CreatorStorefrontInner() {
               <button type="button" aria-label={`Decrease ${item.title} quantity`} onClick={() => changeQuantity(item._id, -1)} className="min-h-11 min-w-11 rounded-lg border border-border">−</button>
               <span aria-live="polite">{basket[item._id]}</span>
               <button type="button" aria-label={`Increase ${item.title} quantity`} onClick={() => changeQuantity(item._id, 1)} disabled={(basket[item._id] ?? 0) >= 99} className="min-h-11 min-w-11 rounded-lg border border-border">+</button>
-              <button type="button" onClick={() => setBasket(prev => ({...prev, [item._id]: 0}))} className="min-h-11 px-2 text-sm underline">Remove</button>
+              <button type="button" onClick={() => setBasket(prev => { const next = { ...prev }; delete next[item._id]; return next; })} className="min-h-11 px-2 text-sm underline">Remove</button>
               <Link href={`/marketplace/item/?id=${encodeURIComponent(item._id)}`} className="inline-flex min-h-11 items-center rounded-xl border border-border px-3 text-sm font-semibold">Ask seller</Link>
             </div>
           </div>
