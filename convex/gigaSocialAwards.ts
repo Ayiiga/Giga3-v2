@@ -18,6 +18,7 @@ import {
   type ScoreWeights,
 } from "./gigaSocialAwardsMath";
 import { assertCanRespondToNomination } from "./gigaSocialAwardsPolicy";
+import { AWARDS_RULES } from "./awardsRules";
 
 const OPERATOR_DISCLOSURE =
   "GigaSocial Awards is operated by Giga3 AI. It is not government-endorsed unless a documented endorsement is published.";
@@ -60,8 +61,8 @@ const DEFAULT_PACKAGES = [
     slug: "free",
     name: "Free Candidate",
     priceGhs: 0,
-    description: "Full entry and free public voting — no purchase required.",
-    benefits: ["Public candidate profile", "Free votes", "Shareable voting link"],
+    description: "Free entry and one initial free vote per person per category — no purchase required.",
+    benefits: ["Public candidate profile", "Initial free vote", "Shareable voting link"],
     sortOrder: 1,
   },
   {
@@ -144,6 +145,8 @@ function seasonPublic(season: Doc<"awardsSeasons">) {
     promoPaymentsEnabled: season.promoPaymentsEnabled,
     tipsEnabled: season.tipsEnabled,
     publicRulesMarkdown: season.publicRulesMarkdown ?? null,
+    rulesVersion: season.rulesVersion ?? 1,
+    votingRules: season.rulesVersion === 2 ? AWARDS_RULES : season.publicRulesMarkdown ?? null,
     operatorDisclosure: season.operatorDisclosure,
   };
 }
@@ -184,6 +187,7 @@ function nominationsOpen(season: Doc<"awardsSeasons">, t = now()): boolean {
 
 function votingOpen(season: Doc<"awardsSeasons">, t = now()): boolean {
   if (season.status !== "voting_open") return false;
+  if (season.rulesVersion === 2 && !Number.isFinite(season.votingClosesAt)) return false;
   if (season.votingOpensAt && t < season.votingOpensAt) return false;
   if (season.votingClosesAt && t > season.votingClosesAt) return false;
   return true;
@@ -196,7 +200,7 @@ export const listPublicSeasons = query({
     const all = await ctx.db.query("awardsSeasons").collect();
     return all
       .filter((s) => s.status !== "draft" && s.status !== "archived")
-      .sort((a, b) => b.year - a.year)
+      .sort((a, b) => b.year - a.year || b.createdAt - a.createdAt)
       .map(seasonPublic);
   },
 });
@@ -338,7 +342,6 @@ export const listPublicCandidates = query({
         categoryId: c.categoryId,
         verifiedCreator: c.verifiedCreator,
         status: c.status,
-        voteCount: publishResults || season.status === "voting_open" ? c.voteCount : null,
         votingClosesAt: season.votingClosesAt ?? null,
       }));
   },
@@ -393,7 +396,6 @@ export const getPublicCandidate = query({
       status: candidate.status,
       season: seasonPublic(season),
       category: categoryPublic(category),
-      voteCount: publishResults || season.status === "voting_open" ? candidate.voteCount : null,
       votingOpen: votingOpen(season),
       votingClosesAt: season.votingClosesAt ?? null,
       tipsEnabled: season.tipsEnabled,
@@ -649,6 +651,8 @@ export const castVote = mutation({
   },
   handler: async (ctx, args) => {
     const voterUserId = await requireSession(args.sessionToken, ctx);
+    const voter = await ctx.db.query("users").withIndex("by_email", q => q.eq("email", voterUserId)).unique();
+    if (!voter || voter.accountStatus === "suspended") throw new Error("An active account is required to vote.");
     const candidate = await ctx.db.get(args.candidateId);
     if (!candidate || candidate.status === "disqualified" || candidate.status === "withdrawn") {
       throw new Error("Candidate not available for voting.");
@@ -657,6 +661,8 @@ export const castVote = mutation({
     if (!season || !votingOpen(season)) {
       throw new Error("Voting is closed for this season.");
     }
+    const category = await ctx.db.get(candidate.categoryId);
+    if (!category?.active) throw new Error("Category unavailable.");
     if (candidate.creatorUserId === voterUserId) {
       throw new Error("You cannot vote for yourself.");
     }

@@ -46,6 +46,8 @@ export const paymentTypeValidator = v.union(
   v.literal("marketplace"),
   v.literal("creator_gift"),
   v.literal("boost_campaign"),
+  v.literal("awards_vote"),
+  v.literal("awards_fund"),
   /** Limited Founding Members Teacher Promotion premium (GHS 30 / 30 seats). */
   v.literal("exam_founding_premium")
 );
@@ -2340,6 +2342,7 @@ export default defineSchema({
     /** When true, UI may offer existing creator tip flow (tips ≠ votes). */
     tipsEnabled: v.boolean(),
     publicRulesMarkdown: v.optional(v.string()),
+    rulesVersion: v.optional(v.literal(2)),
     operatorDisclosure: v.string(),
     createdAt: v.number(),
     updatedAt: v.number(),
@@ -2442,6 +2445,9 @@ export default defineSchema({
     categoryId: v.id("awardsCategories"),
     candidateId: v.id("awardsCandidates"),
     voterUserId: v.string(),
+    kind: v.optional(v.literal("paid")),
+    quantity: v.optional(v.number()),
+    paymentReference: v.optional(v.string()),
     createdAt: v.number(),
     ipHash: v.optional(v.string()),
     userAgentHash: v.optional(v.string()),
@@ -2450,7 +2456,56 @@ export default defineSchema({
   })
     .index("by_voter_category", ["seasonId", "categoryId", "voterUserId"])
     .index("by_candidate", ["candidateId", "createdAt"])
+    .index("by_payment", ["paymentReference"])
     .index("by_season_created", ["seasonId", "createdAt"]),
+
+  awardsOrders: defineTable({
+    termsVersion: v.literal(2),
+    seasonId: v.id("awardsSeasons"),
+    candidateId: v.id("awardsCandidates"),
+    payerUserId: v.string(),
+    reference: v.string(),
+    kind: v.union(v.literal("vote"), v.literal("fund")),
+    quantity: v.number(),
+    amountPesewas: v.number(),
+    status: v.union(v.literal("pending"), v.literal("failed"), v.literal("paid"), v.literal("refund_required"), v.literal("refund_requested"), v.literal("refunded")),
+    authorizationUrl: v.optional(v.string()),
+    feePesewas: v.optional(v.number()),
+    votesApplied: v.optional(v.boolean()),
+    fundsApplied: v.optional(v.boolean()),
+    refundedPesewas: v.optional(v.number()),
+    refundedVotes: v.optional(v.number()),
+    refundAttempt: v.optional(v.number()),
+    activeRefundReference: v.optional(v.string()),
+    refundRequestedPesewas: v.optional(v.number()),
+    createdAt: v.number(),
+    settledAt: v.optional(v.number()),
+  }).index("by_reference", ["reference"])
+    .index("by_payer", ["payerUserId", "createdAt"])
+    .index("by_season", ["seasonId", "createdAt"])
+    .index("by_status", ["status"]),
+
+  /** Private aggregate receipts; never exposed through public candidate queries. */
+  awardsLedger: defineTable({
+    scope: v.string(),
+    values: v.record(v.string(), v.number()),
+  }).index("by_scope", ["scope"]),
+
+  awardsRefundEvents: defineTable({
+    providerKey: v.string(), aliases: v.optional(v.array(v.string())), orderId: v.id("awardsOrders"), amountPesewas: v.number(), createdAt: v.number(),
+  }).index("by_provider_key", ["providerKey"]).index("by_order", ["orderId"]),
+
+  awardsReferrals: defineTable({
+    seasonId: v.id("awardsSeasons"),
+    creatorUserId: v.string(),
+    referredUserId: v.string(),
+    createdAt: v.number(),
+    activityDays: v.array(v.string()),
+    qualifiedAt: v.optional(v.number()),
+    revoked: v.optional(v.boolean()),
+    reviewNote: v.optional(v.string()),
+  }).index("by_referred", ["referredUserId"])
+    .index("by_creator", ["seasonId", "creatorUserId"]),
 
   awardsJudgeScores: defineTable({
     seasonId: v.id("awardsSeasons"),

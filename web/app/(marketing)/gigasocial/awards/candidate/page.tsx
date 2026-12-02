@@ -8,7 +8,7 @@ export const metadata = publicMetadata({
   path: "/gigasocial/awards/candidate",
   title: "Candidate — GigaSocial Awards",
   description:
-    "View a GigaSocial Awards candidate profile and cast a free vote when voting is open. Tips never buy votes.",
+    "View an awards candidate, use your initial free vote and read the season’s additional paid-vote rules. Creator tips never generate votes.",
   index: false,
 });
 
@@ -26,7 +26,7 @@ export default function AwardsCandidatePage() {
       <ProductSeoHeader
         compact
         title="Award candidate"
-        description="Shareable candidate profile and free voting when the season is open."
+        description="Shareable candidate profile, initial free voting and published season rules."
         showProductNav={false}
       />
       <main className="gigasocial-page-shell marketing-stable w-full px-3 pb-10 pt-4 sm:px-6">

@@ -24,7 +24,7 @@ import { personaSystemPromptAddon } from "./gigaPersonas";
 import { buildChatSubscriptionGuidanceAddon } from "./chatSubscriptionGuidance";
 import { buildInterestSystemAddon, parseInterestProfile } from "./userLearning";
 import { prepareAnswerQualityContext, validateAnswerQuality } from "./answerQuality";
-import { shouldAcceptConversationalEngineResult } from "./chatConversationalAcceptance";
+import { isQualifyingAwardsReply, shouldAcceptConversationalEngineResult } from "./chatConversationalAcceptance";
 import { CHAT_ERROR_CODES, classifyProviderError } from "./chatErrorCodes";
 import { logChatReply } from "./chatReplyLog";
 import { hasWritingCraftIntent } from "./writingCraft";
@@ -219,6 +219,7 @@ export async function executeConversationalReply(
   await ctx.runMutation(internal.platformStatsRecorder.recordAiRequestInternal, {
     latencyMs: Date.now() - started,
     failed: false,
+    userId: isQualifyingAwardsReply(engineResult, safeContent === UNSAFE_OUTPUT_FALLBACK_MESSAGE) ? args.userId : undefined,
   });
 
   logChatReply("conversational_done", {

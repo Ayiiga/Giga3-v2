@@ -11,6 +11,9 @@ export type ClientPaymentView = {
     | "video_credits"
     | "marketplace"
     | "creator_gift"
+    | "awards_vote"
+    | "awards_fund"
+    | "exam_founding_premium"
     | "boost_campaign";
   amountGhs: number;
   productId: string;

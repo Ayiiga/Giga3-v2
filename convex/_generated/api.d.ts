@@ -138,6 +138,8 @@ import type * as gigaSocialDeveloperApiRateLimit from "../gigaSocialDeveloperApi
 import type * as gigaSocialDm from "../gigaSocialDm.js";
 import type * as gigaSocialDmPolicy from "../gigaSocialDmPolicy.js";
 import type * as gigaSocialAwards from "../gigaSocialAwards.js";
+import type * as gigaSocialAwardsCommerce from "../gigaSocialAwardsCommerce.js";
+import type * as gigaSocialAwardsGrowth from "../gigaSocialAwardsGrowth.js";
 import type * as gigaSocialAwardsAdmin from "../gigaSocialAwardsAdmin.js";
 import type * as gigaSocialAwardsMath from "../gigaSocialAwardsMath.js";
 import type * as gigaSocialAwardsPolicy from "../gigaSocialAwardsPolicy.js";
@@ -486,6 +488,8 @@ declare const fullApi: ApiFromModules<{
   gigaSocialDm: typeof gigaSocialDm;
   gigaSocialDmPolicy: typeof gigaSocialDmPolicy;
   gigaSocialAwards: typeof gigaSocialAwards;
+  gigaSocialAwardsCommerce: typeof gigaSocialAwardsCommerce;
+  gigaSocialAwardsGrowth: typeof gigaSocialAwardsGrowth;
   gigaSocialAwardsAdmin: typeof gigaSocialAwardsAdmin;
   gigaSocialAwardsMath: typeof gigaSocialAwardsMath;
   gigaSocialAwardsPolicy: typeof gigaSocialAwardsPolicy;

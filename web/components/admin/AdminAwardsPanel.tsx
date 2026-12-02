@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/Button";
 import { api } from "convex/_generated/api";
 import { useMutation, useQuery } from "convex/react";
 import { useState } from "react";
+import { AdminAwardsFinance } from "./AdminAwardsFinance";
+import type { Id } from "convex/_generated/dataModel";
 
 export function AdminAwardsPanel({
   adminSessionToken,
@@ -11,7 +13,9 @@ export function AdminAwardsPanel({
   adminSessionToken: string;
 }) {
   const creds = { adminSessionToken };
-  const overview = useQuery(api.gigaSocialAwardsAdmin.getAdminSeasonOverview, creds);
+  const [selectedSeasonId, setSelectedSeasonId] = useState<Id<"awardsSeasons"> | undefined>();
+  const [votingClose, setVotingClose] = useState("");
+  const overview = useQuery(api.gigaSocialAwardsAdmin.getAdminSeasonOverview, { ...creds, seasonId: selectedSeasonId });
   const bootstrap = useMutation(api.gigaSocialAwardsAdmin.bootstrapSeason);
   const setStatus = useMutation(api.gigaSocialAwardsAdmin.setSeasonStatus);
   const setTipsEnabled = useMutation(api.gigaSocialAwardsAdmin.setTipsEnabled);
@@ -30,6 +34,8 @@ export function AdminAwardsPanel({
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const year = new Date().getFullYear();
+  const closeTime = votingClose ? new Date(votingClose).getTime() : overview?.season?.votingClosesAt;
+  const canOpenVoting = overview?.season?.rulesVersion !== 2 || (typeof closeTime === "number" && closeTime > Date.now());
   const announcementSeasons = (overview?.seasons ?? []).filter(
     (season) => season.status !== "draft" && season.status !== "archived"
   );
@@ -68,6 +74,14 @@ export function AdminAwardsPanel({
 
       {error ? <p className="text-sm text-red-600">{error}</p> : null}
       {notice ? <p className="text-sm text-emerald-700">{notice}</p> : null}
+      {overview.seasons.length ? <label className="block text-sm font-semibold">Manage season<select className="input-surface mt-2 w-full" value={overview.season?.seasonId ?? ""} onChange={e => { setSelectedSeasonId(e.target.value as Id<"awardsSeasons">); setVotingClose(""); }}><option value="" disabled>Select season</option>{overview.seasons.map(s => <option key={s.seasonId} value={s.seasonId}>{s.title} · {s.slug} · {s.status}</option>)}</select></label> : null}
+      <Button disabled={busy !== null} variant="outline" onClick={() => void run("new-v2", async () => {
+        const result = await bootstrap({ ...creds, year, slug: `gsa-${year}-v2`, title: `GigaSocial Awards ${year} — Community Growth Edition` });
+        setSelectedSeasonId(result.seasonId); setVotingClose(""); return result;
+      }, "Version 2 draft selected. Review its rules and dates before opening nominations or voting.")}>Create / open version 2 draft for {year}</Button>
+      {overview.season ? <AdminAwardsFinance key={overview.season.seasonId} adminSessionToken={adminSessionToken} seasonId={overview.season.seasonId} draft={overview.season.status === "draft"} rulesVersion={overview.season.rulesVersion} /> : null}
+
+      {overview.season?.rulesVersion === 2 ? <label className="block text-sm font-semibold">Voting closing date and time (your device’s local time)<input type="datetime-local" className="input-surface mt-2 block w-full" value={votingClose} onChange={e => setVotingClose(e.target.value)} />{overview.season.votingClosesAt ? <span className="text-xs font-normal">Currently set to {new Date(overview.season.votingClosesAt).toLocaleString()}</span> : <span className="text-xs font-normal">A future closing date is required before paid voting can open.</span>}</label> : null}
 
       <div className="flex flex-wrap gap-2">
         <Button
@@ -97,7 +111,7 @@ export function AdminAwardsPanel({
                   () =>
                     setStatus({
                       ...creds,
-                      seasonId: selectedAnnouncementSeason!.seasonId,
+                      seasonId: overview.season!.seasonId,
                       status: "nominations_open",
                       confirm: true,
                     }),
@@ -111,7 +125,7 @@ export function AdminAwardsPanel({
               type="button"
               size="sm"
               variant="outline"
-              disabled={busy !== null}
+              disabled={busy !== null || !canOpenVoting}
               onClick={() =>
                 void run(
                   "vote",
@@ -120,6 +134,7 @@ export function AdminAwardsPanel({
                       ...creds,
                       seasonId: overview.season!.seasonId,
                       status: "voting_open",
+                      votingClosesAt: votingClose ? new Date(votingClose).getTime() : undefined,
                       confirm: true,
                     }),
                   "Voting opened (formulas locked)."

@@ -3,18 +3,19 @@ import { ProductSeoHeader } from "@/components/seo/ProductSeoHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { publicMetadata } from "@/lib/seo/publicMetadata";
 import { AwardsHubClient } from "@/components/gigasocial/awards/AwardsHubClient";
+import { AWARDS_RULES } from "convex/awardsRules";
 
 export const metadata = publicMetadata({
   path: "/gigasocial/awards",
   title: "GigaSocial Awards — Creator recognition for Ghana & Africa",
   description:
-    "GigaSocial Awards: free nominations, free fraud-resistant voting, optional promotional packages, and sponsor-funded prizes. Operated by Giga3 AI.",
+    "GigaSocial Awards: creator recognition, one initial free vote, GH₵1 additional votes in new seasons, private totals and verified community growth.",
   index: true,
 });
 
 const awardsFaq = [
   { question: "What are the GigaSocial Awards?", answer: "GigaSocial Awards is a creator-recognition programme operated by Giga3 AI, with a focus on original work and creators in Ghana and Africa." },
-  { question: "Are nominations and voting free?", answer: "Nominations and voting are free. Optional promotional packages do not buy votes or guarantee a nomination, shortlist place or prize." },
+  { question: "Are nominations and voting free?", answer: "Nominations are free. Version 2 seasons offer one free vote per person per category per season, then GH₵1 per additional vote. Previously published seasons retain their accepted rules. Promotional packages and contributions do not buy votes or guarantee a prize." },
   { question: "When can I participate?", answer: "Check the live season panel on this page for published status, participation rules and announcements. The planned December 2026 edition is pending confirmation; do not assume nominations or voting are open." },
   { question: "Are prizes and winners confirmed?", answer: "Only published season announcements confirm dates, eligibility, sponsor-funded prizes and results. A promotional package is not a promise of an award or a prize." },
 ];
@@ -22,7 +23,7 @@ const awardsFaq = [
 export default function GigaSocialAwardsPage() {
   return (
     <>
-      <JsonLd webPage={{ path: "/gigasocial/awards/", name: "GigaSocial Awards", description: "Creator recognition, free nominations and voting, participation guidance and published season announcements from Giga3 AI." }} />
+      <JsonLd webPage={{ path: "/gigasocial/awards/", name: "GigaSocial Awards", description: "Creator recognition, free nominations, initial free votes, published voting rules and private applicant dashboards from Giga3 AI." }} />
       <JsonLd faq={awardsFaq} />
       <JsonLd
         breadcrumbs={[
@@ -86,6 +87,12 @@ export default function GigaSocialAwardsPage() {
           <section aria-labelledby="awards-faq" className="mb-6 rounded-2xl border border-border p-5 sm:p-7">
             <h2 id="awards-faq" className="text-2xl font-bold">GigaSocial Awards questions</h2>
             {awardsFaq.map(item => <div key={item.question} className="mt-5"><h3 className="font-semibold">{item.question}</h3><p className="mt-2 leading-7">{item.answer}</p></div>)}
+          </section>
+          <section id="voting-rules" className="mb-6 space-y-4 rounded-xl border border-border p-5">
+            <h2 className="text-2xl font-bold">Voting, funding and eligibility — version 2</h2>
+            <p>These rules apply to new seasons adopting version 2 before nominations open. Check the live season panel for its applicable rules and dates.</p>
+            {AWARDS_RULES.split("\n\n").filter(p => !p.startsWith("##")).map((p, i) => <p key={i} className="leading-7">{p}</p>)}
+            <a href="/contact/" className="font-semibold underline">Request eligibility, payment or refund review</a>
           </section>
           <AwardsHubClient />
         </Container>

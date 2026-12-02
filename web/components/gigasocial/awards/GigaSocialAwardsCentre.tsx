@@ -5,6 +5,7 @@ import { api } from "convex/_generated/api";
 import { useQuery } from "convex/react";
 import { AWARDS_PATHS, PACKAGE_DISCLAIMER } from "@/lib/gigasocial/awards/constants";
 import { LoadingState } from "@/components/ui/LoadingState";
+import { AwardsApplicantLinks, AwardsPaymentReceipts } from "./AwardsPrivatePanels";
 
 export function GigaSocialAwardsCentre({ sessionToken }: { sessionToken: string }) {
   const seasons = useQuery(api.gigaSocialAwards.listPublicSeasons, {});
@@ -23,7 +24,7 @@ export function GigaSocialAwardsCentre({ sessionToken }: { sessionToken: string 
       <header className="saas-card rounded-2xl border border-border p-4">
         <h2 className="text-lg font-semibold text-foreground">GigaSocial Awards</h2>
         <p className="mt-1 text-sm text-muted">
-          Free nominations and free voting for creators across Ghana — expanding across Africa.
+          Free nominations and an initial free vote. Version 2 seasons offer GH₵1 additional votes and private applicant totals.
           Packages and tips never buy votes or change scores.
         </p>
         <p className="mt-2 text-xs text-muted">
@@ -62,6 +63,8 @@ export function GigaSocialAwardsCentre({ sessionToken }: { sessionToken: string 
         </p>
       )}
 
+      <AwardsApplicantLinks sessionToken={sessionToken} />
+      <AwardsPaymentReceipts sessionToken={sessionToken} />
       <section className="saas-card rounded-2xl border border-border p-4">
         <h3 className="text-sm font-semibold text-foreground">Your nominations</h3>
         {myNominations === undefined ? (

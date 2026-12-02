@@ -2,6 +2,7 @@ import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
 import { adminCredentialArgs, ensureAdminAccess } from "./adminAccess";
 import { isPlatformAdminEmail } from "./platformAdmin";
+import { revokeSuspendedReferral } from "./gigaSocialAwardsGrowth";
 
 const ONLINE_WINDOW_MS = 3 * 60 * 1000;
 
@@ -127,6 +128,7 @@ export const setUserAccountStatus = mutation({
       throw new Error("Cannot suspend a platform administrator");
     }
     await ctx.db.patch(args.userId, { accountStatus: args.accountStatus });
+    if (args.accountStatus === "suspended") await revokeSuspendedReferral(ctx, user.email);
     return { ok: true as const };
   },
 });
