@@ -532,9 +532,9 @@ test("Discover keeps Marketplace browsing controls compact and usable on a 360px
   const shortcuts = page.getByRole("navigation", { name: "Marketplace shortcuts" });
   await expect(shortcuts.getByRole("link", { name: "My purchases" })).toHaveAttribute("href", /\/marketplace\/purchases\/?$/);
   await expect(shortcuts.getByRole("link", { name: "Business tools" })).toHaveAttribute("href", /\/marketplace\/sell\/?$/);
-  await page.getByText("Digital checkout · Physical items: enquiry only", { exact: true }).click();
+  await page.getByText("Paystack for downloads · Physical enquiries", { exact: true }).click();
   await expect(page.getByText(/does not yet process physical-item checkout/)).toBeVisible();
-  await page.getByText("Digital checkout · Physical items: enquiry only", { exact: true }).click();
+  await page.getByText("Paystack for downloads · Physical enquiries", { exact: true }).click();
 
   const catalog = page.locator("#marketplace-catalogue");
   const search = catalog.getByRole("searchbox", { name: "Search marketplace" });

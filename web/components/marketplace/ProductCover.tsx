@@ -31,20 +31,21 @@ function fallbackIcon(category?: string, productType?: string | null) {
 
 function fallbackTone(category?: string, productType?: string | null): string {
   const c = `${category ?? ""} ${productType ?? ""}`.toLowerCase();
-  if (c.includes("prompt") || c.includes("ai")) return "from-violet-700 to-slate-900";
-  if (c.includes("design") || c.includes("template")) return "from-violet-800 to-fuchsia-950";
-  if (c.includes("software") || c.includes("developer")) return "from-indigo-800 to-slate-900";
-  if (c.includes("course") || c.includes("training")) return "from-violet-700 to-stone-900";
-  if (c.includes("creator")) return "from-violet-800 to-emerald-950";
+  if (productType === "physical_item") return "bg-[#4c3657]";
+  if (c.includes("prompt") || c.includes("ai")) return "bg-[#462582]";
+  if (c.includes("design") || c.includes("template")) return "bg-[#671e67]";
+  if (c.includes("software") || c.includes("developer")) return "bg-[#303a73]";
+  if (c.includes("course") || c.includes("training")) return "bg-[#52306d]";
+  if (c.includes("creator")) return "bg-[#224a53]";
   if (
     c.includes("education") ||
     c.includes("ebook") ||
     c.includes("book") ||
     c.includes("productivity")
   ) {
-    return "from-emerald-800 to-slate-900";
+    return "bg-[#164c43]";
   }
-  return "from-violet-800 to-indigo-950";
+  return "bg-[#3b2864]";
 }
 
 export function isBookLikeProduct(opts?: {
@@ -82,7 +83,7 @@ function CoverFallback({
   return (
     <div
       className={cn(
-        "relative flex flex-col items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br p-3 text-center text-white",
+        "relative flex flex-col items-center justify-center overflow-hidden rounded-xl p-3 text-center text-white",
         aspectClassName,
         tone,
         className
