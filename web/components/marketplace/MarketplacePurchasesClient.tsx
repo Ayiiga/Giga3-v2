@@ -33,6 +33,7 @@ function MarketplacePurchasesInner() {
     api.marketplace.getMyPurchases,
     sessionToken ? { sessionToken } : "skip"
   );
+  const inquiries = useQuery(api.marketplacePhysicalInquiries.getMyInquiries, sessionToken ? { sessionToken } : "skip");
   const refundRequests = useQuery(
     api.marketplaceRefundRequests.myRefundRequests,
     sessionToken ? { sessionToken } : "skip"
@@ -68,6 +69,20 @@ function MarketplacePurchasesInner() {
           </ButtonLink>
         </div>
 
+        <section aria-labelledby="physical-enquiries-heading" className="space-y-3 rounded-2xl border border-border bg-card p-4">
+          <h2 id="physical-enquiries-heading" className="text-lg font-semibold">Track product enquiries</h2>
+          <p className="text-sm text-muted">Follow seller replies and delivery quotes. These are not paid orders, shipment bookings or live parcel tracking.</p>
+          {inquiries === undefined ? <p className="text-sm text-muted">Loading enquiries…</p> : inquiries.length === 0 ? <p className="text-sm text-muted">No physical product enquiries yet.</p> : inquiries.map(row => (
+            <article key={row._id} className="space-y-2 rounded-xl border border-border p-3">
+              <Link className="font-semibold underline" href={`/marketplace/item/?id=${encodeURIComponent(row.listingId)}`}>{row.listingTitle}</Link>
+              <p className="text-sm font-medium">{row.status === "open" ? "Awaiting seller reply" : row.status === "replied" ? "Seller replied" : "Enquiry closed"}</p>
+              <p className="text-xs text-muted">Updated {formatTimestampDateTime(row.updatedAt)}</p>
+              {row.response ? <p className="whitespace-pre-wrap text-sm">{row.response}</p> : null}
+              {row.quotedShippingFeeGhs !== null ? <p className="text-sm">Estimated shipping: {formatGhs(row.quotedShippingFeeGhs)}{row.quotedDeliveryDays !== null ? ` · ${row.quotedDeliveryDays} day(s)` : ""}. Not booked.</p> : null}
+            </article>
+          ))}
+        </section>
+        <h2 className="text-lg font-semibold">Digital purchases</h2>
         {!sessionToken || purchases === undefined ? (
           <LoadingState label="Loading your purchases…" />
         ) : purchases.length === 0 ? (
