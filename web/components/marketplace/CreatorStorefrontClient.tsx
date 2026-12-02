@@ -143,6 +143,12 @@ function CreatorStorefrontInner() {
                 {profile.bio}
               </p>
             ) : null}
+            {profile.publicBusinessLocation ? (
+              <address className="mt-3 not-italic text-sm text-muted">
+                <span className="font-semibold">Business location: </span>
+                {profile.publicBusinessLocation.address}, {profile.publicBusinessLocation.town}, {profile.publicBusinessLocation.region}
+              </address>
+            ) : null}
             <p className="mt-3 text-sm text-muted">
               {profile.totalSales} sales
               {profile.createdAt ? ` · joined ${formatTimestamp(profile.createdAt)}` : ""}
@@ -205,7 +211,7 @@ function CreatorStorefrontInner() {
       </section>
       <section aria-label="Enquiry basket" className="space-y-3 rounded-2xl border border-border bg-card p-4 sm:p-6">
         <h2 className="flex items-center gap-2 text-lg font-semibold"><ShoppingBasket className="h-5 w-5" aria-hidden /> Enquiry basket ({basketCount})</h2>
-        <p className="text-sm text-muted">Plan your purchase. Quantities and prices are estimates; stock and delivery fees must be confirmed with each seller. No order or payment is created here. Basket is kept only while this page is open.</p>
+        <p className="text-sm text-muted">Plan your purchase. Quantities and prices are estimates; stock, delivery fees and any applicable tax must be confirmed before purchase. No order or payment is created here. Basket is kept only while this page is open.</p>
         {basketItems.length === 0 ? <p className="text-sm text-muted">Add physical products to start your basket.</p> : basketItems.map(item => (
           <div key={item._id} className="space-y-2 rounded-xl border border-border p-3">
             <p className="font-semibold">{item.title}</p>
@@ -219,7 +225,7 @@ function CreatorStorefrontInner() {
             </div>
           </div>
         ))}
-        <p className="flex justify-between gap-2 font-semibold" aria-live="polite"><span>Estimated subtotal (delivery excluded)</span><span className="tabular-nums">{formatGhs(subtotal)}</span></p>
+        <p className="flex justify-between gap-2 font-semibold" aria-live="polite"><span>Estimated subtotal (delivery and applicable tax excluded)</span><span className="tabular-nums">{formatGhs(subtotal)}</span></p>
         {basketCount > 0 ? <button type="button" onClick={() => setBasket({})} className="min-h-11 px-2 text-sm underline">Clear basket</button> : null}
       </section>
     </div>
