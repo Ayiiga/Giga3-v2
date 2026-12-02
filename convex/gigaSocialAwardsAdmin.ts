@@ -167,6 +167,11 @@ export const setSeasonStatus = mutation({
     if (!season) throw new Error("Season not found.");
 
     const t = now();
+    if (season.rulesVersion === 2 && args.status === "voting_open") {
+      const close = args.votingClosesAt ?? season.votingClosesAt;
+      const open = args.votingOpensAt ?? season.votingOpensAt ?? t;
+      if (!Number.isFinite(close) || close! <= t || close! <= open) throw new Error("Set a future voting closing date before opening paid voting.");
+    }
     if (seasonStatusLocksFormula(args.status)) {
       const cats = await ctx.db
         .query("awardsCategories")
@@ -188,7 +193,7 @@ export const setSeasonStatus = mutation({
       status: args.status,
       nominationOpensAt: args.nominationOpensAt ?? season.nominationOpensAt ?? (args.status === "nominations_open" ? t : undefined),
       nominationClosesAt: args.nominationClosesAt ?? season.nominationClosesAt,
-      votingOpensAt: args.votingOpensAt ?? season.votingOpensAt,
+      votingOpensAt: args.votingOpensAt ?? season.votingOpensAt ?? (args.status === "voting_open" ? t : undefined),
       votingClosesAt: args.votingClosesAt ?? season.votingClosesAt,
       updatedAt: t,
     });
@@ -807,7 +812,7 @@ export const getAdminSeasonOverview = query({
     const seasons = await ctx.db.query("awardsSeasons").collect();
     const season =
       (args.seasonId && (await ctx.db.get(args.seasonId))) ||
-      seasons.sort((a, b) => b.year - a.year)[0] ||
+      seasons.sort((a, b) => b.year - a.year || b.createdAt - a.createdAt)[0] ||
       null;
     if (!season) {
       return { seasons: [], season: null, nominations: [], candidates: [], packages: [], prizes: [], sponsors: [] };
@@ -851,6 +856,7 @@ export const getAdminSeasonOverview = query({
         promoPaymentsEnabled: season.promoPaymentsEnabled,
         tipsEnabled: season.tipsEnabled,
         rulesVersion: season.rulesVersion ?? 1,
+        votingClosesAt: season.votingClosesAt ?? null,
       },
       nominations: nominations
         .sort((a, b) => b.createdAt - a.createdAt)

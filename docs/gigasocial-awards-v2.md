@@ -1,6 +1,6 @@
 # GigaSocial Awards: voting, funding and growth rules v2
 
-New draft seasons adopt v2. An existing draft without nominations can adopt it from **Admin → GigaSocial Awards → Private awards finance and growth**. Published seasons retain their accepted rules. Opening nominations records the campaign start; entrants' accounts must have been created on or after that start to count as new referrals. Opening voting retains the existing scoring-formula lock. This release does not invent campaign dates, publish a season, confirm prize funding or issue prize payouts.
+New draft seasons adopt v2. **Admin → GigaSocial Awards → Create / open version 2 draft** creates a separate same-year campaign without changing the legacy season. Use **Manage season** to switch between them. An existing draft without nominations can also adopt the new rules from its private finance panel. Published seasons retain their accepted rules. Set a future voting closing date before enabling paid voting; this is enforced on the server. Opening nominations records the campaign start; entrants' accounts must have been created on or after that start to count as new referrals. Opening voting retains the existing scoring-formula lock. Public visitors can choose among published seasons. This release does not invent campaign dates, publish a season, confirm prize funding or issue prize payouts.
 
 ## Voting and money
 

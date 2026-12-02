@@ -187,6 +187,7 @@ function nominationsOpen(season: Doc<"awardsSeasons">, t = now()): boolean {
 
 function votingOpen(season: Doc<"awardsSeasons">, t = now()): boolean {
   if (season.status !== "voting_open") return false;
+  if (season.rulesVersion === 2 && !Number.isFinite(season.votingClosesAt)) return false;
   if (season.votingOpensAt && t < season.votingOpensAt) return false;
   if (season.votingClosesAt && t > season.votingClosesAt) return false;
   return true;
@@ -199,7 +200,7 @@ export const listPublicSeasons = query({
     const all = await ctx.db.query("awardsSeasons").collect();
     return all
       .filter((s) => s.status !== "draft" && s.status !== "archived")
-      .sort((a, b) => b.year - a.year)
+      .sort((a, b) => b.year - a.year || b.createdAt - a.createdAt)
       .map(seasonPublic);
   },
 });

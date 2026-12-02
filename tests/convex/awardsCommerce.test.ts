@@ -22,7 +22,7 @@ async function setup() {
   const owner = "creator@example.com", payer = "voter@example.com", other = "other@example.com";
   const ids = await t.run(async ({ db }) => {
     for (const email of [owner, payer, other]) await db.insert("users", { email, tokens: 0, plan: "free", tier: "free", credits: 0, subscriptionPlan: "free", starterCreditsGranted: true });
-    const seasonId = await db.insert("awardsSeasons", { slug: "v2", title: "Awards", year: 2026, status: "voting_open", rulesVersion: 2, tipsEnabled: true, promoPaymentsEnabled: false, operatorDisclosure: "Giga3 AI", createdAt: Date.now() - 1000, updatedAt: Date.now() });
+    const seasonId = await db.insert("awardsSeasons", { slug: "v2", title: "Awards", year: 2026, status: "voting_open", votingClosesAt: Date.now() + 30 * 86400000, rulesVersion: 2, tipsEnabled: true, promoPaymentsEnabled: false, operatorDisclosure: "Giga3 AI", createdAt: Date.now() - 1000, updatedAt: Date.now() });
     const categoryId = await db.insert("awardsCategories", { seasonId, slug: "creators", name: "Creators", description: "Creators", sortOrder: 1, eligibilityJson: "{}", publicVoteWeight: 40, judgingWeight: 40, assessmentWeight: 20, peoplesChoice: false, active: true, createdAt: Date.now(), updatedAt: Date.now() });
     const nominationId = await db.insert("awardsNominations", { seasonId, categoryId, nominatorUserId: owner, nomineeUserId: owner, nomineeDisplayName: "Creator", biography: "Original creator biography with enough useful detail.", portfolioLinksJson: "[]", selfApplication: true, status: "approved", nomineeConsentAt: Date.now(), createdAt: Date.now(), updatedAt: Date.now() });
     const candidateId = await db.insert("awardsCandidates", { seasonId, categoryId, nominationId, creatorUserId: owner, displayName: "Creator", biography: "Biography", portfolioLinksJson: "[]", displayCode: "GSA-2026-00001", shareToken: "public-share-token", status: "active", verifiedCreator: false, voteCount: 0, publishedAt: Date.now(), createdAt: Date.now(), updatedAt: Date.now() });
@@ -273,6 +273,14 @@ describe("awards payment and privacy boundaries", () => {
 });
 
 describe("new active referrals and stage gates", () => {
+  it("opens a separate same-year version 2 season only with a future voting close", async () => {
+    const s = await setup(); vi.stubEnv("PLATFORM_STATS_ADMIN_KEY", "awards-admin");
+    const result = await s.t.mutation(api.gigaSocialAwardsAdmin.bootstrapSeason, { adminKey: "awards-admin", year: 2026, slug: "gsa-2026-v2", title: "Community Growth Edition" });
+    const args = { adminKey: "awards-admin", seasonId: result.seasonId, status: "voting_open" as const, confirm: true };
+    await expect(s.t.mutation(api.gigaSocialAwardsAdmin.setSeasonStatus, args)).rejects.toThrow("closing date");
+    await expect(s.t.mutation(api.gigaSocialAwardsAdmin.setSeasonStatus, { ...args, votingClosesAt: Date.now() + 86400000 })).resolves.toMatchObject({ ok: true });
+    expect((await s.t.query(api.gigaSocialAwards.listPublicSeasons, {}))[0].slug).toBe("gsa-2026-v2");
+  });
   it.each([
     [{ providerId: "local_fallback", content: "The service could not create your image." }, false],
     [{ providerId: "policy", content: "This request is blocked." }, false],

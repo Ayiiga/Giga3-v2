@@ -12,9 +12,10 @@ import { AWARDS_PATHS, PACKAGE_DISCLAIMER } from "@/lib/gigasocial/awards/consta
 
 function HubInner() {
   const [sessionToken, setSessionToken] = useState<string | null>(null);
+  const [selectedSlug, setSelectedSlug] = useState("");
   useEffect(() => { setSessionToken(getSessionToken()); }, []);
   const seasons = useQuery(api.gigaSocialAwards.listPublicSeasons, {});
-  const slug = seasons?.[0]?.slug;
+  const slug = seasons?.some(s => s.slug === selectedSlug) ? selectedSlug : seasons?.[0]?.slug;
   const season = useQuery(
     api.gigaSocialAwards.getPublicSeason,
     slug ? { slug } : "skip"
@@ -44,6 +45,7 @@ function HubInner() {
 
   return (
     <div className="awards-collection space-y-6">
+      <label className="block text-sm font-semibold">Award season<select className="input-surface mt-2 w-full" value={slug ?? ""} onChange={e => setSelectedSlug(e.target.value)}>{seasons?.map(s => <option key={s.seasonId} value={s.slug}>{s.title}</option>)}</select></label>
       <section className="rounded-xl border border-border p-4"><h2 className="font-semibold">This season’s participation rules</h2><p className="mt-2 whitespace-pre-line text-sm">{season.votingRules?.replace(/^##\s*/gm, "")}</p></section>
       <section><h2 className="font-semibold">Candidates</h2><ul className="mt-2 grid gap-3 sm:grid-cols-2">{candidates?.map(c => <li key={c.candidateId} className="rounded-xl border border-border p-4"><Link className="font-semibold underline" href={`/gigasocial/awards/candidate/?code=${encodeURIComponent(c.displayCode)}`}>{c.displayName}</Link><p className="text-sm">{c.displayCode} · {c.status}</p></li>)}</ul></section>
       {sessionToken ? <><AwardsApplicantLinks sessionToken={sessionToken} /><AwardsPaymentReceipts sessionToken={sessionToken} /></> : null}
