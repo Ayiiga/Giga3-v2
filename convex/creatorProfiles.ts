@@ -80,7 +80,7 @@ export const upsertProfile = mutation({
     businessLocation: v.optional(v.object({ town: v.string(), region: v.string(), address: v.string(), publishAddress: v.boolean() })),
   },
   handler: async (ctx, args) => {
-    const email = await requireSession(args.sessionToken);
+    const email = await requireSession(args.sessionToken, ctx);
     const handle = normalizeHandle(args.handle);
     if (!handle || handle.length < 3) {
       throw new Error("Handle must be at least 3 characters.");
