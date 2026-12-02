@@ -6,6 +6,7 @@ import { api } from "convex/_generated/api";
 import { SOCIAL_MAX_AVATAR_BYTES } from "@/lib/gigasocial/constants";
 import { uploadSocialAvatar } from "@/lib/gigasocial/mediaUpload";
 import { getSessionToken } from "@/lib/auth";
+import { rememberPostLoginPath } from "@/lib/auth/safePostLoginPath";
 import { Button } from "@/components/ui/Button";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { ConvexAppShell } from "@/components/providers/ConvexAppShell";
@@ -13,7 +14,8 @@ import { ConvexAppShell } from "@/components/providers/ConvexAppShell";
 function NominateInner() {
   const sessionToken = useMemo(() => getSessionToken(), []);
   const seasons = useQuery(api.gigaSocialAwards.listPublicSeasons, {});
-  const seasonSlug = seasons?.[0]?.slug;
+  const requestedSeason = useMemo(() => typeof window === "undefined" ? "" : new URLSearchParams(window.location.search).get("season")?.trim() || "", []);
+  const seasonSlug = requestedSeason || seasons?.[0]?.slug;
   const season = useQuery(
     api.gigaSocialAwards.getPublicSeason,
     seasonSlug ? { slug: seasonSlug } : "skip"
@@ -58,7 +60,7 @@ function NominateInner() {
     return (
       <p className="text-sm text-muted">
         Sign in to nominate or apply.{" "}
-        <a className="text-accent underline" href="/chat/login/?next=%2Fgigasocial%2Fawards%2Fnominate%2F">
+        <a className="text-accent underline" href="/chat/login/" rel="nofollow" onClick={() => rememberPostLoginPath(`/gigasocial/awards/nominate/${seasonSlug ? `?season=${encodeURIComponent(seasonSlug)}` : ""}`)}>
           Sign in
         </a>
       </p>
@@ -116,6 +118,8 @@ function NominateInner() {
     <div className="space-y-6">
       <section className="space-y-3">
         <h2 className="text-lg font-semibold text-foreground">Nominate or apply</h2>
+        <p className="font-semibold">{season.title}</p>
+        <p className="whitespace-pre-line text-sm">{season.votingRules?.replace(/^##\s*/gm, "")}</p>
         <p className="text-sm text-muted">
           Free to enter. Nominee consent is required before a public candidate profile is published.
           Purchasing a promotional package (when enabled) never buys votes or changes scores.

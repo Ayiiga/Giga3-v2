@@ -55,7 +55,7 @@ function HubInner() {
         <p className="text-xs text-muted">{season.operatorDisclosure}</p>
         <div className="flex flex-wrap gap-2 pt-2">
           <Link
-            href={AWARDS_PATHS.nominate}
+            href={`${AWARDS_PATHS.nominate}?season=${encodeURIComponent(season.slug)}`}
             className="inline-flex min-h-11 items-center rounded-xl bg-accent px-4 text-sm font-medium text-accent-foreground"
           >
             Nominate / apply
