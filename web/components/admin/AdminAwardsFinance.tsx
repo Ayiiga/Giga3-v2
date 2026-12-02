@@ -23,7 +23,7 @@ export function AdminAwardsFinance({ adminSessionToken, seasonId, draft }: { adm
   const [reference, setReference] = useState("");
   const [reviewNote, setReviewNote] = useState("");
   const money = (value = 0) => `GH₵${(value / 100).toFixed(2)}`;
-  async function run(fn: () => Promise<unknown>) { setBusy(true); try { await fn(); setMessage("Record updated. Pending refunds are not completed refunds; check their provider status again."); } catch (e) { setMessage(e instanceof Error ? e.message : "Request failed."); } finally { setBusy(false); } }
+  async function run(fn: () => Promise<unknown>) { setBusy(true); try { const result = await fn(); setMessage(result && typeof result === "object" && "status" in result ? `Provider status: ${String(result.status)}. Only processed refunds reverse votes; pending or needs-attention cases require follow-up.` : "Record saved."); } catch (e) { setMessage(e instanceof Error ? e.message : "Request failed."); } finally { setBusy(false); } }
   return <section className="space-y-3 rounded-xl border border-violet-200 p-4">
     <h3 className="font-semibold">Private awards finance and growth</h3>
     {draft ? <Button disabled={busy} onClick={() => void run(() => adopt({ ...creds, seasonId, confirm: true }))}>Apply GH₵1 voting and growth rules to this draft</Button> : null}

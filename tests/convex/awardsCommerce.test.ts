@@ -5,9 +5,16 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import schema from "../../convex/schema";
 import { api, internal } from "../../convex/_generated/api";
 import { createSessionToken } from "../../convex/sessionAuth";
+import { executeConversationalReply } from "../../convex/chatConversationalCore";
+import type { ActionCtx } from "../../convex/_generated/server";
+import { getFunctionName } from "convex/server";
+vi.mock("../../convex/chatEngine", async importOriginal => ({
+  ...await importOriginal<typeof import("../../convex/chatEngine")>(),
+  completeChatWithFailover: vi.fn(async () => ({ providerId: "openai", content: "Hello! How can I help you today?", usedFallback: false })),
+}));
 const modules = import.meta.glob("../../convex/**/*.*s");
 beforeEach(() => vi.stubEnv("SESSION_SIGNING_SECRET", "awards-test-secret"));
-afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
+afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 async function setup() {
   const t = convexTest(schema, modules);
@@ -29,6 +36,49 @@ async function order(s: Awaited<ReturnType<typeof setup>>, quantity = 3, kind: "
 function provider(reference: string, amount: number, changes = {}) { return JSON.stringify({ reference, amount, currency: "GHS", status: "success", fees: 10, ...changes }); }
 
 describe("awards payment and privacy boundaries", () => {
+  it("retries a definitively rejected initialization immediately with a fresh order", async () => {
+    vi.stubEnv("PAYSTACK_SECRET_KEY", "sk_live_test_fixture");
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ status: false, message: "Initialization rejected" }), { status: 400 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const s = await setup();
+    await s.t.mutation(api.gigaSocialAwards.castVote, { sessionToken: s.token, candidateId: s.candidateId });
+    const args = { sessionToken: s.token, candidateId: s.candidateId, kind: "vote" as const, quantity: 1, acceptRules: true as const };
+    await expect(s.t.action(api.paystack.initializeAwardsPayment, args)).rejects.toThrow("Initialization rejected");
+    const old = (await s.t.query(api.gigaSocialAwardsCommerce.myReceipts, { sessionToken: s.token }))[0];
+    expect(old.status).toBe("failed");
+    fetchMock.mockImplementation(async () => new Response(JSON.stringify({ status: true, data: { authorization_url: "https://checkout.paystack.com/recovered" } }), { status: 200 }));
+    const retried = await s.t.action(api.paystack.initializeAwardsPayment, args);
+    expect(retried.reference).not.toBe(old.reference);
+  });
+
+  it("reconciles an uncertain initialization before retrying a missing transaction", async () => {
+    vi.stubEnv("PAYSTACK_SECRET_KEY", "sk_live_test_fixture");
+    const s = await setup();
+    const old = await order(s, 1);
+    const now = Date.now(); vi.spyOn(Date, "now").mockReturnValue(now + 91000);
+    const fetchMock = vi.fn(async (url: string) => url.includes("/verify/") ? new Response(JSON.stringify({ status: false, message: "Transaction reference not found" }), { status: 404 }) : new Response(JSON.stringify({ status: true, data: { authorization_url: "https://checkout.paystack.com/recovered" } }), { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const next = await s.t.action(api.paystack.initializeAwardsPayment, { sessionToken: s.token, candidateId: s.candidateId, kind: "vote", quantity: 1, acceptRules: true });
+    expect(next.reference).not.toBe(old.reference);
+    expect(fetchMock.mock.calls[0][0]).toContain(`/verify/${old.reference}`);
+  });
+
+  it("retries failed refunds using a new stable provider reference", async () => {
+    vi.stubEnv("PAYSTACK_SECRET_KEY", "sk_live_test_fixture"); vi.stubEnv("PLATFORM_STATS_ADMIN_KEY", "awards-admin");
+    const s = await setup(), row = await order(s);
+    await s.t.mutation(internal.paystack.fulfillPayment, { reference: row.reference, paystackResponse: provider(row.reference, 300) });
+    const references: string[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (url: string, options?: RequestInit) => {
+      if (url.includes("/refund?")) return new Response(JSON.stringify({ status: true, data: [] }));
+      const request = JSON.parse(options!.body as string); references.push(request.reference);
+      return new Response(JSON.stringify({ status: true, data: { reference: request.reference, amount: 300, currency: "GHS", status: references.length === 1 ? "failed" : "processed" } }));
+    }));
+    const args = { adminKey: "awards-admin", reference: row.reference, confirm: true as const };
+    await expect(s.t.action(api.paystack.refundAwardsPayment, args)).rejects.toThrow("fresh refund reference");
+    await expect(s.t.action(api.paystack.refundAwardsPayment, args)).resolves.toMatchObject({ status: "processed" });
+    expect(references).toHaveLength(2); expect(references[0]).not.toBe(references[1]);
+    expect((await s.t.run(({ db }) => db.get(s.candidateId)))?.voteCount).toBe(1);
+  });
   it("keeps one free vote per person/category/season under retries", async () => {
     const s = await setup();
     const results = await Promise.allSettled([1, 2].map(() => s.t.mutation(api.gigaSocialAwards.castVote, { sessionToken: s.token, candidateId: s.candidateId })));
@@ -174,6 +224,20 @@ describe("awards payment and privacy boundaries", () => {
 });
 
 describe("new active referrals and stage gates", () => {
+  it("qualifies referrals through real conversational-success accounting on two days", async () => {
+    const s = await setup();
+    await s.t.mutation(api.gigaSocialAwardsGrowth.claimReferral, { sessionToken: s.token, candidateId: s.candidateId });
+    const ctx = {
+      runQuery: async (ref: unknown) => getFunctionName(ref as never).includes("loadReplyContext") ? { user: { subscriptionPlan: "free", credits: 25 }, history: [] } : { requiresChildAiMode: false, category: "adult" },
+      runMutation: async (ref: unknown, args: unknown) => getFunctionName(ref as never).includes("recordAiRequestInternal") ? s.t.mutation(ref as never, args as never) : { written: true },
+    } as unknown as ActionCtx;
+    const args = { conversationId: "test-conversation" as never, userId: s.payer, content: "Hello", mode: "general", since: Date.now() };
+    await executeConversationalReply(ctx, args);
+    vi.useFakeTimers(); vi.setSystemTime(Date.now() + 86400000);
+    await executeConversationalReply(ctx, { ...args, since: Date.now() });
+    const ownerToken = await createSessionToken(s.owner);
+    expect((await s.t.query(api.gigaSocialAwardsCommerce.myCandidateStats, { sessionToken: ownerToken, candidateId: s.candidateId }))?.verifiedReferrals).toBe(1);
+  });
   it("counts two different usage days once, not repeated events or page opens", async () => {
     const s = await setup();
     await s.t.mutation(api.gigaSocialAwardsGrowth.claimReferral, { sessionToken: s.token, candidateId: s.candidateId });

@@ -219,6 +219,7 @@ export async function executeConversationalReply(
   await ctx.runMutation(internal.platformStatsRecorder.recordAiRequestInternal, {
     latencyMs: Date.now() - started,
     failed: false,
+    userId: args.userId,
   });
 
   logChatReply("conversational_done", {
