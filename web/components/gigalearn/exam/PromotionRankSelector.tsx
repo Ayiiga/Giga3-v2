@@ -177,6 +177,14 @@ export function PromotionRankSelector() {
                       Timed / full pack
                     </Link>
                   ) : null}
+                  {rank.id === "ad-ii" ? (
+                    <Link
+                      href={EXAM_PRACTICE_DESTINATIONS.adIiAdministrationChallenge}
+                      className="exam-landing-cta exam-landing-cta--ghost"
+                    >
+                      Administration Challenge · 10 questions
+                    </Link>
+                  ) : null}
                 </div>
               </li>
             );
