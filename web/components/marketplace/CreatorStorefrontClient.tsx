@@ -32,6 +32,7 @@ function Storefront({ handle }: { handle: string }) {
   const [basketReady, setBasketReady] = useState(false);
   const [storageAvailable, setStorageAvailable] = useState(true);
   const basketKey = enquiryBasketStorageKey(handle);
+  const profile = useQuery(api.creatorProfiles.getByHandle, handle ? { handle } : "skip");
   const storefront = useQuery(api.marketplace.listPublishedByHandle, handle ? { handle, limit: 48, search, offset } : "skip");
   const listingIds = useMemo(() => Object.keys(basket).sort(), [basket]);
   const resolvedBasket = useQuery(api.marketplace.resolveStorefrontBasket, handle && listingIds.length ? { handle, listingIds } : "skip");
@@ -64,11 +65,11 @@ function Storefront({ handle }: { handle: string }) {
     );
   }
 
-  if (storefront === undefined) {
+  if (profile === undefined) {
     return <LoadingState label="Loading storefront…" />;
   }
 
-  if (!storefront.profile) {
+  if (!profile) {
     return (
       <EmptyState
         icon={Store}
@@ -78,7 +79,7 @@ function Storefront({ handle }: { handle: string }) {
     );
   }
 
-  const { profile, listings } = storefront;
+  const listings = storefront?.listings ?? [];
   const sharePath = `/creator/?handle=${encodeURIComponent(profile.handle)}`;
 
   const shopUrl = `https://www.giga3ai.com${sharePath}`;
@@ -210,7 +211,7 @@ function Storefront({ handle }: { handle: string }) {
         <h2 id="storefront-listings-heading" className="mb-3 text-lg font-semibold">
           Products
         </h2>
-        {listings.length === 0 ? (
+        {storefront === undefined ? <LoadingState label="Loading products…" /> : listings.length === 0 ? (
           <EmptyState
             icon={Store}
             title={search ? "No matching products" : "No products on this page"}
@@ -241,16 +242,16 @@ function Storefront({ handle }: { handle: string }) {
                 <p className="mt-2 text-sm font-bold tabular-nums">{formatGhs(item.priceGhs)}</p>
               </Link>
               {item.productType === "physical_item" ? (
-                <button type="button" onClick={() => changeQuantity(item._id, 1)} disabled={!basketReady || (basket[item._id] ?? 0) >= 99} className="mt-3 min-h-11 rounded-xl bg-emerald-800 px-2 text-sm font-semibold text-white disabled:opacity-50">{(basket[item._id] ?? 0) > 0 ? `Add another (${basket[item._id]} selected)` : "Add to basket"}</button>
+                <button type="button" onClick={() => changeQuantity(item._id, 1)} disabled={!basketReady || (basket[item._id] ?? 0) >= 99 || (!basket[item._id] && listingIds.length >= 200)} className="mt-3 min-h-11 rounded-xl bg-emerald-800 px-2 text-sm font-semibold text-white disabled:opacity-50">{(basket[item._id] ?? 0) > 0 ? `Add another (${basket[item._id]} selected)` : "Add to basket"}</button>
               ) : null}
               </article>
             ))}
           </div>
         )}
-        {offset > 0 || storefront.hasMore ? <div className="flex items-center justify-between gap-2">
+        {offset > 0 || storefront?.hasMore ? <div className="flex items-center justify-between gap-2">
           <button type="button" disabled={offset === 0} onClick={() => setOffset(n => Math.max(0, n - 48))} className="min-h-11 rounded-xl border px-4 disabled:opacity-50">Previous</button>
           <span className="text-sm text-muted">Page {Math.floor(offset / 48) + 1}</span>
-          <button type="button" disabled={!storefront.hasMore} onClick={() => setOffset(n => n + 48)} className="min-h-11 rounded-xl border px-4 disabled:opacity-50">Next</button>
+          <button type="button" disabled={!storefront?.hasMore} onClick={() => setOffset(n => n + 48)} className="min-h-11 rounded-xl border px-4 disabled:opacity-50">Next</button>
         </div> : null}
       </section>
       <section id="enquiry-basket" aria-label="Enquiry basket" className="space-y-3 rounded-2xl border border-border bg-card p-4 sm:p-6">
