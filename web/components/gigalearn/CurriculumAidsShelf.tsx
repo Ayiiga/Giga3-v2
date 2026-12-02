@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, BookOpen, ChevronLeft } from "lucide-react";
-import { filterCurriculumAids, NACCA_JHS, NACCA_SHS, WAEC_BECE, WAEC_WASSCE } from "@/lib/gigalearn/curriculumAids";
+import { curriculumAidReference, filterCurriculumAids, WAEC_BECE, WAEC_WASSCE } from "@/lib/gigalearn/curriculumAids";
 import { learningAidGalleryFor } from "@/lib/gigalearn/learningAidImages";
 import { CurriculumAidDiagram } from "./CurriculumAidDiagram";
 import { ResourceVisual } from "./ResourceVisual";
@@ -80,7 +80,7 @@ export function CurriculumAidsShelf({ subject, level, search, onOpenResource }: 
           <p className="mt-2 text-sm" dir="auto">{active.answer}</p>
         </details>
         <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-          <a href={active.level === "jhs" ? NACCA_JHS : NACCA_SHS} className="font-semibold text-violet-800 underline">NaCCA {active.level.toUpperCase()} curriculum</a>
+          <a href={curriculumAidReference(active)} className="font-semibold text-violet-800 underline">NaCCA {active.level.toUpperCase()} curriculum</a>
           {active.exam && <a href={active.exam === "BECE" ? WAEC_BECE : WAEC_WASSCE} className="font-semibold text-violet-800 underline">WAEC {active.exam} reference</a>}
         </div>
       </div>

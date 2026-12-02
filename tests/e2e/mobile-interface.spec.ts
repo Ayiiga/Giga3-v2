@@ -541,7 +541,7 @@ test("Learn exposes mobile curriculum aids with sourced images and readable labe
   const dialog = panel.getByRole("dialog");
   await expect(dialog).toBeVisible();
   await dialog.getByRole("button", { name: "Zoom in" }).click();
-  await expect(dialog.getByRole("img")).toHaveAttribute("style", "width: 150%;");
+  await expect(dialog.getByRole("img", { name: /Medical illustration of the urinary tract/ })).toHaveAttribute("style", "width: 150%;");
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(zoom).toBeFocused();
@@ -549,11 +549,11 @@ test("Learn exposes mobile curriculum aids with sourced images and readable labe
   await search.fill("reproductive");
   await page.getByRole("button", { name: "Open labelled aid" }).click();
   await expect(panel.getByText("Fallopian tubes (oviducts)", { exact: true })).toBeVisible();
-  await panel.getByRole("button", { name: "Male anatomy" }).click();
+  await panel.getByRole("button", { name: "Male anatomy", exact: true }).click();
   await expect(panel.getByText("Vas deferens (sperm duct)", { exact: true })).toBeVisible();
 
   await search.fill("monitor");
-  await page.getByLabel("Subject", { exact: true }).selectOption("Computing");
+  await page.getByRole("combobox", { name: "Subject", exact: true }).selectOption("Computing");
   await page.getByRole("button", { name: "Open aid: From keypress to screen" }).click();
   const guide = page.getByRole("region", { name: "Selected curriculum learning aid" });
   await expect(guide.getByText("Output", { exact: true })).toBeVisible();

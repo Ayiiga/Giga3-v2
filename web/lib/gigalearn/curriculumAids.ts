@@ -225,6 +225,34 @@ export const curriculumAids: readonly CurriculumAid[] = [
 
 ];
 
+const jhsCurriculumPath = "https://nacca.gov.gh/wp-content/uploads/2023/06/";
+const jhsDocuments: Partial<Record<Subject, string>> = {
+  "Integrated Science": "SCIENCE.pdf",
+  Mathematics: "MATHEMATICS.pdf",
+  "English Language": "ENGLISH-LANGUAGE.pdf",
+  Computing: "COMPUTING.pdf",
+  "Ghanaian Language": "GHANAIAN-LANGUAGE.pdf",
+  French: "FRENCH-LANGUAGE.pdf",
+  Arabic: "ARABIC.pdf",
+  "Religious and Moral Education": "Religious-and-Moral-Education.pdf",
+  "Physical Education and Health": "PHYSICAL-EDUCATION-AND-HEALTH.pdf",
+  "Visual Arts": "CREATIVE-ARTS-AND-DESIGN.pdf",
+  "Music and Performing Arts": "CREATIVE-ARTS-AND-DESIGN.pdf",
+  "Career Technology": "Career-Technology-k-9-3rd-Aug.08.2021.pdf",
+  "STEM Education": "SCIENCE.pdf",
+};
+
+export function curriculumAidReference(aid: Pick<CurriculumAid, "level" | "subject">) {
+  if (aid.level === "jhs") {
+    if (aid.subject === "Social Studies") return "https://nacca.gov.gh/wp-content/uploads/2026/09/Social-Studies.pdf";
+    const file = jhsDocuments[aid.subject];
+    return file ? jhsCurriculumPath + file : NACCA_JHS;
+  }
+  if (aid.subject === "History") return "https://nacca.gov.gh/wp-content/uploads/2025/04/History-Curriculum.pdf#page=66";
+  if (aid.subject === "Biology") return "https://nacca.gov.gh/wp-content/uploads/2025/04/Biology-Curriculum.pdf";
+  return NACCA_SHS;
+}
+
 export function filterCurriculumAids(search: string, subject: string, level: string) {
   const terms = search.trim().toLowerCase().split(/\s+/);
   return curriculumAids.filter(aid =>

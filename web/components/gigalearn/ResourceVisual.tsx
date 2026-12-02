@@ -71,7 +71,7 @@ export function ResourceVisual({ slug, title, imageUrl, large = false }: {
           <span className="mr-auto text-sm font-bold">{figure?.name ?? "Illustration"}</span>
           <button type="button" aria-label="Zoom out" disabled={scale === 1} onClick={() => setScale(value => value - 0.5)} className="min-h-11 min-w-11 rounded-lg bg-violet-100 font-bold disabled:opacity-50">−</button>
           <button type="button" aria-label="Zoom in" disabled={scale === 3} onClick={() => setScale(value => value + 0.5)} className="min-h-11 min-w-11 rounded-lg bg-violet-100 font-bold disabled:opacity-50">+</button>
-          <button type="button" onClick={() => dialog.current?.close()} className="flex min-h-11 items-center gap-1 rounded-lg bg-slate-950 px-3 text-sm font-bold text-white"><X className="h-4 w-4" /> Close</button>
+          <button type="button" onClick={() => dialog.current?.close()} className="flex min-h-11 items-center gap-1 rounded-lg bg-slate-950 px-3 text-sm font-bold text-white"><X className="h-4 w-4" aria-hidden /> Close</button>
         </div>
         <div className="max-h-[72dvh] overflow-auto bg-white">
           <img src={resolvedImage} alt={alt} loading="lazy" className="block max-w-none" style={{ width: `${scale * 100}%` }} />
