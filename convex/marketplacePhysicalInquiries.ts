@@ -147,9 +147,9 @@ export const getMyInquiries = query({
   handler: async (ctx, args) => {
     const buyerId = await requireSession(args.sessionToken, ctx);
     const rows = await ctx.db.query("marketplacePhysicalInquiries")
-      .withIndex("by_buyer_listing", q => q.eq("buyerId", buyerId))
+      .withIndex("by_buyer_updated", q => q.eq("buyerId", buyerId))
+      .order("desc")
       .take(100);
-    rows.sort((a, b) => b.updatedAt - a.updatedAt);
     return await Promise.all(rows.map(async row => {
       const listing = await ctx.db.get(row.listingId);
       return {
