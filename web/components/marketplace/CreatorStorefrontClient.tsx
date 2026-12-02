@@ -6,10 +6,11 @@ import { ButtonLink } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { formatGhs } from "@/lib/marketplace/catalog";
+import { copyTextToClipboard, buildShareDestination } from "@/lib/marketplace/promotionalCaption";
 import { formatTimestamp } from "@/lib/datetime";
 import { api } from "convex/_generated/api";
 import { useQuery } from "convex/react";
-import { BadgeCheck, Link2, Store } from "lucide-react";
+import { BadgeCheck, Link2, Store, ShoppingBasket, Share2 } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
@@ -22,6 +23,9 @@ function CreatorStorefrontInner() {
     handle ? { handle, limit: 48 } : "skip"
   );
   const [copied, setCopied] = useState(false);
+  const [shareNotice, setShareNotice] = useState("");
+  const [search, setSearch] = useState("");
+  const [basket, setBasket] = useState<Record<string, number>>({});
 
   if (!handle) {
     return (
@@ -50,10 +54,35 @@ function CreatorStorefrontInner() {
   const { profile, listings } = storefront;
   const sharePath = `/creator/?handle=${encodeURIComponent(profile.handle)}`;
 
+  const shopUrl = `https://www.giga3ai.com${sharePath}`;
+  const shopCaption = `Discover products from ${profile.displayName} on Giga3 AI Marketplace.`;
+  const filteredListings = listings.filter(item => [item.title, item.description, item.category].join(" ").toLowerCase().includes(search.trim().toLowerCase()));
+  const basketItems = listings.filter(item => item.productType === "physical_item" && (basket[item._id] ?? 0) > 0);
+  const basketCount = basketItems.reduce((sum, item) => sum + (basket[item._id] ?? 0), 0);
+  const subtotal = basketItems.reduce((sum, item) => sum + Math.round(item.priceGhs * 100) * (basket[item._id] ?? 0), 0) / 100;
+
+  function changeQuantity(id: string, delta: number) {
+    setBasket(previous => ({ ...previous, [id]: Math.min(99, Math.max(0, (previous[id] ?? 0) + delta)) }));
+  }
+
+  async function shareShop() {
+    setShareNotice("");
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title: profile.displayName, text: shopCaption, url: shopUrl });
+        return;
+      } catch (err) {
+        if (err instanceof Error && err.name === "AbortError") return;
+      }
+    }
+    const ok = await copyTextToClipboard(`${shopCaption}\n${shopUrl}`);
+    setShareNotice(ok ? "Shop link and caption copied. Paste into your preferred app or Status." : "Could not copy. Use the shop link or channel buttons.");
+  }
+
   async function copyShareLink() {
     try {
-      const url = `${window.location.origin}${sharePath}`;
-      await navigator.clipboard.writeText(url);
+      const ok = await copyTextToClipboard(shopUrl);
+      if (!ok) throw new Error("Copy failed");
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -73,9 +102,11 @@ function CreatorStorefrontInner() {
           className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-border bg-card px-3 text-sm"
         >
           <Link2 className="h-4 w-4" aria-hidden />
-          {copied ? "Link copied" : "Share storefront"}
+          {copied ? "Link copied" : "Copy shop link"}
         </button>
+        <button type="button" onClick={() => void shareShop()} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-800 px-4 text-sm font-semibold text-white"><Share2 className="h-4 w-4" aria-hidden /> Share shop</button>
       </div>
+      {shareNotice ? <p role="status" className="text-sm text-muted">{shareNotice}</p> : null}
 
       <header className="rounded-2xl border border-border bg-card p-5 sm:p-7">
         <div className="flex gap-4">
@@ -119,6 +150,15 @@ function CreatorStorefrontInner() {
           </div>
         </div>
       </header>
+      <div className="flex flex-wrap gap-2">
+        {(["whatsapp", "telegram", "facebook", "linkedin"] as const).map(channel => (
+          <a key={channel} href={buildShareDestination(channel, { title: profile.displayName, text: shopCaption, url: shopUrl })} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-xl border border-border bg-card px-3 text-sm capitalize">Share on {channel}</a>
+        ))}
+      </div>
+      <label className="block space-y-1 text-sm font-medium">
+        Search this shop
+        <input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Product name or category" className="w-full rounded-xl border border-border bg-card px-4 py-3" />
+      </label>
 
       <section aria-labelledby="storefront-listings-heading">
         <h2 id="storefront-listings-heading" className="mb-3 text-lg font-semibold">
@@ -132,11 +172,12 @@ function CreatorStorefrontInner() {
           />
         ) : (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-            {listings.map((item) => (
+            {filteredListings.map((item) => (
+              <article key={item._id} className="saas-card flex min-w-0 flex-col rounded-2xl p-2.5 sm:p-3">
               <Link
                 key={item._id}
                 href={item.productType === "physical_item" ? `/marketplace/item/?id=${encodeURIComponent(item._id)}` : `/marketplace/item/${item._id}/`}
-                className="saas-card flex flex-col rounded-2xl p-2.5 hover:border-emerald-600/35 sm:p-3"
+                className="flex flex-1 flex-col"
               >
                 <ProductCover
                   src={item.coverImageUrl}
@@ -153,9 +194,33 @@ function CreatorStorefrontInner() {
                 <p className="mt-1 line-clamp-2 text-xs text-muted">{item.description}</p>
                 <p className="mt-2 text-sm font-bold tabular-nums">{formatGhs(item.priceGhs)}</p>
               </Link>
+              {item.productType === "physical_item" ? (
+                <button type="button" onClick={() => changeQuantity(item._id, 1)} disabled={(basket[item._id] ?? 0) >= 99} className="mt-3 min-h-11 rounded-xl bg-emerald-800 px-2 text-sm font-semibold text-white disabled:opacity-50">Add to enquiry basket</button>
+              ) : null}
+              </article>
             ))}
           </div>
         )}
+        {listings.length > 0 && filteredListings.length === 0 ? <p className="text-sm text-muted">No matching products. Try another search.</p> : null}
+      </section>
+      <section aria-label="Enquiry basket" className="space-y-3 rounded-2xl border border-border bg-card p-4 sm:p-6">
+        <h2 className="flex items-center gap-2 text-lg font-semibold"><ShoppingBasket className="h-5 w-5" aria-hidden /> Enquiry basket ({basketCount})</h2>
+        <p className="text-sm text-muted">Plan your purchase. Quantities and prices are estimates; stock and delivery fees must be confirmed with each seller. No order or payment is created here. Basket is kept only while this page is open.</p>
+        {basketItems.length === 0 ? <p className="text-sm text-muted">Add physical products to start your basket.</p> : basketItems.map(item => (
+          <div key={item._id} className="space-y-2 rounded-xl border border-border p-3">
+            <p className="font-semibold">{item.title}</p>
+            <p className="text-sm tabular-nums">{formatGhs(item.priceGhs)} each · {formatGhs(Math.round(item.priceGhs * 100) * (basket[item._id] ?? 0) / 100)}</p>
+            <div className="flex flex-wrap items-center gap-2">
+              <button type="button" aria-label={`Decrease ${item.title} quantity`} onClick={() => changeQuantity(item._id, -1)} className="min-h-11 min-w-11 rounded-lg border border-border">−</button>
+              <span aria-live="polite">{basket[item._id]}</span>
+              <button type="button" aria-label={`Increase ${item.title} quantity`} onClick={() => changeQuantity(item._id, 1)} disabled={(basket[item._id] ?? 0) >= 99} className="min-h-11 min-w-11 rounded-lg border border-border">+</button>
+              <button type="button" onClick={() => setBasket(prev => ({...prev, [item._id]: 0}))} className="min-h-11 px-2 text-sm underline">Remove</button>
+              <Link href={`/marketplace/item/?id=${encodeURIComponent(item._id)}`} className="inline-flex min-h-11 items-center rounded-xl border border-border px-3 text-sm font-semibold">Ask seller</Link>
+            </div>
+          </div>
+        ))}
+        <p className="flex justify-between gap-2 font-semibold" aria-live="polite"><span>Estimated subtotal (delivery excluded)</span><span className="tabular-nums">{formatGhs(subtotal)}</span></p>
+        {basketCount > 0 ? <button type="button" onClick={() => setBasket({})} className="min-h-11 px-2 text-sm underline">Clear basket</button> : null}
       </section>
     </div>
   );
