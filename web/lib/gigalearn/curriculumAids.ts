@@ -4,6 +4,8 @@ export const RESOURCE_SUBJECTS = [
   "Technical and Vocational Education", "Home Economics", "Geography",
   "Music and Performing Arts", "English Language", "Social Studies",
   "Religious and Moral Education", "Ghanaian Language", "French", "Arabic", "Physical Education and Health",
+  "History", "Economics", "Business Studies", "Robotics", "Government", "Financial Accounting",
+  "Literature-in-English", "Elective Mathematics",
 ] as const;
 
 type Subject = (typeof RESOURCE_SUBJECTS)[number];
@@ -172,6 +174,55 @@ export const curriculumAids: readonly CurriculumAid[] = [
     ["Participation", "Report the concern to the assembly", "Choose a responsible civic channel."],
     ["Follow-up", "Ask for updates and share verified information", "Track the response without spreading rumours."],
   ], "Why include the location in the report?", "It helps the responsible authority identify the bridge and investigate.", "WASSCE"),
+  aid("historical-evidence", "History", "shs", "Read a source like a historian", "Historical enquiry · Sources of evidence", "Process guide", [
+    ["Primary source", "A photograph taken at the event", "It offers direct evidence of what was within the camera’s view."],
+    ["Secondary source", "A later book analysing the event", "The author interprets what happened using evidence."],
+    ["Context", "Date, creator and purpose", "Ask who produced the source, when and why."],
+    ["Corroboration", "An independent account", "Compare sources before accepting a conclusion."],
+  ], "Is a textbook written decades later generally a primary or secondary source for the event it describes?", "A secondary source. It analyses the event after it happened.", "WASSCE"),
+  aid("opportunity-cost", "Economics", "shs", "Identify the opportunity cost of a choice", "Basic economic concepts · Scarcity and choice", "Worked example", [
+    ["Scarce resource", "GH₵40", "The budget cannot pay for all the options."],
+    ["Chosen option", "Buy a revision book", "This is the option the learner values most."],
+    ["Next best alternative", "Buy a geometry set", "This is the most valued option the learner gives up."],
+    ["Opportunity cost", "The benefit of having the geometry set", "State the benefit forgone from the next best alternative."],
+  ], "If Ama chooses to study instead of attending the football match she next prefers, what is her opportunity cost?", "The enjoyment or other benefit she would have gained by attending the match.", "WASSCE"),
+  aid("business-break-even", "Business Studies", "shs", "Work out a simple break-even point", "Enterprise · Costs and revenue", "Worked example", [
+    ["Fixed cost", "GH₵60", "This stays the same within the sales range in this example."],
+    ["Selling price", "GH₵8 per item", "This is the revenue for each item sold."],
+    ["Variable cost", "GH₵5 per item", "Each additional item costs this much to make."],
+    ["Break-even sales", "60 ÷ (8 − 5) = 20 items", "At 20 items, total revenue equals total cost."],
+  ], "What is the contribution per item?", "GH₵3. Subtract the variable cost per item from the selling price.", "WASSCE"),
+  aid("robotics-feedback", "Robotics", "shs", "Trace a robot’s control loop", "Computing and technology · Sensors and actuators", "Process guide", [
+    ["Sensor", "Reflectance sensor", "Measures reflected light from the floor."],
+    ["Controller", "Microcontroller", "Uses the readings to decide how to adjust direction."],
+    ["Actuator", "Wheel motors", "Change the robot’s motion when the controller sends commands."],
+    ["Feedback", "Next sensor reading", "The robot checks its new position and corrects again."],
+  ], "Which part changes the movement of a line-following robot?", "The wheel motors. They are its actuators."),
+  aid("government-powers", "Government", "shs", "Distinguish the branches of government", "Institutions of government · Separation of powers", "Labelling guide", [
+    ["Legislature", "Parliament", "Debates and makes laws within the constitutional framework."],
+    ["Executive", "President and executive administration", "Implements laws and carries out public policy."],
+    ["Judiciary", "Courts", "Interprets and applies law to decide cases."],
+    ["Checks and balances", "Legislative scrutiny", "One branch can hold another accountable through powers the Constitution permits."],
+  ], "Which branch decides a dispute about how a law applies in a court case?", "The judiciary.", "WASSCE"),
+  aid("double-entry", "Financial Accounting", "shs", "Label the two sides of a cash transaction", "Bookkeeping · Double-entry principle", "Worked example", [
+    ["Transaction", "Owner introduces GH₵500 cash", "The business receives cash from its owner."],
+    ["Debit", "Cash account · GH₵500", "Cash is an asset. Its increase is recorded as a debit."],
+    ["Credit", "Capital account · GH₵500", "Owner’s equity increases and is recorded as a credit."],
+    ["Check", "GH₵500 debit = GH₵500 credit", "A journal entry has equal debit and credit totals."],
+  ], "Which account is debited when the owner brings cash into the business?", "The cash account.", "WASSCE"),
+  aid("poetry-voice", "Literature-in-English", "shs", "Label the techniques in a short poem", "Poetry · Voice, imagery and figurative language", "Worked example", [
+    ["Original line", "I heard the market wake before the sun.", "Read the line aloud and notice what it evokes."],
+    ["Speaker", "I", "The voice in the poem describes what it hears."],
+    ["Sound imagery", "heard the market", "The phrase invites the reader to imagine the sound of early trading."],
+    ["Personification", "the market wake", "An ordinary place is given the human action of waking."],
+  ], "Does the speaker have to be the poet?", "No. The speaker is the voice in the poem and can be fictional.", "WASSCE"),
+  aid("quadratic-factors", "Elective Mathematics", "shs", "Factorise and solve a quadratic equation", "Additional Mathematics · Quadratic equations", "Worked example", [
+    ["Standard form", "x² − 5x + 6 = 0", "The highest power of the variable is two."],
+    ["Factors", "(x − 2)(x − 3)", "The constants multiply to +6 and add to −5."],
+    ["Zero-product rule", "x − 2 = 0 or x − 3 = 0", "At least one factor must be zero if their product is zero."],
+    ["Roots", "x = 2 or x = 3", "Check each solution by substituting it in the original equation."],
+  ], "What are the roots of x² − 7x + 12 = 0?", "3 and 4, from (x − 3)(x − 4) = 0.", "WASSCE"),
+
 ];
 
 export function filterCurriculumAids(search: string, subject: string, level: string) {
