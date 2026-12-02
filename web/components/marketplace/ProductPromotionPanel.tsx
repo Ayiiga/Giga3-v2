@@ -21,6 +21,7 @@ import {
   Linkedin,
   MessageCircle,
   Send,
+  Share2,
 } from "lucide-react";
 import { useMemo, useState } from "react";
 
@@ -50,9 +51,9 @@ const SHARE_BUTTONS: Array<{
   label: string;
   Icon: typeof MessageCircle;
 }> = [
-  { channel: "whatsapp", label: "WhatsApp", Icon: MessageCircle },
+  { channel: "whatsapp", label: "WhatsApp chats / groups", Icon: MessageCircle },
   { channel: "facebook", label: "Facebook", Icon: Facebook },
-  { channel: "telegram", label: "Telegram", Icon: Send },
+  { channel: "telegram", label: "Telegram chats / groups", Icon: Send },
   { channel: "linkedin", label: "LinkedIn", Icon: Linkedin },
 ];
 
@@ -139,6 +140,30 @@ export function ProductPromotionPanel({
     window.open(dest, "_blank", "noopener,noreferrer");
   }
 
+  async function handleNativeShare() {
+    setError(null);
+    setFeedback(null);
+    const text = (caption ?? baseCaption).split("\n").filter(line => line.trim() !== productUrl).join("\n");
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title: listing.title, text, url: productUrl });
+        setFeedback("Share sheet completed. Check your selected app to confirm posting.");
+        void track("other");
+        return;
+      } catch (err) {
+        if (err instanceof Error && err.name === "AbortError") return;
+      }
+    }
+    const ok = await copyTextToClipboard([text, productUrl].join("\n"));
+    if (ok) {
+      setFeedback("Caption and link copied. Open WhatsApp Status, a group or another app and paste to share.");
+      void track("copy");
+    } else {
+      setError("Sharing is unavailable. Select and copy the caption below manually.");
+      setCaption(baseCaption);
+    }
+  }
+
   async function handleDownloadCover() {
     if (!listing.coverImageUrl) {
       setError("No cover image available to download.");
@@ -180,7 +205,7 @@ export function ProductPromotionPanel({
         <div>
           <h4 className="text-sm font-semibold text-foreground">Promote product</h4>
           <p className="mt-0.5 text-xs text-muted">
-            Share the public link. Giga3 does not post to social networks for you.
+            Share to WhatsApp Status, groups, Telegram, Facebook or other apps. Choose the destination and confirm the post yourself.
           </p>
         </div>
         <ButtonLink href={listing.productType === "physical_item" ? marketplacePhysicalItemPath(listing._id) : `/marketplace/item/${listing._id}/`} size="sm" variant="secondary">
@@ -193,6 +218,9 @@ export function ProductPromotionPanel({
       </p>
 
       <div className="flex flex-wrap gap-2">
+        <Button type="button" size="sm" onClick={() => void handleNativeShare()}>
+          <Share2 className="mr-1.5 h-3.5 w-3.5" aria-hidden /> Share to apps / Status
+        </Button>
         <Button type="button" size="sm" variant="secondary" onClick={() => void handleCopyLink()}>
           <Copy className="mr-1.5 h-3.5 w-3.5" aria-hidden />
           Copy link
@@ -217,23 +245,21 @@ export function ProductPromotionPanel({
           disabled={!listing.coverImageUrl}
         >
           <Download className="mr-1.5 h-3.5 w-3.5" aria-hidden />
-          Cover
+          Save product image
         </Button>
         <Button type="button" size="sm" variant="ghost" onClick={handleGenerateCaption}>
           Generate caption
         </Button>
-        {caption ? (
-          <Button type="button" size="sm" variant="ghost" onClick={() => void handleCopyCaption()}>
-            Copy caption
-          </Button>
-        ) : null}
+        <Button type="button" size="sm" variant="ghost" onClick={() => void handleCopyCaption()}>
+          Copy caption
+        </Button>
       </div>
 
-      {caption ? (
-        <pre className="whitespace-pre-wrap rounded-xl border border-border bg-card p-3 text-xs leading-relaxed">
-          {caption}
-        </pre>
-      ) : null}
+      <label className="block space-y-1 text-xs font-medium">
+        <span>Review or edit your promotional caption</span>
+        <textarea value={caption ?? baseCaption} onChange={e => setCaption(e.target.value)} rows={4} className="w-full rounded-xl border border-border bg-card p-3 text-sm leading-relaxed" />
+      </label>
+      <p className="text-xs text-muted">For photo Status posts, save the product image, then add it in WhatsApp and paste your caption. Sharing clicks are not confirmed posts or sales.</p>
 
       {showAnalytics ? (
         <div className="flex flex-wrap items-center gap-3 text-[11px] text-muted">
@@ -250,8 +276,8 @@ export function ProductPromotionPanel({
         </div>
       ) : null}
 
-      {feedback ? <p className="text-xs text-emerald-700 dark:text-emerald-400">{feedback}</p> : null}
-      {error ? <p className="text-xs text-red-600">{error}</p> : null}
+      {feedback ? <p role="status" className="text-xs text-emerald-700 dark:text-emerald-400">{feedback}</p> : null}
+      {error ? <p role="alert" className="text-xs text-red-600">{error}</p> : null}
     </div>
   );
 }
