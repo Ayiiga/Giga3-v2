@@ -4,17 +4,14 @@ import { useMemo, useState, useEffect, useRef } from "react";
 import { useMutation, useQuery } from "convex/react";
 import { api } from "convex/_generated/api";
 import type { Id } from "convex/_generated/dataModel";
-import { scienceDiagramFor } from "@/lib/gigalearn/scienceDiagrams";
+import { RESOURCE_SUBJECTS as SUBJECTS } from "@/lib/gigalearn/curriculumAids";
+import { learningAidGalleryFor } from "@/lib/gigalearn/learningAidImages";
+import { CurriculumAidsShelf } from "./CurriculumAidsShelf";
+import { ResourceVisual } from "./ResourceVisual";
 import { getSessionToken } from "@/lib/auth";
 import { getConvexSiteUrl, getConvexUrl } from "@/lib/convex/env";
 import { BookOpen, Search, ShieldCheck, Download, Printer, Play, FlaskConical } from "lucide-react";
 
-const SUBJECTS = [
-  "Integrated Science", "Computing", "Mathematics", "STEM Education", "Visual Arts",
-  "Biology", "Chemistry", "Physics", "Agricultural Science", "Career Technology",
-  "Technical and Vocational Education", "Home Economics", "Geography",
-  "Music and Performing Arts", "English Language", "Social Studies",
-];
 const CLASSES = ["JHS 1", "JHS 2", "JHS 3", "SHS 1", "SHS 2", "SHS 3"];
 const CATEGORIES = ["Laboratory Equipment", "Laboratory Set-ups", "Laboratory Safety", "Laboratory Symbols", "Human Biology", "Teaching Aid", "Practical Materials", "Workshop Tools", "Field Equipment", "Art Materials", "Digital Tools", "Home Economics Equipment"];
 
@@ -24,41 +21,6 @@ type Resource = {
   activity: string; access: "free" | "subscriber"; previewText?: string | null;
   videoUrl?: string | null; imageUrl?: string | null;
 };
-function ResourceVisual({ slug, title, imageUrl, large = false }: {
-  slug: string; title: string; imageUrl?: string | null; large?: boolean;
-}) {
-  const [zoomed, setZoomed] = useState(false);
-  const [failedImages, setFailedImages] = useState<string[]>([]);
-  const diagram = scienceDiagramFor(slug);
-  const resolvedImage = [imageUrl, diagram?.src].find(src => src && !failedImages.includes(src));
-
-  const visual = resolvedImage
-    ? <img src={resolvedImage} alt={diagram && resolvedImage === diagram.src ? diagram.alt : "Learning aid: " + title} onError={() => { setZoomed(false); setFailedImages(previous => [...previous, resolvedImage]); }} className="block h-full w-full bg-white object-contain" loading="lazy" />
-    : <div className="flex h-full min-h-48 flex-col items-center justify-center gap-3 rounded-2xl bg-violet-50 p-5 text-center" role="status">
-        <span className="text-sm font-semibold text-violet-950">Illustration not yet available</span>
-        <span className="text-xs leading-5 text-violet-800">The correct diagram for {title} has not been verified. Read the material while the illustration is being prepared.</span>
-      </div>;
-  return (
-    <>
-      <div className={"mx-auto w-full " + (large ? "max-w-[420px]" : "max-w-[260px]")}>
-        {resolvedImage ? (
-          <button type="button" data-print-illustration onClick={() => setZoomed(true)} aria-label={"Zoom illustration for " + title} className="block w-full overflow-hidden rounded-2xl border border-violet-200 bg-white shadow-sm focus:outline-none focus:ring-4 focus:ring-violet-300">
-            <div className="aspect-[9/16] w-full">{visual}</div>
-          </button>
-        ) : <div className="rounded-2xl border border-violet-200">{visual}</div>}
-        {resolvedImage ? <button type="button" onClick={() => setZoomed(true)} className="mt-2 w-full rounded-lg border border-violet-300 bg-white px-3 py-2 text-sm font-semibold text-violet-900">Zoom illustration</button> : null}
-      </div>
-      {zoomed && resolvedImage && <div role="dialog" aria-modal="true" aria-label={"Zoomed learning diagram: " + title} className="fixed inset-0 z-[100] flex items-center justify-center overflow-auto bg-slate-950/95 p-3" onClick={() => setZoomed(false)}>
-        <button type="button" onClick={() => setZoomed(false)} className="fixed right-4 top-4 z-[101] rounded-full bg-white px-4 py-2 text-sm font-bold text-slate-950 shadow-lg">Close ✕</button>
-        <div className="my-12 w-full max-w-[520px]" onClick={e => e.stopPropagation()} style={{touchAction:"pinch-zoom pan-y"}}>
-          <div className="aspect-[9/16] w-full overflow-hidden rounded-xl bg-white shadow-2xl">{visual}</div>
-          <p className="mt-3 text-center text-xs font-semibold text-white">Pinch with two fingers to zoom • Tap outside to close</p>
-        </div>
-      </div>}
-    </>
-  );
-}
-
 type Detail = Resource & {
   description: string; components: string[]; instructions: string[]; activities: string[];
   safety: string[]; commonMistakes: string[]; teacherGuidance: string;
@@ -75,6 +37,7 @@ const RESOURCE_ATTACHMENTS = {
 type AttachmentKind = keyof typeof RESOURCE_ATTACHMENTS;
 
 export function TeachingResourcesLibrary() {
+  const [mode, setMode] = useState<"aids" | "catalogue">("aids");
   const [search, setSearch] = useState("");
   const [subject, setSubject] = useState("all");
   const [level, setLevel] = useState("all");
@@ -110,7 +73,7 @@ export function TeachingResourcesLibrary() {
   }, []);
   useEffect(() => {
     const resourceSlug = new URLSearchParams(window.location.search).get("resource");
-    if (resourceSlug) setSelected(resourceSlug);
+    if (resourceSlug) { setMode("catalogue"); setSelected(resourceSlug); }
   }, []);
   const admin = useQuery(api.adminAuth.isCurrentUserPlatformAdmin, sessionToken ? { sessionToken } : "skip");
   const createResource = useMutation(api.teachingResources.createResource);
@@ -120,12 +83,12 @@ export function TeachingResourcesLibrary() {
   const setResourceStatus = useMutation(api.teachingResources.updateResourceStatus);
   const createUploadUrl = useMutation(api.teachingResources.createUploadUrl);
   const attachFile = useMutation(api.teachingResources.attachResourceFile);
-  const resources = useQuery(api.teachingResources.listPublished, {
+  const resources = useQuery(api.teachingResources.listPublished, mode === "catalogue" ? {
     search: search || undefined, subject: subject === "all" ? undefined : subject,
     levelBand: level === "all" ? undefined : level as "jhs" | "shs",
     className: className === "all" ? undefined : className,
     category: category === "all" ? undefined : category,
-  }) as Resource[] | undefined;
+  } : "skip") as Resource[] | undefined;
   const detail = useQuery(api.teachingResources.getPublicDetail,
     selected && sessionReady ? { slug: selected, sessionToken: sessionToken ?? undefined } : "skip") as Detail | null | undefined;
   const detailResolved = selected !== null && sessionReady && detail !== undefined;
@@ -135,9 +98,25 @@ export function TeachingResourcesLibrary() {
   const issueDownload = useMutation(api.teachingResources.issueDownloadToken);
 
   const suggestions = useMemo(() => {
-    if (!search.trim()) return ["microscope", "measuring cylinder", "multimeter", "solar system model"];
-    return [];
-  }, [search]);
+    if (search.trim()) return [];
+    return mode === "aids" ? ["kidneys", "ratio", "rhythm", "map scale"] : ["microscope", "measuring cylinder", "multimeter", "solar system model"];
+  }, [mode, search]);
+
+  function showMode(next: "aids" | "catalogue") {
+    setMode(next);
+    setSearch("");
+    setSubject("all");
+    setLevel("all");
+    setClassName("all");
+    setCategory("all");
+    setSelected(null);
+    setNotice("");
+  }
+
+  function openLabelledAid(slug: string) {
+    showMode("catalogue");
+    setSelected(slug);
+  }
 
   async function download(kind: AttachmentKind) {
     const token = sessionToken;
@@ -165,18 +144,22 @@ export function TeachingResourcesLibrary() {
     <main className="mx-auto w-full max-w-6xl space-y-5 pb-28" data-testid="teaching-resources-library">
       <header className="overflow-hidden rounded-2xl border border-violet-200 bg-white p-4 text-slate-950 shadow-sm sm:p-5">
         <div className="flex items-center gap-3"><span className="rounded-xl bg-violet-100 p-2.5 text-violet-800"><FlaskConical className="h-6 w-6" /></span><div><p className="text-[10px] font-bold uppercase tracking-widest text-violet-700">GigaLearn · Learning library</p><h1 className="text-xl font-black text-slate-950 sm:text-2xl">Teaching & Practical Materials</h1></div></div>
-        <p className="mt-2 max-w-3xl text-sm leading-5 text-slate-700">Explore equipment, practical guides and learning aids for JHS and SHS.</p>
-        <div className="mt-3 flex items-center gap-2 rounded-xl border border-slate-300 bg-slate-50 p-3 text-slate-950"><Search className="h-5 w-5 shrink-0 text-violet-800" /><input aria-label="Search teaching materials" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search microscope, beaker or topic…" className="min-w-0 flex-1 bg-transparent text-sm text-slate-950 placeholder:text-slate-500 outline-none" /></div>
+        <p className="mt-2 max-w-3xl text-sm leading-5 text-slate-700">Study labelled diagrams and worked examples by subject, or explore practical equipment for JHS and SHS.</p>
+        <div role="group" aria-label="Material collection" className="mt-4 grid gap-2 sm:max-w-lg sm:grid-cols-2">
+          <button type="button" aria-pressed={mode === "aids"} onClick={() => showMode("aids")} className="min-h-11 rounded-xl border border-violet-200 px-3 text-sm font-bold text-violet-950 aria-pressed:bg-violet-800 aria-pressed:text-white">Curriculum aids</button>
+          <button type="button" aria-pressed={mode === "catalogue"} onClick={() => showMode("catalogue")} className="min-h-11 rounded-xl border border-violet-200 px-3 text-sm font-bold text-violet-950 aria-pressed:bg-violet-800 aria-pressed:text-white">Equipment & practicals</button>
+        </div>
+        <div className="mt-3 flex items-center gap-2 rounded-xl border border-slate-300 bg-slate-50 p-3 text-slate-950"><Search className="h-5 w-5 shrink-0 text-violet-800" /><input type="search" aria-label="Search teaching materials" value={search} onChange={e => setSearch(e.target.value)} placeholder={mode === "aids" ? "Search topic or labelled part…" : "Search microscope, beaker or topic…"} className="min-w-0 flex-1 bg-transparent text-sm text-slate-950 placeholder:text-slate-500 outline-none" /></div>
         {suggestions.length > 0 && <div className="mt-2 flex flex-wrap gap-2">{suggestions.map(s => <button key={s} onClick={() => setSearch(s)} className="rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-900">{s}</button>)}</div>}
       </header>
-      <section aria-label="Quick science collections" className="rounded-2xl border border-violet-200 bg-violet-50 p-3">
+      {mode === "catalogue" && <section aria-label="Quick science collections" className="rounded-2xl border border-violet-200 bg-violet-50 p-3">
         <h2 className="text-sm font-extrabold text-violet-950">Quick access · Science collections</h2>
         <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
           <button type="button" aria-pressed={category === "Laboratory Equipment"} onClick={()=>{setSearch("");setLevel("all");setClassName("all");setCategory("Laboratory Equipment");setSubject("all");setSelected(null);setNotice("");window.setTimeout(()=>document.getElementById("resource-results")?.scrollIntoView({behavior:"smooth",block:"start"}),80);}} className={"rounded-xl px-3 py-3 text-left text-sm font-bold shadow-sm ring-2 ring-offset-1 " + (category === "Laboratory Equipment" ? "bg-violet-100 text-violet-950 ring-violet-500" : "bg-white text-violet-900 ring-transparent")}>🧪 Laboratory equipment <span className="block text-xs font-normal text-slate-600">JHS & SHS apparatus · Open collection</span></button>
           <button type="button" aria-pressed={category === "Laboratory Set-ups"} onClick={()=>{setSearch("");setLevel("all");setClassName("all");setCategory("Laboratory Set-ups");setSubject("all");setSelected(null);setNotice("");window.setTimeout(()=>document.getElementById("resource-results")?.scrollIntoView({behavior:"smooth",block:"start"}),80);}} className={"rounded-xl px-3 py-3 text-left text-sm font-bold shadow-sm ring-2 ring-offset-1 " + (category === "Laboratory Set-ups" ? "bg-violet-100 text-violet-950 ring-violet-500" : "bg-white text-violet-900 ring-transparent")}>⚗️ JHS laboratory set-ups <span className="block text-xs font-normal text-slate-600">Practical arrangements · Open collection</span></button>
           <button type="button" aria-pressed={category === "Human Biology"} onClick={()=>{setSearch("");setLevel("all");setClassName("all");setCategory("Human Biology");setSubject("all");setSelected(null);setNotice("");window.setTimeout(()=>document.getElementById("resource-results")?.scrollIntoView({behavior:"smooth",block:"start"}),80);}} className={"rounded-xl px-3 py-3 text-left text-sm font-bold shadow-sm ring-2 ring-offset-1 " + (category === "Human Biology" ? "bg-violet-100 text-violet-950 ring-violet-500" : "bg-white text-violet-900 ring-transparent")}>🫀 9 human body systems <span className="block text-xs font-normal text-slate-600">Organs, labels and functions · Open collection</span></button>
         </div>
-      </section>
+      </section>}
 
       {admin?.isAdmin && <details className="rounded-2xl border border-amber-300 bg-amber-50 p-4"><summary className="cursor-pointer list-none font-extrabold text-amber-950"><span className="inline-flex items-center gap-2">⚙️ Manage Resources <span className="text-xs font-semibold text-amber-800">(administrator only)</span></span><p className="mt-1 text-xs font-normal text-amber-900">Add, upload and review learning materials. Open only when you need to manage the library.</p></summary><div className="mt-4 border-t border-amber-200 pt-4">
         <h2 className="font-extrabold text-amber-950">Administrator · Add a resource</h2>
@@ -300,14 +283,22 @@ export function TeachingResourcesLibrary() {
         </details>
       </div></details>}
       <section className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Resource filters">
-        <label className="text-xs font-semibold text-slate-700">Subject<select value={subject} onChange={e => setSubject(e.target.value)} className="mt-1 min-h-11 w-full rounded-xl border border-slate-200 bg-white px-2 text-sm"><option value="all">All subjects</option>{SUBJECTS.map(s => <option key={s}>{s}</option>)}</select></label>
+        <label className="text-xs font-semibold text-slate-700">Subject<select aria-label="Subject" value={subject} onChange={e => setSubject(e.target.value)} className="mt-1 min-h-11 w-full rounded-xl border border-slate-200 bg-white px-2 text-sm"><option value="all">All subjects</option>{SUBJECTS.map(s => <option key={s}>{s}</option>)}</select></label>
         <label className="text-xs font-semibold text-slate-700">Level<select value={level} onChange={e => {setLevel(e.target.value);setClassName("all");}} className="mt-1 min-h-11 w-full rounded-xl border border-slate-200 bg-white px-2 text-sm"><option value="all">JHS & SHS</option><option value="jhs">JHS 1–3</option><option value="shs">SHS 1–3</option></select></label>
-        <label className="text-xs font-semibold text-slate-700">Class / Form<select value={className} onChange={e => setClassName(e.target.value)} className="mt-1 min-h-11 w-full rounded-xl border border-slate-200 bg-white px-2 text-sm"><option value="all">All classes</option>{CLASSES.filter(c => level === "all" || c.toLowerCase().startsWith(level)).map(c => <option key={c}>{c}</option>)}</select></label>
-        <label className="text-xs font-semibold text-slate-700">Category<select value={category} onChange={e => setCategory(e.target.value)} className="mt-1 min-h-11 w-full rounded-xl border border-slate-200 bg-white px-2 text-sm"><option value="all">All categories</option>{CATEGORIES.map(c => <option key={c}>{c}</option>)}</select></label>
+        {mode === "catalogue" && <label className="text-xs font-semibold text-slate-700">Class / Form<select value={className} onChange={e => setClassName(e.target.value)} className="mt-1 min-h-11 w-full rounded-xl border border-slate-200 bg-white px-2 text-sm"><option value="all">All classes</option>{CLASSES.filter(c => level === "all" || c.toLowerCase().startsWith(level)).map(c => <option key={c}>{c}</option>)}</select></label>}
+        {mode === "catalogue" && <label className="text-xs font-semibold text-slate-700">Category<select value={category} onChange={e => setCategory(e.target.value)} className="mt-1 min-h-11 w-full rounded-xl border border-slate-200 bg-white px-2 text-sm"><option value="all">All categories</option>{CATEGORIES.map(c => <option key={c}>{c}</option>)}</select></label>}
       </section>
 
+      {mode === "aids" && <CurriculumAidsShelf key={JSON.stringify([subject, level, search])} search={search} subject={subject} level={level} onOpenResource={openLabelledAid} />}
+
       {selected && <section className="rounded-3xl border border-violet-200 bg-white p-4 shadow-sm" data-print-resource aria-live="polite">
-        {!sessionReady || detail === undefined ? <p className="text-sm text-slate-500">Checking your subscription and loading resource details…</p> : !detail ? <div className="flex items-center justify-between gap-3">
+        {!sessionReady || detail === undefined ? <p className="text-sm text-slate-500">Checking your subscription and loading resource details…</p> : !detail && selected && learningAidGalleryFor(selected) ? <>
+          <div className="flex justify-between gap-3">
+            <h2 ref={detailHeading} tabIndex={-1} className="scroll-mt-24 text-lg font-bold">Labelled learning aid</h2>
+            <button onClick={() => setSelected(null)} className="rounded-full border px-3 py-2 text-sm">Close</button>
+          </div>
+          <ResourceVisual key={selected} slug={selected} title="Labelled learning aid" large />
+        </> : !detail ? <div className="flex items-center justify-between gap-3">
           <h2 ref={detailHeading} tabIndex={-1} className="text-sm text-slate-500">This resource is no longer available.</h2>
           <button onClick={() => setSelected(null)} className="rounded-full border px-3 py-2 text-sm">Close</button>
         </div> : <>
@@ -338,20 +329,20 @@ export function TeachingResourcesLibrary() {
         </>}
       </section>}
 
-      <section id="resource-results" className="scroll-mt-24">
+      {mode === "catalogue" && <section id="resource-results" className="scroll-mt-24">
         <div className="mb-3 flex items-center justify-between gap-3"><h2 className="text-lg font-black text-slate-950">Explore learning resources</h2><span className="text-xs text-slate-500">{resources ? `${resources.length} resources` : ""}</span></div>
         {resources === undefined ? <p className="rounded-2xl bg-slate-50 p-5 text-sm text-slate-500">Loading resource library…</p> :
           resources.length === 0 ? <div className="rounded-2xl border border-dashed p-7 text-center"><BookOpen className="mx-auto h-8 w-8 text-violet-500" /><h3 className="mt-2 font-bold">No matching resources yet</h3><p className="mt-1 text-sm text-slate-500">Try another search or clear a filter.</p></div> :
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{resources.map(r => <article key={r._id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"><div className="flex items-center justify-between gap-2"><span className="rounded-full bg-violet-50 px-2.5 py-1 text-[10px] font-bold text-violet-800">{r.subject}</span><span className="text-xs font-bold text-emerald-700">Free viewing</span></div><div className="mt-3"><ResourceVisual slug={r.slug} title={r.title} imageUrl={r.imageUrl} /></div><h3 className="mt-3 font-extrabold text-slate-950">{r.title}</h3><p className="mt-1 text-sm leading-5 text-slate-600">{r.summary}</p><p className="mt-3 text-xs text-slate-500">{r.classes.join(" · ")} · {r.category}</p><button onClick={() => {setSelected(r.slug);setNotice("");}} className="mt-4 min-h-11 w-full rounded-xl bg-violet-700 px-4 py-2 text-sm font-bold text-white">Open full material & illustration</button></article>)}</div>}
-      </section>
+      </section>}
       <style jsx global>{`@media print {
         body * { visibility: hidden !important; }
         ${detail?.isSubscriber ? `
           [data-print-resource], [data-print-resource] * { visibility: visible !important; }
           [data-print-resource] { position: absolute; inset: 0; width: 100%; border: 0 !important; box-shadow: none !important; }
           [data-print-resource] button { border: 0 !important; box-shadow: none !important; }
-          [data-print-resource] button:not([data-print-illustration]), [data-print-resource] a { display: none !important; }
-          [data-print-resource] [role="dialog"] { display: none !important; }
+          [data-print-resource] button:not([data-print-illustration]), [data-print-resource] [data-print-illustration] span { display: none !important; }
+          [data-print-resource] dialog { display: none !important; }
         ` : ""}
       }`}</style>
     </main>
