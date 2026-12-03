@@ -75,22 +75,40 @@ export const exams = {
 };
 
 export const learning = {
+  academy: {
+    title: "GigaLearn Academy Course Catalogue",
+    url: `${site}/gigalearn/academy/courses/`,
+    workspaceUrl: `${site}/gigalearn/academy/`,
+    description: "Browse course outlines and practical projects, or open the Academy to continue learning on Giga3 AI.",
+    studyTip: "Choose a course and set one small project milestone for the week.",
+  },
+  "exam-practice": {
+    title: "GigaLearn Exam Practice",
+    url: `${site}/gigalearn/exam/`,
+    description: "Open the GigaLearn practice hub for BECE, WASSCE, and Teacher Promotion.",
+    studyTip: "Choose one subject and review the explanations for any questions you miss.",
+  },
+  "teaching-materials": {
+    title: "GigaLearn Learning Aids & Practical Resources",
+    url: `${site}/gigalearn/resources/`,
+    description: "Browse JHS and SHS teaching materials, laboratory apparatus and practical guides.",
+    studyTip: "Pick one apparatus or diagram and identify it from memory before checking the material.",
+  },
   learn: {
     title: "GigaLearn",
     url: `${site}/gigalearn/`,
     description: "Start with GigaLearn lessons and structured study support for JHS and SHS.",
     studyTip: "Pick one topic and explain what you learned in your own words before trying a practice question.",
   },
-  "teaching-materials": {
-    title: "Teaching Materials & Practical Resources",
-    url: `${site}/gigalearn/resources/`,
-    description: "Browse JHS and SHS teaching materials, laboratory apparatus and practical guides.",
-    studyTip: "Pick one apparatus or diagram and identify it from memory before checking the material.",
+  awards: {
+    title: "GigaSocial Awards",
+    url: `${site}/gigasocial/awards/`,
+    guideUrl: `${site}/blog/gigasocial-awards-nomination-voting-guide/`,
+    description: "Check the official awards page for the current season, eligibility, nominations and voting rules.",
   },
-  academy: {
-    title: "GigaLearn Academy Course Catalogue",
-    url: `${site}/gigalearn/academy/courses/`,
-    description: "Explore course outlines and projects in AI, web development, mobile apps, robotics, cyber safety and teaching.",
-    studyTip: "Open a course outline and give yourself one small project milestone for the week.",
+  blog: {
+    title: "Giga3 AI Blog",
+    url: `${site}/blog/`,
+    description: "Browse Giga3 AI articles on education, AI, technology and creator opportunities.",
   },
 };

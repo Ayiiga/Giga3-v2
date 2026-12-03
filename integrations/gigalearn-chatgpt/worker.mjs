@@ -16,8 +16,8 @@ function result(data) {
 
 function createServer() {
   const server = new McpServer(
-    { name: "giga3-gigalearn", version: "0.1.0" },
-    { instructions: "Offer GigaLearn original practice one question at a time. Wait for an attempted answer before calling check_practice_answer. Use the returned GigaLearn links as sources. Avoid requesting personal information." },
+    { name: "giga3-gigalearn", version: "0.2.0" },
+    { instructions: "Offer GigaLearn original practice one question at a time. Wait for an attempted answer before calling check_practice_answer. Prioritize Academy, Exam Practice, Learning Aids and Learn, then GigaSocial Awards and the Giga3 AI Blog. Use returned links for public resources. Direct users to Giga3 AI for Academy account activity and the official source for current award rules. Avoid requesting personal information." },
   );
 
   server.registerTool("get_exam_practice", {
@@ -46,8 +46,8 @@ function createServer() {
   });
 
   server.registerTool("find_learning_resources", {
-    title: "Find GigaLearn resources",
-    description: "Find public GigaLearn links and a practical study tip for the Learn hub, teaching and practical materials, or the Academy course catalogue.",
+    title: "Find Giga3 AI learning and creator resources",
+    description: "Find public links for GigaLearn Academy courses and workspace entry, Exam Practice, Learning Aids, Learn, GigaSocial Awards, and the Giga3 AI Blog.",
     inputSchema: { area: z.enum(["all", ...learningKeys]).default("all") },
     annotations: readOnly,
   }, ({ area }) => result({ resources: area === "all" ? Object.values(learning) : [learning[area]] }));

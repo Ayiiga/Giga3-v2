@@ -1,6 +1,6 @@
 # Giga3 AI – GigaLearn for ChatGPT
 
-The read-only MCP server offers original multiple-choice practice for BECE, WASSCE and Teacher Promotion. Learners can check answers and find public teaching and Academy resources. The pilot contains two sample questions per exam. The service takes fixed choices and document identifiers as inputs. It does not call the Giga3 AI production backend, request an account or save student information.
+The read-only MCP server offers original multiple-choice practice for BECE, WASSCE and Teacher Promotion. Learners can check answers and find public resources in this order: Academy courses and workspace entry, Exam Practice, Learning Aids, Learn, GigaSocial Awards, and the Giga3 AI Blog. The Academy and Awards links lead to Giga3 AI for account activity and current rules. The pilot contains two sample questions per exam. The service takes fixed choices and document identifiers as inputs. It does not call the Giga3 AI production backend, request an account or save student information.
 
 ## Test and deploy
 
