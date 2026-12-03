@@ -302,6 +302,34 @@ async function openaiComplete(
   return text;
 }
 
+async function openaiResponsesComplete(args: {
+  apiKey: string;
+  model: string;
+  messages: ChatCompletionMessage[];
+  timeoutMs: number;
+  maxTokens: number;
+  temperature: number;
+}): Promise<string> {
+  const client = new OpenAI({ apiKey: args.apiKey, timeout: args.timeoutMs, maxRetries: 0 });
+  const response = await client.responses.create({
+    model: args.model,
+    input: args.messages.map(({ role, content }) => ({ role, content })),
+    max_output_tokens: args.maxTokens,
+    temperature: args.temperature,
+    store: false,
+  });
+  const text = response.output_text?.trim();
+  if (!text || response.status !== "completed") {
+    throw new Error("No completed text response from OpenAI");
+  }
+  console.info("[chat] OpenAI Responses pilot usage", {
+    model: args.model,
+    inputTokens: response.usage?.input_tokens,
+    outputTokens: response.usage?.output_tokens,
+  });
+  return text;
+}
+
 function hasInlineImageAttachments(messages: ChatCompletionMessage[]): boolean {
   return messages.some((message) =>
     (message.attachments ?? []).some(
@@ -505,11 +533,22 @@ function buildProviderAttempts(args: {
     }
 
     if (providerId === "openai_primary" && args.apiKey) {
+      const apiKey = args.apiKey;
+      const useResponses = process.env.GIGA3_OPENAI_RESPONSES_PILOT === "true"
+        && (args.primaryModel === "gpt-4o" || args.primaryModel === "gpt-4o-mini")
+        && args.trimmed.every(message => !message.attachments?.length);
       attempts.push({
         id: "openai_primary",
         run: async () => ({
-          content: await openaiComplete(
-            args.apiKey as string,
+          content: useResponses ? await openaiResponsesComplete({
+            apiKey,
+            model: args.primaryModel,
+            messages: args.trimmed,
+            timeoutMs: args.timeoutMs,
+            maxTokens: args.maxTokens,
+            temperature: args.temperature,
+          }) : await openaiComplete(
+            apiKey,
             args.primaryModel,
             args.asOpenAi,
             args.timeoutMs,
