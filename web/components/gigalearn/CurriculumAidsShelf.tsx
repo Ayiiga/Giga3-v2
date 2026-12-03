@@ -29,12 +29,14 @@ export function CurriculumAidsShelf({ subject, level, search, onOpenResource }: 
   }, [opened]);
   const matches = filterCurriculumAids(search, subject, level);
   const active = matches.find(aid => aid.slug === opened);
-  const pictures = atlas.filter(item =>
-    (subject === "all" || subject === "Integrated Science" || subject === "Biology") &&
-    (level === "all" || level === item.level) &&
-    search.trim().toLowerCase().split(/\s+/).every(term =>
-      `${item.title} ${item.tags} integrated science biology`.toLowerCase().includes(term)),
-  );
+  const terms = search.trim().toLowerCase().split(/\s+/);
+  const pictures = atlas.filter(item => {
+    if (subject !== "all" && subject !== "Integrated Science" && subject !== "Biology") return false;
+    if (level !== "all" && level !== item.level) return false;
+    const labels = learningAidGalleryFor(item.slug)?.figures.flatMap(figure => figure.labels.map(([name]) => name)) ?? [];
+    const searchable = [item.title, item.tags, "integrated science biology", ...labels].join(" ").toLowerCase();
+    return terms.every(term => searchable.includes(term));
+  });
 
   const activePicture = pictures.find(item => item.slug === opened);
   function open(slug: string) {

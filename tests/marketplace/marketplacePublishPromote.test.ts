@@ -103,3 +103,26 @@ describe("marketplace promotional sharing", () => {
     expect(meta).toContain("imageOverride");
   });
 });
+
+describe("business storefront sharing", () => {
+  it("does not advertise paid physical checkout and uses a static-export-compatible link", () => {
+    const caption = buildPromotionalCaption({
+      listingId: "physical123", title: "Leather bag", description: "Brown bag",
+      priceGhs: 80, productType: "physical_item",
+    });
+    expect(caption).toContain("marketplace/item/?id=physical123");
+    expect(caption).toContain("GHS 80");
+    expect(caption).toContain("No online payment for physical items yet");
+    expect(caption).not.toContain("secure Paystack checkout");
+  });
+
+  it("includes the product URL once when sharing a generated caption", () => {
+    const url = "https://www.giga3ai.com/marketplace/item/?id=physical123";
+    const text = "Bag & shoes\n" + url;
+    const whatsapp = new URL(buildShareDestination("whatsapp", { title: "Bag", text, url }));
+    expect(whatsapp.searchParams.get("text")).toBe("Bag & shoes\n" + url);
+    const telegram = new URL(buildShareDestination("telegram", { title: "Bag", text, url }));
+    expect(telegram.searchParams.get("text")).toBe("Bag & shoes");
+    expect(telegram.searchParams.get("url")).toBe(url);
+  });
+});

@@ -1,4 +1,4 @@
-import { marketplaceItemUrl } from "@/lib/seo/publicPaths";
+import { marketplaceItemUrl, marketplacePhysicalItemUrl } from "@/lib/seo/publicPaths";
 import { formatGhs } from "@/lib/marketplace/catalog";
 
 export type PromoCaptionInput = {
@@ -15,14 +15,17 @@ export type PromoCaptionInput = {
  * Includes the canonical public product URL. Not a social-network publish API.
  */
 export function buildPromotionalCaption(input: PromoCaptionInput): string {
-  const url = marketplaceItemUrl(input.listingId);
+  const physical = input.productType === "physical_item";
+  const url = physical ? marketplacePhysicalItemUrl(input.listingId) : marketplaceItemUrl(input.listingId);
   const blurb = input.description.replace(/\s+/g, " ").trim().slice(0, 160);
   const typeLabel = (input.productType ?? "digital product").replace(/_/g, " ");
   const category = input.category?.trim();
   const lines = [
     `Now on Giga3 AI Marketplace: ${input.title}`,
     category ? `${category} · ${typeLabel}` : typeLabel,
-    `${formatGhs(input.priceGhs)} — secure Paystack checkout in GHS.`,
+    physical
+      ? `${formatGhs(input.priceGhs)} — listed price; ask seller about availability and delivery. No online payment for physical items yet.`
+      : `${formatGhs(input.priceGhs)} — secure Paystack checkout in GHS.`,
     blurb,
     url,
   ];
@@ -36,14 +39,15 @@ export function buildShareDestination(
   channel: ShareChannel,
   input: { title: string; text: string; url: string }
 ): string {
-  const { title, text, url } = input;
+  const { text, url } = input;
+  const caption = text.split("\n").filter(line => line.trim() !== url).join("\n").trim();
   switch (channel) {
     case "whatsapp":
-      return `https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`;
+      return `https://wa.me/?text=${encodeURIComponent([caption, url].filter(Boolean).join("\n"))}`;
     case "facebook":
       return `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
     case "telegram":
-      return `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+      return `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(caption)}`;
     case "linkedin":
       return `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
     default:

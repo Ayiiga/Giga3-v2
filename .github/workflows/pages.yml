@@ -278,6 +278,12 @@ jobs:
           NEXT_PUBLIC_CONVEX_URL: ${{ env.RESOLVED_CONVEX_URL }}
         run: node scripts/verify-awards-backend.mjs
 
+      - name: Test and install public GigaLearn MCP function
+        working-directory: integrations/gigalearn-chatgpt
+        run: |
+          npm ci --omit=dev
+          npm test
+
       - name: Deploy to Cloudflare Pages
         id: cf_pages_deploy
         working-directory: web
@@ -307,6 +313,11 @@ jobs:
           done
           echo "::error::Cloudflare Pages deployment failed after ${max_attempts} attempts."
           exit 1
+
+      - name: Verify live GigaLearn MCP
+        if: steps.cf_pages_deploy.outcome == 'success'
+        working-directory: integrations/gigalearn-chatgpt
+        run: npm run smoke -- https://www.giga3ai.com/mcp
 
       - name: Report deploy finish to Cursor Rollouts
         if: always()

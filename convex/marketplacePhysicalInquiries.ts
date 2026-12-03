@@ -1,3 +1,4 @@
+import { paginationOptsValidator } from "convex/server";
 import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
 import { requireSession } from "./auth";
@@ -138,4 +139,31 @@ export const replyToInquiry = mutation({
     });
     return { ok: true as const };
   }
+});
+
+
+/** Buyer-owned enquiry history, not a paid order or shipment. */
+export const getMyInquiries = query({
+  args: { sessionToken: v.string(), paginationOpts: paginationOptsValidator },
+  handler: async (ctx, args) => {
+    const buyerId = await requireSession(args.sessionToken, ctx);
+    const result = await ctx.db.query("marketplacePhysicalInquiries")
+      .withIndex("by_buyer_updated", q => q.eq("buyerId", buyerId))
+      .order("desc")
+      .paginate(args.paginationOpts);
+    const page = await Promise.all(result.page.map(async row => {
+      const listing = await ctx.db.get(row.listingId);
+      return {
+        _id: row._id,
+        listingId: row.listingId,
+        listingTitle: listing?.title ?? "Archived listing",
+        status: row.status,
+        response: row.response ?? null,
+        quotedShippingFeeGhs: row.quotedShippingFeeGhs ?? null,
+        quotedDeliveryDays: row.quotedDeliveryDays ?? null,
+        updatedAt: row.updatedAt,
+      };
+    }));
+    return { ...result, page };
+  },
 });

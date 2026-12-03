@@ -118,6 +118,16 @@ describe("marketplace ProductCover display", () => {
     expect(el.querySelector("img")).toBeNull();
   });
 
+  it("keeps branded artwork visible while a slow cover loads", () => {
+    const el = mount({ src: "https://cdn.example.com/slow.png", title: "Slow cover" });
+    const img = el.querySelector("img") as HTMLImageElement;
+    expect(el.querySelector('[data-cover-state="pending-art"]')?.getAttribute("aria-hidden")).toBe("true");
+    expect(img.className).toContain("opacity-0");
+    act(() => img.dispatchEvent(new Event("load")));
+    expect(el.querySelector('[data-cover-state="pending-art"]')).toBeNull();
+    expect(img.className).not.toContain("opacity-0");
+  });
+
   it("treats ebook productType as book-like even in non-Education categories", () => {
     expect(
       isBookLikeProduct({ category: "Productivity", productType: "ebook" })

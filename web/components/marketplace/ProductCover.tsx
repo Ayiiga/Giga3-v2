@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { BookOpen, FileText, LayoutTemplate, Sparkles } from "lucide-react";
+import { BookOpen, FileText, LayoutTemplate, Package, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 
 type ProductCoverProps = {
@@ -17,10 +17,12 @@ type ProductCoverProps = {
    * (letterboxed on the branded surface). Default cover for cards; books use contain.
    */
   fit?: "cover" | "contain";
+  loading?: "eager" | "lazy";
 };
 
 function fallbackIcon(category?: string, productType?: string | null) {
   const c = `${category ?? ""} ${productType ?? ""}`.toLowerCase();
+  if (productType === "physical_item") return Package;
   if (c.includes("prompt") || c.includes("ai")) return Sparkles;
   if (c.includes("design") || c.includes("template")) return LayoutTemplate;
   if (c.includes("software") || c.includes("developer") || c.includes("code")) return FileText;
@@ -29,20 +31,21 @@ function fallbackIcon(category?: string, productType?: string | null) {
 
 function fallbackTone(category?: string, productType?: string | null): string {
   const c = `${category ?? ""} ${productType ?? ""}`.toLowerCase();
-  if (c.includes("prompt") || c.includes("ai")) return "from-violet-700 to-slate-900";
-  if (c.includes("design") || c.includes("template")) return "from-violet-800 to-fuchsia-950";
-  if (c.includes("software") || c.includes("developer")) return "from-indigo-800 to-slate-900";
-  if (c.includes("course") || c.includes("training")) return "from-violet-700 to-stone-900";
-  if (c.includes("creator")) return "from-violet-800 to-emerald-950";
+  if (productType === "physical_item") return "bg-[#4c3657]";
+  if (c.includes("prompt") || c.includes("ai")) return "bg-[#462582]";
+  if (c.includes("design") || c.includes("template")) return "bg-[#671e67]";
+  if (c.includes("software") || c.includes("developer")) return "bg-[#303a73]";
+  if (c.includes("course") || c.includes("training")) return "bg-[#52306d]";
+  if (c.includes("creator")) return "bg-[#224a53]";
   if (
     c.includes("education") ||
     c.includes("ebook") ||
     c.includes("book") ||
     c.includes("productivity")
   ) {
-    return "from-emerald-800 to-slate-900";
+    return "bg-[#164c43]";
   }
-  return "from-violet-800 to-indigo-950";
+  return "bg-[#3b2864]";
 }
 
 export function isBookLikeProduct(opts?: {
@@ -66,27 +69,30 @@ function CoverFallback({
   productType,
   className,
   aspectClassName,
+  pending = false,
 }: {
   title: string;
   category?: string;
   productType?: string | null;
   className?: string;
   aspectClassName: string;
+  pending?: boolean;
 }) {
   const Icon = fallbackIcon(category, productType);
   const tone = fallbackTone(category, productType);
   return (
     <div
       className={cn(
-        "relative flex flex-col items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br p-3 text-center text-white",
+        "relative flex flex-col items-center justify-center overflow-hidden rounded-xl p-3 text-center text-white",
         aspectClassName,
         tone,
         className
       )}
-      role="img"
-      aria-label={`${title} cover placeholder`}
-      data-cover-state="fallback"
-      data-testid="product-cover-fallback"
+      role={pending ? undefined : "img"}
+      aria-hidden={pending || undefined}
+      aria-label={pending ? undefined : `${title} cover placeholder`}
+      data-cover-state={pending ? "pending-art" : "fallback"}
+      data-testid={pending ? undefined : "product-cover-fallback"}
     >
       <Icon className="mb-2 h-7 w-7 opacity-90" aria-hidden />
       <span className="line-clamp-3 text-xs font-semibold leading-snug">{title}</span>
@@ -113,16 +119,20 @@ export function ProductCover({
   className,
   aspectClassName = "aspect-[4/5]",
   fit = "cover",
+  loading = "lazy",
 }: ProductCoverProps) {
-  const [broken, setBroken] = useState(false);
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const bookLike = isBookLikeProduct({ category, productType });
 
   useEffect(() => {
-    setBroken(false);
+    setLoadedSrc(null);
+    setFailedSrc(null);
   }, [src]);
 
   const trimmed = typeof src === "string" ? src.trim() : "";
-  const displaySrc = trimmed && !broken ? trimmed : null;
+  const displaySrc = trimmed && trimmed !== failedSrc ? trimmed : null;
+  const ready = displaySrc !== null && loadedSrc === displaySrc;
 
   if (!displaySrc) {
     return (
@@ -149,22 +159,23 @@ export function ProductCover({
       data-testid="product-cover-image"
       data-listing-title={title}
     >
+      {!ready ? (
+        <CoverFallback title={title} category={category} productType={productType} aspectClassName="absolute inset-0" pending />
+      ) : null}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={displaySrc}
         alt={`${title} cover`}
-        loading="lazy"
+        loading={loading}
+        key={displaySrc}
         decoding="async"
         className={cn(
           "absolute inset-0 h-full w-full",
+          !ready && "opacity-0",
           imageFit === "contain" ? "object-contain p-1" : "object-cover"
         )}
-        onError={() => {
-          if (trimmed && !broken) {
-            console.info("[marketplace-cover] image failed", { title, src: trimmed });
-            setBroken(true);
-          }
-        }}
+        onLoad={() => setLoadedSrc(displaySrc)}
+        onError={() => setFailedSrc(displaySrc)}
       />
     </div>
   );

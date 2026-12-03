@@ -17,9 +17,11 @@ type Figure = {
 type Gallery = {
   figures: readonly Figure[];
   curriculum?: readonly { name: string; url: string }[];
+  teachingNote?: string;
 };
 
 const microscope: Gallery = {
+  teachingNote: "Start with the lowest-power objective. Centre the specimen and use fine focus at higher power. Multiply eyepiece magnification by objective magnification to calculate total magnification (10× and 40× give 400×).",
   figures: [{
     name: "Two compound microscopes",
     asset: "compound-microscopes.webp",

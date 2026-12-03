@@ -10,7 +10,7 @@ import { formatGhs } from "@/lib/marketplace/catalog";
 import { formatTimestampDateTime } from "@/lib/datetime";
 import { getSessionToken } from "@/lib/auth";
 import { api } from "convex/_generated/api";
-import { useMutation, useQuery } from "convex/react";
+import { useMutation, usePaginatedQuery, useQuery } from "convex/react";
 import { Download, ExternalLink, ShoppingBag, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -33,6 +33,7 @@ function MarketplacePurchasesInner() {
     api.marketplace.getMyPurchases,
     sessionToken ? { sessionToken } : "skip"
   );
+  const { results: inquiries, status: inquiryStatus, loadMore: loadMoreInquiries } = usePaginatedQuery(api.marketplacePhysicalInquiries.getMyInquiries, sessionToken ? { sessionToken } : "skip", { initialNumItems: 20 });
   const refundRequests = useQuery(
     api.marketplaceRefundRequests.myRefundRequests,
     sessionToken ? { sessionToken } : "skip"
@@ -68,6 +69,21 @@ function MarketplacePurchasesInner() {
           </ButtonLink>
         </div>
 
+        <section aria-labelledby="physical-enquiries-heading" className="space-y-3 rounded-2xl border border-border bg-card p-4">
+          <h2 id="physical-enquiries-heading" className="text-lg font-semibold">Track product enquiries</h2>
+          <p className="text-sm text-muted">Follow seller replies and delivery quotes. These are not paid orders, shipment bookings or live parcel tracking.</p>
+          {inquiryStatus === "LoadingFirstPage" ? <p className="text-sm text-muted">Loading enquiries…</p> : inquiries.length === 0 ? <p className="text-sm text-muted">No physical product enquiries yet.</p> : inquiries.map(row => (
+            <article key={row._id} className="space-y-2 rounded-xl border border-border p-3">
+              <Link className="font-semibold underline" href={`/marketplace/item/?id=${encodeURIComponent(row.listingId)}`}>{row.listingTitle}</Link>
+              <p className="text-sm font-medium">{row.status === "open" ? "Awaiting seller reply" : row.status === "replied" ? "Seller replied" : "Enquiry closed"}</p>
+              <p className="text-xs text-muted">Updated {formatTimestampDateTime(row.updatedAt)}</p>
+              {row.response ? <p className="whitespace-pre-wrap text-sm">{row.response}</p> : null}
+              {row.quotedShippingFeeGhs !== null ? <p className="text-sm">Estimated shipping: {formatGhs(row.quotedShippingFeeGhs)}{row.quotedDeliveryDays !== null ? ` · ${row.quotedDeliveryDays} day(s)` : ""}. Not booked.</p> : null}
+            </article>
+          ))}
+          {inquiryStatus === "CanLoadMore" || inquiryStatus === "LoadingMore" ? <Button variant="secondary" disabled={inquiryStatus === "LoadingMore"} onClick={() => loadMoreInquiries(20)}>{inquiryStatus === "LoadingMore" ? "Loading…" : "Load older enquiries"}</Button> : null}
+        </section>
+        <h2 className="text-lg font-semibold">Digital purchases</h2>
         {!sessionToken || purchases === undefined ? (
           <LoadingState label="Loading your purchases…" />
         ) : purchases.length === 0 ? (

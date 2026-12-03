@@ -1,0 +1,42 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "giga3-gigalearn",
+  "version": "0.2.0",
+  "description": "Explore GigaLearn Academy, Exam Practice and Learning Aids, plus GigaSocial Awards and the Giga3 AI Blog.",
+  "author": {
+    "name": "GIGA 3 ENTERPRISE",
+    "url": "https://www.giga3ai.com/"
+  },
+  "homepage": "https://www.giga3ai.com/gigalearn/academy/",
+  "keywords": [
+    "ghana",
+    "exam practice",
+    "learning",
+    "gigalearn"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Giga3 AI – GigaLearn",
+        "shortDescription": "Courses, exams and learning aids",
+        "longDescription": "Find GigaLearn Academy courses and open the Academy on Giga3 AI. Try original BECE, WASSCE or Teacher Promotion questions in ChatGPT, check your answers, and find Learning Aids and Learn resources. Visit the official GigaSocial Awards page for current rules or explore the Giga3 AI Blog. The plugin works with public material.",
+        "developerName": "GIGA 3 ENTERPRISE",
+        "category": "Education",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://www.giga3ai.com/gigalearn/academy/",
+        "supportURL": "https://www.giga3ai.com/contact/",
+        "privacyPolicyURL": "https://www.giga3ai.com/legal/privacy/",
+        "termsOfServiceURL": "https://www.giga3ai.com/legal/terms/",
+        "defaultPrompt": [
+          "Find a GigaLearn Academy course for me.",
+          "Give me a GigaLearn BECE practice question.",
+          "Find GigaLearn learning aids for Integrated Science."
+        ],
+        "logo": "./assets/gigalearn.png",
+        "composerIcon": "./assets/gigalearn.png"
+      }
+    }
+  }
+}
