@@ -48,7 +48,8 @@ test("returns questions for each exam without revealing answers until checked", 
 
 test("returns Learn resources and rejects unrecognized input", async () => {
   const all = await rpc("tools/call", { name: "find_learning_resources", arguments: {} });
-  assert.equal(all.result.structuredContent.resources.length, 2);
+  assert.equal(all.result.structuredContent.resources.length, 3);
+  assert.equal(all.result.structuredContent.resources[0].url, "https://www.giga3ai.com/gigalearn/");
   const academy = await rpc("tools/call", { name: "find_learning_resources", arguments: { area: "academy" } });
   assert.match(academy.result.structuredContent.resources[0].url, /\/academy\/courses\/$/);
   const invalid = await rpc("tools/call", { name: "find_learning_resources", arguments: { area: "unknown" } });

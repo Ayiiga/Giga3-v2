@@ -47,7 +47,7 @@ function createServer() {
 
   server.registerTool("find_learning_resources", {
     title: "Find GigaLearn resources",
-    description: "Find public GigaLearn links and a practical study tip for teaching materials and practical learning or the Academy course catalogue.",
+    description: "Find public GigaLearn links and a practical study tip for the Learn hub, teaching and practical materials, or the Academy course catalogue.",
     inputSchema: { area: z.enum(["all", ...learningKeys]).default("all") },
     annotations: readOnly,
   }, ({ area }) => result({ resources: area === "all" ? Object.values(learning) : [learning[area]] }));

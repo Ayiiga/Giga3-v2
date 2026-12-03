@@ -75,6 +75,12 @@ export const exams = {
 };
 
 export const learning = {
+  learn: {
+    title: "GigaLearn",
+    url: `${site}/gigalearn/`,
+    description: "Start with GigaLearn lessons and structured study support for JHS and SHS.",
+    studyTip: "Pick one topic and explain what you learned in your own words before trying a practice question.",
+  },
   "teaching-materials": {
     title: "Teaching Materials & Practical Resources",
     url: `${site}/gigalearn/resources/`,
