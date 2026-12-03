@@ -8,6 +8,7 @@
  * @module
  */
 
+import type * as frontDeskDemo from "../frontDeskDemo.js";
 import type * as githubRepository from "../githubRepository.js";
 import type * as monitoring from "../monitoring.js";
 import type * as monitoringPlans from "../monitoringPlans.js";
@@ -358,6 +359,7 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  frontDeskDemo: typeof frontDeskDemo;
   githubRepository: typeof githubRepository;
   monitoring: typeof monitoring;
   monitoringPlans: typeof monitoringPlans;
