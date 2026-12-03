@@ -7,6 +7,7 @@ import {
   resolveWebSearchProviders,
 } from "../../convex/liveWeb/providers/registry";
 import { dedupeSources, newsEvidenceWithGrounding, runWebResearch } from "../../convex/liveWeb/webResearchOrchestrator";
+import { setAddressResolverForTests } from "../../convex/liveWeb/safePublicFetch";
 
 function clearSearchEnv() {
   delete process.env.TAVILY_API_KEY;
@@ -211,10 +212,13 @@ describe("resolveWebSearchProviders", () => {
 describe("runWebResearch", () => {
   beforeEach(() => {
     vi.stubGlobal("fetch", vi.fn());
+    // Keep page reads hermetic as well as provider requests.
+    setAddressResolverForTests(async () => ["93.184.215.14"]);
     process.env.GIGA3_LIVE_WEB_ENABLED = "true";
   });
 
   afterEach(() => {
+    setAddressResolverForTests(null);
     vi.unstubAllGlobals();
     delete process.env.GIGA3_LIVE_WEB_ENABLED;
     clearSearchEnv();
@@ -277,23 +281,16 @@ describe("runWebResearch", () => {
           }),
         };
       }
-      return {
-        ok: true,
-        headers: { get: () => "text/html" },
-        body: {
-          getReader: () => ({
-            read: async () => ({ done: true, value: undefined }),
-          }),
-          cancel: async () => undefined,
-        },
-        text: async () => "<html><title>S</title><body><p>Fallback</p></body></html>",
-      };
+      return new Response("<html><title>S</title><body><p>Fallback</p></body></html>", {
+        headers: { "content-type": "text/html" },
+      });
     });
 
     const result = await runWebResearch({ query: "compare sources https://example.com/s" });
     expect(result.providerId).toBe("serper");
     expect(result.warnings.some((w) => w.includes("tavily failed"))).toBe(true);
     expect(result.usedLiveSearch).toBe(true);
+    expect(result.pagesReadUrls).toEqual(["https://example.com/s"]);
   });
 
   it("invokes progress stages during research", async () => {
