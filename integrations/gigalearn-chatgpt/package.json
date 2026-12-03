@@ -1,0 +1,20 @@
+{
+  "name": "gigalearn-chatgpt-integration",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test server.test.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "smoke": "node smoke.mjs",
+    "package:plugin": "node package-plugin.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.1.13"
+  },
+  "devDependencies": {
+    "wrangler": "^4.50.0"
+  }
+}
