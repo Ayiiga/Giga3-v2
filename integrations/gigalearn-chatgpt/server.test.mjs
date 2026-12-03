@@ -55,3 +55,12 @@ test("returns Learn resources and rejects unrecognized input", async () => {
   const invalid = await rpc("tools/call", { name: "find_learning_resources", arguments: { area: "unknown" } });
   assert.equal(invalid.result.isError, true);
 });
+
+test("rejects unbounded request bodies and only accepts POST on the public route", async () => {
+  const url = "https://worker.example/mcp";
+  const get = await worker.fetch(new Request(url));
+  assert.equal(get.status, 405);
+  assert.equal(get.headers.get("Allow"), "POST");
+  const oversized = await worker.fetch(new Request(url, { method: "POST", body: "x".repeat(16_385) }));
+  assert.equal(oversized.status, 413);
+});

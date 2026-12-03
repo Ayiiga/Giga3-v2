@@ -55,17 +55,51 @@ function createServer() {
   return server;
 }
 
-export default {
-  async fetch(request) {
-    if (new URL(request.url).pathname !== "/mcp") {
-      return new Response("Not found", { status: 404 });
+export async function handleMcpRequest(request) {
+  // Restrict the anonymous endpoint to small tool and protocol messages.
+  const maxBytes = 16_384;
+  if (Number(request.headers.get("Content-Length")) > maxBytes) {
+    return new Response("Request too large", { status: 413 });
+  }
+  const reader = request.body?.getReader();
+  const chunks = [];
+  let size = 0;
+  if (reader) {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > maxBytes) {
+        void reader.cancel().catch(() => undefined);
+        return new Response("Request too large", { status: 413 });
+      }
+      chunks.push(value);
     }
-    const server = createServer();
-    const transport = new WebStandardStreamableHTTPServerTransport({
-      sessionIdGenerator: undefined,
-      enableJsonResponse: true,
-    });
-    await server.connect(transport);
-    return transport.handleRequest(request);
+  }
+
+  const server = createServer();
+  const transport = new WebStandardStreamableHTTPServerTransport({
+    sessionIdGenerator: undefined,
+    enableJsonResponse: true,
+  });
+  await server.connect(transport);
+  const boundedRequest = new Request(request.url, {
+    method: request.method,
+    headers: request.headers,
+    body: new Blob(chunks),
+  });
+  const response = await transport.handleRequest(boundedRequest);
+  const headers = new Headers(response.headers);
+  headers.set("Cache-Control", "no-store");
+  headers.set("X-Robots-Tag", "noindex");
+  await server.close();
+  return new Response(response.body, { status: response.status, headers });
+}
+
+export default {
+  fetch(request) {
+    if (new URL(request.url).pathname !== "/mcp") return new Response(null, { status: 404 });
+    if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "POST" } });
+    return handleMcpRequest(request);
   },
 };

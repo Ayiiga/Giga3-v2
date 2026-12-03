@@ -6,10 +6,10 @@ The read-only MCP server offers original multiple-choice practice for BECE, WASS
 
 Run `npm ci`, then `npm test` and `npm run deploy -- --dry-run`. For a local Worker, use `npm run dev` and point an MCP client at `http://localhost:8787/mcp`.
 
-Deploy this as a separate Cloudflare Worker using an authorized Workers-enabled account. Run `npm run deploy` and note the HTTPS URL in the deployment result. Connect to its `/mcp` path with an MCP client and verify that initialization, listing tools and invoking the three tools succeed. No application credentials are required. Confirm that the publishing identity can complete OpenAI’s domain verification for the host, and use an owned custom domain if required by the portal.
+The Giga3 AI Cloudflare Pages workflow installs and tests this integration before deploying the Pages Function at `https://www.giga3ai.com/mcp`. It checks the live endpoint with `npm run smoke -- https://www.giga3ai.com/mcp`. The endpoint uses public material and requires no application credentials. Use the production domain when completing OpenAI’s domain verification. The standalone Worker configuration can also be used for isolated development.
 
 ## Prepare the directory submission
 
-Run `npm run package:plugin -- https://YOUR-VERIFIED-HOST/mcp` from this directory after deployment. This creates `gigalearn-plugin.zip` and requires the `zip` command. Confirm the publisher identity, directory category and metadata in the submission portal. Verify that the linked privacy notice covers the actual handling of plugin traffic before submission.
+Run `npm run package:plugin -- https://www.giga3ai.com/mcp` from this directory after deployment. This creates `gigalearn-plugin.zip` and requires the `zip` command. Confirm the publisher identity, directory category and metadata in the submission portal. Verify that the linked privacy notice covers the actual handling of plugin traffic before submission.
 
 In the OpenAI Developer Platform, upload the ZIP under **Plugins → Upload new or existing plugin**. Connect the MCP server, complete domain verification, run the checks, then submit for review. Choose when to publish after approval.
