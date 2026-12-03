@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { ProductSeoHeader } from "@/components/seo/ProductSeoHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -34,6 +35,11 @@ export default function AutomationPage() {
         description="Build AI-assisted workflows with specialized agents, integrations, and platform search inside Giga3 AI."
         showProductNav={false}
       />
+      {process.env.GIGA3_DATA_DETECTIVE_PREVIEW === "true" && (
+        <div className="mx-auto max-w-5xl px-4 pt-4 sm:px-6">
+          <Link href="/data-detective/" className="font-semibold text-accent underline">Giga3Data Detective</Link>
+        </div>
+      )}
       <div className="marketing-stable section-padding pt-8 pb-8">
         <Container>
           <Suspense fallback={<p className="text-center text-muted">Loading automation…</p>}>
