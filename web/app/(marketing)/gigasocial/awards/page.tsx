@@ -35,7 +35,7 @@ export default function GigaSocialAwardsPage() {
       <ProductSeoHeader
         compact
         title="GigaSocial Awards"
-        description="Recognise creators across Ghana — free to enter, free to vote. Packages never buy votes."
+        description="Recognise creators across Ghana. Nominations are free. Version 2 seasons offer an initial free vote and GH₵1 additional votes."
         showProductNav={false}
       />
       <main className="gigasocial-page-shell marketing-stable w-full px-3 pb-10 pt-4 sm:px-6">

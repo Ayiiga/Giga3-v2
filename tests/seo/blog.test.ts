@@ -150,7 +150,7 @@ describe("shared blog promotion", () => {
     expect(layout).toContain("Try Giga3 AI Chat");
     expect(layout).toContain('href="/gigasocial/awards/"');
     expect(layout).toContain("Explore GigaSocial Awards");
-    expect(layout).toContain("free nominations and free voting");
+    expect(layout).toContain("free nominations and voting rules published for each season");
   });
 });
 

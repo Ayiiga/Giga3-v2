@@ -340,10 +340,10 @@ export const GHANA_LANDING_PAGES = {
     path: "/african-ai-tools",
     metaTitle: "African AI Tools — Giga3 AI Platform",
     metaDescription:
-      "Giga3 AI is an Africa-focused AI super app for chat, learning, media, and creator tools — built in Ghana with GHS billing and multi-provider failover.",
+      "Discover African AI tools built in Ghana for chat, exam practice, document editing and creator workflows, with billing in Ghanaian cedis.",
     h1: "African AI Tools on Giga3 AI",
     lead:
-      "An Africa-focused AI platform for chat, education, media, and creator workflows — built in Ghana, billed in GHS, designed for learners and builders across the continent.",
+      "An Africa-focused AI platform for chat, learning, documents and creator workflows, built in Ghana and billed in Ghanaian cedis.",
     intro: [
       "Many global AI tools assume USD billing, desktop-first UX, and single-provider reliability. Giga3 AI is built with African users in mind: Paystack in Ghana cedis, PWA install on mobile, and server-side provider failover.",
       "This page describes what Giga3 offers today — not a ranking of every AI product on the continent.",
@@ -352,7 +352,7 @@ export const GHANA_LANDING_PAGES = {
       {
         heading: "What makes Giga3 different for African users",
         paragraphs: [
-          "Giga3 combines chat, GigaLearn, Media Studio, Video AI, GigaEdit, GigaSocial, and Marketplace in one account. Credits and subscriptions are enforced on the server — not in the browser.",
+          "Giga3 brings chat, GigaLearn, Document Studio, Creator Studio, GigaSocial and Marketplace together in one account. The platform checks credits and subscriptions on the server.",
         ],
         bullets: [
           "GHS pricing via Paystack for consumer plans",
@@ -363,13 +363,7 @@ export const GHANA_LANDING_PAGES = {
       {
         heading: "Explore by audience",
         paragraphs: [
-          "Pick the path that matches your goal. Each linked page describes real product capabilities — no fabricated partnerships or rankings.",
-        ],
-        bullets: [
-          "Students — /ai-tools-for-students-ghana",
-          "Teachers — /ai-for-teachers-ghana",
-          "Businesses — /ai-for-business-ghana",
-          "Creators — /ai-for-creators-ghana",
+          "Use the guides below to find study and revision tools, classroom resources, business workflows or support for creating and publishing content.",
         ],
       },
     ],
@@ -382,11 +376,15 @@ export const GHANA_LANDING_PAGES = {
       {
         question: "Which AI models does Giga3 use?",
         answer:
-          "Giga3 routes requests server-side through configured providers such as OpenAI, Google Gemini, and OpenRouter, with media from fal.ai, Replicate, and Google AI Studio backup. Your browser never holds provider API keys.",
+          "Giga3 routes AI requests through configured providers such as OpenAI, Google Gemini and OpenRouter. The server manages provider credentials.",
       },
     ],
     breadcrumbLabel: "African AI tools",
     relatedReading: [
+      { href: "/ai-tools-for-students-ghana/", label: "AI tools for students in Ghana" },
+      { href: "/ai-for-teachers-ghana/", label: "AI tools for teachers in Ghana" },
+      { href: "/ai-for-business-ghana/", label: "AI tools for businesses in Ghana" },
+      { href: "/ai-for-creators-ghana/", label: "AI tools for creators in Ghana" },
       { href: "/ai-for-ghana", label: "AI for Ghana" },
       { href: "/features", label: "All Giga3 AI features" },
       { href: "/about", label: "About Giga3 AI" },

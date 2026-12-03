@@ -131,7 +131,7 @@ export function BlogArticleLayout({ post, toc, children, cta }: BlogArticleLayou
         >
           Ask Giga3 AI Chat to explain an idea, plan a project or help you think through your next
           step. And discover the GigaSocial Awards — a space celebrating creators across Ghana and
-          Africa, with free nominations and free voting.
+          Africa, with free nominations and voting rules published for each season.
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
           <Link
