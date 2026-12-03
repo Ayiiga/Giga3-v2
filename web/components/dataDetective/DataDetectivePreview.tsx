@@ -16,6 +16,7 @@ export function DataDetectivePreview() {
   const fileInput = useRef<HTMLInputElement>(null);
   const [profile, setProfile] = useState<ReturnType<typeof profileCsv>>();
   const [reading, setReading] = useState(false);
+  const [exporting, setExporting] = useState(false);
   const [message, setMessage] = useState("");
 
   useEffect(() => () => {
@@ -76,23 +77,47 @@ export function DataDetectivePreview() {
     setTimeout(() => URL.revokeObjectURL(url), 1_000);
   }
 
+  async function downloadWordReport() {
+    if (!profile) return;
+    const report = formatCsvReport(profile);
+    setExporting(true);
+    setMessage("Preparing Word report.");
+    try {
+      const [{ documentFromMarkdown }, { downloadDocumentExport }] = await Promise.all([
+        import("@/lib/documents/model"),
+        import("@/lib/documents/download"),
+      ]);
+      const document = documentFromMarkdown("", { title: "Giga3Data Detective report", templateKind: "report" });
+      document.content.content = report.trimEnd().split("\n").map(line => ({
+        type: "paragraph",
+        ...(line ? { content: [{ type: "text", text: line }] } : {}),
+      }));
+      await downloadDocumentExport(document, "docx");
+      setMessage("Word report downloaded.");
+    } catch {
+      setMessage("Could not export the Word report. The plain-text download is still available.");
+    } finally {
+      setExporting(false);
+    }
+  }
+
   return (
     <div className="space-y-6">
       <p className="text-muted">Inspect a CSV on this device. The file and report stay in this page unless you download the report.</p>
       <section aria-label="Choose a dataset" className="space-y-4 rounded-2xl border border-border p-4">
         <label className="block space-y-1 font-medium">
           <span>CSV file (UTF-8, up to 1 MB)</span>
-          <input ref={fileInput} type="file" accept=".csv,text/csv" className="block w-full text-sm" onChange={event => {
+          <input ref={fileInput} type="file" accept=".csv,text/csv" disabled={exporting} className="block w-full text-sm" onChange={event => {
             const file = event.target.files?.[0];
             if (file) readFile(file);
           }} />
         </label>
         <div className="flex flex-wrap gap-2">
-          {Object.entries(examples).map(([name, csv]) => <Button key={name} variant="secondary" onClick={() => {
+          {Object.entries(examples).map(([name, csv]) => <Button key={name} variant="secondary" disabled={exporting} onClick={() => {
             clear();
             analyze(new TextEncoder().encode(csv));
           }}>{name}</Button>)}
-          {(profile || reading) && <Button variant="secondary" onClick={() => clear(reading ? "Reading cancelled." : "Dataset cleared.")}>{reading ? "Cancel reading" : "Clear dataset"}</Button>}
+          {(profile || reading) && <Button variant="secondary" disabled={exporting} onClick={() => clear(reading ? "Reading cancelled." : "Dataset cleared.")}>{reading ? "Cancel reading" : "Clear dataset"}</Button>}
         </div>
         <p role="status">{message}</p>
       </section>
@@ -119,7 +144,10 @@ export function DataDetectivePreview() {
           </article>)}
         </div>
         <p className="text-sm text-muted">Means use nonmissing values. Duplicate rows remain in the calculations.</p>
-        <Button onClick={downloadReport}>Download plain-text report</Button>
+        <div className="flex flex-wrap gap-2">
+          <Button onClick={downloadReport}>Download plain-text report</Button>
+          <Button variant="secondary" disabled={exporting} onClick={() => void downloadWordReport()}>Download Word report</Button>
+        </div>
       </section>}
     </div>
   );
