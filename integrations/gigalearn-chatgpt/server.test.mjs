@@ -48,10 +48,21 @@ test("returns questions for each exam without revealing answers until checked", 
 
 test("returns Learn resources and rejects unrecognized input", async () => {
   const all = await rpc("tools/call", { name: "find_learning_resources", arguments: {} });
-  assert.equal(all.result.structuredContent.resources.length, 3);
-  assert.equal(all.result.structuredContent.resources[0].url, "https://www.giga3ai.com/gigalearn/");
+  assert.deepEqual(all.result.structuredContent.resources.map(({ url }) => new URL(url).pathname), [
+    "/gigalearn/academy/courses/",
+    "/gigalearn/exam/",
+    "/gigalearn/resources/",
+    "/gigalearn/",
+    "/gigasocial/awards/",
+    "/blog/",
+  ]);
+  for (const [area, path] of [["exam-practice", "/gigalearn/exam/"], ["awards", "/gigasocial/awards/"], ["blog", "/blog/"]]) {
+    const { result } = await rpc("tools/call", { name: "find_learning_resources", arguments: { area } });
+    assert.deepEqual(result.structuredContent.resources.map(({ url }) => new URL(url).pathname), [path]);
+  }
   const academy = await rpc("tools/call", { name: "find_learning_resources", arguments: { area: "academy" } });
   assert.match(academy.result.structuredContent.resources[0].url, /\/academy\/courses\/$/);
+  assert.equal(academy.result.structuredContent.resources[0].workspaceUrl, "https://www.giga3ai.com/gigalearn/academy/");
   const invalid = await rpc("tools/call", { name: "find_learning_resources", arguments: { area: "unknown" } });
   assert.equal(invalid.result.isError, true);
 });

@@ -20,7 +20,14 @@ async function smoke() {
     assert.equal(practice.structuredContent?.exam, "BECE");
     assert.ok(practice.structuredContent?.questions?.length);
     const learn = await client.callTool({ name: "find_learning_resources", arguments: {} });
-    assert.ok(learn.structuredContent?.resources?.some(({ url }) => url === "https://www.giga3ai.com/gigalearn/"));
+    assert.deepEqual(learn.structuredContent?.resources?.map(({ url }) => url), [
+      "https://www.giga3ai.com/gigalearn/academy/courses/",
+      "https://www.giga3ai.com/gigalearn/exam/",
+      "https://www.giga3ai.com/gigalearn/resources/",
+      "https://www.giga3ai.com/gigalearn/",
+      "https://www.giga3ai.com/gigasocial/awards/",
+      "https://www.giga3ai.com/blog/",
+    ]);
   } finally {
     await client.close();
   }
@@ -29,7 +36,7 @@ async function smoke() {
 for (let attempt = 1; ; attempt++) {
   try {
     await smoke();
-    console.log(`GigaLearn MCP passed initialization, tool discovery and Exam Practice and Learn calls at ${endpoint.href}`);
+    console.log(`GigaLearn MCP passed initialization, tool discovery and Exam Practice and prioritized resource calls at ${endpoint.href}`);
     break;
   } catch (error) {
     if (attempt >= 5) throw error;
