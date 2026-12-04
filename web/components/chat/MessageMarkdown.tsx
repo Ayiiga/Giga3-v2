@@ -13,6 +13,7 @@ import {
   canonicalizeInternalGiga3Href,
   isInternalGiga3Href,
 } from "@/lib/chat/productRedirects";
+import { renderToString } from "katex";
 import dynamic from "next/dynamic";
 import { Fragment, memo, useMemo, type ReactNode } from "react";
 
@@ -41,7 +42,7 @@ interface MessageMarkdownProps {
   headingFloor?: 1 | 2 | 3;
 }
 
-/** Lightweight markdown for assistant replies — no external deps, memoized blocks. */
+/** Memoized markdown and accessible math for assistant replies. */
 export const MessageMarkdown = memo(function MessageMarkdown({
   content,
   className,
@@ -69,15 +70,21 @@ function renderMarkdownBlock(
       const Tag = `h${level}` as "h1" | "h2" | "h3";
       return (
         <Tag key={key} className={`chat-md-h${level}`}>
-          {renderInline(block.text)}
+          {renderMessageInline(block.text)}
         </Tag>
       );
     }
     case "paragraph":
       return (
         <p key={key} className="chat-md-p">
-          {renderInline(block.text)}
+          {renderMessageInline(block.text)}
         </p>
+      );
+    case "math":
+      return (
+        <div key={key} className="chat-md-equation" tabIndex={0} role="region" aria-label="Equation">
+          <MessageMath tex={block.tex} display />
+        </div>
       );
     case "code":
       return (
@@ -112,7 +119,7 @@ function renderMarkdownBlock(
             <thead>
               <tr>
                 {(block.headers ?? []).map((cell, cellIndex) => (
-                  <th key={`th-${cellIndex}`}>{renderInline(cell)}</th>
+                  <th key={`th-${cellIndex}`}>{renderMessageInline(cell)}</th>
                 ))}
               </tr>
             </thead>
@@ -120,7 +127,7 @@ function renderMarkdownBlock(
               {(block.rows ?? []).map((row, rowIndex) => (
                 <tr key={`tr-${rowIndex}`}>
                   {(row ?? []).map((cell, cellIndex) => (
-                    <td key={`td-${rowIndex}-${cellIndex}`}>{renderInline(cell)}</td>
+                    <td key={`td-${rowIndex}-${cellIndex}`}>{renderMessageInline(cell)}</td>
                   ))}
                 </tr>
               ))}
@@ -139,7 +146,7 @@ function renderListItems(
 ): ReactNode[] {
   return (items ?? []).map((item, index) => (
     <li key={index}>
-      {renderInline(item.content)}
+      {renderMessageInline(item.content)}
       {item.children?.length ? (
         <div className="chat-md-nested">{renderMarkdownBlocks(item.children, headingFloor)}</div>
       ) : null}
@@ -147,8 +154,25 @@ function renderListItems(
   ));
 }
 
-function renderInline(text: string): ReactNode[] {
+export function renderMessageInline(text: string): ReactNode[] {
   return renderInlineNodes(parseInlineMarkdown(text));
+}
+
+function MessageMath({ tex, display = false }: { tex: string; display?: boolean }) {
+  // KaTeX generates MathML locally. Model output cannot enable trusted commands.
+  try {
+    const html = renderToString(tex, {
+      output: "mathml",
+      displayMode: display,
+      trust: false,
+      throwOnError: true,
+      maxExpand: 100,
+      maxSize: 12,
+    });
+    return <span className="chat-md-math" dangerouslySetInnerHTML={{ __html: html }} />;
+  } catch {
+    return <span className="chat-md-math-fallback">{tex}</span>;
+  }
 }
 
 function renderInlineNodes(nodes: InlineNode[]): ReactNode[] {
@@ -157,6 +181,8 @@ function renderInlineNodes(nodes: InlineNode[]): ReactNode[] {
 
 function renderInlineNode(node: InlineNode, key: number): ReactNode {
   switch (node.type) {
+    case "math":
+      return <MessageMath key={key} tex={node.tex} display={node.display} />;
     case "text":
       return <Fragment key={`t-${key}`}>{node.text}</Fragment>;
     case "strong":

@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageMarkdown } from "@/components/chat/MessageMarkdown";
+import { MessageMarkdown, renderMessageInline } from "@/components/chat/MessageMarkdown";
 import type { ParsedSmartAnswer, SmartAnswerSection } from "@/lib/chat/parseSmartAnswer";
 import { cn } from "@/lib/utils";
 import { memo } from "react";
@@ -20,7 +20,7 @@ export const SmartAnswer = memo(function SmartAnswer({ messageId, parsed }: Smar
 
   return (
     <div className="smart-answer">
-      {parsed.title ? <h2 className="chat-response-title smart-answer__title">{parsed.title}</h2> : null}
+      {parsed.title ? <h2 className="chat-response-title smart-answer__title">{renderMessageInline(parsed.title)}</h2> : null}
       {parsed.preamble ? (
         <div className="smart-answer__preamble">
           <MessageMarkdown content={parsed.preamble} headingFloor={parsed.title ? 3 : 2} />

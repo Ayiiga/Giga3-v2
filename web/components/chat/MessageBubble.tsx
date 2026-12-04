@@ -11,7 +11,7 @@ import type { ChatImageSend } from "@/components/chat/ChatImageDialog";
 import { MISSING_PERSON_POSTER_REPLY } from "../../../convex/chatPoster";
 import { MessageMediaBlock } from "@/components/chat/MessageMediaBlock";
 import { ChatUploadedImagePreview } from "@/components/chat/ChatUploadedImagePreview";
-import { MessageMarkdown } from "@/components/chat/MessageMarkdown";
+import { MessageMarkdown, renderMessageInline } from "@/components/chat/MessageMarkdown";
 import { SmartAnswer } from "@/components/chat/SmartAnswer";
 import { ProductRedirectCards } from "@/components/chat/ProductRedirectCards";
 import { useStreamingReveal } from "@/hooks/useStreamingReveal";
@@ -179,7 +179,7 @@ export const MessageBubble = memo(function MessageBubble({
                 ) : (
                   <>
                     {answerBlocks?.title ? (
-                      <h2 className="chat-response-title">{answerBlocks.title}</h2>
+                      <h2 className="chat-response-title">{renderMessageInline(answerBlocks.title)}</h2>
                     ) : null}
                     {answerBlocks?.isStructured ? (
                       <div className="answer-blocks-stack">

@@ -30,6 +30,11 @@ export function splitAssistantResponseDisplay(raw: string): ResponseDisplayParts
 
   const lines = trimmed.split("\n");
   const firstLine = lines[0].trim();
+  // Standalone equations belong in the answer body, where they render as blocks.
+  if (/^(?:\$\$|\\\[|\\[a-z]+\b)/i.test(firstLine)) {
+    return { title: null, content: raw };
+  }
+
 
   const markdownHeading = firstLine.match(/^#{1,2}\s+(.+)$/);
   if (markdownHeading) {

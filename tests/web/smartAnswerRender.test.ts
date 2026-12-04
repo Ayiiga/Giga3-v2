@@ -183,3 +183,24 @@ describe("Smart Answer rendering", () => {
     expect(overflow).toContain("min-width: 0");
   });
 });
+
+it("renders maths in first-line equations and structured answer headings", () => {
+  const content = [
+    String.raw`$$v = 8, \quad r = 8, \quad k = 4, \quad b = 16$$`,
+    "",
+    "A balanced incomplete block design must have an integer pair count.",
+    "",
+    String.raw`$$\lambda = \frac{24}{7}$$`,
+  ].join("\n");
+  const bubble = renderToStaticMarkup(createElement(MessageBubble, { role: "assistant", content }));
+  expect(bubble.match(/aria-label="Equation"/g)).toHaveLength(2);
+  expect(bubble).not.toContain("chat-response-title");
+  const structured = smartHtml([
+    String.raw`# Solving for $\lambda$`,
+    "",
+    "## ⚡ Quick Answer",
+    String.raw`$$\lambda = \frac{24}{7}$$`,
+  ].join("\n"));
+  expect(structured).toMatch(/<h2[^>]*>Solving for .*<mi>λ<\/mi>.*<\/h2>/);
+  expect(structured).toContain("<mfrac><mn>24</mn><mn>7</mn></mfrac>");
+});

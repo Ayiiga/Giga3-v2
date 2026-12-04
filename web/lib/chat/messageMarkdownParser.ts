@@ -7,6 +7,7 @@ export interface MarkdownListItem {
 
 export type MarkdownBlock =
   | { type: "paragraph"; text: string }
+  | { type: "math"; tex: string }
   | { type: "heading"; level: 1 | 2 | 3; text: string }
   | { type: "code"; language: string; code: string }
   | { type: "mermaid"; code: string }
@@ -15,6 +16,42 @@ export type MarkdownBlock =
   | { type: "ul"; items: MarkdownListItem[] }
   | { type: "ol"; items: MarkdownListItem[] }
   | { type: "table"; headers: string[]; rows: string[][] };
+
+const MAX_MATH_LENGTH = 2_000;
+const legacyMathCommand = /\\(?:frac|dfrac|sqrt|lambda|times|cdot|notin|mathbb|implies|text)\b/;
+const legacyMathRelation = /[=<>]|\\(?:notin|leq|geq|approx|implies|times|cdot)\b/;
+const legacyInlineMath = /^\\(?:lambda|times|cdot|notin|implies|ldots|dots)\b|^\\mathbb\{[A-Z]\}/;
+
+function readDisplayMath(lines: string[], start: number) {
+  const line = lines[start].trim();
+  const delimiter = line.startsWith("$$") ? "$$" : line.startsWith("\\[") ? "\\]" : null;
+  if (delimiter) {
+    const pieces = [line.slice(2)];
+    let length = pieces[0].length;
+    for (let index = start; index < lines.length && length <= MAX_MATH_LENGTH; index++) {
+      const last = pieces[pieces.length - 1];
+      const close = last.indexOf(delimiter);
+      if (close >= 0) {
+        if (close !== last.length - delimiter.length) return null;
+        pieces[pieces.length - 1] = last.slice(0, close);
+        const tex = pieces.join("\n").trim();
+        return tex ? { tex, next: index + 1 } : null;
+      }
+      const next = lines[index + 1]?.trim();
+      if (!next || next.startsWith("```") || (next.startsWith("$$") && next !== delimiter)) break;
+      pieces.push(next);
+      length += next.length + 1;
+    }
+    return null;
+  }
+
+  // Saved replies sometimes contain raw equations on their own line.
+  if (line.length <= MAX_MATH_LENGTH && legacyMathCommand.test(line) && legacyMathRelation.test(line) &&
+      /^(?:\\(?:lambda|frac|dfrac|sqrt)\b|(?:[a-z]|[-+]?\d+(?:\.\d+)?(?:\\lambda\b)?)\s*(?:[=<>]|\\(?:times|cdot)\b))/i.test(line)) {
+    return { tex: line, next: start + 1 };
+  }
+  return null;
+}
 
 type ListKind = "ul" | "ol";
 
@@ -213,6 +250,13 @@ export function parseMarkdownDocument(text: string): MarkdownBlock[] {
       continue;
     }
 
+    const equation = readDisplayMath(lines, i);
+    if (equation) {
+      blocks.push({ type: "math", tex: equation.tex });
+      i = equation.next;
+      continue;
+    }
+
     const heading = line.match(/^(#{1,3})\s+(.+)$/);
     if (heading) {
       const level = heading[1].length as 1 | 2 | 3;
@@ -244,7 +288,8 @@ export function parseMarkdownDocument(text: string): MarkdownBlock[] {
       !lines[i].startsWith("```") &&
       !isMarkdownTableRow(lines[i]) &&
       !/^(#{1,3})\s+/.test(lines[i]) &&
-      !parseListItemMarker(lines[i])
+      !parseListItemMarker(lines[i]) &&
+      !readDisplayMath(lines, i)
     ) {
       paraLines.push(lines[i]);
       i += 1;
@@ -267,6 +312,7 @@ export function safeParseMarkdownDocument(text: unknown): MarkdownBlock[] {
 }
 
 export type InlineNode =
+  | { type: "math"; tex: string; display?: boolean }
   | { type: "text"; text: string }
   | { type: "strong"; children: InlineNode[] }
   | { type: "em"; children: InlineNode[] }
@@ -324,6 +370,18 @@ function matchLink(
   return { label, href, end: hrefEnd + 1 };
 }
 
+function matchInlineMath(text: string, start: number) {
+  if (text[start - 1] === "\\" || (text[start] === "$" && text[start - 1] === "$")) return null;
+  const tail = text.slice(start, start + MAX_MATH_LENGTH + 4);
+  const explicit = /^(?:\$\$([^$\n]+)\$\$|\\\(([^\n]+?)\\\)|\\\[([^\n]+?)\\\]|\$(?!\s|\$)([^$\n]*?[^$\s])\$(?![\d$]))/.exec(tail);
+  if (explicit) {
+    const tex = (explicit[1] ?? explicit[2] ?? explicit[3] ?? explicit[4]).trim();
+    if (tex) return { tex, display: Boolean(explicit[1] || explicit[3]), end: start + explicit[0].length };
+  }
+  const legacy = legacyInlineMath.exec(tail);
+  return legacy ? { tex: legacy[0], end: start + legacy[0].length } : null;
+}
+
 function parseInline(text: string, depth: number): InlineNode[] {
   if (!text) return [];
   if (depth > 6) return [{ type: "text", text }];
@@ -343,6 +401,16 @@ function parseInline(text: string, depth: number): InlineNode[] {
         flush();
         nodes.push({ type: "code", text: text.slice(i + 1, end) });
         i = end;
+        continue;
+      }
+    }
+
+    if (text[i] === "$" || text[i] === "\\") {
+      const math = matchInlineMath(text, i);
+      if (math) {
+        flush();
+        nodes.push({ type: "math", tex: math.tex, display: math.display });
+        i = math.end - 1;
         continue;
       }
     }
