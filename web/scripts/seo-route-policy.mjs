@@ -24,7 +24,14 @@ export const PRIVATE_PREFIXES = [
 ];
 
 /** Public pages that must not compete in search. */
-export const PUBLIC_NOT_INDEXABLE_PREFIXES = ["/help/", "/offline/", "/404"];
+export const PUBLIC_NOT_INDEXABLE_PREFIXES = [
+  "/help/", "/offline/", "/offline.html/", "/404/", "/404.html/",
+  "/home/", "/insights/", "/creator/", "/beta/",
+  "/gigalearn/academy/my/", "/gigalearn/academy/assess/",
+  "/gigalearn/academy/author/", "/gigalearn/academy/certificates/",
+  "/gigalearn/academy/course/",
+  "/gigaedit/", "/gigaedits/", "/media/", "/video/", "/ai-studio/",
+];
 
 const SITEMAP_URL_LIMIT = 50000;
 
@@ -48,10 +55,12 @@ export function canonicalLoc(value) {
   } catch {
     return null;
   }
+  if (!["http:", "https:"].includes(url.protocol) || url.username || url.password || url.port) return null;
   if (url.hostname !== CANONICAL_HOST && url.hostname !== APEX_HOST) return null;
   if (url.search || url.hash) return null;
   const path = normalizePath(url.pathname);
-  if (!path || isPrivatePath(path)) return null;
+  if (!path || isPrivatePath(path) || /%|\/{2,}/.test(path)) return null;
+  if (PUBLIC_NOT_INDEXABLE_PREFIXES.some((prefix) => path.startsWith(prefix))) return null;
   return `${CANONICAL_ORIGIN}${path === "/" ? "/" : path}`;
 }
 
