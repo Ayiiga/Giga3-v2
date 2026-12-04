@@ -37,6 +37,8 @@ const siteOrigin = CANONICAL_ORIGIN;
 const STATIC_SITEMAP_PATHS = [
   "/",
   "/pricing/",
+  "/ai-assistant/",
+  "/business/",
   "/features/",
   "/about/",
   "/press/",
@@ -80,9 +82,12 @@ const STATIC_SITEMAP_PATHS = [
  */
 const GIGALEARN_SITEMAP_PATHS = [
   "/gigalearn/",
+  "/gigalearn/learn/",
+  "/gigalearn/creators/",
   "/gigalearn/academy/",
   "/gigalearn/academy/courses/",
   "/gigalearn/academy/workspace/",
+  "/gigalearn/academy/start/",
   ...academyCourses.map(course => course.href),
   "/gigalearn/academy/tech/",
   "/gigalearn/exam/",
