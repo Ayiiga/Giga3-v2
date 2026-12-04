@@ -51,6 +51,13 @@ test.describe("Production — Exam Practice public routes", () => {
       await expect(hub.getByRole("combobox", { name: "Subject", exact: true })).toBeVisible();
       await expect(hub.getByRole("combobox", { name: "Number of questions", exact: true })).toBeVisible();
       await expect(hub.getByTestId("start-practice-test")).toBeVisible();
+      await hub.getByText("BECE written-answer drills", { exact: true }).click();
+      await expect(hub.getByRole("link", { name: "WAEC 2025 examiner report (PDF)" })).toBeVisible();
+      const drill = hub.getByRole("listitem").filter({ has: hub.getByRole("heading", { name: "Turn a word problem into an equation" }) });
+      const workedAnswer = drill.getByText(/7n \+ 18 = 74/);
+      await expect(workedAnswer).toBeHidden();
+      await drill.getByText("Show answer and marking guide", { exact: true }).click();
+      await expect(workedAnswer).toBeVisible();
     } finally {
       await context.close();
     }

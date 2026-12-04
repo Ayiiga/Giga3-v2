@@ -6,6 +6,8 @@ import { api } from "convex/_generated/api";
 import { BookOpen, GraduationCap, Users, Target, Timer, RotateCcw, Layers, Play } from "lucide-react";
 import { getExamBankMeta, examPracticeHref } from "@/lib/gigalearn/examPractice/examBankMeta";
 
+import { BeceWrittenDrills, WasscePrivateResultsLinks } from "./ExamSourceGuidance";
+
 type Exam = "bece" | "wassce" | "promotion";
 type Mode = "practice_test" | "timed" | "revision";
 type FeaturedResource = {
@@ -159,6 +161,9 @@ export function ExamPracticeHub() {
       </a>
       {!available ? <p role="status" className="text-center text-xs text-amber-800">This practice bank is not available yet. Please choose another subject or exam.</p> : null}
       {exam === "promotion" ? <p className="rounded-full bg-violet-50 px-3 py-3 text-center text-xs text-violet-950 sm:text-sm"><span className="font-semibold">ⓘ Free: up to 50 questions</span><span className="mx-2 text-violet-300">|</span><a href="/credits/" className="font-extrabold text-violet-800 underline">Upgrade</a> for up to 500 questions. Premium access is checked securely when your session starts.</p> : null}
+
+      {exam === "bece" && <BeceWrittenDrills />}
+      {exam === "wassce" && <WasscePrivateResultsLinks />}
 
       <section aria-labelledby="featured-resources-title" className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
         <div className="mb-2 flex items-center justify-between gap-2">
