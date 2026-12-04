@@ -14,7 +14,10 @@ beforeEach(() => {
   vi.stubEnv("GIGA3_FRONT_DESK_DEMO", "true");
 });
 
-afterEach(() => vi.unstubAllEnvs());
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllEnvs();
+});
 
 async function setup() {
   const t = convexTest(schema, modules);
@@ -67,4 +70,19 @@ it("reschedules and cancels only after a current confirmation", async () => {
   const newCancel = await t.mutation(api.frontDeskDemo.propose, { ...owner, bookingId: review.revision });
   await t.mutation(api.frontDeskDemo.confirm, { ...owner, calendarId: newCancel.calendarId, revision: newCancel.revision });
   expect(await t.query(api.frontDeskDemo.getCalendar, owner)).toMatchObject({ bookings: [] });
+});
+
+it("honors an unexpired proposal across Ghana midnight", async () => {
+  const now = vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-12-06T23:59:00Z"));
+  const { t, owner, first } = await setup();
+  expect(first).toBe(Date.parse("2026-12-07T10:00:00Z"));
+
+  const proposal = await t.mutation(api.frontDeskDemo.propose, { ...owner, startsAt: first });
+  now.mockReturnValue(Date.parse("2026-12-07T00:01:00Z"));
+  const confirmation = { ...owner, calendarId: proposal.calendarId, revision: proposal.revision };
+
+  await expect(t.mutation(api.frontDeskDemo.confirm, confirmation)).resolves.toEqual({ confirmed: true });
+  expect(await t.query(api.frontDeskDemo.getCalendar, owner)).toMatchObject({
+    bookings: [{ startsAt: first }],
+  });
 });

@@ -96,7 +96,8 @@ export const confirm = mutation({
 
     const updated = bookings.filter(booking => booking.id !== proposed.bookingId);
     if (proposed.startsAt !== undefined) {
-      if (!listSlots(now).includes(proposed.startsAt) ||
+      // The proposal already validated the slot against the rolling offer window.
+      if (proposed.startsAt <= now ||
         updated.some(booking => booking.startsAt === proposed.startsAt)) {
         throw new Error("That demo time is unavailable.");
       }
