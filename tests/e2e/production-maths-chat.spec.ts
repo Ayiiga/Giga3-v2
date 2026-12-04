@@ -10,7 +10,11 @@ test("Maths chat explains the design conditions and answers a fraction follow-up
   const credentials = e2eCredentials();
   if (!credentials) throw new Error("Dedicated production chat test account credentials are missing.");
 
-  await signInViaUi(page, credentials.email, credentials.password);
+  try {
+    await signInViaUi(page, credentials.email, credentials.password);
+  } catch {
+    throw new Error("Could not sign in with the dedicated production chat test account.");
+  }
   await page.goto("/chat/");
   const composer = page.getByPlaceholder(/message giga3/i);
   await expect(composer).toBeVisible({ timeout: 45_000 });

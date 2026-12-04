@@ -190,9 +190,19 @@
 }
 
 .chat-md-math {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  vertical-align: middle;
   white-space: nowrap;
   word-break: normal;
   overflow-wrap: normal;
+}
+
+.chat-md-equation > .chat-md-math {
+  display: block;
+  max-width: none;
+  overflow: visible;
 }
 
 .chat-md-math math[display="block"] {
