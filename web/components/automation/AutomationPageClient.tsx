@@ -3,6 +3,7 @@
 import { MonitoringPanel } from "./MonitoringPanel";
 import { GitHubRepositoryPanel } from "./GitHubRepositoryPanel";
 import { ConnectorsPanel } from "@/components/automation/ConnectorsPanel";
+import { FrontDeskDemoPanel } from "./FrontDeskDemoPanel";
 import { ExecutiveAssistantPanel } from "@/components/automation/ExecutiveAssistantPanel";
 import { PlatformSearchPanel } from "@/components/automation/PlatformSearchPanel";
 import { AutomationNotificationsPanel } from "@/components/automation/AutomationNotificationsPanel";
@@ -264,7 +265,7 @@ function AutomationPageInner() {
         </div>
       )}
 
-      {tab === "assistant" && <ExecutiveAssistantPanel />}
+      {tab === "assistant" && <><ExecutiveAssistantPanel /><FrontDeskDemoPanel /></>}
 
       {tab === "integrations" && <><ConnectorsPanel /><GitHubRepositoryPanel /></>}
       {tab === "monitoring" && <MonitoringPanel />}
