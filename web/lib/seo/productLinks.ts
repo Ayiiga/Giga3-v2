@@ -1,6 +1,7 @@
 /** Internal links between Giga3 AI products — used for SEO intros and footer navigation. */
 export const GIGA3_PRODUCT_LINKS = [
-  { href: "/ai-assistant/", label: "AI Assistant" },
+  { href: "/chat", label: "Open AI Chat" },
+  { href: "/ai-assistant/", label: "AI Assistant guide" },
   { href: "/gigalearn/academy/", label: "GigaLearn Academy" },
   { href: "/gigalearn/academy/workspace/", label: "Academy Workspace" },
   { href: "/gigalearn/learn/", label: "Learn & Discovery" },
@@ -25,7 +26,8 @@ export const GIGA3_PRODUCT_LINKS = [
 export const FOOTER_PRODUCT_LINKS = [
   { href: "/", label: "Giga3 AI" },
   { href: "/features/", label: "All features" },
-  { href: "/ai-assistant/", label: "AI Assistant" },
+  { href: "/chat", label: "Open AI Chat" },
+  { href: "/ai-assistant/", label: "AI Assistant guide" },
   { href: "/gigalearn/academy/", label: "GigaLearn Academy" },
   { href: "/gigalearn/academy/workspace/", label: "Academy Workspace" },
   { href: "/gigalearn/learn/", label: "Learn & Discovery" },

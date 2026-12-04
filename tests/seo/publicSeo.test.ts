@@ -193,6 +193,23 @@ describe("productLinks", () => {
     expect(hrefs).not.toContain("/video");
   });
 
+  it("preserves direct chat and discovers each standalone product page", () => {
+    const sitemap = readFileSync(resolve(__dirname, "../../web/scripts/generate-public-seo-sitemap.mjs"), "utf8");
+    const destinations = ["/ai-assistant/", "/gigalearn/learn/", "/gigalearn/creators/", "/gigalearn/academy/workspace/", "/business/"];
+    for (const links of [GIGA3_PRODUCT_LINKS, FOOTER_PRODUCT_LINKS]) {
+      const paths = links.map((link) => link.href);
+      expect(paths).toContain("/chat");
+      expect(new Set(paths).size).toBe(paths.length);
+      for (const path of destinations) expect(paths).toContain(path);
+    }
+    for (const path of destinations) {
+      const source = readFileSync(resolve(__dirname, "../../web/app/(marketing)", path.slice(1), "page.tsx"), "utf8");
+      expect(source).toContain("publicMetadata(");
+      expect(source).toContain("StandaloneDiscoveryPage");
+      expect(sitemap).toContain(JSON.stringify(path));
+    }
+  });
+
   it("footer links cover indexable ecosystem pages without retired products", () => {
     const hrefs = FOOTER_PRODUCT_LINKS.map((l) => l.href);
     for (const path of [
