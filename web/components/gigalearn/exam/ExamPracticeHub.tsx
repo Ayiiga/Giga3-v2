@@ -5,6 +5,7 @@ import { getConvexClient } from "@/lib/convex";
 import { api } from "convex/_generated/api";
 import { BookOpen, GraduationCap, Users, Target, Timer, RotateCcw, Layers, Play } from "lucide-react";
 import { getExamBankMeta, examPracticeHref } from "@/lib/gigalearn/examPractice/examBankMeta";
+import { EXAM_PRACTICE_DESTINATIONS } from "@/lib/gigalearn/examPractice/centreConfig";
 
 type Exam = "bece" | "wassce" | "promotion";
 type Mode = "practice_test" | "timed" | "revision";
@@ -125,6 +126,14 @@ export function ExamPracticeHub() {
           </select>
           <span aria-hidden="true" className="text-xl text-violet-900">⌄</span>
         </label>
+        {selectedSlug === "exam-ad-ii" ? (
+          <a
+            href={EXAM_PRACTICE_DESTINATIONS.adIiAdministrationChallenge}
+            className="inline-flex min-h-11 items-center rounded-xl border border-violet-200 bg-violet-50 px-3 text-sm font-semibold text-violet-900 hover:border-violet-600"
+          >
+            AD II Administration Challenge · 10 questions
+          </a>
+        ) : null}
       </section>
 
       <section className="space-y-3" aria-label="Practice mode">

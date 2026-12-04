@@ -73,6 +73,7 @@ export const EXAM_PRACTICE_DESTINATIONS = {
    * Do not send learners to the general Courses tab or mixed bank first.
    */
   promotionRankSelect: "/gigalearn/exam/promotion/",
+  adIiAdministrationChallenge: "/gigalearn/exam/promotion/ad-ii-challenge/",
   /** Timed Teacher Promotion free orientation practice (not an official GES paper). */
   promotionFreePractice: "/gigalearn/exam/practice/",
   /** Imported BECE objective bank (interactive Academy practice). */
