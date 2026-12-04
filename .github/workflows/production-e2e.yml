@@ -18,6 +18,11 @@ on:
         required: false
         default: false
         type: boolean
+      maths_chat_only:
+        description: Verify the two-turn maths example using the production test account
+        required: false
+        default: false
+        type: boolean
   schedule:
     # Daily at 06:00 UTC
     - cron: "0 6 * * *"
@@ -74,8 +79,12 @@ jobs:
         env:
           GIGA3_E2E_FULL_SUITE: ${{ inputs.full_suite }}
           GIGA3_E2E_PUBLIC_SEO_ONLY: ${{ inputs.public_seo_only }}
+          GIGA3_E2E_MATHS_CHAT_ONLY: ${{ inputs.maths_chat_only }}
         run: |
-          if [ "$GIGA3_E2E_PUBLIC_SEO_ONLY" = "true" ]; then
+          if [ "$GIGA3_E2E_MATHS_CHAT_ONLY" = "true" ]; then
+            test "$GIGA3_E2E_BASE_URL" = "https://www.giga3ai.com"
+            PLAYWRIGHT_JSON_OUTPUT_FILE=playwright-report/results.json npx playwright test tests/e2e/production-maths-chat.spec.ts --project=mobile-chrome --global-timeout=480000 --retries=0 --reporter=list,json,github
+          elif [ "$GIGA3_E2E_PUBLIC_SEO_ONLY" = "true" ]; then
             PLAYWRIGHT_JSON_OUTPUT_FILE=playwright-report/results.json npx playwright test tests/e2e/production-seo.spec.ts --project=mobile-chrome --global-timeout=300000 --reporter=list,json,github
           elif [ "$GIGA3_E2E_FULL_SUITE" = "true" ]; then
             npm run test:e2e:production
