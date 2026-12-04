@@ -195,7 +195,7 @@ describe("productLinks", () => {
 
   it("preserves direct chat and discovers each standalone product page", () => {
     const sitemap = readFileSync(resolve(__dirname, "../../web/scripts/generate-public-seo-sitemap.mjs"), "utf8");
-    const destinations = ["/ai-assistant/", "/gigalearn/learn/", "/gigalearn/creators/", "/gigalearn/academy/workspace/", "/business/"];
+    const destinations = ["/ai-assistant/", "/gigalearn/learn/", "/gigalearn/creators/", "/gigalearn/academy/start/", "/business/"];
     for (const links of [GIGA3_PRODUCT_LINKS, FOOTER_PRODUCT_LINKS]) {
       const paths = links.map((link) => link.href);
       expect(paths).toContain("/chat");

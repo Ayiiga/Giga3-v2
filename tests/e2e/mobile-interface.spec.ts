@@ -595,3 +595,20 @@ test("Discover keeps Marketplace browsing controls compact and usable on a 360px
   await expect(catalog.getByRole("checkbox", { name: "Verified only" })).not.toBeChecked();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+
+test("Learn exposes the existing Academy workspace from a public course start link", async ({ page }) => {
+  const response = await page.goto("/gigalearn/academy/courses/ai-machine-learning/");
+  expect(response?.status()).toBe(200);
+  await page.getByRole("link", { name: "Start this course", exact: true }).click();
+  await expect(page).toHaveURL(/\/gigalearn\/academy\/workspace\/\?view=course\/ai$/);
+  await expect(page.locator(".lesson-list .lesson-title")).toHaveCount(10);
+  await page.locator(".lesson-list details summary").first().click();
+  await expect(page.locator(".lesson-list details").first()).toHaveAttribute("open", "");
+  await page.locator('a[data-nav="progress"]').click();
+  await expect(page.getByRole("heading", { name: "Your progress", exact: true })).toBeVisible();
+  await page.locator('a[data-nav="certificates"]').click();
+  await expect(page.getByRole("heading", { name: "Certificates", exact: true })).toBeVisible();
+  await page.goto("/gigalearn/academy/start/");
+  await expect(page.getByRole("link", { name: "Open the free Academy workspace" })).toHaveAttribute("href", "/gigalearn/academy/workspace/");
+});

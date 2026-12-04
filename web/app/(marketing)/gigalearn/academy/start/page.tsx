@@ -2,9 +2,9 @@ import { StandaloneDiscoveryPage } from "@/components/seo/StandaloneDiscoveryPag
 import { publicMetadata } from "@/lib/seo/publicMetadata";
 
 const page = {
-  "path": "/gigalearn/academy/workspace",
-  "title": "GigaLearn Academy Workspace — Start and continue courses",
-  "description": "Find Academy courses, choose a practical project and continue your enrolled learning pathway. Personal progress and certificates are available through the signed-in Academy tools.",
+  "path": "/gigalearn/academy/start",
+  "title": "GigaLearn Academy — How to start learning",
+  "description": "Find Academy courses, choose a practical project and continue your enrolled learning pathway. The free workspace stores learning progress in your browser; signed-in Academy courses are separate.",
   "steps": [
     [
       "Choose a course",
@@ -16,10 +16,11 @@ const page = {
     ],
     [
       "Review your progress",
-      "Open My Courses to see your enrolments. Use the existing assessment and certificate workflows when eligible; no private learner records appear on this page."
+      "Use the workspace Progress and Certificates sections for browser-local records, or My Courses for signed-in enrolments. Back up your work before clearing browser data."
     ]
   ],
   "links": [
+    ["Open the free Academy workspace", "/gigalearn/academy/workspace/"],
     [
       "Browse courses",
       "/gigalearn/academy/courses/"

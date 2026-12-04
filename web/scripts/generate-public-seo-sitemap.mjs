@@ -87,6 +87,7 @@ const GIGALEARN_SITEMAP_PATHS = [
   "/gigalearn/academy/",
   "/gigalearn/academy/courses/",
   "/gigalearn/academy/workspace/",
+  "/gigalearn/academy/start/",
   ...academyCourses.map(course => course.href),
   "/gigalearn/academy/tech/",
   "/gigalearn/exam/",
