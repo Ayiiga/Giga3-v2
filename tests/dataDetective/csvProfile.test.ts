@@ -17,6 +17,20 @@ describe("Giga3Data Detective CSV profiling", () => {
     expect(formatCsvReport(results)).toContain("Duplicate rows remain in statistics");
   });
 
+  it("keeps small contributions when large numeric values cancel", () => {
+    expect(profile("amount\n1e20\n3\n-1e20\n").columns[0]).toMatchObject({
+      type: "numeric",
+      mean: 1,
+    });
+  });
+
+  it("distinguishes actual zero from a decimal that is too small to represent", () => {
+    expect(profile("tiny,zero\n1e-400,0e-400\n").columns).toMatchObject([
+      { name: "tiny", type: "text or mixed" },
+      { name: "zero", type: "numeric", mean: 0 },
+    ]);
+  });
+
   it("preserves a quoted missing cell in a one-column file", () => {
     expect(profile('point\n""\n').columns).toEqual([{ name: "point", missing: 1, type: "empty" }]);
   });

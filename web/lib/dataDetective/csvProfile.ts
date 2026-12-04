@@ -67,6 +67,28 @@ function parseRecords(text: string) {
 
 const decimal = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
 
+function parseDecimal(value: string) {
+  if (!decimal.test(value)) return Number.NaN;
+  const number = Number(value);
+  const significand = value.split(/[eE]/, 1)[0];
+  // A nonzero decimal that underflows is outside the profiler's numeric range.
+  return number === 0 && /[1-9]/.test(significand) ? Number.NaN : number;
+}
+
+function numericMean(numbers: number[]) {
+  let sum = 0;
+  let correction = 0;
+  for (const number of numbers) {
+    const next = sum + number;
+    // Preserve small contributions when large values subsequently cancel.
+    correction += Math.abs(sum) >= Math.abs(number)
+      ? (sum - next) + number
+      : (number - next) + sum;
+    sum = next;
+  }
+  return (sum + correction) / numbers.length;
+}
+
 export function profileCsv(bytes: Uint8Array) {
   if (!bytes.length || bytes.length > maxCsvBytes) throw new Error("Choose a CSV up to 1 MB.");
   let text: string;
@@ -91,13 +113,13 @@ export function profileCsv(bytes: Uint8Array) {
   const columns = headers.map((name, index) => {
     const values = rows.map(row => row[index].trim()).filter(Boolean);
     const missing = rows.length - values.length;
-    const numbers = values.map(value => decimal.test(value) ? Number(value) : Number.NaN);
+    const numbers = values.map(parseDecimal);
     if (!numbers.length || numbers.some(number => !Number.isFinite(number) || Math.abs(number) > 1e100)) {
       return { name, missing, type: values.length ? "text or mixed" : "empty" } as const;
     }
     const min = Math.min(...numbers);
     const max = Math.max(...numbers);
-    const mean = numbers.reduce((total, number) => total + number, 0) / numbers.length;
+    const mean = numericMean(numbers);
     const bins = Array<number>(min === max ? 1 : 5).fill(0);
     for (const number of numbers) {
       const bin = min === max ? 0 : Math.min(4, Math.floor(((number - min) / (max - min)) * 5));
@@ -127,8 +149,8 @@ export function formatCsvReport(profile: ReturnType<typeof profileCsv>) {
     "Method",
     "Blank or whitespace-only cells count as missing. Blank physical lines are skipped.",
     "Duplicate matching compares every parsed cell exactly. Duplicate rows remain in statistics.",
-    "A numeric column requires every nonblank value to be a finite decimal with absolute value at most 1e100.",
-    "Means use the sum divided by the number of nonmissing values. Histograms group numbers into five equal-width intervals from minimum to maximum. Constant values use one interval.",
+    "A numeric column requires every nonblank value to be a finite decimal with absolute value at most 1e100. A nonzero value that rounds to zero makes the column text or mixed.",
+    "Means use a compensated sum divided by the number of nonmissing values. Histograms group numbers into five equal-width intervals from minimum to maximum. Constant values use one interval.",
     "These statistics describe the supplied rows only. No missing values are imputed, and the analysis makes no causal or predictive claims.",
     "",
   ].join("\n");
