@@ -1,7 +1,12 @@
 /** Internal links between Giga3 AI products — used for SEO intros and footer navigation. */
 export const GIGA3_PRODUCT_LINKS = [
-  { href: "/chat", label: "AI Assistant" },
+  { href: "/ai-assistant/", label: "AI Assistant" },
   { href: "/gigalearn/academy/", label: "GigaLearn Academy" },
+  { href: "/gigalearn/academy/workspace/", label: "Academy Workspace" },
+  { href: "/gigalearn/learn/", label: "Learn & Discovery" },
+  { href: "/gigalearn/creators/", label: "Academic Writing" },
+  { href: "/gigalearn/resources/", label: "Learning Materials" },
+  { href: "/business/", label: "Business Tools" },
   { href: "/gigalearn/exam/", label: "Exam Practice" },
   { href: "/gigalearn/academy/tech/", label: "Technology Hub" },
   { href: "/gigalearn/", label: "GigaLearn" },
@@ -20,8 +25,13 @@ export const GIGA3_PRODUCT_LINKS = [
 export const FOOTER_PRODUCT_LINKS = [
   { href: "/", label: "Giga3 AI" },
   { href: "/features/", label: "All features" },
-  { href: "/chat", label: "AI Assistant" },
+  { href: "/ai-assistant/", label: "AI Assistant" },
   { href: "/gigalearn/academy/", label: "GigaLearn Academy" },
+  { href: "/gigalearn/academy/workspace/", label: "Academy Workspace" },
+  { href: "/gigalearn/learn/", label: "Learn & Discovery" },
+  { href: "/gigalearn/creators/", label: "Academic Writing" },
+  { href: "/gigalearn/resources/", label: "Learning Materials" },
+  { href: "/business/", label: "Business Tools" },
   { href: "/gigalearn/exam/", label: "Exam Practice" },
   { href: "/gigalearn/academy/tech/", label: "Technology Hub" },
   { href: "/gigasocial/", label: "GigaSocial" },
