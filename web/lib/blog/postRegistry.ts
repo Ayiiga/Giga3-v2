@@ -380,7 +380,7 @@ export const BLOG_POST_REGISTRY: readonly BlogPost[] = [
       "Seven legitimate AI income ideas for Ghana — services, example pricing ranges, a 7-day plan, client tips, and scams to avoid. No guaranteed income.",
     excerpt:
       "Seven realistic ways Ghanaians use AI to offer content, social media, video, design, tutoring and automation services — plus a 7-day plan, honest pricing notes, and habits that build trust.",
-    category: "Creators",
+    category: "Business",
     tags: [
       "make money with ai ghana",
       "ai side hustle",

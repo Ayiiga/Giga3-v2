@@ -182,6 +182,12 @@ describe("blog routes (source)", () => {
 });
 
 describe("blog sitemap", () => {
+  it("publishes the populated Business category", () => {
+    expect(getRegistryBlogPostBySlug("make-money-with-ai-ghana-2026")?.category).toBe("Business");
+    const xml = readFileSync(resolve(WEB_ROOT, "public/sitemap-blog.xml"), "utf8");
+    expect(xml).toContain("<loc>https://www.giga3ai.com/blog/category/business/</loc>");
+  });
+
   it("lists blog index and all article URLs", () => {
     const xml = readFileSync(resolve(WEB_ROOT, "public/sitemap-blog.xml"), "utf8");
     expect(xml).toContain("https://www.giga3ai.com/blog/");
