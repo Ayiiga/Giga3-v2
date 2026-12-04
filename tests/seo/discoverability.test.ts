@@ -61,6 +61,16 @@ describe("sitemap URL policy", () => {
     expect(canonicalLoc("https://example.com/pricing/")).toBeNull();
   });
 
+  it("excludes noindex and retired surfaces from search submissions without blocking public learning", () => {
+    for (const route of ["/home/", "/insights/", "/help/", "/offline.html/", "/404/", "/gigalearn/academy/my/", "/gigalearn/academy/course/", "/gigalearn/academy/assess/", "/gigalearn/academy/author/", "/gigalearn/academy/certificates/", "/creator/", "/beta/", "/gigaedit/", "/gigaedits/", "/media/", "/video/plans/", "/ai-studio/", "/gigalearn//academy/", "/%63hat/"]) {
+      expect(canonicalLoc(route)).toBeNull();
+    }
+    for (const route of ["/ai-assistant/", "/business/", "/gigalearn/learn/", "/gigalearn/creators/", "/gigalearn/academy/workspace/", "/gigalearn/academy/courses/", "/gigalearn/academy/verify/", "/gigasocial/earnings/", "/creator-studio/", "/marketplace/", "/legal/privacy/"]) {
+      expect(canonicalLoc(route)).toBe("https://www.giga3ai.com" + route);
+    }
+    expect(changedPublicUrls(new Map(), new Map([["https://www.giga3ai.com/media/", "2026-12-04"], ["https://www.giga3ai.com/gigalearn/learn/", "2026-12-04"]]))).toEqual(["https://www.giga3ai.com/gigalearn/learn/"]);
+  });
+
   it("does not list private routes in the static sitemap", () => {
     const xml = readFileSync(resolve(root, "web/public/sitemap-static.xml"), "utf8");
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
