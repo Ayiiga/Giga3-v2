@@ -17,23 +17,24 @@ import {
 import { publicMetadata } from "@/lib/seo/publicMetadata";
 
 const PATH = "/features";
+const TITLE = "Giga3 AI Features — Learn, Create and Work";
+const DESCRIPTION = "Explore Giga3 AI Chat, GigaLearn, Document Studio, Creator Studio, GigaSocial, Marketplace and workspace tools from one account.";
 
 export const metadata = publicMetadata({
   path: PATH,
-  title: "Giga3 AI Features — Every Product in One AI Ecosystem",
-  description:
-    "All Giga3 AI products in one place: AI chat and research, GigaLearn, Media Studio, Video AI, GigaEdit, GigaSocial, Marketplace, Enterprise and developer API.",
+  title: TITLE,
+  description: DESCRIPTION,
 });
 
 const FAQ: FaqItem[] = [
   {
     question: "Are Giga3 AI products separate apps?",
     answer:
-      "No. Every product runs inside the same Giga3 AI account and progressive web app. Your sign-in, credits and subscription are shared, and creations move between tools — for example an image from Media Studio can be edited in GigaEdit and published to GigaSocial.",
+      "Use the same Giga3 AI account and progressive web app for Chat, GigaLearn, Document Studio and GigaSocial. Access to individual tools depends on your plan and available credits.",
   },
   {
     question: "Do I pay separately for each product?",
-    answer: `One account covers everything. Chat, research, writing and image tools draw from the same credit balance: ${FREE_STARTER_CREDITS} free starter credits, then ${SUBSCRIPTION_PLANS.basic.label} (GHS ${SUBSCRIPTION_PLANS.basic.priceGhs}), ${SUBSCRIPTION_PLANS.pro.label} (GHS ${SUBSCRIPTION_PLANS.pro.priceGhs}) or ${SUBSCRIPTION_PLANS.premium.label} (GHS ${SUBSCRIPTION_PLANS.premium.priceGhs}) per month. Video AI uses a separate video-credit wallet with its own plans.`,
+    answer: `One account covers everything. Chat, research, writing and image tools draw from the same credit balance: ${FREE_STARTER_CREDITS} free starter credits, then ${SUBSCRIPTION_PLANS.basic.label} (GHS ${SUBSCRIPTION_PLANS.basic.priceGhs}), ${SUBSCRIPTION_PLANS.pro.label} (GHS ${SUBSCRIPTION_PLANS.pro.priceGhs}) or ${SUBSCRIPTION_PLANS.premium.label} (GHS ${SUBSCRIPTION_PLANS.premium.priceGhs}) per month. Marketplace purchases have separate listing prices.`,
   },
   {
     question: "Which AI models power Giga3 AI?",
@@ -48,9 +49,8 @@ export default function FeaturesPage() {
       <JsonLd
         webPage={{
           path: PATH,
-          name: "Giga3 AI Features — Every Product in One AI Ecosystem",
-          description:
-            "All Giga3 AI products in one place: AI chat and research, GigaLearn, Media Studio, Video AI, GigaEdit, GigaSocial, Marketplace, Enterprise and developer API.",
+          name: TITLE,
+          description: DESCRIPTION,
         }}
       />
       <JsonLd
@@ -66,9 +66,8 @@ export default function FeaturesPage() {
             <header className="max-w-3xl">
               <h1 className="page-title">Giga3 AI features: one ecosystem, every tool connected</h1>
               <p className="section-lead mt-4">
-                Giga3 AI is a single account and app that brings AI chat, research, coding help,
-                learning, image and video creation, editing, a creator community and a GHS
-                marketplace together. Each product below is live today and links to its own page.
+                Use one Giga3 AI account for chat, research, coding help, learning, document editing,
+                creator tools and a marketplace priced in Ghanaian cedis.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <ButtonLink href="/chat/login" size="lg">
@@ -96,7 +95,7 @@ export default function FeaturesPage() {
                   {productsInGroup(group.id).map((product) => (
                     <li key={product.href}>
                       <Link
-                        href={`${product.href}/`}
+                        href={`${product.href.replace(/\/$/, "")}/`}
                         // 16 route bundles would otherwise prefetch on scroll — costly on metered mobile data.
                         prefetch={false}
                         className="saas-card block h-full rounded-2xl border border-border p-5 transition hover:border-violet-300 hover:shadow-md"
@@ -117,10 +116,10 @@ export default function FeaturesPage() {
             <section className="mt-14 max-w-3xl space-y-4">
               <ArticleH2>How the pieces fit together</ArticleH2>
               <Prose>
-                Create an image in <ArticleLink href="/media">Media Studio</ArticleLink>, cut it into a
-                clip with captions in <ArticleLink href="/gigaedit">GigaEdit</ArticleLink>, publish it to{" "}
-                <ArticleLink href="/gigasocial">GigaSocial</ArticleLink>, and sell the finished template on
-                the <ArticleLink href="/marketplace">Marketplace</ArticleLink>. Students follow the same path
+                Draft a social post in <ArticleLink href="/creator-studio/">Creator Studio</ArticleLink> and
+                share it on <ArticleLink href="/gigasocial/">GigaSocial</ArticleLink>. On the{" "}
+                <ArticleLink href="/marketplace/">Marketplace</ArticleLink>, buy eligible digital downloads or
+                enquire about physical listings. Students can go
                 from a <ArticleLink href="/chat">chat</ArticleLink> explanation to{" "}
                 <ArticleLink href="/gigalearn">GigaLearn</ArticleLink> practice, while schools and teams add{" "}
                 <ArticleLink href="/enterprise">workspaces</ArticleLink> and{" "}

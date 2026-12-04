@@ -125,7 +125,7 @@ export const PRODUCT_CATALOG: readonly ProductEntry[] = [
     name: "GigaSocial Awards",
     tagline: "Creator recognition for Ghana & Africa",
     description:
-      "GigaSocial Awards offers free nominations, free voting, optional promotional packages, and sponsor-funded prizes — packages never buy votes.",
+      "GigaSocial Awards offers free nominations, one initial free vote and GH₵1 additional votes in seasons using version 2 rules, optional promotional packages, and sponsor-funded prizes — packages never buy votes.",
     group: "share",
   },
   {

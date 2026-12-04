@@ -13,6 +13,11 @@ on:
         required: false
         default: false
         type: boolean
+      public_seo_only:
+        description: Run read-only checks of public canonical URLs, headers and sitemaps
+        required: false
+        default: false
+        type: boolean
   schedule:
     # Daily at 06:00 UTC
     - cron: "0 6 * * *"
@@ -68,8 +73,11 @@ jobs:
       - name: Run production Playwright suite
         env:
           GIGA3_E2E_FULL_SUITE: ${{ inputs.full_suite }}
+          GIGA3_E2E_PUBLIC_SEO_ONLY: ${{ inputs.public_seo_only }}
         run: |
-          if [ "$GIGA3_E2E_FULL_SUITE" = "true" ]; then
+          if [ "$GIGA3_E2E_PUBLIC_SEO_ONLY" = "true" ]; then
+            PLAYWRIGHT_JSON_OUTPUT_FILE=playwright-report/results.json npx playwright test tests/e2e/production-seo.spec.ts --project=mobile-chrome --global-timeout=300000 --reporter=list,json,github
+          elif [ "$GIGA3_E2E_FULL_SUITE" = "true" ]; then
             npm run test:e2e:production
           else
             npx playwright test tests/e2e/mobile-interface.spec.ts tests/e2e/production-exam-practice.spec.ts tests/e2e/production-service-worker.spec.ts --project=mobile-chrome --grep-invert 'authenticated \(optional\)' --global-timeout=300000

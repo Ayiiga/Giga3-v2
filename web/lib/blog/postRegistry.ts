@@ -57,8 +57,8 @@ export const BLOG_POST_REGISTRY: readonly BlogPost[] = [
   {
     slug: "gigasocial-awards-nomination-voting-guide",
     title: "GigaSocial Awards: How to Nominate and Vote",
-    description: "Learn how to nominate a creator for GigaSocial Awards in Ghana, share a candidate page and take part in free voting.",
-    excerpt: "Prepare a nomination, share a candidate link and understand how free voting and optional promotion work.",
+    description: "Nominate a creator and share their candidate page. New GigaSocial Awards seasons using version 2 rules offer an initial free vote and GH₵1 additional votes.",
+    excerpt: "Prepare a nomination, share a candidate link and learn how the initial free vote and GH₵1 additional votes work in seasons using version 2 rules.",
     category: "GigaSocial Awards",
     tags: ["GigaSocial Awards", "Ghanaian creators", "nominations", "voting"],
     author: "Giga3 AI Editorial Team",
@@ -380,7 +380,7 @@ export const BLOG_POST_REGISTRY: readonly BlogPost[] = [
       "Seven legitimate AI income ideas for Ghana — services, example pricing ranges, a 7-day plan, client tips, and scams to avoid. No guaranteed income.",
     excerpt:
       "Seven realistic ways Ghanaians use AI to offer content, social media, video, design, tutoring and automation services — plus a 7-day plan, honest pricing notes, and habits that build trust.",
-    category: "Creators",
+    category: "Business",
     tags: [
       "make money with ai ghana",
       "ai side hustle",

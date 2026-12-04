@@ -58,6 +58,10 @@ const CONTENT = {
         href: "/study-guides/wassce-science-photosynthesis-ghana/",
         label: "Integrated Science photosynthesis",
       },
+      {
+        href: "/study-guides/wassce-social-governance-ghana/",
+        label: "Social Studies governance and accountability",
+      },
     ],
   },
   promotion: {
