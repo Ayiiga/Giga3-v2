@@ -30,6 +30,7 @@ describe("Giga3AI Engine Upgrade Responses pilot", () => {
 
   afterEach(() => {
     vi.resetAllMocks();
+    vi.restoreAllMocks();
     vi.unstubAllEnvs();
   });
 
@@ -58,13 +59,26 @@ describe("Giga3AI Engine Upgrade Responses pilot", () => {
 
   it("routes an incomplete pilot reply through the existing fallback", async () => {
     vi.stubEnv("GIGA3_OPENAI_RESPONSES_PILOT", "true");
-    responses.mockResolvedValue({ status: "incomplete", output_text: "Partial output" });
+    const logUsage = vi.spyOn(console, "info").mockImplementation(() => {});
+    responses.mockResolvedValue({
+      status: "incomplete",
+      incomplete_details: { reason: "max_output_tokens" },
+      output_text: "Partial output",
+      usage: { input_tokens: 50, output_tokens: 100 },
+    });
     expect(await completeChatWithFailover(messages, routing)).toMatchObject({
       providerId: "openai_fallback_model",
       content: "Chat answer",
       usedFallback: true,
     });
     expect(chat).toHaveBeenCalledWith(expect.objectContaining({ model: "gpt-3.5-turbo" }));
+    expect(logUsage).toHaveBeenCalledWith("[chat] OpenAI Responses pilot usage", {
+      model: "gpt-4o",
+      status: "incomplete",
+      incompleteReason: "max_output_tokens",
+      inputTokens: 50,
+      outputTokens: 100,
+    });
   });
 
   it("keeps attachment turns on the existing route when the pilot is on", async () => {

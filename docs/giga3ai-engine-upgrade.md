@@ -10,7 +10,7 @@
 | Gemini and fal.ai/OpenRouter | Existing router and configured models | Existing search, vision and fallback behavior |
 | Image generation | Existing image provider path | Existing image provider path |
 
-The repository locks OpenAI SDK 6.39.1, which exposes Responses alongside Chat Completions. See [the official SDK reference and examples](https://github.com/openai/openai-node). This pilot scopes the change to the existing OpenAI primary attempt, to text-only turns and to exact model IDs `gpt-4o` and `gpt-4o-mini`. It sets `store: false` and logs token counts without prompt or reply content. Existing routing, entitlement checks and credit handling continue to run.
+The repository locks OpenAI SDK 6.39.1, which exposes Responses alongside Chat Completions. See [the official SDK reference and examples](https://github.com/openai/openai-node). This pilot scopes the change to the existing OpenAI primary attempt, to text-only turns and to exact model IDs `gpt-4o` and `gpt-4o-mini`. It sets `store: false` and logs response status, incomplete reason and available token counts, including for incomplete responses, without prompt or reply content. Existing routing, entitlement checks and credit handling continue to run.
 
 ## Activation and rollback
 

@@ -318,15 +318,17 @@ async function openaiResponsesComplete(args: {
     temperature: args.temperature,
     store: false,
   });
+  console.info("[chat] OpenAI Responses pilot usage", {
+    model: args.model,
+    status: response.status,
+    incompleteReason: response.incomplete_details?.reason,
+    inputTokens: response.usage?.input_tokens,
+    outputTokens: response.usage?.output_tokens,
+  });
   const text = response.output_text?.trim();
   if (!text || response.status !== "completed") {
     throw new Error("No completed text response from OpenAI");
   }
-  console.info("[chat] OpenAI Responses pilot usage", {
-    model: args.model,
-    inputTokens: response.usage?.input_tokens,
-    outputTokens: response.usage?.output_tokens,
-  });
   return text;
 }
 
