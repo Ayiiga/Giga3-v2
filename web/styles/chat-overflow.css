@@ -173,6 +173,37 @@
   white-space: pre;
 }
 
+
+.chat-markdown .chat-md-equation {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  margin-block: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-inline-start: 2px solid currentColor;
+  border-radius: 0.375rem;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  white-space: nowrap;
+  word-break: normal;
+}
+
+.chat-md-math {
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.chat-md-math math[display="block"] {
+  text-align: start;
+}
+
+.chat-md-math-fallback {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .chat-markdown .chat-md-table-wrap {
   display: block;
   width: 100%;

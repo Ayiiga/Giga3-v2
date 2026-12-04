@@ -37,6 +37,7 @@
     "docx": "^9.9.0",
     "html-to-image": "^1.11.13",
     "jszip": "^3.10.1",
+    "katex": "0.16.47",
     "lucide-react": "^0.468.0",
     "mermaid": "^11.15.0",
     "mp4-muxer": "^5.2.2",

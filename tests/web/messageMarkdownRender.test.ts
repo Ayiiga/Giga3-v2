@@ -62,3 +62,55 @@ describe("MessageMarkdown markup", () => {
     expect(partial).not.toContain("<strong");
   });
 });
+
+describe("student maths replies", () => {
+  it("renders inline symbols and separate equations with an exact stacked fraction", () => {
+    const content = String.raw`### Check the conditions
+
+Since $v = 8$, first check the total treatment placements.
+
+$$8 \times 8 = 16 \times 4$$
+$$64 = 64$$
+
+Now solve for \(\lambda\), the number of blocks that contain any pair.
+
+\[
+\lambda = \frac{24}{7} = 3\frac{3}{7}
+\]
+
+**Final answer.** A pair count must be a whole number, so this design cannot exist.`;
+    const html = htmlFor(content);
+    expect(html).toContain("Check the conditions</h3>");
+    expect(html.match(/aria-label="Equation"/g)).toHaveLength(3);
+    expect(html).toContain("<mfrac><mn>24</mn><mn>7</mn></mfrac>");
+    expect(html).toContain("<mi>λ</mi>");
+    expect(html).toContain("A pair count must be a whole number");
+    expect(html).not.toContain("$$");
+  });
+
+  it("renders older replies with undelimited equations while preserving prose", () => {
+    const html = htmlFor(String.raw`Condition 2 check (solving for \lambda):
+\lambda(8 - 1) = 8(4 - 1)
+7\lambda = 24
+\lambda = \frac{24}{7}
+
+Conclusion:
+\lambda \notin \mathbb{Z} \implies \text{BIBD does not exist}`);
+    expect(html.match(/aria-label="Equation"/g)).toHaveLength(4);
+    expect(html).toContain("Condition 2 check (solving for ");
+    expect(html).toContain("<mfrac><mn>24</mn><mn>7</mn></mfrac>");
+    expect(html).toContain("<mtext>BIBD");
+    expect(html).not.toContain("chat-md-math-fallback");
+  });
+
+  it("keeps prices and code readable and never activates untrusted TeX links", () => {
+    const html = htmlFor(
+      "Fees are $12–$25. Keep `$1 + x$` as code.\n\n" +
+      String.raw`$\href{javascript:alert(1)}{unsafe}$`,
+    );
+    expect(html).toContain("Fees are $12–$25.");
+    expect(html).toContain("$1 + x$</code>");
+    expect(html).not.toContain("href=");
+    expect(html).not.toContain("<a ");
+  });
+});
