@@ -42,7 +42,7 @@ test.describe("Production — Exam Practice public routes", () => {
     const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
     try {
       const page = await context.newPage();
-      await page.goto("/gigalearn/exam/");
+      await page.goto("/gigalearn/exam/", { waitUntil: "domcontentloaded" });
       const hub = page.getByTestId("exam-practice-hub");
       await expect(hub.getByRole("heading", { name: "Practice Test" })).toBeVisible();
       for (const name of ["BECE", "WASSCE", "Teacher Promotion", "Practice", "Timed", "Revision"]) {
@@ -51,12 +51,12 @@ test.describe("Production — Exam Practice public routes", () => {
       await expect(hub.getByRole("combobox", { name: "Subject", exact: true })).toBeVisible();
       await expect(hub.getByRole("combobox", { name: "Number of questions", exact: true })).toBeVisible();
       await expect(hub.getByTestId("start-practice-test")).toBeVisible();
-      await hub.getByText("BECE written-answer drills", { exact: true }).click();
+      await hub.getByText("BECE written-answer drills", { exact: true }).press("Enter", { timeout: 10_000 });
       await expect(hub.getByRole("link", { name: "WAEC 2025 examiner report (PDF)" })).toBeVisible();
       const drill = hub.getByRole("listitem").filter({ has: hub.getByRole("heading", { name: "Turn a word problem into an equation" }) });
       const workedAnswer = drill.getByText(/7n \+ 18 = 74/);
       await expect(workedAnswer).toBeHidden();
-      await drill.getByText("Show answer and marking guide", { exact: true }).click();
+      await drill.getByText("Show answer and marking guide", { exact: true }).press("Enter", { timeout: 10_000 });
       await expect(workedAnswer).toBeVisible();
     } finally {
       await context.close();
