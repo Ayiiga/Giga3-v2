@@ -13,13 +13,13 @@ export const getOperationsDashboard = query({
 
     const health = await ctx.db
       .query("systemHealthSnapshots")
-      .withIndex("by_service_created", (q) => q.eq("service", "convex"))
+      .withIndex("by_service_created", (q) => q.eq("service", "convex_api"))
       .order("desc")
       .take(10);
-    const latestAny = await ctx.db.query("systemHealthSnapshots").take(40);
+    const latestAny = await ctx.db.query("systemHealthSnapshots").order("desc").take(40);
     latestAny.sort((a, b) => b.createdAt - a.createdAt);
 
-    const security = await ctx.db.query("securityEvents").take(50);
+    const security = await ctx.db.query("securityEvents").order("desc").take(50);
     const degraded = latestAny.filter((h) => h.status !== "healthy").length;
 
     return {
@@ -36,6 +36,7 @@ export const getOperationsDashboard = query({
       },
       security: {
         recentEvents: security.length,
+        highSeverityEvents: security.filter((e) => e.severity === "high").length,
       },
       capacity: {
         planningReady: true,
