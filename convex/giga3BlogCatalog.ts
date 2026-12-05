@@ -78,6 +78,35 @@ export const GIGA3_BLOG_CATALOG: Giga3BlogEntry[] = [
     keywords: ["make money", "ai", "ghana", "freelance", "side hustle", "business"],
     url: `${BLOG_BASE}/make-money-with-ai-ghana-2026/`,
   },
+  {
+    slug: "ghana-national-ai-strategy-opportunities-students-businesses",
+    title: "Ghana’s National AI Strategy: What It Means for Students, Workers and Businesses",
+    excerpt: "What Ghana’s AI strategy could mean for students, teachers, workers and businesses — skills, local languages, responsible AI and practical next steps.",
+    keywords: ["ghana", "national ai strategy", "digital skills", "one million coders", "responsible ai", "education", "business"],
+    url: `${BLOG_BASE}/ghana-national-ai-strategy-opportunities-students-businesses/`,
+  },
+  {
+    slug: "ai-in-ghanaian-schools-guide-teachers-students",
+    title: "AI in Ghanaian Schools: A Practical Guide for Teachers and Students",
+    excerpt: "A practical guide to using AI in Ghanaian classrooms for lesson preparation, revision and feedback while protecting learners and keeping teachers in control.",
+    keywords: ["ghana schools", "teachers", "students", "bece", "ai literacy", "education", "gigalearn"],
+    url: `${BLOG_BASE}/ai-in-ghanaian-schools-guide-teachers-students/`,
+  },
+  {
+    slug: "mobile-money-fraud-ghana-protect-momo-account",
+    title: "Mobile Money Fraud in Ghana: 10 Ways to Protect Your MoMo Account",
+    excerpt: "Ten practical habits to protect your MoMo wallet, recognise fraud attempts, respond quickly and keep business payments safer in Ghana.",
+    keywords: ["mobile money", "momo", "fraud", "cybersecurity", "ghana", "otp", "payment safety"],
+    url: `${BLOG_BASE}/mobile-money-fraud-ghana-protect-momo-account/`,
+  },
+  {
+    slug: "ghana-small-business-digital-visibility-online-customers",
+    title: "How Ghanaian Small Businesses Can Build Trust and Get More Customers Online",
+    excerpt: "Seven practical ways Ghanaian small businesses can become easier to find, earn customer trust and turn online enquiries into genuine sales.",
+    keywords: ["small business", "ghana", "sme", "whatsapp business", "digital marketing", "customer trust"],
+    url: `${BLOG_BASE}/ghana-small-business-digital-visibility-online-customers/`,
+  },
+
 ];
 
 function tokenize(query: string): string[] {
