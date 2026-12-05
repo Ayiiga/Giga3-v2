@@ -1,4 +1,5 @@
 import {
+  ArticleFigure,
   ArticleH2,
   ArticleH3,
   ArticleLink,
@@ -41,6 +42,8 @@ function AiStrategyContent() {
         workers and business owners, the important question is practical: what skills should we
         build, and how can we use AI without putting people or information at risk?
       </Prose>
+            <ArticleFigure src="/images/blog/african-youth-ai-jobs.jpg" alt="African young people collaborating around laptops while building digital skills" caption="Digital skills and practical projects can help young people prepare for Ghana’s AI economy." />
+      <ArticleFigure src="/images/blog/one-million-coders.jpg" alt="Young Ghanaians learning coding together in a community technology hub" caption="Skills programmes matter most when learners can practise and build real projects." />
       <ArticleH2 id="strategy">What is Ghana’s National AI Strategy?</ArticleH2>
       <Prose>
         The strategy is a national framework for developing and using AI in ways that support
@@ -149,6 +152,8 @@ function SchoolsContent() {
         student does not understand. The safest approach for Ghanaian schools is to treat AI as an
         assistant for learning, not as the teacher, textbook or examiner.
       </Prose>
+            <ArticleFigure src="/images/blog/support-teacher-planning.jpg" alt="Teacher preparing classroom lesson materials at a desk" caption="AI can assist lesson preparation, but teachers remain responsible for accuracy and curriculum fit." />
+      <ArticleFigure src="/images/blog/support-students-group-study.jpg" alt="Students working together with notebooks during a study session" caption="Learners should use AI to practise and understand, not to bypass independent thinking." />
       <ArticleH2 id="literacy">Why AI literacy is becoming relevant in Ghana</ArticleH2>
       <Prose>
         Ghana’s National AI Strategy 2025–2035 identifies education and skills development among
@@ -256,6 +261,8 @@ function MomoContent() {
         users never to share their mobile money PIN and advises them to verify transaction
         messages before leaving an agent’s shop.
       </Prose>
+            <ArticleFigure src="/images/blog/support-fact-check-moment.jpg" alt="Person carefully checking information on a smartphone before trusting it" caption="Pause and verify unexpected messages before responding or transferring money." />
+      <ArticleFigure src="/images/blog/digital-literacy-social.jpg" alt="Young adults in Ghana checking information together on a smartphone" caption="Digital awareness helps people recognise suspicious messages and impersonation attempts." />
       <ArticleH2 id="why">Why digital payment safety matters</ArticleH2>
       <Prose>
         In September 2026, Ghana’s Cyber Security Authority said it had recorded 3,876
@@ -336,6 +343,8 @@ function SmallBusinessContent() {
         customers. Digital visibility works when people can discover a business, understand its
         offer and complete a purchase with confidence.
       </Prose>
+            <ArticleFigure src="/images/blog/support-small-business-phone.jpg" alt="Small business owner using a smartphone to manage customer enquiries" caption="Clear business information and prompt replies help customers feel confident." />
+      <ArticleFigure src="/images/blog/photoroom-ai-tutorial.jpg" alt="Ghanaian seller photographing products with a smartphone beside a stall counter" caption="Accurate, well-lit product photos help buyers understand what they are ordering." />
       <ArticleH2 id="push">Ghana’s SME digitalisation push</ArticleH2>
       <Prose>
         On 29 June 2026, the Ghana Enterprises Agency, UNDP and GI-KACE announced the launch of an
