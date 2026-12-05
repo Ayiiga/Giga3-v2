@@ -134,6 +134,7 @@ const schoolsToc = [
   { id: "literacy", label: "AI literacy in Ghana" },
   { id: "teachers", label: "How teachers can use AI" },
   { id: "students", label: "How students can use AI" },
+  { id: "prompt", label: "A sample BECE prompt" },
   { id: "privacy", label: "Privacy and child protection" },
   { id: "limits", label: "What AI cannot replace" },
   { id: "plan", label: "A school-level starting plan" },
@@ -243,6 +244,7 @@ const momoToc = [
   { id: "warning", label: "Common warning signs" },
   { id: "response", label: "What to do after fraud" },
   { id: "agents", label: "Advice for agents and shops" },
+  { id: "guidance", label: "Official guidance" },
 ] as const;
 
 function MomoContent() {
