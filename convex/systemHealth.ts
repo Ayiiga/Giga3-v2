@@ -46,7 +46,7 @@ export const getSystemHealth = query({
 
     const byService: Record<
       string,
-      { status: string; latencyMs?: number; errorRate?: number; lastCheck: number }
+      { status: string; latencyMs?: number; errorRate?: number; lastCheck: number | null }
     > = {};
 
     for (const service of SERVICES) {
@@ -58,19 +58,20 @@ export const getSystemHealth = query({
             errorRate: latest.errorRate,
             lastCheck: latest.createdAt,
           }
-        : { status: "healthy", lastCheck: now };
+        : { status: "unknown", lastCheck: null };
     }
 
     const securityEvents = await ctx.db
       .query("securityEvents")
       .withIndex("by_dateKey", (q) => q.eq("dateKey", new Date().toISOString().slice(0, 10)))
+      .order("desc")
       .take(50);
 
     return {
       services: byService,
       securityEventCount: securityEvents.length,
       highSeverityEvents: securityEvents.filter((e) => e.severity === "high").length,
-      uptimePercent: 99.9,
+      uptimePercent: null, // No measured uptime series is available.
     };
   },
 });
