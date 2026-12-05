@@ -46,12 +46,12 @@ export function AdminSecurityHealthPanel({ adminCreds }: { adminCreds: AdminCred
           <div className="text-2xl font-bold">{security.bySeverity?.high ?? 0}</div>
         </div>
         <div className="rounded-2xl border bg-card p-5">
-          <div className="text-sm text-muted">Events today (index)</div>
+          <div className="text-sm text-muted">Events today (sample, max 50)</div>
           <div className="text-2xl font-bold">{health.securityEventCount}</div>
         </div>
         <div className="rounded-2xl border bg-card p-5">
-          <div className="text-sm text-muted">Reported uptime %</div>
-          <div className="text-2xl font-bold">{health.uptimePercent}</div>
+          <div className="text-sm text-muted">Measured uptime %</div>
+          <div className="text-2xl font-bold">{health.uptimePercent ?? "Not measured"}</div>
         </div>
       </div>
 
@@ -61,7 +61,7 @@ export function AdminSecurityHealthPanel({ adminCreds }: { adminCreds: AdminCred
             <div key={name} className="rounded-2xl border bg-card p-4">
               <div className="text-sm font-medium">{name}</div>
               <div className="mt-1 text-sm text-muted">
-                {snap.status}
+                {snap.status === "unknown" ? "No recent measurement" : snap.status}
                 {typeof snap.latencyMs === "number" ? ` · ${snap.latencyMs}ms` : ""}
               </div>
             </div>
