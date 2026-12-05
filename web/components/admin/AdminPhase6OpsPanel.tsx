@@ -60,16 +60,21 @@ export function AdminPhase6OpsPanel({ adminCreds }: { adminCreds: AdminCreds }) 
       {ops?.enabled && (
         <div className="grid gap-3 sm:grid-cols-3">
           <Stat label="Health samples" value={ops.health.samples.length} />
-          <Stat label="Degraded signals" value={ops.health.degradedCount} />
-          <Stat label="Security events" value={ops.security.recentEvents} />
+          <Stat label="Degraded signals (sample)" value={ops.health.degradedCount} />
+          <Stat label="Security events (max 50)" value={ops.security.recentEvents} />
         </div>
       )}
 
+      {ops?.enabled && <p className="text-sm text-muted">{ops.health.samples.length === 0 ? "No health measurements available; service health is unknown." : "Health figures reflect a bounded sample, not uptime."} High-severity security events in sample: {ops.security.highSeverityEvents}.</p>}
+
       {commerce?.enabled && (
-        <p className="text-sm text-muted">
-          Payment success rate (sample {commerce.sampleSize}):{" "}
-          <strong>{commerce.successRatePct}%</strong> · failed {commerce.failedCount}
-        </p>
+        <div className="space-y-1 text-sm text-muted">
+          <p>Payment records (latest sample, max 200): {commerce.sampleSize}</p>
+          <p>Successful: {commerce.successCount} · failed: {commerce.failedCount} · other/unresolved: {commerce.otherCount}</p>
+          <p>Successful share of all records: <strong>{commerce.sampleSize ? `${commerce.successRatePct}%` : "Not measured"}</strong></p>
+          <p>Success among success/failed records: <strong>{commerce.terminalSuccessRatePct === null ? "Not measured" : `${commerce.terminalSuccessRatePct}%`}</strong></p>
+          <p>Sample only; not a provider reconciliation or revenue report.</p>
+        </div>
       )}
 
       {orgs?.enabled && (
