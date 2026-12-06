@@ -37,7 +37,46 @@ export const getPlatformOverview = query({
     const verified = users.filter((u) => Boolean(u.emailVerificationTime)).length;
     const premium = users.filter((u) => subscriptionActive(u)).length;
     const suspended = users.filter((u) => u.accountStatus === "suspended").length;
-    const newSignups = 0;
+    const dayMs = 24 * 60 * 60 * 1000;
+    const newSignups = users.filter((u) => u._creationTime >= now - dayMs).length;
+    const newSignups7d = users.filter((u) => u._creationTime >= now - 7 * dayMs).length;
+    const newSignups30d = users.filter((u) => u._creationTime >= now - 30 * dayMs).length;
+    // Bounded reads: never present a truncated result as a complete funding metric.
+    const academyLimit = 1000;
+    const enrolments = await ctx.db.query("gigaLearnAcademyEnrolments").take(academyLimit + 1);
+    const certificates = await ctx.db.query("gigaLearnAcademyCertificates").take(academyLimit + 1);
+    const academy = enrolments.length > academyLimit || certificates.length > academyLimit
+      ? null
+      : (() => {
+          const byPair = new Map<string, (typeof enrolments)[number]>();
+          for (const row of enrolments) {
+            const key = JSON.stringify([row.userId, row.courseSlug]);
+            const previous = byPair.get(key);
+            if (!previous || row.updatedAt > previous.updatedAt ||
+                (row.updatedAt === previous.updatedAt && row.status === "completed")) {
+              byPair.set(key, row);
+            }
+          }
+          const rows = [...byPair.values()].filter((row) => row.status !== "withdrawn");
+          const courses = new Map<string, { courseSlug: string; enrolled: number; active: number; completed: number }>();
+          for (const row of rows) {
+            const entry = courses.get(row.courseSlug) ?? { courseSlug: row.courseSlug, enrolled: 0, active: 0, completed: 0 };
+            entry.enrolled++;
+            if (row.status === "active") entry.active++;
+            if (row.status === "completed") entry.completed++;
+            courses.set(row.courseSlug, entry);
+          }
+          return {
+            uniqueLearners: new Set(rows.map((row) => row.userId)).size,
+            enrolments: rows.length,
+            activeEnrolments: rows.filter((row) => row.status === "active").length,
+            completedEnrolments: rows.filter((row) => row.status === "completed").length,
+            withdrawnEnrolments: [...byPair.values()].filter((row) => row.status === "withdrawn").length,
+            validCertificates: certificates.filter((row) => row.status === "valid").length,
+            revokedCertificates: certificates.filter((row) => row.status === "revoked").length,
+            courses: [...courses.values()].sort((a, b) => b.enrolled - a.enrolled || a.courseSlug.localeCompare(b.courseSlug)),
+          };
+        })();
 
     const socialPosts = await ctx.db.query("socialPosts").collect();
     let liveSessions = 0;
@@ -55,6 +94,10 @@ export const getPlatformOverview = query({
       premiumSubscribers: premium,
       freeUsers: users.length - premium,
       newSignups24h: newSignups,
+      newSignups7d,
+      newSignups30d,
+      academy,
+      measuredAt: now,
       suspendedUsers: suspended,
       gigaSocialPosts: socialPosts.length,
       liveSessions,
