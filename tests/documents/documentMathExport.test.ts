@@ -34,7 +34,12 @@ describe("native Office maths export", () => {
   });
 });
 
-it("rejects unsupported mathematical alphabets instead of silently changing their meaning", () => {
-  expect(toOfficeMath("\\mathbb{R}")).toBeNull();
-  expect(toOfficeMath("\\mathbf{v}")).toBeNull();
+it("writes editable double-struck and bold mathematical alphabets", async () => {
+  const doc = documentFromMarkdown(String.raw`The real numbers $\mathbb{R}$ and vector $\mathbf{v}$.`);
+  const archive = await JSZip.loadAsync(await exportDocumentDocx(doc));
+  const xml = await archive.file("word/document.xml")!.async("string");
+  expect(xml).toContain('<m:scr m:val="double-struck"');
+  expect(xml).toContain('<m:sty m:val="b"');
+  expect(xml).not.toContain("mathbb");
+  expect(xml).not.toContain("mathbf");
 });

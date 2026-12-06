@@ -1,4 +1,4 @@
-import { Math as OfficeMath, MathRun, MathFraction, MathRadical, MathSubScript, MathSuperScript, MathSubSuperScript, type MathComponent } from "docx";
+import { Math as OfficeMath, MathRun, MathFraction, MathRadical, MathSubScript, MathSuperScript, MathSubSuperScript, type MathComponent, type MathRunOptions } from "docx";
 import { renderSafeMathMl } from "@/lib/chat/renderMathMl";
 
 type Element = { tag: string; children: Element[]; text: string; attributes: string };
@@ -31,21 +31,41 @@ function parseGeneratedMath(markup: string): Element {
   return root;
 }
 
+const variants = new Map<string, Omit<MathRunOptions, "text">>([
+  ["normal", { style: "plain" }],
+  ["bold", { style: "bold" }],
+  ["italic", { style: "italic" }],
+  ["bold-italic", { style: "boldItalic" }],
+  ["double-struck", { script: "doubleStruck" }],
+  ["script", { script: "script" }],
+  ["bold-script", { script: "script", style: "bold" }],
+  ["fraktur", { script: "fraktur" }],
+  ["bold-fraktur", { script: "fraktur", style: "bold" }],
+  ["sans-serif", { script: "sansSerif" }],
+  ["bold-sans-serif", { script: "sansSerif", style: "bold" }],
+  ["sans-serif-italic", { script: "sansSerif", style: "italic" }],
+  ["sans-serif-bold-italic", { script: "sansSerif", style: "boldItalic" }],
+  ["monospace", { script: "monospace" }],
+]);
+
 function convert(node: Element): MathComponent[] {
   const children = () => node.children.flatMap(convert);
   const arg = (index: number) => {
     if (!node.children[index]) throw new Error("Missing math argument");
     return convert(node.children[index]!);
   };
-  // Do not silently flatten mathematical alphabets or styling into plain text.
-  if (/\bmathvariant\s*=/.test(node.attributes)) throw new Error("Unsupported math variant");
+  const variant = /\bmathvariant="([^"]+)"/.exec(node.attributes)?.[1];
+  if (variant && !/^(mi|mn|mo|mtext|ms)$/.test(node.tag)) throw new Error("Unsupported inherited math variant");
   switch (node.tag) {
     case "root": case "span": case "math": case "mrow": case "mstyle": return children();
     case "semantics": return arg(0);
     case "annotation": case "annotation-xml": return [];
-    case "mi": case "mn": case "mo": case "mtext": case "ms":
+    case "mi": case "mn": case "mo": case "mtext": case "ms": {
       if (node.children.length) throw new Error("Unsupported text element");
-      return [new MathRun(node.text)];
+      const formatting = variant ? variants.get(variant) : node.tag === "mtext" ? { normalText: true } : {};
+      if (!formatting) throw new Error("Unsupported math variant");
+      return [new MathRun({ text: node.text, ...formatting })];
+    }
     case "mspace": return [new MathRun(" ")];
     case "mfrac":
       if (/linethickness="(?:0|0em|0px)"/.test(node.attributes)) throw new Error("Unsupported barless fraction");
