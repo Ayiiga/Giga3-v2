@@ -126,7 +126,6 @@ export const deleteMyAccount = mutation({
       eventType: SECURITY_EVENT_TYPES.SUSPICIOUS_ACTIVITY,
       severity: "medium",
       message: "User deleted their own account from Settings",
-      emailHash: email.slice(0, 64),
       dateKey: new Date(now).toISOString().slice(0, 10),
       createdAt: now,
     });
