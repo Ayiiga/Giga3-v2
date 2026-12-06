@@ -220,3 +220,10 @@ describe("document maths review regressions", () => {
     expect(markdownToEditorHtml(md)).toContain('data-document-math="inline"');
   });
 });
+
+it("keeps display maths centered through Markdown round-trip", () => {
+  const doc = { type: "doc" as const, content: [{ type: "paragraph", content: [{ type: "documentMath", attrs: { tex: "x=3", display: true } }] }] };
+  const md = tipTapJsonToMarkdown(doc);
+  expect(md).toBe("$$x=3$$");
+  expect(markdownToEditorHtml(md)).toContain('data-document-math="display"');
+});
