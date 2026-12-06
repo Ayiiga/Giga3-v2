@@ -69,7 +69,7 @@ export const getCommerceAdmin = query({
     if (!(await isPhase6FlagEnabled(ctx, "phase6.commerce"))) {
       return { enabled: false as const };
     }
-    const payments = await ctx.db.query("payments").take(200);
+    const payments = await ctx.db.query("payments").order("desc").take(200);
     const success = payments.filter((p) => p.status === "success").length;
     const failed = payments.filter((p) => p.status === "failed").length;
     return {
@@ -77,7 +77,10 @@ export const getCommerceAdmin = query({
       sampleSize: payments.length,
       successRatePct:
         payments.length > 0 ? Math.round((success / payments.length) * 100) : 0,
+      successCount: success,
       failedCount: failed,
+      otherCount: payments.length - success - failed,
+      terminalSuccessRatePct: success + failed > 0 ? Math.round((success / (success + failed)) * 100) : null,
     };
   },
 });

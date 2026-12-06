@@ -36,3 +36,19 @@ describe("Phase 6 Africa scale modules", () => {
     expect(hub).toContain("if (!any || !token) return null");
   });
 });
+
+
+describe("Operations reporting integrity", () => {
+  it("does not report unmeasured services as healthy or invent uptime", () => {
+    const src = readFileSync(resolve(__dirname, "../../convex/systemHealth.ts"), "utf8");
+    expect(src).toContain('status: "unknown", lastCheck: null');
+    expect(src).toContain("uptimePercent: null");
+    expect(src).not.toContain("uptimePercent: 99.9");
+  });
+  it("distinguishes successful, failed and other payment records", () => {
+    const src = readFileSync(resolve(__dirname, "../../convex/phase6Commerce.ts"), "utf8");
+    expect(src).toContain("otherCount: payments.length - success - failed");
+    expect(src).toContain("success / (success + failed)");
+    expect(src).toContain('query("payments").order("desc").take(200)');
+  });
+});
