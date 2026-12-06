@@ -33,6 +33,12 @@ import { PhotoroomAiTutorialBody } from "@/content/blog/photoroom-ai-tutorial";
 import { ClaudeAiLoginGuideBody } from "@/content/blog/claude-ai-login-guide";
 import { GeminiAiLoginGuideBody } from "@/content/blog/gemini-ai-login-guide";
 import {
+  GhanaAiStrategyBody,
+  GhanaSchoolsAiBody,
+  GhanaMomoSafetyBody,
+  GhanaSmallBusinessBody,
+} from "@/content/blog/ghana-editorial-series-december-2026";
+import {
   GigaSocialAwardsGuide,
   GigaLearnAcademyGuide,
   GigaLearnFoundationPracticals,
@@ -88,6 +94,10 @@ const BODY_BY_SLUG: Record<string, { Body: ComponentType<BlogArticleBodyProps>; 
     "photoroom-ai-tutorial": PhotoroomAiTutorialBody,
     "claude-ai-login-guide": ClaudeAiLoginGuideBody,
     "gemini-ai-login-guide": GeminiAiLoginGuideBody,
+    "ghana-national-ai-strategy-opportunities-students-businesses": GhanaAiStrategyBody,
+    "ai-in-ghanaian-schools-guide-teachers-students": GhanaSchoolsAiBody,
+    "mobile-money-fraud-ghana-protect-momo-account": GhanaMomoSafetyBody,
+    "ghana-small-business-digital-visibility-online-customers": GhanaSmallBusinessBody,
   };
 
 function withPath(post: BlogPost, readingTime: string): BlogPostWithPath {
