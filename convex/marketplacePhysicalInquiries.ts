@@ -2,6 +2,7 @@ import { paginationOptsValidator } from "convex/server";
 import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
 import { requireSession } from "./auth";
+import { consumeAuthRateLimit } from "./authRateLimit";
 import { isMarketplaceListingVisible, isPhysicalMarketplaceListing } from "./marketplaceListingHelpers";
 import { PHYSICAL_SHIPPING_METHODS } from "./marketplaceShippingPolicy";
 
@@ -44,6 +45,8 @@ export const requestItem = mutation({
     }
 
     const now = Date.now();
+    // Use an independent buyer bucket; seller replies cannot consume the buyer limit.
+    await consumeAuthRateLimit(ctx, `marketplace:enquiry:${buyerId}`, 15);
     await ctx.db.insert("marketplacePhysicalInquiries", {
       listingId: args.listingId,
       buyerId,
