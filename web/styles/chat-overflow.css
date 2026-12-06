@@ -295,6 +295,11 @@
     padding-inline: 0;
   }
 
+  html.chat-route .chat-message-turn-assistant .chat-message-bubble-assistant-inner--app {
+    padding: 0.65rem 0.75rem;
+    box-sizing: border-box;
+  }
+
   .chat-markdown .chat-md-ul,
   .chat-markdown .chat-md-ol {
     margin-inline-start: 0;
