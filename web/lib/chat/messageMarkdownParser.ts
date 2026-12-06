@@ -22,7 +22,7 @@ const legacyMathCommand = /\\(?:frac|dfrac|sqrt|lambda|times|cdot|notin|mathbb|i
 const legacyMathRelation = /[=<>]|\\(?:notin|leq|geq|approx|implies|times|cdot)\b/;
 const legacyInlineMath = /^\\(?:lambda|times|cdot|notin|implies|ldots|dots)\b|^\\mathbb\{[A-Z]\}/;
 
-function readDisplayMath(lines: string[], start: number) {
+export function readDisplayMath(lines: string[], start: number) {
   const line = lines[start].trim();
   const delimiter = line.startsWith("$$") ? "$$" : line.startsWith("\\[") ? "\\]" : null;
   if (delimiter) {
