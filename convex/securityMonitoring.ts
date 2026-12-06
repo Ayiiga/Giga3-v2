@@ -38,7 +38,6 @@ export const recordSecurityEvent = internalMutation({
       eventType: args.eventType,
       severity: args.severity,
       message: args.message.slice(0, 500),
-
       metadata: args.metadata?.slice(0, 1000),
       dateKey,
       createdAt,
@@ -47,13 +46,11 @@ export const recordSecurityEvent = internalMutation({
     if (args.severity === "high") {
       console.warn("[security.alert]", {
         eventType: args.eventType,
-
       });
     } else {
       console.info("[security.event]", {
         eventType: args.eventType,
         severity: args.severity,
-
       });
     }
 
@@ -94,7 +91,8 @@ export const getSecurityDashboard = query({
       recent: recent.slice(0, 50).map((row) => ({
         eventType: row.eventType,
         severity: row.severity,
-        message: row.message,
+        // Historical free-form event messages can contain personal data.
+        message: "Event details restricted for privacy.",
         createdAt: row.createdAt,
       })),
     };
