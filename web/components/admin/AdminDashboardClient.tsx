@@ -108,9 +108,9 @@ function AdminInner() {
     <div className="mx-auto w-full max-w-6xl space-y-10 px-4 sm:px-6 lg:px-8">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="page-title">Admin dashboard</h1>
+          <h1 className="page-title">Founder Command Centre</h1>
           <p className="mt-2 text-muted">
-            Platform overview, user management, revenue, payouts, and moderation.
+            Growth, Academy enrolment, financial performance and operational controls.
           </p>
         </div>
         <ButtonLink href="/insights/" variant="ghost">
@@ -126,6 +126,39 @@ function AdminInner() {
       )}
 
       <AdminPlatformOverview adminCreds={adminCreds} />
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold">Financial performance</h2>
+        <p className="text-sm text-muted">Recent successful payments, not audited revenue or profit. Marketplace gross sales may include seller proceeds. This sample is not an all-time financial statement.</p>
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rounded-2xl border bg-card p-5">
+          <div className="text-sm text-muted">Gross successful payments (sample)</div>
+          <div className="text-2xl font-bold">{formatGhs(overview.revenue.totalRevenueGhs)}</div>
+          <div className="mt-1 text-xs text-muted">
+            {overview.revenue.successfulCount} successful / {overview.revenue.sampleSize} recent records (max 2,000)
+          </div>
+        </div>
+        {Object.entries(overview.revenue.byType).map(([type, amount]) => (
+          <div key={type} className="rounded-2xl border bg-card p-5">
+            <div className="text-sm text-muted">{REVENUE_LABELS[type] ?? type}</div>
+            <div className="text-2xl font-bold">{formatGhs(amount as number)}</div>
+          </div>
+        ))}
+      </section>
+      </section>
+
+      <details className="rounded-2xl border bg-card p-4 sm:p-6">
+        <summary className="cursor-pointer text-lg font-semibold">User management</summary>
+        <div className="mt-5 space-y-6">
+      <AdminUsersPanel
+        adminCreds={adminCreds}
+        onNotice={(msg) => setNotice(msg)}
+        onError={(msg) => setError(msg || null)}
+      />
+        </div>
+      </details>
+      <details className="rounded-2xl border bg-card p-4 sm:p-6">
+        <summary className="cursor-pointer text-lg font-semibold">SEO, platform operations and administrative controls</summary>
+        <div className="mt-5 space-y-6">
       <GigaSeoAdminPanel adminCreds={adminCreds} />
       <AdminFoundingMembersPanel adminCreds={adminCreds} />
 
@@ -166,29 +199,11 @@ function AdminInner() {
       <AdminPhase5AnalyticsPanel adminCreds={adminCreds} />
 
       <AdminSecurityHealthPanel adminCreds={adminCreds} />
-
-      <AdminUsersPanel
-        adminCreds={adminCreds}
-        onNotice={(msg) => setNotice(msg)}
-        onError={(msg) => setError(msg || null)}
-      />
-
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border bg-card p-5">
-          <div className="text-sm text-muted">Revenue (recent)</div>
-          <div className="text-2xl font-bold">{formatGhs(overview.revenue.totalRevenueGhs)}</div>
-          <div className="mt-1 text-xs text-muted">
-            {overview.revenue.successfulCount} paid / {overview.revenue.sampleSize} sampled
-          </div>
         </div>
-        {Object.entries(overview.revenue.byType).map(([type, amount]) => (
-          <div key={type} className="rounded-2xl border bg-card p-5">
-            <div className="text-sm text-muted">{REVENUE_LABELS[type] ?? type}</div>
-            <div className="text-2xl font-bold">{formatGhs(amount as number)}</div>
-          </div>
-        ))}
-      </section>
-
+      </details>
+      <details className="rounded-2xl border bg-card p-4 sm:p-6">
+        <summary className="cursor-pointer text-lg font-semibold">Marketplace, payouts and buyer protection</summary>
+        <div className="mt-5 space-y-6">
       <section>
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-lg font-semibold">Pending payouts</h2>
@@ -501,6 +516,12 @@ function AdminInner() {
         </div>
       </section>
 
+        </div>
+      </details>
+
+      <details className="rounded-2xl border bg-card p-4 sm:p-6">
+        <summary className="cursor-pointer text-lg font-semibold">GigaSocial, safety, creator economy and awards</summary>
+        <div className="mt-5 space-y-6">
       <AdminCopyrightReviewPanel />
       <AdminSocialSafetyPanel adminSessionToken={adminCreds.adminSessionToken} />
 
@@ -513,6 +534,8 @@ function AdminInner() {
       {adminCreds.adminSessionToken ? (
         <AdminAwardsPanel adminSessionToken={adminCreds.adminSessionToken} />
       ) : null}
+        </div>
+      </details>
     </div>
   );
 }
