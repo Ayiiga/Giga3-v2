@@ -55,7 +55,7 @@
 }
 
 .chat-scroll-fab {
-  animation: chat-fab-in 0.2s ease-out;
+  animation: none;
 }
 
 @keyframes chat-fab-in {
