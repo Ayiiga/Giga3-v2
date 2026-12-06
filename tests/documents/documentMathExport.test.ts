@@ -33,3 +33,8 @@ describe("native Office maths export", () => {
     expect(toOfficeMath("\\notARealCommand")).toBeNull();
   });
 });
+
+it("rejects unsupported mathematical alphabets instead of silently changing their meaning", () => {
+  expect(toOfficeMath("\\mathbb{R}")).toBeNull();
+  expect(toOfficeMath("\\mathbf{v}")).toBeNull();
+});
