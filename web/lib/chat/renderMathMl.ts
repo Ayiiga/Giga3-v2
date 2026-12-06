@@ -15,6 +15,6 @@ export function renderSafeMathMl(tex: string, display = false): string | null {
 
 export function documentMathSource(tex: string, display = false): string {
   if (tex.includes("$") || tex.includes("\n")) return display ? "\\[" + tex + "\\]" : "\\(" + tex + "\\)";
-  const delimiter = display ? "$" : "$";
+  const delimiter = display ? "$$" : "$";
   return delimiter + tex + delimiter;
 }
