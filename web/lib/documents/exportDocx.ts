@@ -14,6 +14,7 @@ import {
 } from "docx";
 import type { DocJson, GigaDocument } from "@/lib/documents/types";
 import { DOC_TEXT_COLORS } from "@/lib/documents/types";
+import { documentMathSource } from "@/lib/chat/renderMathMl";
 import { tipTapJsonToMarkdown } from "@/lib/documents/model";
 import { passportPhotoBytes } from "@/lib/documents/profilePhoto";
 
@@ -43,9 +44,12 @@ function runsFromNode(node: unknown, font: string, heading?: { color: string; si
   const n = node as {
     type?: string;
     text?: string;
+    attrs?: { tex?: string; display?: boolean };
     marks?: Array<{ type: string; attrs?: { color?: string } }>;
     content?: unknown[];
   };
+  // Retain the source until the native Office Math exporter is complete.
+  if (n.type === "documentMath") return [new TextRun(documentMathSource(n.attrs?.tex ?? "", n.attrs?.display === true))];
   if (n.type === "hardBreak") return [new TextRun({ break: 1 })];
   if (n.type === "text") {
     const marks = n.marks ?? [];
