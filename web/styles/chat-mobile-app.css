@@ -104,10 +104,6 @@
     display: none;
   }
 
-  html.chat-route .chat-conversation-grid:has(.chat-typing-bar[data-visible="true"]) .chat-scroll-fab {
-    bottom: 3.25rem;
-  }
-
   /* Distraction-free while composing: collapse soft upsells; keep essential chrome. */
   html.chat-route.chat-composer-active .chat-banner-upsell {
     display: none !important;
