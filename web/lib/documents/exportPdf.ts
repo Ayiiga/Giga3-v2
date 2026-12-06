@@ -5,6 +5,8 @@ import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf
 import type { DocJson, GigaDocument } from "@/lib/documents/types";
 import { DOC_TEXT_COLORS } from "@/lib/documents/types";
 import { mmToPt, paperDimensionsPt } from "@/lib/documents/paper";
+import { safeMarkdownHref } from "@/lib/chat/messageMarkdownParser";
+import { documentMathSource } from "@/lib/chat/renderMathMl";
 import { tipTapJsonToMarkdown } from "@/lib/documents/model";
 import { sanitizeForPdfExport } from "@/lib/documents/pdfUnicode";
 import { passportPhotoBytes } from "@/lib/documents/profilePhoto";
@@ -43,13 +45,18 @@ function collectRuns(node: unknown, inherited: Partial<Run> = {}): Run[] {
   const n = node as {
     type?: string;
     text?: string;
-    marks?: Array<{ type: string; attrs?: { color?: string } }>;
+    attrs?: { tex?: string; display?: boolean };
+    marks?: Array<{ type: string; attrs?: { color?: string; href?: string } }>;
     content?: unknown[];
   };
+  const href = safeMarkdownHref(n.marks?.find((m) => m.type === "documentLink")?.attrs?.href ?? "");
+  const withDestination = (text: string) => text + (href ? " (" + href + ")" : "");
+  // Retain the source and link destination until positioned equation rendering is complete.
+  if (n.type === "documentMath") return [{ ...inherited, text: toWinAnsiSafe(withDestination(documentMathSource(n.attrs?.tex ?? "", n.attrs?.display === true))) }];
   if (n.type === "text") {
     const marks = n.marks ?? [];
     const run: Run = {
-      text: toWinAnsiSafe(n.text ?? ""),
+      text: toWinAnsiSafe(withDestination(n.text ?? "")),
       bold: inherited.bold || marks.some((m) => m.type === "bold"),
       italic: inherited.italic || marks.some((m) => m.type === "italic"),
       underline: inherited.underline || marks.some((m) => m.type === "underline"),

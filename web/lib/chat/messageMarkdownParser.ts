@@ -22,7 +22,7 @@ const legacyMathCommand = /\\(?:frac|dfrac|sqrt|lambda|times|cdot|notin|mathbb|i
 const legacyMathRelation = /[=<>]|\\(?:notin|leq|geq|approx|implies|times|cdot)\b/;
 const legacyInlineMath = /^\\(?:lambda|times|cdot|notin|implies|ldots|dots)\b|^\\mathbb\{[A-Z]\}/;
 
-function readDisplayMath(lines: string[], start: number) {
+export function readDisplayMath(lines: string[], start: number) {
   const line = lines[start].trim();
   const delimiter = line.startsWith("$$") ? "$$" : line.startsWith("\\[") ? "\\]" : null;
   if (delimiter) {
@@ -316,6 +316,7 @@ export type InlineNode =
   | { type: "text"; text: string }
   | { type: "strong"; children: InlineNode[] }
   | { type: "em"; children: InlineNode[] }
+  | { type: "underline"; children: InlineNode[] }
   | { type: "code"; text: string }
   | { type: "link"; children: InlineNode[]; href: string | null };
 
@@ -346,7 +347,7 @@ function findSingleAsterisk(text: string, from: number): number {
   return -1;
 }
 
-function matchLink(
+export function matchLink(
   text: string,
   start: number
 ): { label: string; href: string; end: number } | null {
@@ -370,7 +371,7 @@ function matchLink(
   return { label, href, end: hrefEnd + 1 };
 }
 
-function matchInlineMath(text: string, start: number) {
+export function matchInlineMath(text: string, start: number) {
   if (text[start - 1] === "\\" || (text[start] === "$" && text[start - 1] === "$")) return null;
   const tail = text.slice(start, start + MAX_MATH_LENGTH + 4);
   const explicit = /^(?:\$\$([^$\n]+)\$\$|\\\(([^\n]+?)\\\)|\\\[([^\n]+?)\\\]|\$(?!\s|\$)([^$\n]*?[^$\s])\$(?![\d$]))/.exec(tail);
@@ -382,7 +383,24 @@ function matchInlineMath(text: string, start: number) {
   return legacy ? { tex: legacy[0], end: start + legacy[0].length } : null;
 }
 
-function parseInline(text: string, depth: number): InlineNode[] {
+function findUnderlineEnd(text: string, start: number): number {
+  for (let index = start; index < text.length; index += 1) {
+    if (text.startsWith("__", index) && text[index - 1] !== "\\") return index;
+    if (text[index] === "`") {
+      const end = text.indexOf("`", index + 1);
+      if (end > index + 1) index = end;
+    } else if (text[index] === "$" || text[index] === "\\") {
+      const math = matchInlineMath(text, index);
+      if (math) index = math.end - 1;
+    } else if (text[index] === "[") {
+      const link = matchLink(text, index);
+      if (link) index = link.end - 1;
+    }
+  }
+  return -1;
+}
+
+function parseInline(text: string, depth: number, underline: boolean): InlineNode[] {
   if (!text) return [];
   if (depth > 6) return [{ type: "text", text }];
 
@@ -415,11 +433,21 @@ function parseInline(text: string, depth: number): InlineNode[] {
       }
     }
 
+    if (underline && text.startsWith("__", i) && text[i - 1] !== "\\") {
+      const end = findUnderlineEnd(text, i + 2);
+      if (end > i + 2) {
+        flush();
+        nodes.push({ type: "underline", children: parseInline(text.slice(i + 2, end), depth + 1, underline) });
+        i = end + 1;
+        continue;
+      }
+    }
+
     if (text.startsWith("***", i)) {
       const end = text.indexOf("***", i + 3);
       if (end > i + 3) {
         flush();
-        nodes.push({ type: "strong", children: [{ type: "em", children: parseInline(text.slice(i + 3, end), depth + 1) }] });
+        nodes.push({ type: "strong", children: [{ type: "em", children: parseInline(text.slice(i + 3, end), depth + 1, underline) }] });
         i = end + 2;
         continue;
       }
@@ -431,7 +459,7 @@ function parseInline(text: string, depth: number): InlineNode[] {
         flush();
         nodes.push({
           type: "strong",
-          children: parseInline(text.slice(i + 2, end), depth + 1),
+          children: parseInline(text.slice(i + 2, end), depth + 1, underline),
         });
         i = end + 1;
         continue;
@@ -444,7 +472,7 @@ function parseInline(text: string, depth: number): InlineNode[] {
         flush();
         nodes.push({
           type: "em",
-          children: parseInline(text.slice(i + 1, end), depth + 1),
+          children: parseInline(text.slice(i + 1, end), depth + 1, underline),
         });
         i = end;
         continue;
@@ -457,7 +485,7 @@ function parseInline(text: string, depth: number): InlineNode[] {
         flush();
         nodes.push({
           type: "link",
-          children: parseInline(link.label, depth + 1),
+          children: parseInline(link.label, depth + 1, underline),
           href: safeMarkdownHref(link.href),
         });
         i = link.end - 1;
@@ -473,9 +501,9 @@ function parseInline(text: string, depth: number): InlineNode[] {
 }
 
 /** Inline markdown. Unclosed markers stay as text so streaming replies cannot throw. */
-export function parseInlineMarkdown(text: string): InlineNode[] {
+export function parseInlineMarkdown(text: string, { underline = false } = {}): InlineNode[] {
   try {
-    const nodes = parseInline(typeof text === "string" ? text : "", 0);
+    const nodes = parseInline(typeof text === "string" ? text : "", 0, underline);
     return nodes.length > 0 ? nodes : [{ type: "text", text: text ?? "" }];
   } catch {
     return [{ type: "text", text: typeof text === "string" ? text : "" }];
