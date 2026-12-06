@@ -3,6 +3,7 @@
 import { api } from "convex/_generated/api";
 import { useQuery } from "convex/react";
 import { Activity } from "lucide-react";
+import { sampleCount, samplePercent } from "@/lib/admin/operationsMetricDisplay";
 
 type AdminCreds = { adminSessionToken: string };
 
@@ -65,14 +66,14 @@ export function AdminPhase6OpsPanel({ adminCreds }: { adminCreds: AdminCreds }) 
         </div>
       )}
 
-      {ops?.enabled && <p className="text-sm text-muted">{ops.health.samples.length === 0 ? "No health measurements available; service health is unknown." : "Health figures reflect a bounded sample, not uptime."} High-severity security events in sample: {ops.security.highSeverityEvents}.</p>}
+      {ops?.enabled && <p className="text-sm text-muted">{ops.health.samples.length === 0 ? "No health measurements available; service health is unknown." : "Health figures reflect a bounded sample, not uptime."} High-severity security events in sample: {sampleCount(ops.security.highSeverityEvents)}.</p>}
 
       {commerce?.enabled && (
         <div className="space-y-1 text-sm text-muted">
-          <p>Payment records (latest sample, max 200): {commerce.sampleSize}</p>
-          <p>Successful: {commerce.successCount} · failed: {commerce.failedCount} · other/unresolved: {commerce.otherCount}</p>
-          <p>Successful share of all records: <strong>{commerce.sampleSize ? `${commerce.successRatePct}%` : "Not measured"}</strong></p>
-          <p>Success among success/failed records: <strong>{commerce.terminalSuccessRatePct === null ? "Not measured" : `${commerce.terminalSuccessRatePct}%`}</strong></p>
+          <p>Payment records (sample, max 200): {commerce.sampleSize}</p>
+          <p>Successful: {sampleCount(commerce.successCount)} · failed: {sampleCount(commerce.failedCount)} · other/unresolved: {sampleCount(commerce.otherCount)}</p>
+          <p>Successful share of all records: <strong>{commerce.sampleSize ? samplePercent(commerce.successRatePct) : "Not measured"}</strong></p>
+          <p>Success among success/failed records: <strong>{samplePercent(commerce.terminalSuccessRatePct)}</strong></p>
           <p>Sample only; not a provider reconciliation or revenue report.</p>
         </div>
       )}
