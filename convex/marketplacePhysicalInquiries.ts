@@ -44,6 +44,14 @@ export const requestItem = mutation({
     }
 
     const now = Date.now();
+    // Bound authenticated cross-listing spam without a new table or payment side effects.
+    // Count recently active enquiries (including seller replies), not newly created orders.
+    const recentByUpdate = await ctx.db.query("marketplacePhysicalInquiries")
+      .withIndex("by_buyer_updated", q => q.eq("buyerId", buyerId).gte("updatedAt", now - 24 * 60 * 60 * 1000))
+      .order("desc").take(30);
+    if (recentByUpdate.length >= 30) {
+      throw new Error("Too many recent enquiries. Please review your existing enquiries and try again later.");
+    }
     await ctx.db.insert("marketplacePhysicalInquiries", {
       listingId: args.listingId,
       buyerId,
