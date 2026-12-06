@@ -258,6 +258,27 @@ for (const p of indexable) {
   if (!sitemapRoutes.has(p.route)) warn(p.route, "indexable page not listed in sitemap (index or child sitemaps)");
 }
 
+// Public curriculum examples must be in HTML, not only in the hydration payload.
+try {
+  const resourcesPath = join(outDir, "gigalearn", "resources", "index.html");
+  if (existsSync(resourcesPath)) {
+    const html = readFileSync(resourcesPath, "utf8").replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+    for (const expected of [
+      'data-testid="public-learning-aids"',
+      "Trace a complete electric circuit",
+      "Build an argument paragraph",
+      "Ratio at the market",
+      "Show answer",
+      'href="/study-guides/"',
+      'href="#interactive-learning-library"',
+    ]) {
+      if (!html.includes(expected)) err("/gigalearn/resources/", `missing static learning material: ${expected}`);
+    }
+  }
+} catch {
+  err("/gigalearn/resources/", "could not inspect static learning materials");
+}
+
 // Blog index must expose crawlable article links (not a client-only loading shell).
 try {
   const blogIndexPath = join(outDir, "blog", "index.html");
