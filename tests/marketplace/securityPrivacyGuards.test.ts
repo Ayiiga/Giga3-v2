@@ -15,8 +15,8 @@ describe("security event privacy and Marketplace abuse controls", () => {
   it("checks authenticated buyer's recent enquiry volume before insertion", () => {
     const request = source("convex/marketplacePhysicalInquiries.ts").split("export const getMyInquiryForListing")[0];
     expect(request).toContain('requireSession(args.sessionToken, ctx)');
-    expect(request).toContain('.withIndex("by_buyer_updated", q => q.eq("buyerId", buyerId).gte("updatedAt"');
-    expect(request.indexOf("recentByUpdate.length >= 30")).toBeGreaterThan(0);
-    expect(request.indexOf("recentByUpdate.length >= 30")).toBeLessThan(request.indexOf('ctx.db.insert("marketplacePhysicalInquiries"'));
+    const guard = 'consumeAuthRateLimit(ctx, `marketplace:enquiry:${buyerId}`, 15)';
+    expect(request.indexOf(guard)).toBeGreaterThan(0);
+    expect(request.indexOf(guard)).toBeLessThan(request.indexOf('ctx.db.insert("marketplacePhysicalInquiries"'));
   });
 });
