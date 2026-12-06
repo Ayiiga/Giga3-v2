@@ -13,7 +13,7 @@ import {
   canonicalizeInternalGiga3Href,
   isInternalGiga3Href,
 } from "@/lib/chat/productRedirects";
-import { renderToString } from "katex";
+import { renderSafeMathMl } from "@/lib/chat/renderMathMl";
 import dynamic from "next/dynamic";
 import { Fragment, memo, useMemo, type ReactNode } from "react";
 
@@ -159,20 +159,10 @@ export function renderMessageInline(text: string): ReactNode[] {
 }
 
 function MessageMath({ tex, display = false }: { tex: string; display?: boolean }) {
-  // KaTeX generates MathML locally. Model output cannot enable trusted commands.
-  try {
-    const html = renderToString(tex, {
-      output: "mathml",
-      displayMode: display,
-      trust: false,
-      throwOnError: true,
-      maxExpand: 100,
-      maxSize: 12,
-    });
-    return <span className="chat-md-math" dangerouslySetInnerHTML={{ __html: html }} />;
-  } catch {
-    return <span className="chat-md-math-fallback">{tex}</span>;
-  }
+  const html = renderSafeMathMl(tex, display);
+  return html
+    ? <span className="chat-md-math" dangerouslySetInnerHTML={{ __html: html }} />
+    : <span className="chat-md-math-fallback">{tex}</span>;
 }
 
 function renderInlineNodes(nodes: InlineNode[]): ReactNode[] {
