@@ -112,6 +112,23 @@ Ask for a BECE-style practice question on filtration.
     expect(markdownToEditorHtml("`&#91;P2&#93;`")).toContain("&amp;#91;P2&amp;#93;");
   });
 
+  it("preserves underline across equations, links and code in imported documents", () => {
+    const html = markdownToEditorHtml("__before $x_1$ [reference](https://example.com) after__");
+    expect(html).toContain('<u>before <span data-document-math="inline" data-tex="x_1">');
+    expect(html).toContain('<a href="https://example.com">reference</a> after</u>');
+    expect(markdownToEditorHtml("__before `a__b` after__")).toContain("<u>before <code>a__b</code> after</u>");
+    expect(markdownToEditorHtml("`__literal__`")).toContain("<code>__literal__</code>");
+
+    const markdown = tipTapJsonToMarkdown({
+      type: "doc",
+      content: [{
+        type: "paragraph",
+        content: [{ type: "documentMath", attrs: { tex: "x", display: false }, marks: [{ type: "underline" }] }],
+      }],
+    });
+    expect(markdownToEditorHtml(markdown)).toContain('<u><span data-document-math="inline"');
+  });
+
   it("creates professional templates", () => {
     const cv = createDocumentFromTemplate("cv", "Professional CV (A4)");
     expect(cv.title).toMatch(/CV/i);

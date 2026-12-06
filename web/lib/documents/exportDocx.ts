@@ -55,6 +55,7 @@ function markdownRuns(source: string, bold = false, italic = false): WordRun[] {
         case "text": case "code": return [new TextRun({ text: node.text, bold: b, italics: i, ...(node.type === "code" ? { font: "Consolas" } : {}) })];
         case "strong": return render(node.children, true, i);
         case "em": return render(node.children, b, true);
+        case "underline": return render(node.children, b, i);
         case "link": {
           const children = render(node.children, b, i);
           const link = node.href && safeMarkdownHref(node.href);

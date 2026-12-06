@@ -33,11 +33,12 @@ function inlineToHtml(raw: string): string {
   function render(nodes: InlineNode[]): string {
     return nodes.map((node) => {
       switch (node.type) {
-        case "text": return escapeHtml(node.text).replace(/__([^_]+)__/g, "<u>$1</u>");
+        case "text": return escapeHtml(node.text);
         case "code": return "<code>" + escapeHtml(node.text) + "</code>";
         case "math": return mathSeedHtml(node.tex, node.display);
         case "strong": return "<strong>" + render(node.children) + "</strong>";
         case "em": return "<em>" + render(node.children) + "</em>";
+        case "underline": return "<u>" + render(node.children) + "</u>";
         case "link": {
           const href = node.href && safeMarkdownHref(node.href);
           const label = render(node.children);
@@ -46,7 +47,7 @@ function inlineToHtml(raw: string): string {
       }
     }).join("");
   }
-  return render(parseInlineMarkdown(raw));
+  return render(parseInlineMarkdown(raw, { underline: true }));
 }
 
 /** Upgrade literal maths in saved pre-math-schema drafts, without rebuilding the

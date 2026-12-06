@@ -187,6 +187,8 @@ function renderInlineNode(node: InlineNode, key: number): ReactNode {
           {renderInlineNodes(node.children)}
         </em>
       );
+    case "underline":
+      return <u key={key}>{renderInlineNodes(node.children)}</u>;
     case "code":
       return (
         <code key={`c-${key}`} className="chat-md-code">
