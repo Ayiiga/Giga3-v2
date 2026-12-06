@@ -204,3 +204,13 @@ it("renders maths in first-line equations and structured answer headings", () =>
   expect(structured).toMatch(/<h2[^>]*>Solving for .*<mi>λ<\/mi>.*<\/h2>/);
   expect(structured).toContain("<mfrac><mn>24</mn><mn>7</mn></mfrac>");
 });
+
+it("keeps the Latest control in the reserved dock while typing on mobile", () => {
+  const list = readFileSync(resolve(__dirname, "../../web/components/chat/MessageList.tsx"), "utf8");
+  const button = readFileSync(resolve(__dirname, "../../web/components/chat/ScrollToLatestButton.tsx"), "utf8");
+  const mobile = readFileSync(resolve(__dirname, "../../web/styles/chat-mobile-app.css"), "utf8");
+  expect(list).toContain("chat-latest-dock flex h-11 shrink-0");
+  expect(button).toContain("relative mx-auto w-max");
+  expect(button).not.toContain("absolute bottom-3");
+  expect(mobile).not.toMatch(/\.chat-scroll-fab\s*\{[^}]*bottom:/);
+});
