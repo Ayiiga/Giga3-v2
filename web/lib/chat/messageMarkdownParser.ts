@@ -346,7 +346,7 @@ function findSingleAsterisk(text: string, from: number): number {
   return -1;
 }
 
-function matchLink(
+export function matchLink(
   text: string,
   start: number
 ): { label: string; href: string; end: number } | null {
@@ -370,7 +370,7 @@ function matchLink(
   return { label, href, end: hrefEnd + 1 };
 }
 
-function matchInlineMath(text: string, start: number) {
+export function matchInlineMath(text: string, start: number) {
   if (text[start - 1] === "\\" || (text[start] === "$" && text[start - 1] === "$")) return null;
   const tail = text.slice(start, start + MAX_MATH_LENGTH + 4);
   const explicit = /^(?:\$\$([^$\n]+)\$\$|\\\(([^\n]+?)\\\)|\\\[([^\n]+?)\\\]|\$(?!\s|\$)([^$\n]*?[^$\s])\$(?![\d$]))/.exec(tail);
