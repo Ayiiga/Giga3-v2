@@ -58,7 +58,8 @@ function markdownRuns(source: string, bold = false, italic = false): WordRun[] {
         case "link": {
           const children = render(node.children, b, i);
           const link = node.href && safeMarkdownHref(node.href);
-          if (!link || !children.every((child) => child instanceof TextRun)) return children;
+          if (!link) return children;
+          if (!children.every((child) => child instanceof TextRun)) return [...children, new ExternalHyperlink({ link, children: [new TextRun({ text: " (" + link + ")", style: "Hyperlink" })] })];
           return [new ExternalHyperlink({ link, children: children as TextRun[] })];
         }
       }
@@ -76,7 +77,11 @@ function runsFromNode(node: unknown, font: string, heading?: { color: string; si
     marks?: Array<{ type: string; attrs?: { color?: string; href?: string } }>;
     content?: unknown[];
   };
-  if (n.type === "documentMath") return [equationRun(n.attrs?.tex ?? "", n.attrs?.display === true)];
+  if (n.type === "documentMath") {
+    const equation = equationRun(n.attrs?.tex ?? "", n.attrs?.display === true);
+    const href = safeMarkdownHref(n.marks?.find((m) => m.type === "documentLink")?.attrs?.href ?? "");
+    return href ? [equation, new ExternalHyperlink({ link: href, children: [new TextRun({ text: " (" + href + ")", style: "Hyperlink" })] })] : [equation];
+  }
   if (n.type === "hardBreak") return [new TextRun({ break: 1 })];
   if (n.type === "text") {
     const marks = n.marks ?? [];
