@@ -68,6 +68,7 @@ export const getSystemHealth = query({
       .take(50);
 
     return {
+      measurementStatusVersion: 1 as const,
       services: byService,
       securityEventCount: securityEvents.length,
       highSeverityEvents: securityEvents.filter((e) => e.severity === "high").length,
