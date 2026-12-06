@@ -254,6 +254,18 @@ export const betaWaitlistStatusValidator = v.union(
 );
 
 export default defineSchema({
+  frontDeskDemoCalendars: defineTable({
+    owner: v.string(),
+    revision: v.number(),
+    bookings: v.array(v.object({ id: v.number(), startsAt: v.number() })),
+    proposed: v.optional(v.object({
+      bookingId: v.optional(v.number()),
+      startsAt: v.optional(v.number()),
+      previousStartsAt: v.optional(v.number()),
+      expiresAt: v.number(),
+    })),
+    confirmedRevision: v.optional(v.number()),
+  }).index("by_owner", ["owner"]),
   monitors: defineTable({
     userId: v.string(),
     kind: v.union(v.literal("website"), v.literal("calendar")),
