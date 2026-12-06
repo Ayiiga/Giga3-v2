@@ -345,7 +345,11 @@ function MessageListInner({
           ))}
         </div>
       </div>
-      <ScrollToLatestButton visible={showScrollButton} onClick={scrollToLatest} />
+      {messages.length > 0 && (
+        <div className="chat-latest-dock flex h-11 shrink-0 items-center justify-center bg-background">
+          <ScrollToLatestButton visible={showScrollButton} onClick={scrollToLatest} />
+        </div>
+      )}
     </div>
   );
 }
