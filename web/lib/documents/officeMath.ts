@@ -37,6 +37,8 @@ function convert(node: Element): MathComponent[] {
     if (!node.children[index]) throw new Error("Missing math argument");
     return convert(node.children[index]!);
   };
+  // Do not silently flatten mathematical alphabets or styling into plain text.
+  if (/\bmathvariant\s*=/.test(node.attributes)) throw new Error("Unsupported math variant");
   switch (node.tag) {
     case "root": case "span": case "math": case "mrow": case "mstyle": return children();
     case "semantics": return arg(0);
