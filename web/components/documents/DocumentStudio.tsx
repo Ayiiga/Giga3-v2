@@ -2,6 +2,7 @@
 
 import { CvProfileEditor } from "@/components/documents/CvProfileEditor";
 import { cvNodes, type CvNode } from "@/lib/documents/cvSections";
+import { DocumentMath, DocumentLink } from "@/components/documents/DocumentMath";
 import { DocumentSignature } from "@/components/documents/DocumentSignature";
 import { DocumentToolbar } from "@/components/documents/DocumentToolbar";
 import { Button } from "@/components/ui/Button";
@@ -13,6 +14,7 @@ import {
   evaluateOnePageFit,
   markdownToEditorHtml,
   tipTapJsonToMarkdown,
+  upgradeDocumentMathContent,
 } from "@/lib/documents/model";
 import { previewPageCss } from "@/lib/documents/paper";
 import { preparePassportPhoto } from "@/lib/documents/profilePhoto";
@@ -91,6 +93,8 @@ export function DocumentStudio({
     extensions: [
       StarterKit.configure({ heading: { levels: [1, 2, 3] } }),
       CvHeadingSection,
+      DocumentMath,
+      DocumentLink,
       Underline,
       TextStyle,
       Color,
@@ -103,7 +107,7 @@ export function DocumentStudio({
       TableCell,
       Placeholder.configure({ placeholder: "Edit your document…" }),
     ],
-    content: initial.content.content?.length ? initial.content as JSONContent : markdownToEditorHtml(initial.markdown),
+    content: initial.content.content?.length ? upgradeDocumentMathContent(initial.content) as JSONContent : markdownToEditorHtml(initial.markdown),
     editable: !initialPreview,
     editorProps: {
       attributes: {
@@ -131,7 +135,7 @@ export function DocumentStudio({
     setDoc(initial);
     if (editor) {
       editor.commands.setContent(
-        initial.content.content?.length ? initial.content as JSONContent : markdownToEditorHtml(initial.markdown),
+        initial.content.content?.length ? upgradeDocumentMathContent(initial.content) as JSONContent : markdownToEditorHtml(initial.markdown),
         false
       );
     }
