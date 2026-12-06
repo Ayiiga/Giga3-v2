@@ -114,3 +114,22 @@ Conclusion:
     expect(html).not.toContain("<a ");
   });
 });
+
+describe("extended education maths rendering", () => {
+  it.each([
+    ["quadratic", String.raw`$$x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$$`, ["<mfrac>", "<msqrt>", "<msup>"]],
+    ["nested fractions", String.raw`$$\frac{\frac34+\frac58}{\sqrt{16}+\frac{2^3}{4}}\times\left(\frac73\right)^2$$`, ["<mfrac>", "<msqrt>"]],
+    ["matrix", String.raw`$$\begin{pmatrix}4&7\\2&6\end{pmatrix}$$`, ["<mtable", "<mtr", "<mtd"]],
+    ["calculus", String.raw`$$\int_0^2(3x^2+4x-1)\,dx$$`, ["<msup>", "∫"]],
+    ["scientific notation", String.raw`$$6.022\times10^{23}$$`, ["<msup>", "×"]],
+    ["chemistry", String.raw`$$2H_2+O_2\rightarrow2H_2O$$`, ["<msub>", "→"]],
+    ["logarithm", String.raw`$$\log_2(x+2)+\log_2(x-2)=3$$`, ["<msub", "log"]],
+    ["trigonometry", String.raw`$$2\sin^2\theta-3\sin\theta+1=0$$`, ["sin", "θ"]],
+  ] as const)("renders %s without a fallback", (_name, source, markers) => {
+    const html = htmlFor(source);
+    expect(html).toContain('aria-label="Equation"');
+    expect(html).toContain("<math");
+    expect(html).not.toContain("chat-md-math-fallback");
+    for (const marker of markers) expect(html).toContain(marker);
+  });
+});
