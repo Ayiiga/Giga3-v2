@@ -1,5 +1,7 @@
 import type { DocJson, DocumentTemplateKind, GigaDocument } from "@/lib/documents/types";
 import { defaultPaper } from "@/lib/documents/types";
+import { parseInlineMarkdown, readDisplayMath, safeMarkdownHref, type InlineNode } from "@/lib/chat/messageMarkdownParser";
+import { documentMathSource } from "@/lib/chat/renderMathMl";
 import {
   extractCleanDocumentContent,
   inferDocumentTitle,
@@ -22,13 +24,67 @@ export function escapeHtml(s: string): string {
     .replace(/"/g, "&quot;");
 }
 
-function inlineToHtml(escaped: string): string {
-  return escaped
-    .replace(/\*\*\*([^*]+)\*\*\*/g, "<strong><em>$1</em></strong>")
-    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-    .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>")
-    .replace(/__([^_]+)__/g, "<u>$1</u>")
-    .replace(/`([^`]+)`/g, "<code>$1</code>");
+function mathSeedHtml(tex: string, display = false): string {
+  return '<span data-document-math="' + (display ? "display" : "inline") +
+    '" data-tex="' + escapeHtml(tex) + '">' + escapeHtml(documentMathSource(tex, display)) + "</span>";
+}
+
+function inlineToHtml(raw: string): string {
+  function render(nodes: InlineNode[]): string {
+    return nodes.map((node) => {
+      switch (node.type) {
+        case "text": return escapeHtml(node.text).replace(/__([^_]+)__/g, "<u>$1</u>");
+        case "code": return "<code>" + escapeHtml(node.text) + "</code>";
+        case "math": return mathSeedHtml(node.tex, node.display);
+        case "strong": return "<strong>" + render(node.children) + "</strong>";
+        case "em": return "<em>" + render(node.children) + "</em>";
+        case "link": {
+          const href = node.href && safeMarkdownHref(node.href);
+          const label = render(node.children);
+          return href ? '<a href="' + escapeHtml(href) + '">' + label + "</a>" : label;
+        }
+      }
+    }).join("");
+  }
+  return render(parseInlineMarkdown(raw));
+}
+
+/** Upgrade literal maths in saved pre-math-schema drafts, without rebuilding the
+ * surrounding document or modifying fenced/code-marked text. */
+export function upgradeDocumentMathContent(doc: DocJson): DocJson {
+  type Mark = { type: string; attrs?: Record<string, unknown> };
+  type ExistingNode = { type?: string; text?: string; marks?: Mark[]; content?: unknown[]; [key: string]: unknown };
+  function containsRich(nodes: InlineNode[]): boolean {
+    return nodes.some((n) => n.type === "math" || n.type === "link" ||
+      ((n.type === "strong" || n.type === "em") && containsRich(n.children)));
+  }
+  function convert(nodes: InlineNode[], marks: Mark[]): unknown[] {
+    function withMark(type: string, attrs?: Record<string, unknown>) {
+      return marks.some((m) => m.type === type) ? marks : [...marks, { type, ...(attrs ? { attrs } : {}) }];
+    }
+    return nodes.flatMap((n): unknown[] => {
+      switch (n.type) {
+        case "math": return [{ type: "documentMath", attrs: { tex: n.tex, display: Boolean(n.display) }, ...(marks.length ? { marks } : {}) }];
+        case "text": return n.text ? [{ type: "text", text: n.text, ...(marks.length ? { marks } : {}) }] : [];
+        case "code": return n.text ? [{ type: "text", text: n.text, marks: withMark("code") }] : [];
+        case "strong": return convert(n.children, withMark("bold"));
+        case "em": return convert(n.children, withMark("italic"));
+        case "link": return convert(n.children, n.href ? withMark("documentLink", { href: n.href }) : marks);
+      }
+    });
+  }
+  function visit(value: unknown): unknown[] {
+    if (!value || typeof value !== "object") return [value];
+    const node = value as ExistingNode;
+    if (node.type === "codeBlock") return [value];
+    if (node.type === "text" && typeof node.text === "string" && !node.marks?.some((m) => m.type === "code" || m.type === "documentLink")) {
+      const parsed = parseInlineMarkdown(node.text);
+      if (containsRich(parsed)) return convert(parsed, node.marks ?? []);
+    }
+    if (Array.isArray(node.content)) return [{ ...node, content: node.content.flatMap(visit) }];
+    return [value];
+  }
+  return { ...doc, content: (doc.content ?? []).flatMap(visit) };
 }
 
 /** Convert markdown document body into sanitized HTML for TipTap. */
@@ -49,17 +105,23 @@ export function markdownToEditorHtml(markdown: string): string {
       out.push(`<pre><code>${escapeHtml(code.join("\n"))}</code></pre>`);
       continue;
     }
+    const equation = readDisplayMath(lines, i);
+    if (equation) {
+      out.push("<p>" + mathSeedHtml(equation.tex, true) + "</p>");
+      i = equation.next;
+      continue;
+    }
     const heading = line.match(/^(#{1,3})\s+(.+)$/);
     if (heading) {
       const level = heading[1].length;
-      out.push(`<h${level}>${inlineToHtml(escapeHtml(heading[2]))}</h${level}>`);
+      out.push(`<h${level}>${inlineToHtml(heading[2])}</h${level}>`);
       i += 1;
       continue;
     }
     if (/^[-*+]\s+/.test(line)) {
       const items: string[] = [];
       while (i < lines.length && /^[-*+]\s+/.test(lines[i])) {
-        items.push(`<li><p>${inlineToHtml(escapeHtml(lines[i].replace(/^[-*+]\s+/, "")))}</p></li>`);
+        items.push(`<li><p>${inlineToHtml(lines[i].replace(/^[-*+]\s+/, ""))}</p></li>`);
         i += 1;
       }
       out.push(`<ul>${items.join("")}</ul>`);
@@ -68,7 +130,7 @@ export function markdownToEditorHtml(markdown: string): string {
     if (/^\d+\.\s+/.test(line)) {
       const items: string[] = [];
       while (i < lines.length && /^\d+\.\s+/.test(lines[i])) {
-        items.push(`<li><p>${inlineToHtml(escapeHtml(lines[i].replace(/^\d+\.\s+/, "")))}</p></li>`);
+        items.push(`<li><p>${inlineToHtml(lines[i].replace(/^\d+\.\s+/, ""))}</p></li>`);
         i += 1;
       }
       out.push(`<ol>${items.join("")}</ol>`);
@@ -91,12 +153,13 @@ export function markdownToEditorHtml(markdown: string): string {
       !lines[i].startsWith("```") &&
       !/^(#{1,3})\s+/.test(lines[i]) &&
       !/^[-*+]\s+/.test(lines[i]) &&
-      !/^\d+\.\s+/.test(lines[i])
+      !/^\d+\.\s+/.test(lines[i]) &&
+      !readDisplayMath(lines, i)
     ) {
       para.push(lines[i]);
       i += 1;
     }
-    out.push(`<p>${inlineToHtml(escapeHtml(para.join(" ")))}</p>`);
+    out.push(`<p>${inlineToHtml(para.join(" "))}</p>`);
   }
   return out.join("") || "<p></p>";
 }
@@ -108,7 +171,8 @@ export function tipTapJsonToMarkdown(doc: DocJson | null | undefined): string {
 
   function inlineText(node: unknown): string {
     if (!node || typeof node !== "object") return "";
-    const n = node as { type?: string; text?: string; marks?: Array<{ type: string }>; content?: unknown[] };
+    const n = node as { type?: string; text?: string; marks?: Array<{ type: string; attrs?: { href?: string } }>; attrs?: { tex?: string; display?: boolean }; content?: unknown[] };
+    if (n.type === "documentMath") return documentMathSource(n.attrs?.tex ?? "", n.attrs?.display === true);
     if (n.type === "text") {
       let t = n.text ?? "";
       const marks = new Set((n.marks ?? []).map((m) => m.type));
@@ -116,6 +180,8 @@ export function tipTapJsonToMarkdown(doc: DocJson | null | undefined): string {
       if (marks.has("bold") || marks.has("strong")) t = `**${t}**`;
       if (marks.has("italic") || marks.has("em")) t = `*${t}*`;
       if (marks.has("underline")) t = `__${t}__`;
+      const href = safeMarkdownHref(n.marks?.find((m) => m.type === "documentLink")?.attrs?.href ?? "");
+      if (href) t = `[${t}](${href})`;
       return t;
     }
     if (Array.isArray(n.content)) return n.content.map(inlineText).join("");
@@ -159,6 +225,10 @@ export function tipTapJsonToMarkdown(doc: DocJson | null | undefined): string {
         parts.push("");
         break;
       }
+      case "codeBlock":
+        parts.push("```" + "\n" + inlineText(n) + "\n```");
+        parts.push("");
+        break;
       case "horizontalRule":
         parts.push("---");
         parts.push("");
