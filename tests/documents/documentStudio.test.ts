@@ -198,3 +198,25 @@ describe("document math import and editing source", () => {
     expect(JSON.stringify(upgraded)).toContain('"type":"code"');
   });
 });
+
+describe("document maths review regressions", () => {
+  it("preserves multiplication signs in already edited draft text", () => {
+    const saved = { type: "doc" as const, content: [
+      { type: "paragraph", content: [{ type: "text", text: "Compute 2*3*4 and $x=3$." }] },
+    ] };
+    const migrated = upgradeDocumentMathContent(saved);
+    expect(tipTapJsonToMarkdown(migrated)).toBe("Compute 2*3*4 and $x=3$.");
+    expect(JSON.stringify(migrated)).not.toContain('"type":"italic"');
+  });
+  it("serializes equation formatting and destination and handles escaped dollar signs", () => {
+    const doc = { type: "doc" as const, content: [{ type: "paragraph", content: [
+      { type: "documentMath", attrs: { tex: "x=3", display: false }, marks: [
+        { type: "bold" }, { type: "documentLink", attrs: { href: "https://example.com" } },
+      ] },
+    ] }, { type: "paragraph", content: [{ type: "documentMath", attrs: { tex: "\\text{price \\$5}", display: false } }] }] };
+    const md = tipTapJsonToMarkdown(doc);
+    expect(md).toContain("[**$x=3$**](https://example.com)");
+    expect(md).toContain("\\(\\text{price \\$5}\\)");
+    expect(markdownToEditorHtml(md)).toContain('data-document-math="inline"');
+  });
+});
