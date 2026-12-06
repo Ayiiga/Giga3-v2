@@ -6,6 +6,7 @@ import {
   markdownToEditorHtml,
   slugFilename,
   tipTapJsonToMarkdown,
+  upgradeDocumentMathContent,
 } from "../../web/lib/documents/model";
 import { exportDocumentPdf } from "../../web/lib/documents/exportPdf";
 import { exportDocumentDocx } from "../../web/lib/documents/exportDocx";
@@ -171,5 +172,29 @@ describe("document exports", () => {
     );
     await expect(exportDocumentPdf(doc)).resolves.toBeInstanceOf(Uint8Array);
     await expect(exportDocumentDocx(doc)).resolves.toBeInstanceOf(Uint8Array);
+  });
+});
+
+describe("document math import and editing source", () => {
+  it("seeds separate display and inline equation nodes with safe links", () => {
+    const input = "Given $a=2$.\n\n$$x=\\frac{7\\pm\\sqrt{25}}{4}$$\n\nSee [reference](https://example.com) and [bad](javascript:alert(1)).";
+    const html = markdownToEditorHtml(input);
+    expect(html).toContain('data-document-math="inline"');
+    expect(html).toContain('data-document-math="display"');
+    expect(html).toContain('href="https://example.com"');
+    expect(html).not.toContain("javascript:");
+  });
+  it("preserves maths and link source in drafts and upgrades legacy text without mutating the original", () => {
+    const legacy = { type: "doc" as const, content: [
+      { type: "paragraph", content: [{ type: "text", text: "Result: $x=3$" }] },
+      { type: "paragraph", content: [{ type: "text", text: "$x$", marks: [{ type: "code" }] }] },
+      { type: "paragraph", content: [{ type: "text", text: "[reference](https://example.com)" }] },
+    ] };
+    const upgraded = upgradeDocumentMathContent(legacy);
+    expect(JSON.stringify(upgraded)).toContain("documentMath");
+    expect(JSON.stringify(legacy)).not.toContain("documentMath");
+    expect(tipTapJsonToMarkdown(upgraded)).toContain("Result: $x=3$");
+    expect(tipTapJsonToMarkdown(upgraded)).toContain("reference](https://example.com)");
+    expect(JSON.stringify(upgraded)).toContain('"type":"code"');
   });
 });
