@@ -1,6 +1,6 @@
 import type { DocJson, DocumentTemplateKind, GigaDocument } from "@/lib/documents/types";
 import { defaultPaper } from "@/lib/documents/types";
-import { parseInlineMarkdown, readDisplayMath, safeMarkdownHref, type InlineNode } from "@/lib/chat/messageMarkdownParser";
+import { matchInlineMath, matchLink, parseInlineMarkdown, readDisplayMath, safeMarkdownHref, type InlineNode } from "@/lib/chat/messageMarkdownParser";
 import { documentMathSource } from "@/lib/chat/renderMathMl";
 import {
   extractCleanDocumentContent,
@@ -54,32 +54,41 @@ function inlineToHtml(raw: string): string {
 export function upgradeDocumentMathContent(doc: DocJson): DocJson {
   type Mark = { type: string; attrs?: Record<string, unknown> };
   type ExistingNode = { type?: string; text?: string; marks?: Mark[]; content?: unknown[]; [key: string]: unknown };
-  function containsRich(nodes: InlineNode[]): boolean {
-    return nodes.some((n) => n.type === "math" || n.type === "link" ||
-      ((n.type === "strong" || n.type === "em") && containsRich(n.children)));
-  }
-  function convert(nodes: InlineNode[], marks: Mark[]): unknown[] {
-    function withMark(type: string, attrs?: Record<string, unknown>) {
-      return marks.some((m) => m.type === type) ? marks : [...marks, { type, ...(attrs ? { attrs } : {}) }];
-    }
-    return nodes.flatMap((n): unknown[] => {
-      switch (n.type) {
-        case "math": return [{ type: "documentMath", attrs: { tex: n.tex, display: Boolean(n.display) }, ...(marks.length ? { marks } : {}) }];
-        case "text": return n.text ? [{ type: "text", text: n.text, ...(marks.length ? { marks } : {}) }] : [];
-        case "code": return n.text ? [{ type: "text", text: n.text, marks: withMark("code") }] : [];
-        case "strong": return convert(n.children, withMark("bold"));
-        case "em": return convert(n.children, withMark("italic"));
-        case "link": return convert(n.children, n.href ? withMark("documentLink", { href: n.href }) : marks);
+  function upgradeText(source: string, marks: Mark[]): unknown[] {
+    const result: unknown[] = [];
+    let start = 0;
+    const emitText = (text: string, active: Mark[]) => {
+      if (text) result.push({ type: "text", text, ...(active.length ? { marks: active } : {}) });
+    };
+    for (let index = 0; index < source.length; index++) {
+      if (source[index] === "\x60") {
+        const end = source.indexOf("\x60", index + 1);
+        if (end >= 0) { index = end; continue; }
       }
-    });
+      const math = (source[index] === "$" || source[index] === "\\") ? matchInlineMath(source, index) : null;
+      const link = source[index] === "[" ? matchLink(source, index) : null;
+      const href = link && safeMarkdownHref(link.href);
+      if (!math && !(link && href)) continue;
+      emitText(source.slice(start, index), marks);
+      if (math) {
+        result.push({ type: "documentMath", attrs: { tex: math.tex, display: Boolean(math.display) }, ...(marks.length ? { marks } : {}) });
+        start = math.end;
+      } else if (link && href) {
+        const linkedMarks = [...marks, { type: "documentLink", attrs: { href } }];
+        result.push(...upgradeText(link.label, linkedMarks));
+        start = link.end;
+      }
+      index = start - 1;
+    }
+    emitText(source.slice(start), marks);
+    return result;
   }
   function visit(value: unknown): unknown[] {
     if (!value || typeof value !== "object") return [value];
     const node = value as ExistingNode;
     if (node.type === "codeBlock") return [value];
     if (node.type === "text" && typeof node.text === "string" && !node.marks?.some((m) => m.type === "code" || m.type === "documentLink")) {
-      const parsed = parseInlineMarkdown(node.text);
-      if (containsRich(parsed)) return convert(parsed, node.marks ?? []);
+      return upgradeText(node.text, node.marks ?? []);
     }
     if (Array.isArray(node.content)) return [{ ...node, content: node.content.flatMap(visit) }];
     return [value];
@@ -172,9 +181,8 @@ export function tipTapJsonToMarkdown(doc: DocJson | null | undefined): string {
   function inlineText(node: unknown): string {
     if (!node || typeof node !== "object") return "";
     const n = node as { type?: string; text?: string; marks?: Array<{ type: string; attrs?: { href?: string } }>; attrs?: { tex?: string; display?: boolean }; content?: unknown[] };
-    if (n.type === "documentMath") return documentMathSource(n.attrs?.tex ?? "", n.attrs?.display === true);
-    if (n.type === "text") {
-      let t = n.text ?? "";
+    if (n.type === "text" || n.type === "documentMath") {
+      let t = n.type === "documentMath" ? documentMathSource(n.attrs?.tex ?? "", n.attrs?.display === true) : n.text ?? "";
       const marks = new Set((n.marks ?? []).map((m) => m.type));
       if (marks.has("code")) t = `\`${t}\``;
       if (marks.has("bold") || marks.has("strong")) t = `**${t}**`;
