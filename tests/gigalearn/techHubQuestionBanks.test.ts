@@ -167,7 +167,8 @@ describe("Technology Learning Hub question banks", () => {
     const args = { courseSlug, topicId, mode: "practice_test", questionType: "mcq", count: 10, seed: 31 } as const;
     expect(pool.length).toBeGreaterThan(20);
     if (topicId === "english") {
-      expect(pool.length).toBe(getExamBankMeta(courseSlug)?.topics.find((topic) => topic.id === topicId)?.questionCount);
+      const topic = getExamBankMeta(courseSlug)?.topics.find((entry) => entry.id === topicId);
+      expect(pool.length).toBe((topic?.questionCount ?? 0) - (topic?.structuredCount ?? 0));
       expect(pool).toHaveLength(150);
       expect(pool.every((question) => question.explanation.trim() && question.options[question.correctIndex]?.trim())).toBe(true);
       const reading = pool.filter((question) => question.questionId.startsWith("exam-bece-english-reading-"));
