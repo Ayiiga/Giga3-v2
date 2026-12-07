@@ -54,7 +54,11 @@ Production domain (from `frontend/CNAME`): **`www.giga3ai.com`** — attach this
    | Variable | Required | Purpose |
    |----------|----------|---------|
    | `OPENAI_API_KEY` | **Yes** | Chat (`platform.sendMessage`, legacy `ai.askAI`) |
-   | `OPENAI_MODEL` | No | Default `gpt-4o-mini` |
+   | `OPENAI_CHAT_MODEL_FREE` | No | Free chat model, default `gpt-5-nano` |
+   | `OPENAI_CHAT_MODEL_BASIC` | No | Active Basic chat model, default `gpt-5-mini` |
+   | `OPENAI_CHAT_MODEL_PRO` | No | Active Pro chat model, default `gpt-5` |
+   | `OPENAI_CHAT_MODEL_PREMIUM` | No | Active Premium chat model, default `gpt-5.2` |
+   | `OPENAI_MODEL` | No | Legacy routing default `gpt-4o-mini` |
    | `OPENAI_FALLBACK_MODEL` | No | Backup OpenAI model in failover |
    | `OPENAI_FALLBACK_API_KEY` | No | Optional second OpenAI key |
    | `OPENAI_IMAGE_MODEL` | No | Chat/Media OpenAI image model, default `gpt-image-1` (generations + edits when account supports it) |

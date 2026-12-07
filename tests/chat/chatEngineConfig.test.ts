@@ -1,8 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
+  buildRoutingContextFromUser,
+  completeChatWithFailover,
   looksLikeOpenAiApiKey,
   looksLikeOpenAiModel,
   normalizeGeminiChatModel,
+  resolveSubscriptionChatModel,
 } from "../../convex/chatEngine";
 
 describe("looksLikeOpenAiModel", () => {
@@ -52,5 +55,61 @@ describe("normalizeGeminiChatModel", () => {
   });
   it("replaces image models with the chat default", () => {
     expect(normalizeGeminiChatModel("imagen-4.0-fast-generate-001")).toBe("gemini-2.5-flash");
+  });
+});
+
+describe("subscription chat model assignment", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it.each([
+    ["free", "gpt-5-nano"],
+    ["basic", "gpt-5-mini"],
+    ["pro", "gpt-5"],
+    ["premium", "gpt-5.2"],
+  ] as const)("selects the %s model for an active account", (plan, model) => {
+    const context = buildRoutingContextFromUser({
+      subscriptionPlan: plan,
+      subscriptionExpiresAt: Date.now() + 60_000,
+      mode: "general",
+      query: "Explain fractions",
+    });
+    expect(context.modelPlan).toBe(plan);
+    expect(resolveSubscriptionChatModel(plan)).toBe(model);
+  });
+
+  it.each(["free", "premium", "unknown"])("keeps inactive %s accounts on the free model even with purchased credits", (plan) => {
+    const context = buildRoutingContextFromUser({
+      subscriptionPlan: plan,
+      subscriptionExpiresAt: Date.now() - 60_000,
+      hasPurchasedCredits: true,
+      chatSystem: "pro",
+      mode: "general",
+      query: "Explain fractions",
+    });
+    expect(context.modelPlan).toBe("free");
+  });
+
+  it("calls OpenAI with the plan model and the compatible token parameter", async () => {
+    vi.stubEnv("OPENAI_API_KEY", "sk-test-key-for-routing");
+    vi.stubEnv("OPENAI_CHAT_MODEL_FREE", "gpt-5-nano");
+    const fetchMock = vi.fn(async (_url: unknown, options?: RequestInit) => {
+      const payload = JSON.parse(String(options?.body));
+      expect(payload.model).toBe("gpt-5-nano");
+      expect(payload.max_completion_tokens).toBeGreaterThan(0);
+      expect(payload).not.toHaveProperty("max_tokens");
+      expect(payload).not.toHaveProperty("temperature");
+      return Response.json({ choices: [{ message: { content: "One half." } }] });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const query = "Explain fractions";
+    const result = await completeChatWithFailover(
+      [{ role: "user", content: query }],
+      buildRoutingContextFromUser({ subscriptionPlan: "free", mode: "general", query })
+    );
+    expect(result).toMatchObject({ content: "One half.", providerId: "openai_primary" });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });
