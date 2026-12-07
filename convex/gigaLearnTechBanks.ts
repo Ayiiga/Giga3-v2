@@ -126,6 +126,20 @@ async function requireActiveEnrolment(ctx: { db: any }, email: string, courseSlu
   return { enrolment, slug, meta, course };
 }
 
+/** Public aggregate inventory only; no stems, answer keys, or learner data. */
+export const getBecePracticeInventory = query({
+  args: {},
+  handler: async () => {
+    const slug = "exam-bece-prep";
+    const meta = getTechCourseMeta(slug);
+    return (meta?.topics ?? []).map((topic) => {
+      const mcqCount = getTechBankQuestions(slug, { topicId: topic.id, questionType: "mcq", freeTierOnly: true }).length;
+      const structuredCount = getTechBankQuestions(slug, { topicId: topic.id, questionType: "structured", freeTierOnly: true }).length;
+      return { id: topic.id, label: topic.label, mcqCount, structuredCount, questionCount: mcqCount + structuredCount };
+    });
+  },
+});
+
 export const listTechHubCatalogue = query({
   args: {},
   handler: async () => {
