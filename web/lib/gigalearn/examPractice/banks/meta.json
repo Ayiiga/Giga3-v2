@@ -6,15 +6,15 @@
       "title": "Ghana BECE Preparation",
       "sourceDocument": "Ghana_BECE_Preparation_500_Objective_Questions_Explained_c887.pdf",
       "approvedQuestionCount": 232,
-      "pendingQuestionCount": 505,
-      "mcqCount": 607,
+      "pendingQuestionCount": 594,
+      "mcqCount": 666,
       "trueFalseCount": 0,
       "topics": [
         {
           "id": "integrated-science",
           "label": "Integrated Science",
-          "questionCount": 50,
-          "structuredCount": 10
+          "questionCount": 80,
+          "structuredCount": 20
         },
         {
           "id": "social-studies",
@@ -49,8 +49,8 @@
         {
           "id": "mathematics",
           "label": "Mathematics",
-          "questionCount": 65,
-          "structuredCount": 10
+          "questionCount": 95,
+          "structuredCount": 20
         },
         {
           "id": "french",
@@ -61,8 +61,8 @@
         {
           "id": "english",
           "label": "English Language",
-          "questionCount": 160,
-          "structuredCount": 10
+          "questionCount": 189,
+          "structuredCount": 20
         },
         {
           "id": "ghanaian-language-culture",
@@ -71,7 +71,7 @@
           "structuredCount": 70
         }
       ],
-      "structuredCount": 130
+      "structuredCount": 160
     },
     {
       "bankId": "teacher-promotion",
