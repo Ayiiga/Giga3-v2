@@ -191,14 +191,33 @@ describe("Technology Learning Hub question banks", () => {
     const teacherMeta = getExamBankMeta("exam-teacher-promotion");
     const ad2Meta = getExamBankMeta("exam-ad2-study-guide");
     expect(beceMeta?.approvedQuestionCount).toBe(232);
-    expect(beceMeta?.pendingQuestionCount).toBe(415);
+    expect(beceMeta?.pendingQuestionCount).toBe(505);
     expect(beceMeta?.topics.find((t) => t.id === "ghanaian-language-culture")?.label).toBe("Asante Twi");
     expect(teacherMeta?.approvedQuestionCount).toBe(238);
     expect(teacherMeta?.pendingQuestionCount).toBe(58);
     expect(ad2Meta?.approvedQuestionCount).toBe(0);
 
     const bece = getTechBankQuestions("exam-bece-prep");
-    expect(bece.length).toBe(647);
+    expect(bece.length).toBe(737);
+    for (const topic of beceMeta?.topics ?? []) {
+      const mcq = getTechBankQuestions("exam-bece-prep", { topicId: topic.id, questionType: "mcq", freeTierOnly: true });
+      const written = getTechBankQuestions("exam-bece-prep", { topicId: topic.id, questionType: "structured", freeTierOnly: true });
+      expect(mcq.length, topic.id).toBe(topic.questionCount - (topic.structuredCount ?? 0));
+      expect(written.length, topic.id).toBe(topic.structuredCount ?? 0);
+    }
+    const newItems = bece.filter((q) => q.questionId.startsWith("exam-bece-dec26-"));
+    expect(newItems.filter((q) => q.questionType === "mcq")).toHaveLength(30);
+    expect(newItems.filter((q) => q.questionType === "structured")).toHaveLength(60);
+    for (const q of newItems) {
+      expect(q.sourceType).toBe("original_practice");
+      expect(q.verificationStatus).toBe("awaiting_verification");
+      expect(q.explanation.trim()).not.toBe("");
+      if (q.questionType === "structured") {
+        expect(q.markingGuide?.length).toBeGreaterThan(0);
+        expect(q.maxMarks).toBe(1);
+        expect(toPublicTechQuestion(q)).not.toHaveProperty("markingGuide");
+      }
+    }
     const asanteTwi = getTechBankQuestions("exam-bece-prep", { topicId: "ghanaian-language-culture" });
     expect(asanteTwi).toHaveLength(306);
     expect(asanteTwi.every((q) => q.reviewStatus === "pending_review")).toBe(true);
@@ -345,6 +364,23 @@ describe("Technology Learning Hub question banks", () => {
     });
     expect(graded.score).toBe(graded.maxScore);
     expect(graded.percent).toBe(100);
+  });
+
+  it("uses separate BECE objective and written inventories and routes", () => {
+    const server = read("convex/gigaLearnTechBanks.ts");
+    const inventory = server.slice(server.indexOf("export const getBecePracticeInventory"), server.indexOf("export const listTechHubCatalogue"));
+    expect(inventory).toContain('questionType: "mcq"');
+    expect(inventory).toContain('questionType: "structured"');
+    expect(inventory).toContain("freeTierOnly: true");
+    expect(inventory).not.toContain("correctIndex");
+    const hub = read("web/components/gigalearn/exam/ExamPracticeHub.tsx");
+    expect(hub).toContain("getBecePracticeInventory");
+    expect(hub).toContain("qtype=${format}");
+    expect(hub).toContain('format === "structured" ? writtenCount : objectiveCount');
+    expect(hub).toContain("Math.min(subjectCount, EXAM_PRACTICE_PREMIUM_QUESTION_COUNT)");
+    const tech = read("web/components/gigalearn/academy/TechHubPractice.tsx");
+    expect(tech).toContain("getBecePracticeInventory");
+    expect(tech).toContain("text-slate-700");
   });
 
   it("guards immediate BECE written feedback until a response is persisted", () => {
