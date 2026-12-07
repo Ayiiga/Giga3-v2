@@ -1,5 +1,7 @@
 
 import OpenAI from "openai";
+import { isSubscriptionActive } from "./creditsConfig";
+import type { SubscriptionPlanId } from "./subscriptionPlans";
 import { falOpenRouterChatComplete, getFalApiKey } from "./falClient";
 import { resolveHedgeDelayMs, runHedgedAttempts } from "./chatHedging";
 import {
@@ -33,6 +35,7 @@ export type ChatCompletionAttachment = {
 
 export type ChatRoutingContext = {
   tier: AiProviderTier;
+  modelPlan?: SubscriptionPlanId;
   mode: string;
   query: string;
   chatSystem?: string;
@@ -134,6 +137,19 @@ export function looksLikeOpenAiModel(raw: string | undefined): boolean {
   if (/_(pk|sk)_/i.test(model)) return false;
   if (/^domain[-_]/i.test(model)) return false;
   return /^[a-z0-9][a-z0-9._:/-]*$/i.test(model);
+}
+
+const SUBSCRIPTION_CHAT_MODELS = {
+  free: { envKey: "OPENAI_CHAT_MODEL_FREE", defaultModel: "gpt-5-nano" },
+  basic: { envKey: "OPENAI_CHAT_MODEL_BASIC", defaultModel: "gpt-5-mini" },
+  pro: { envKey: "OPENAI_CHAT_MODEL_PRO", defaultModel: "gpt-5" },
+  premium: { envKey: "OPENAI_CHAT_MODEL_PREMIUM", defaultModel: "gpt-5.2" },
+} satisfies Record<SubscriptionPlanId, { envKey: string; defaultModel: string }>;
+
+export function resolveSubscriptionChatModel(plan: SubscriptionPlanId): string {
+  const { envKey, defaultModel } = SUBSCRIPTION_CHAT_MODELS[plan];
+  const configured = process.env[envKey]?.trim();
+  return configured && looksLikeOpenAiModel(configured) ? configured : defaultModel;
 }
 
 /** OpenAI API keys start with "sk-"; anything else is a misconfiguration. */
@@ -292,8 +308,9 @@ async function openaiComplete(
   const response = await client.chat.completions.create({
     model,
     messages,
-    temperature,
-    max_tokens: maxTokens,
+    ...(/^(?:gpt-[5-9]|o[1-9])(?:[.-]|$)/i.test(model)
+      ? { max_completion_tokens: maxTokens }
+      : { temperature, max_tokens: maxTokens }),
   });
   const text = response.choices[0]?.message?.content?.trim();
   if (!text) {
@@ -585,7 +602,8 @@ async function runSequentialPlan(
   attempts: Attempt[],
   primaryProvider: ChatProviderId,
   timeoutMs: number,
-  budgetMs = Number.POSITIVE_INFINITY
+  budgetMs = Number.POSITIVE_INFINITY,
+  hedgeDelayMs = resolveHedgeDelayMs()
 ): Promise<ChatEngineResult | null> {
   const planStarted = Date.now();
   const log = (level: "log" | "warn" | "error", payload: Record<string, unknown>) =>
@@ -597,7 +615,7 @@ async function runSequentialPlan(
       run: () => withProviderTimeout(attempt.id, timeoutMs, attempt.run),
     })),
     {
-      hedgeDelayMs: resolveHedgeDelayMs(),
+      hedgeDelayMs,
       budgetMs,
       onEvent: (event) => {
         if (event.type === "start") {
@@ -670,6 +688,16 @@ export async function completeChatWithFailover(
     chatSystem: routing?.chatSystem,
   });
 
+  const modelPlan = routing?.modelPlan;
+  const useSubscriptionModel = modelPlan !== undefined && plan.requestKind === "text_chat";
+  if (useSubscriptionModel && !plan.enableWebSearch) {
+    plan.primaryProvider = "openai_primary";
+    plan.failoverOrder = [
+      "openai_primary",
+      ...plan.failoverOrder.filter((provider) => provider !== "openai_primary"),
+    ];
+  }
+
   const apiKey = process.env.OPENAI_API_KEY?.trim();
   const primaryModel = looksLikeOpenAiModel(process.env.OPENAI_MODEL)
     ? (process.env.OPENAI_MODEL as string).trim()
@@ -677,8 +705,12 @@ export async function completeChatWithFailover(
   const premiumModel = looksLikeOpenAiModel(process.env.OPENAI_PREMIUM_MODEL)
     ? (process.env.OPENAI_PREMIUM_MODEL as string).trim()
     : "gpt-4o";
-  const openAiModel = tier === "premium" ? premiumModel : primaryModel;
-  const fallbackModel = looksLikeOpenAiModel(process.env.OPENAI_FALLBACK_MODEL)
+  const openAiModel = useSubscriptionModel
+    ? resolveSubscriptionChatModel(modelPlan)
+    : tier === "premium" ? premiumModel : primaryModel;
+  const fallbackModel = useSubscriptionModel
+    ? resolveSubscriptionChatModel("free")
+    : looksLikeOpenAiModel(process.env.OPENAI_FALLBACK_MODEL)
     ? (process.env.OPENAI_FALLBACK_MODEL as string).trim()
     : "gpt-3.5-turbo";
   const secondaryKeyRaw = process.env.OPENAI_FALLBACK_API_KEY?.trim();
@@ -739,7 +771,8 @@ export async function completeChatWithFailover(
     attempts,
     plan.primaryProvider,
     timeoutMs,
-    cfg.totalBudgetMs
+    cfg.totalBudgetMs,
+    useSubscriptionModel && !plan.enableWebSearch ? 0 : undefined
   );
   if (sequential) return sequential;
 
@@ -770,7 +803,14 @@ export function buildRoutingContextFromUser(args: {
   query: string;
   chatSystem?: string;
 }): ChatRoutingContext {
+  const plan = args.subscriptionPlan;
+  const modelPlan =
+    (plan === "basic" || plan === "pro" || plan === "premium") &&
+    isSubscriptionActive(plan, args.subscriptionExpiresAt)
+      ? plan
+      : "free";
   return {
+    modelPlan,
     tier: resolveAiProviderTier({
       subscriptionPlan: args.subscriptionPlan,
       subscriptionExpiresAt: args.subscriptionExpiresAt,
