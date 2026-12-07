@@ -1,4 +1,4 @@
-import { describe, expect, it, beforeAll } from "vitest";
+import { describe, expect, it, beforeAll, vi } from "vitest";
 import {
   createAdminSessionToken,
   isConfiguredAdminKey,
@@ -19,6 +19,18 @@ describe("adminSessionAuth", () => {
   it("issues and verifies admin session tokens", async () => {
     const token = await createAdminSessionToken(60_000);
     await expect(verifyAdminSessionToken(token)).resolves.toBe(true);
+  });
+
+  it("requires an independent admin signing secret", async () => {
+    vi.stubEnv("SESSION_SIGNING_SECRET", "ordinary-user-test-secret");
+    try {
+      vi.stubEnv("ADMIN_SESSION_SIGNING_SECRET", "");
+      await expect(createAdminSessionToken()).rejects.toThrow("Dedicated admin session signing");
+      vi.stubEnv("ADMIN_SESSION_SIGNING_SECRET", "ordinary-user-test-secret");
+      await expect(createAdminSessionToken()).rejects.toThrow("Dedicated admin session signing");
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it("rejects tampered admin session tokens", async () => {
