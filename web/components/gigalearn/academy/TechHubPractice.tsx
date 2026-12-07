@@ -8,6 +8,7 @@ import { ConvexAppShell } from "@/components/providers/ConvexAppShell";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { ProductSignInPrompt } from "@/components/seo/ProductSignInPrompt";
 import { getSessionToken } from "@/lib/auth";
+import { getConvexClient } from "@/lib/convex";
 import { hasPersistedAuth } from "@/lib/auth/sessionRestore";
 import { getBuiltinAcademyCourse } from "@/lib/gigalearn/academy/courseCatalog";
 import { techModeShowsImmediateFeedback } from "@/lib/gigalearn/academy/techBanks/immediateFeedback";
@@ -89,10 +90,18 @@ function TechHubInner() {
     () => (courseSlug ? getBuiltinAcademyCourse(courseSlug) : undefined),
     [courseSlug]
   );
-  const meta = useMemo(
-    () => (courseSlug ? getTechCourseMeta(courseSlug) : undefined),
-    [courseSlug]
-  );
+  const [liveInventory, setLiveInventory] = useState<Array<{ id: string; label: string; mcqCount: number; structuredCount: number; questionCount: number }> | null>(null);
+  useEffect(() => {
+    if (!requiresBeceSubject) return;
+    let active = true;
+    const client = getConvexClient();
+    if (client) void client.query(api.gigaLearnTechBanks.getBecePracticeInventory, {}).then((rows) => { if (active) setLiveInventory(rows); }).catch(() => { if (active) setLiveInventory(null); });
+    return () => { active = false; };
+  }, [requiresBeceSubject]);
+  const meta = useMemo(() => {
+    const base = courseSlug ? getTechCourseMeta(courseSlug) : undefined;
+    return base && requiresBeceSubject && liveInventory ? { ...base, topics: liveInventory } : base;
+  }, [courseSlug, requiresBeceSubject, liveInventory]);
 
   const summary = useQuery(
     api.gigaLearnTechBanks.getTechCoursePracticeSummary,
@@ -133,7 +142,8 @@ function TechHubInner() {
       const available = questionType === "structured" ? topic?.structuredCount ?? 0
         : questionType === "mcq" && topic?.structuredCount ? topic.questionCount - topic.structuredCount
         : topic?.questionCount ?? meta?.extractedFromSource ?? 0;
-      return [...new Set([5, 10, 15, 20, 50, 100, 200, available].filter((n) => n > 0 && n <= available))];
+      const cap = Math.min(available, EXAM_PRACTICE_PREMIUM_QUESTION_COUNT);
+      return [...new Set([5, 10, 15, 20, 50, 100, 200, 300, 400, cap].filter((n) => n > 0 && n <= cap))];
     }
     return premiumAccess ? [10, 20, 50, 100, 200, EXAM_PRACTICE_PREMIUM_QUESTION_COUNT]
       : [10, 20, 30, EXAM_PRACTICE_FREE_QUESTION_COUNT];
@@ -539,7 +549,7 @@ function TechHubInner() {
           className={cn(ACADEMY_SURFACE_CLASS.catalogue, "space-y-4 p-4 sm:p-6")}
           data-testid="tech-practice-results"
         >
-          <div ref={resultsRef} tabIndex={-1} className="rounded-2xl bg-gradient-to-br from-indigo-800 to-fuchsia-800 p-4 text-white">
+          <div ref={resultsRef} tabIndex={-1} className="rounded-2xl border border-violet-200 bg-violet-50 p-4 text-violet-950">
             <h2 className="text-xl font-extrabold">Session complete</h2>
             {openExamPractice && mode !== "revision" ? (
               <button type="button" disabled={busy} onClick={() => void onStart()}
@@ -900,7 +910,7 @@ function TechHubInner() {
                     rows={requiresBeceSubject && (current.maxMarks ?? 0) <= 2 ? 2 : 8}
                     disabled={busy || revealed}
                     placeholder={requiresBeceSubject && (current.maxMarks ?? 0) <= 2 ? "Type your short answer here." : "Write your answer here. Explain your points clearly and use examples where needed."}
-                    className="min-h-40 w-full rounded-xl border border-slate-300 bg-white p-3 text-base text-slate-900 outline-none focus:border-violet-600 focus:ring-2 focus:ring-violet-200 disabled:bg-slate-50"
+                    className={cn("w-full rounded-xl border border-slate-300 bg-white p-3 text-base text-slate-900 outline-none focus:border-violet-600 focus:ring-2 focus:ring-violet-200 disabled:bg-slate-50", requiresBeceSubject && (current.maxMarks ?? 0) <= 2 ? "min-h-16" : "min-h-40")}
                     data-testid="structured-response-input"
                   />
                   <div className="flex items-center justify-between gap-3 text-xs text-slate-500">
@@ -1106,7 +1116,7 @@ function TechHubInner() {
           <section className={cn(ACADEMY_SURFACE_CLASS.catalogue, "space-y-4 rounded-2xl p-4 sm:p-6")} data-testid="tech-practice-setup">
             <div className="rounded-2xl bg-gradient-to-br from-indigo-800 to-fuchsia-800 p-4 text-white">
               <h3 className="text-xl font-extrabold">Start your practice test</h3>
-              <p className="mt-1 text-sm text-indigo-100">Choose a mode and how many questions to practise.</p>
+              <p className="mt-1 text-sm text-slate-700">Choose a mode and how many questions to practise.</p>
             </div>
             <fieldset className="space-y-2">
               <legend className="text-sm font-semibold text-slate-800">Practice mode</legend>
@@ -1143,7 +1153,7 @@ function TechHubInner() {
                 <span className="mb-1 block font-bold">{requiresBeceSubject ? "Choose a subject" : "Choose a topic"}</span>
                 <select className="min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3" value={topicId} onChange={(e) => { setTopicId(e.target.value); setQuestionType(openExamPractice ? "mcq" : ""); }}>
                   {!requiresBeceSubject ? <option value="">All topics / pick one</option> : null}
-                  {meta.topics.map((t) => <option key={t.id} value={t.id}>{t.label} ({requiresBeceSubject ? `${t.questionCount - (t.structuredCount ?? 0)} multiple-choice` : t.questionCount})</option>)}
+                  {meta.topics.map((t) => <option key={t.id} value={t.id}>{t.label} ({requiresBeceSubject ? `${t.questionCount - (t.structuredCount ?? 0)} objective · ${t.structuredCount ?? 0} written` : t.questionCount})</option>)}
                 </select>
               </label>
             )}
@@ -1165,6 +1175,7 @@ function TechHubInner() {
                   ))}
                 </div>
                 <p className="text-xs leading-5 text-slate-500">Only question formats with published items in this bank can be selected.</p>
+                {requiresBeceSubject && !liveInventory && <p className="text-xs text-slate-600">Showing last published catalogue counts; live availability may differ.</p>}
               </fieldset>
             ) : null}
             <label className="block text-sm">
