@@ -159,11 +159,33 @@ describe("Technology Learning Hub question banks", () => {
     expect(getTechBankQuestions("mobile-app-development")).toHaveLength(0);
   });
 
+  it.each([
+    ["exam-bece-prep", "english"],
+    ["exam-wassce-english", undefined],
+  ])("uses unseen questions before starting a review set for %s", (courseSlug, topicId) => {
+    const pool = getTechBankQuestions(courseSlug, { topicId, questionType: "mcq" });
+    const args = { courseSlug, topicId, mode: "practice_test", questionType: "mcq", count: 10, seed: 31 } as const;
+    expect(pool.length).toBeGreaterThan(20);
+    if (topicId === "english") {
+      expect(pool.length).toBe(getExamBankMeta(courseSlug)?.topics.find((topic) => topic.id === topicId)?.questionCount);
+      expect(pool.filter((question) => question.questionId.startsWith("exam-bece-english-practice-") && question.explanation.trim())).toHaveLength(20);
+    }
+    const first = selectTechQuestionIds(args);
+    const second = selectTechQuestionIds({ ...args, seenQuestionIds: new Set(first) });
+    expect(second).toHaveLength(10);
+    expect(second.every((id) => !first.includes(id))).toBe(true);
+    const remaining = pool.at(-1)!.questionId;
+    const seenQuestionIds = new Set(pool.slice(0, -1).map((question) => question.questionId));
+    expect(selectTechQuestionIds({ ...args, seenQuestionIds })).toEqual([remaining]);
+    seenQuestionIds.add(remaining);
+    expect(selectTechQuestionIds({ ...args, seenQuestionIds })).toHaveLength(10);
+  });
+
   it("wires BECE and Teacher Promotion exam banks into shared practice loader", () => {
     const beceMeta = getExamBankMeta("exam-bece-prep");
     const teacherMeta = getExamBankMeta("exam-teacher-promotion");
     const ad2Meta = getExamBankMeta("exam-ad2-study-guide");
-    expect(beceMeta?.approvedQuestionCount).toBe(97);
+    expect(beceMeta?.approvedQuestionCount).toBe(117);
     expect(beceMeta?.pendingQuestionCount).toBe(415);
     expect(beceMeta?.topics.find((t) => t.id === "ghanaian-language-culture")?.label).toBe("Asante Twi");
     expect(teacherMeta?.approvedQuestionCount).toBe(238);
@@ -171,7 +193,7 @@ describe("Technology Learning Hub question banks", () => {
     expect(ad2Meta?.approvedQuestionCount).toBe(0);
 
     const bece = getTechBankQuestions("exam-bece-prep");
-    expect(bece.length).toBe(512);
+    expect(bece.length).toBe(532);
     const asanteTwi = getTechBankQuestions("exam-bece-prep", { topicId: "ghanaian-language-culture" });
     expect(asanteTwi).toHaveLength(306);
     expect(asanteTwi.every((q) => q.reviewStatus === "pending_review")).toBe(true);

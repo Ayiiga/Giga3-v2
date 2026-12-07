@@ -19143,6 +19143,426 @@
         "structured_response",
         "editorial_review_required"
       ]
+    },
+    {
+      "questionId": "exam-bece-english-practice-001",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Choose the verb that completes the sentence. Neither of the two keys ___ the back door.",
+      "options": [
+        "opens",
+        "open",
+        "have opened",
+        "were opening"
+      ],
+      "correctIndex": 0,
+      "explanation": "Use the singular verb “opens” because “neither” refers to each key individually.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 1,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-002",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Choose the correct punctuation. Ama asked ___Where did you leave the bag?”",
+      "options": [
+        ": ’",
+        ", “",
+        "; “",
+        ". ’"
+      ],
+      "correctIndex": 1,
+      "explanation": "A comma separates the reporting clause from the direct quotation, which begins with double quotation marks.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 2,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-003",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Which sentence gives the clearest instruction for returning a library book?",
+      "options": [
+        "The desk where books sometimes go is in the library.",
+        "You may perhaps give the book to someone later.",
+        "Return the book to the library desk by Friday.",
+        "It was a book from the library on Friday."
+      ],
+      "correctIndex": 2,
+      "explanation": "A clear instruction tells the reader what to do, where to do it and by when.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 3,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-004",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Choose the pronoun that completes the sentence. The coach thanked Kojo and ___ after the game.",
+      "options": [
+        "I",
+        "mine",
+        "myself",
+        "me"
+      ],
+      "correctIndex": 3,
+      "explanation": "“Me” is the object form of the pronoun. The coach thanked two people, Kojo and me.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 4,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-005",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Which word is closest in meaning to “reluctant” in “The pupil was reluctant to speak before the assembly”?",
+      "options": [
+        "unwilling",
+        "eager",
+        "unable",
+        "prepared"
+      ],
+      "correctIndex": 0,
+      "explanation": "A reluctant person hesitates or does not want to do something. The pupil may still be able to speak.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 5,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-006",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Which sentence uses the apostrophe correctly to show that the books belong to several pupils?",
+      "options": [
+        "The pupil’s books were labelled.",
+        "The pupils’ books were labelled.",
+        "The pupils book’s were labelled.",
+        "The pupil’s book’s were labelled."
+      ],
+      "correctIndex": 1,
+      "explanation": "The regular plural “pupils” already ends in s, so the possessive apostrophe comes after s.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 6,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-007",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Choose the best connector. The path was flooded. ___, we took the longer route.",
+      "options": [
+        "Meanwhile",
+        "However",
+        "Therefore",
+        "Similarly"
+      ],
+      "correctIndex": 2,
+      "explanation": "“Therefore” introduces the result. Taking the longer route was a consequence of the flood.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 7,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-008",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Read the sentence. When Abena arrived, the shopkeeper was turning the sign from OPEN to CLOSED. What can you infer?",
+      "options": [
+        "Abena was starting her shift.",
+        "The shopkeeper had lost the sign.",
+        "The shop had just opened.",
+        "Abena arrived around closing time."
+      ],
+      "correctIndex": 3,
+      "explanation": "The change from OPEN to CLOSED is evidence that the shop was about to stop serving customers.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 8,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-009",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Which sentence correctly reports “I am tired,” said Adjoa?",
+      "options": [
+        "Adjoa said that she was tired.",
+        "Adjoa said that I am tired.",
+        "Adjoa told that she tired.",
+        "Adjoa said she had tired."
+      ],
+      "correctIndex": 0,
+      "explanation": "In this reported statement, “I” becomes “she” and “am” changes to “was” after the past-tense reporting verb.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 9,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-010",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Which sentence uses “affect” correctly?",
+      "options": [
+        "The medicine had a helpful affect.",
+        "Heavy rain can affect the match.",
+        "We studied the affect of drought on crops.",
+        "The new timetable had little affect on attendance."
+      ],
+      "correctIndex": 1,
+      "explanation": "“Affect” is a verb meaning to influence. The other sentences need the noun “effect.”",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 10,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-011",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "What does “keep an eye on” mean in “Please keep an eye on my bicycle while I buy some water”?",
+      "options": [
+        "Repair it before I return.",
+        "Move it to another street.",
+        "Watch it for a short time.",
+        "Find out how much it costs."
+      ],
+      "correctIndex": 2,
+      "explanation": "The idiom “keep an eye on” means to watch or monitor something.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 11,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-012",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Choose the correct form. By the time the bell rang, the class ___ the exercise.",
+      "options": [
+        "has finished",
+        "will finish",
+        "finishes",
+        "had finished"
+      ],
+      "correctIndex": 3,
+      "explanation": "Use the past perfect for the earlier of the two past actions. The class finished before the bell rang.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 12,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-013",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Which sentence is in the passive voice?",
+      "options": [
+        "The notice was posted by the prefect.",
+        "The prefect posted the notice.",
+        "The prefect will post the notice.",
+        "The prefect is posting the notice."
+      ],
+      "correctIndex": 0,
+      "explanation": "In the passive voice, the subject receives the action. Here, the notice receives the action of being posted.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 13,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-014",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Which subject line is most suitable for an email asking the headteacher to repair a classroom window?",
+      "options": [
+        "You must read this now",
+        "Request to repair the JHS 2 classroom window",
+        "Hello from our class",
+        "I have something to say"
+      ],
+      "correctIndex": 1,
+      "explanation": "A useful formal subject line states the purpose and identifies the classroom.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 14,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-015",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Which sentence contains a simile?",
+      "options": [
+        "The stars winked at us.",
+        "The stars were tiny lamps in the sky.",
+        "The stars shone like tiny lamps.",
+        "The stars shone above the roof."
+      ],
+      "correctIndex": 2,
+      "explanation": "The comparison uses “like,” making it a simile. Calling the stars tiny lamps directly would be a metaphor.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 15,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-016",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Choose the correct word. The new shelves have ___ books than the old ones.",
+      "options": [
+        "less",
+        "little",
+        "much",
+        "fewer"
+      ],
+      "correctIndex": 3,
+      "explanation": "“Books” can be counted individually, so use “fewer” when comparing their number.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 16,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-017",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Which detail supports the claim that the garden project saved water?",
+      "options": [
+        "The class reused 20 litres of rainwater each week.",
+        "The class painted the garden sign green.",
+        "Four pupils attended the first meeting.",
+        "The garden was beside the school gate."
+      ],
+      "correctIndex": 0,
+      "explanation": "The figure measures the rainwater reused and directly supports the claim about saving water.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 17,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-018",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "What is the purpose of the final sentence in this paragraph? “The school has added three reading benches. Pupils can use them during break. As a result, more pupils now borrow books.”",
+      "options": [
+        "To tell pupils how to build a bench.",
+        "To describe an outcome of providing the benches.",
+        "To explain why the benches were removed.",
+        "To list the books available to borrow."
+      ],
+      "correctIndex": 1,
+      "explanation": "“As a result” presents increased borrowing as an outcome of the change described earlier.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 18,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-019",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Which sentence contains a direct request in a polite tone?",
+      "options": [
+        "Your voice seems rather loud.",
+        "The room has become noisy.",
+        "Could you please lower your voice?",
+        "Perhaps it will be quieter soon."
+      ],
+      "correctIndex": 2,
+      "explanation": "“Could you please” directly asks the listener to act while keeping the tone polite.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 19,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-020",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Which sentence uses a comma after an introductory clause?",
+      "options": [
+        "When the rain, stopped we resumed the match.",
+        "When, the rain stopped we resumed the match.",
+        "When the rain stopped we, resumed the match.",
+        "When the rain stopped, we resumed the match."
+      ],
+      "correctIndex": 3,
+      "explanation": "The introductory clause ends after “stopped.” A comma separates it from the main clause.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 20,
+      "reviewStatus": "approved",
+      "tags": []
     }
   ]
 }
