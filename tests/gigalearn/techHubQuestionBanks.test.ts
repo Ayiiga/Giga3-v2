@@ -168,6 +168,11 @@ describe("Technology Learning Hub question banks", () => {
     expect(pool.length).toBeGreaterThan(20);
     if (topicId === "english") {
       expect(pool.length).toBe(getExamBankMeta(courseSlug)?.topics.find((topic) => topic.id === topicId)?.questionCount);
+      expect(pool).toHaveLength(150);
+      expect(pool.every((question) => question.explanation.trim() && question.options[question.correctIndex]?.trim())).toBe(true);
+      const reading = pool.filter((question) => question.questionId.startsWith("exam-bece-english-reading-"));
+      expect(reading).toHaveLength(115);
+      expect(new Set(reading.map((question) => question.questionText.split("\n\n")[0])).size).toBe(23);
       expect(pool.filter((question) => question.questionId.startsWith("exam-bece-english-practice-") && question.explanation.trim())).toHaveLength(20);
     }
     const first = selectTechQuestionIds(args);
@@ -185,7 +190,7 @@ describe("Technology Learning Hub question banks", () => {
     const beceMeta = getExamBankMeta("exam-bece-prep");
     const teacherMeta = getExamBankMeta("exam-teacher-promotion");
     const ad2Meta = getExamBankMeta("exam-ad2-study-guide");
-    expect(beceMeta?.approvedQuestionCount).toBe(117);
+    expect(beceMeta?.approvedQuestionCount).toBe(232);
     expect(beceMeta?.pendingQuestionCount).toBe(415);
     expect(beceMeta?.topics.find((t) => t.id === "ghanaian-language-culture")?.label).toBe("Asante Twi");
     expect(teacherMeta?.approvedQuestionCount).toBe(238);
@@ -193,7 +198,7 @@ describe("Technology Learning Hub question banks", () => {
     expect(ad2Meta?.approvedQuestionCount).toBe(0);
 
     const bece = getTechBankQuestions("exam-bece-prep");
-    expect(bece.length).toBe(532);
+    expect(bece.length).toBe(647);
     const asanteTwi = getTechBankQuestions("exam-bece-prep", { topicId: "ghanaian-language-culture" });
     expect(asanteTwi).toHaveLength(306);
     expect(asanteTwi.every((q) => q.reviewStatus === "pending_review")).toBe(true);

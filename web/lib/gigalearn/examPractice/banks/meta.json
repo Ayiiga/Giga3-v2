@@ -5,9 +5,9 @@
       "courseSlug": "exam-bece-prep",
       "title": "Ghana BECE Preparation",
       "sourceDocument": "Ghana_BECE_Preparation_500_Objective_Questions_Explained_c887.pdf",
-      "approvedQuestionCount": 117,
+      "approvedQuestionCount": 232,
       "pendingQuestionCount": 415,
-      "mcqCount": 462,
+      "mcqCount": 577,
       "trueFalseCount": 0,
       "topics": [
         {
@@ -53,7 +53,7 @@
         {
           "id": "english",
           "label": "English Language",
-          "questionCount": 35
+          "questionCount": 150
         },
         {
           "id": "ghanaian-language-culture",

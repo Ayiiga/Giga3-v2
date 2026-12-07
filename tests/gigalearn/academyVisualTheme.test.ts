@@ -72,7 +72,7 @@ describe("Academy visual theme", () => {
     expect(exam).toContain("exam-landing-banner");
     expect(exam).toContain("exam-landing-banner--bece");
     expect(exam).toContain("exam-ghana-stripe");
-    expect(exam).toMatch(/Start [Ff]ree \{EXAM_PRACTICE_FREE_QUESTION_COUNT\} [Qq]uestions/);
+    expect(exam).toContain("Start a 10-question set");
     expect(exam).toContain("promotionRankSelect");
     expect(exam).toContain("Choose rank · Start Free Practice");
     expect(exam).toContain('data-testid="bece-practice-ready"');

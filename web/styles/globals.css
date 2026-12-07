@@ -1522,6 +1522,7 @@ button:focus-visible {
 }
 
 .exam-session-stem {
+  white-space: pre-line;
   margin: 0.35rem 0 0;
   font-size: 1.1rem;
   font-weight: 800;
