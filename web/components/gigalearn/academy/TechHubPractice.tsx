@@ -1114,8 +1114,8 @@ function TechHubInner() {
 
         {!meta.awaitingMaterials ? (
           <section className={cn(ACADEMY_SURFACE_CLASS.catalogue, "space-y-4 rounded-2xl p-4 sm:p-6")} data-testid="tech-practice-setup">
-            <div className="rounded-2xl bg-gradient-to-br from-indigo-800 to-fuchsia-800 p-4 text-white">
-              <h3 className="text-xl font-extrabold">Start your practice test</h3>
+            <div className="rounded-2xl border border-violet-200 bg-violet-50 p-4 text-violet-950">
+              <h3 className="text-xl font-extrabold text-violet-950">Start your practice test</h3>
               <p className="mt-1 text-sm text-slate-700">Choose a mode and how many questions to practise.</p>
             </div>
             <fieldset className="space-y-2">
