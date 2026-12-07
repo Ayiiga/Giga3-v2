@@ -48,6 +48,7 @@ type LearnFeedback = {
   selectedIndex?: number;
   pendingReview?: boolean;
   selfAssessment?: boolean;
+  markingGuide?: string[];
   /** Matched provisional key — never drives verified praise rewards. */
   provisionalMatch?: boolean;
   optionExplanations?: string[];
@@ -814,6 +815,16 @@ function TechHubInner() {
                       )}
                     </p>
                   </div>
+                  {activeFeedback.markingGuide?.length ? (
+                    <div className="mt-3">
+                      <h3 className="font-bold">Marking points for self-assessment</h3>
+                      <ul className="mt-2 list-disc space-y-1 pl-5">
+                        {activeFeedback.markingGuide.map((point, pointIndex) => (
+                          <li key={pointIndex}>{point}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
                   {activeFeedback.optionExplanations &&
                   activeFeedback.optionExplanations.length === current.options.length ? (
                     <details className="mt-2">
