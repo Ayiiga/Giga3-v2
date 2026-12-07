@@ -284,6 +284,7 @@ export function selectTechQuestionIds(args: {
   count: number;
   seed: number;
   revisionQuestionIds?: string[];
+  seenQuestionIds?: ReadonlySet<string>;
   /** When false, exclude premium-only items from the selection pool. */
   premiumAccess?: boolean;
   /** Optional question-format filter for type-specific practice. */
@@ -340,7 +341,11 @@ export function selectTechQuestionIds(args: {
 
   const ids = pool.map((q) => q.questionId);
   shuffleInPlace(ids, rand);
-  return ids.slice(0, Math.min(count, ids.length));
+  const unseen = args.seenQuestionIds
+    ? ids.filter((id) => !args.seenQuestionIds?.has(id))
+    : ids;
+  // Finish the unseen pool before starting a review set.
+  return (unseen.length > 0 ? unseen : ids).slice(0, count);
 }
 
 export function hasPracticeAnswerKey(question: TechBankQuestion): boolean {

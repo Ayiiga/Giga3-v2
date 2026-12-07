@@ -129,18 +129,21 @@ function TechHubInner() {
       const available = questionType === "structured" ? topic?.structuredCount ?? 0
         : questionType === "mcq" && topic?.structuredCount ? topic.questionCount - topic.structuredCount
         : topic?.questionCount ?? meta?.extractedFromSource ?? 0;
-      return [...new Set([5, 10, 20, 50, 100, 200, available].filter((n) => n > 0 && n <= available))];
+      return [...new Set([5, 10, 15, 20, 50, 100, 200, available].filter((n) => n > 0 && n <= available))];
     }
     return premiumAccess ? [10, 20, 50, 100, 200, EXAM_PRACTICE_PREMIUM_QUESTION_COUNT]
       : [10, 20, 30, EXAM_PRACTICE_FREE_QUESTION_COUNT];
   }, [isExamCourse, openExamPractice, premiumAccess, meta, topicId, questionType]);
 
   const defaultCount = useMemo(() => {
-    const requested = urlCount > 0 ? urlCount : isExamCourse ? EXAM_PRACTICE_FREE_QUESTION_COUNT : 10;
+    const requested = urlCount > 0 ? urlCount : openExamPractice ? 10 : isExamCourse ? EXAM_PRACTICE_FREE_QUESTION_COUNT : 10;
     return countChoices.reduce((best, n) => Math.abs(n - requested) < Math.abs(best - requested) ? n : best, countChoices[0] ?? 10);
-  }, [urlCount, countChoices, isExamCourse]);
+  }, [urlCount, countChoices, isExamCourse, openExamPractice]);
 
   const [count, setCount] = useState(defaultCount);
+  const [isReviewSet, setIsReviewSet] = useState(false);
+  const feedbackRef = useRef<HTMLDivElement>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sessionId, setSessionId] = useState<Id<"gigaLearnTechSessions"> | null>(null);
@@ -204,6 +207,14 @@ function TechHubInner() {
   useEffect(() => {
     setCount(defaultCount);
   }, [defaultCount]);
+
+  const hasVisibleFeedback = Boolean(feedbackByQuestion[localQuestions[index]?.questionId]);
+  useEffect(() => {
+    if (hasVisibleFeedback) feedbackRef.current?.scrollIntoView?.({ block: "nearest" });
+  }, [hasVisibleFeedback, index]);
+  useEffect(() => {
+    if (results) resultsRef.current?.focus({ preventScroll: false });
+  }, [results]);
 
   const liveSession = useQuery(
     api.gigaLearnTechBanks.getTechPracticeSession,
@@ -288,7 +299,6 @@ function TechHubInner() {
     if (!sessionToken) return;
     setBusy(true);
     setError(null);
-    setResults(null);
     try {
       await ensureEnrolled();
       const started = await startSession({
@@ -304,6 +314,9 @@ function TechHubInner() {
       });
       if (isExamCourse && started.questions.length > 0) recordDiscoveryPracticeStart();
       setSessionId(started.sessionId);
+      setIsReviewSet(started.isReviewSet ?? false);
+      setShowIncorrectOnly(false);
+      setResults(null);
       setLocalQuestions(
         started.questions.map(
           (q: {
@@ -503,7 +516,16 @@ function TechHubInner() {
           className={cn(ACADEMY_SURFACE_CLASS.catalogue, "space-y-4 p-4 sm:p-6")}
           data-testid="tech-practice-results"
         >
-          <h2 className="text-xl font-bold text-[#1E1B4B]">Session complete</h2>
+          <div ref={resultsRef} tabIndex={-1} className="rounded-2xl bg-gradient-to-br from-indigo-800 to-fuchsia-800 p-4 text-white">
+            <h2 className="text-xl font-extrabold">Session complete</h2>
+            {openExamPractice && mode !== "revision" ? (
+              <button type="button" disabled={busy} onClick={() => void onStart()}
+                className="mt-3 min-h-11 w-full rounded-xl bg-white px-4 py-2 font-bold text-indigo-900 hover:bg-indigo-50 disabled:opacity-70 sm:w-auto">
+                {busy ? "Preparing questions…" : "Start next set"}
+              </button>
+            ) : null}
+          </div>
+          {error ? <p className="text-sm text-rose-800" role="alert">{error}</p> : null}
           {sessionPraise ? (
             <p className="exam-session-reward" role="status" data-testid="session-reward-label">
               {sessionPraise}
@@ -633,7 +655,7 @@ function TechHubInner() {
                 rewardedQuestionIdsRef.current = new Set();
               }}
             >
-              Continue practising
+              {openExamPractice ? "Change practice settings" : "Continue practising"}
             </Button>
             {courseSlug.startsWith("exam-ad") ||
             courseSlug.includes("director") ||
@@ -751,6 +773,90 @@ function TechHubInner() {
                 </p>
               )}
               <h2 className="exam-session-stem">{current.questionText}</h2>
+              {isReviewSet ? <p className="rounded-xl bg-indigo-100 p-3 text-sm font-semibold text-indigo-950">Review set · You’ve answered these questions before.</p> : null}
+              {busy && answers[current.questionId] != null && !revealed ? (
+                <p className="rounded-xl bg-indigo-50 p-3 text-sm font-semibold text-indigo-950" role="status">Checking your answer…</p>
+              ) : null}
+              {revealed && reward && !activeFeedback?.pendingReview ? (
+                <p className="exam-session-reward" role="status" data-testid="exam-reward">
+                  {reward}
+                </p>
+              ) : null}
+              {revealed && activeFeedback ? (
+                <div ref={feedbackRef} className={cn(
+                  "exam-session-explain",
+                  activeFeedback.selfAssessment || activeFeedback.pendingReview
+                    ? "exam-session-explain--neutral"
+                    : activeFeedback.correct ? "exam-session-explain--correct" : "exam-session-explain--incorrect"
+                )}>
+                  <div role="status" aria-atomic="true">
+                    <p>
+                      <span className="exam-session-explain-label">
+                        {activeFeedback.selfAssessment
+                          ? "Response saved — "
+                          : activeFeedback.pendingReview
+                          ? "Practice answer — "
+                          : activeFeedback.correct
+                            ? "Correct — "
+                            : "Incorrect. Correct answer — "}
+                      </span>
+                      {!activeFeedback.selfAssessment && activeFeedback.correctIndex != null && current.options[activeFeedback.correctIndex]
+                        ? current.options[activeFeedback.correctIndex].replace(/[.!?]$/, "") + ". "
+                        : null}
+                      {activeFeedback.explanation}
+                      {activeFeedback.pendingReview && (
+                        <small className="mt-2 block">
+                          {activeFeedback.correctIndex != null && (
+                            activeFeedback.provisionalMatch ? "You chose the practice answer. " : "Review the practice answer above. "
+                          )}
+                          Not counted in your score.
+                        </small>
+                      )}
+                    </p>
+                  </div>
+                  {activeFeedback.optionExplanations &&
+                  activeFeedback.optionExplanations.length === current.options.length ? (
+                    <details className="mt-2">
+                      <summary className="cursor-pointer py-2 font-semibold">Why each option works or doesn’t</summary>
+                      <ul className="exam-session-option-notes space-y-2">
+                        {current.options.map((opt, oi) => {
+                          const note = activeFeedback.optionExplanations?.[oi] ?? "";
+                          const isKey = activeFeedback.correctIndex === oi;
+                          const pending = Boolean(activeFeedback.pendingReview);
+                          return (
+                            <li
+                              key={`${current.questionId}-note-${oi}`}
+                              className={cn(
+                                "rounded-lg border px-3 py-2 text-sm leading-snug",
+                                isKey && pending
+                                  ? "border-amber-200 bg-amber-50 text-amber-950"
+                                  : isKey
+                                    ? "border-emerald-200 bg-emerald-50 text-emerald-950"
+                                    : "border-slate-200 bg-slate-50 text-slate-700"
+                              )}
+                              data-testid={
+                                isKey
+                                  ? pending
+                                    ? "exam-option-note-provisional"
+                                    : "exam-option-note-correct"
+                                  : "exam-option-note"
+                              }
+                            >
+                              <span className="font-semibold">
+                                {isTrueFalse
+                                  ? opt.toUpperCase()
+                                  : `${String.fromCharCode(65 + oi)}. ${opt}`}
+                              </span>
+                              <span className="mt-0.5 block font-normal">{note}</span>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </details>
+                  ) : null}
+                </div>
+              ) : null}
+
               {current.questionType === "structured" ? (
                 <div className="space-y-3">
                   <label htmlFor="structured-response" className="block text-sm font-semibold text-slate-800">
@@ -864,75 +970,6 @@ function TechHubInner() {
                 })}
               </ul>
               )}
-              {revealed && reward && !activeFeedback?.pendingReview ? (
-                <p className="exam-session-reward" role="status" data-testid="exam-reward">
-                  {reward}
-                </p>
-              ) : null}
-              {revealed && activeFeedback ? (
-                <div className="exam-session-explain" role="status">
-                  <p>
-                    <span className="exam-session-explain-label">
-                      {activeFeedback.selfAssessment
-                        ? "Response saved — "
-                        : activeFeedback.pendingReview
-                        ? "Practice answer — "
-                        : activeFeedback.correct
-                          ? "Correct — "
-                          : "Incorrect. Correct answer — "}
-                    </span>
-                    {!activeFeedback.selfAssessment && activeFeedback.correctIndex != null && current.options[activeFeedback.correctIndex]
-                      ? current.options[activeFeedback.correctIndex].replace(/[.!?]$/, "") + ". "
-                      : null}
-                    {activeFeedback.explanation}
-                    {activeFeedback.pendingReview && (
-                      <small className="mt-2 block">
-                        {activeFeedback.correctIndex != null && (
-                          activeFeedback.provisionalMatch ? "You chose the practice answer. " : "Review the practice answer above. "
-                        )}
-                        Not counted in your score.
-                      </small>
-                    )}
-                  </p>
-                  {activeFeedback.optionExplanations &&
-                  activeFeedback.optionExplanations.length === current.options.length ? (
-                    <ul className="exam-session-option-notes mt-3 space-y-2">
-                      {current.options.map((opt, oi) => {
-                        const note = activeFeedback.optionExplanations?.[oi] ?? "";
-                        const isKey = activeFeedback.correctIndex === oi;
-                        const pending = Boolean(activeFeedback.pendingReview);
-                        return (
-                          <li
-                            key={`${current.questionId}-note-${oi}`}
-                            className={cn(
-                              "rounded-lg border px-3 py-2 text-sm leading-snug",
-                              isKey && pending
-                                ? "border-amber-200 bg-amber-50 text-amber-950"
-                                : isKey
-                                  ? "border-emerald-200 bg-emerald-50 text-emerald-950"
-                                  : "border-slate-200 bg-slate-50 text-slate-700"
-                            )}
-                            data-testid={
-                              isKey
-                                ? pending
-                                  ? "exam-option-note-provisional"
-                                  : "exam-option-note-correct"
-                                : "exam-option-note"
-                            }
-                          >
-                            <span className="font-semibold">
-                              {isTrueFalse
-                                ? opt.toUpperCase()
-                                : `${String.fromCharCode(65 + oi)}. ${opt}`}
-                            </span>
-                            <span className="mt-0.5 block font-normal">{note}</span>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  ) : null}
-                </div>
-              ) : null}
               {error ? <p className="mt-3 text-sm text-rose-700" role="alert">{error}</p> : null}
             </article>
           </div>
@@ -989,7 +1026,7 @@ function TechHubInner() {
           </ul>
           <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div className="rounded-xl bg-violet-50 p-3">
-              <dt className="text-[11px] font-medium uppercase text-violet-800">Questions</dt>
+              <dt className="text-[11px] font-medium uppercase text-violet-800">{openExamPractice ? "Bank total" : "Questions"}</dt>
               <dd className="text-xl font-bold text-[#1E1B4B]">{meta.approvedQuestionCount}</dd>
             </div>
             <div className="rounded-xl bg-slate-50 p-3">
@@ -1016,7 +1053,7 @@ function TechHubInner() {
           ) : (
             <p className="text-xs text-slate-500">
               {requiresBeceSubject
-                ? "Counts include all published practice questions across subjects. Choose a subject to see its multiple-choice count."
+                ? "Bank total across all subjects and formats. The subject picker shows how many questions are available in each subject."
                 : "Counts include all published practice questions in this bank."}
             </p>
           )}
@@ -1037,16 +1074,15 @@ function TechHubInner() {
 
         {!meta.awaitingMaterials ? (
           <section className={cn(ACADEMY_SURFACE_CLASS.catalogue, "space-y-4 rounded-2xl p-4 sm:p-6")} data-testid="tech-practice-setup">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wide text-violet-700">Ready when you are</p>
-              <h3 className="mt-1 text-xl font-extrabold text-[#1E1B4B]">Start your practice test</h3>
-              <p className="mt-1 text-sm text-slate-600">Choose how you want to practise, set your question count, then start.</p>
+            <div className="rounded-2xl bg-gradient-to-br from-indigo-800 to-fuchsia-800 p-4 text-white">
+              <h3 className="text-xl font-extrabold">Start your practice test</h3>
+              <p className="mt-1 text-sm text-indigo-100">Choose a mode and how many questions to practise.</p>
             </div>
             <fieldset className="space-y-2">
               <legend className="text-sm font-semibold text-slate-800">Practice mode</legend>
               <div className="grid grid-cols-3 gap-2">
                 {([
-                  { id: "practice_test" as const, label: "Practice", hint: "Feedback" },
+                  { id: "practice_test" as const, label: "Practice", hint: "Instant explanations" },
                   { id: "timed" as const, label: "Timed", hint: "Instant feedback with a deadline" },
                   { id: "revision" as const, label: "Revision", hint: "Retry misses" },
                 ]).map((m) => (
@@ -1073,8 +1109,8 @@ function TechHubInner() {
               </div>
             </details>
             {(requiresBeceSubject || mode === "topic" || mode === "challenge") && (
-              <label className="block text-sm">
-                <span className="mb-1 block font-medium">{requiresBeceSubject ? "Choose a subject" : "Choose a topic"}</span>
+              <label className="block rounded-2xl border border-teal-200 bg-teal-50 p-3 text-sm text-teal-950">
+                <span className="mb-1 block font-bold">{requiresBeceSubject ? "Choose a subject" : "Choose a topic"}</span>
                 <select className="min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3" value={topicId} onChange={(e) => { setTopicId(e.target.value); setQuestionType(openExamPractice ? "mcq" : ""); }}>
                   {!requiresBeceSubject ? <option value="">All topics / pick one</option> : null}
                   {meta.topics.map((t) => <option key={t.id} value={t.id}>{t.label} ({requiresBeceSubject ? `${t.questionCount - (t.structuredCount ?? 0)} multiple-choice` : t.questionCount})</option>)}

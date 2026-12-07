@@ -220,13 +220,24 @@ export const startTechPracticeSession = mutation({
       if (mode === "topic") throw new Error("Choose a topic for topic practice.");
     }
 
+    const openExamPractice = isOpenExamPracticeCourseSlug(slug);
+    const prior = mode === "revision" || openExamPractice
+      ? await ctx.db
+        .query("gigaLearnTechSessions")
+        .withIndex("by_user_course", (q) => q.eq("userId", email).eq("courseSlug", slug))
+        .order("desc")
+        .take(30)
+      : [];
+    const seenQuestionIds = new Set<string>();
+    if (openExamPractice && mode !== "revision") {
+      for (const session of prior) {
+        for (const id of Object.keys(parseAnswers(session.answersJson))) {
+          seenQuestionIds.add(id);
+        }
+      }
+    }
     let revisionIds: string[] | undefined;
     if (mode === "revision") {
-      const prior = await ctx.db
-        .query("gigaLearnTechSessions")
-        .withIndex("by_user_course", (q: any) => q.eq("userId", email).eq("courseSlug", slug))
-        .order("desc")
-        .take(30);
       const wrong = new Set<string>();
       for (const s of prior) {
         if (s.status !== "graded" || !s.resultsJson) continue;
@@ -262,7 +273,6 @@ export const startTechPracticeSession = mutation({
             ? 20
             : 10;
 
-    const openExamPractice = isOpenExamPracticeCourseSlug(slug);
     const user = openExamPractice ? null : await ctx.db
       .query("users")
       .withIndex("by_email", (q) => q.eq("email", email))
@@ -321,6 +331,7 @@ export const startTechPracticeSession = mutation({
       count: resolved.count,
       seed,
       revisionQuestionIds: revisionIds,
+      seenQuestionIds,
       premiumAccess: resolved.premiumAccess,
       questionType,
     });
@@ -386,6 +397,7 @@ export const startTechPracticeSession = mutation({
       topicId: args.topicId?.trim() || null,
       endsAt: endsAt ?? null,
       questionCount: questionIds.length,
+      isReviewSet: openExamPractice && mode !== "revision" && questionIds.every((id) => seenQuestionIds.has(id)),
       premiumAccess: resolved.premiumAccess,
       approvedBankSize: meta.approvedQuestionCount,
       questions: bankQuestions.map((q) =>
