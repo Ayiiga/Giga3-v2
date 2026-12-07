@@ -523,6 +523,10 @@ export const saveTechPracticeAnswer = mutation({
       // A revealed answer cannot be changed. Retrying the save returns the original feedback.
       answerValue = savedAnswer;
     }
+    if (showsFeedback && bankQuestion.questionType === "structured" && typeof savedAnswer === "string") {
+      // Keep the submitted response stable once the marking points can be seen.
+      answerValue = savedAnswer;
+    }
     answers[args.questionId] = answerValue;
     await ctx.db.patch(session._id, {
       answersJson: JSON.stringify(answers),
@@ -537,7 +541,12 @@ export const saveTechPracticeAnswer = mutation({
           pendingReview: false,
           selfAssessment: true,
           provisionalMatch: false,
-          explanation: "Written response saved. It will not be automatically scored. Submit the session to reveal the self-assessment marking points.",
+          explanation: showsFeedback
+            ? "Compare your response with the marking points. Your written answer is saved for self-assessment."
+            : "Written response saved. Finish the session to see the self-assessment marking points.",
+          ...(showsFeedback ? {
+            markingGuide: bankQuestion.markingGuide?.map(sanitizePracticeExplanation) ?? [],
+          } : {}),
           correctIndex: null as number | null,
         },
       };
