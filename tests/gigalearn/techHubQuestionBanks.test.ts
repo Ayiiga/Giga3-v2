@@ -347,6 +347,24 @@ describe("Technology Learning Hub question banks", () => {
     expect(graded.percent).toBe(100);
   });
 
+  it("guards immediate BECE written feedback until a response is persisted", () => {
+    const server = read("convex/gigaLearnTechBanks.ts");
+    const save = server.slice(server.indexOf("export const saveTechPracticeAnswer"), server.indexOf("export const submitTechPracticeSession"));
+    expect(save).toContain('session.courseSlug === "exam-bece-prep" ? 1 : 2');
+    expect(save).toContain('session.mode !== "timed"');
+    expect(save).toContain('if (revealWrittenGuide && typeof savedAnswer === "string"');
+    expect(save.indexOf("await ctx.db.patch(session._id")).toBeLessThan(save.indexOf("markingGuide: (bankQuestion.markingGuide"));
+    expect(save).toContain("...(revealWrittenGuide ? {");
+    const ui = read("web/components/gigalearn/academy/TechHubPractice.tsx");
+    const submit = ui.slice(ui.indexOf("async function onSubmitTextAnswer"), ui.indexOf("function goToQuestion"));
+    expect(submit).toContain("savingAnswerRef.current = true");
+    expect(submit).toContain("savingAnswerRef.current = false");
+    expect(submit).toContain("res.autoSubmitted");
+    expect(submit).toContain("feedback?.writtenAnswer");
+    expect(ui).toContain('data-testid="immediate-written-marking-guide"');
+    expect(ui).toContain("currentTextAnswer.trim().length < (requiresBeceSubject ? 1 : 2)");
+  });
+
   it("wires Convex tech bank module and session schema", () => {
     const schema = read("convex/schema.ts");
     expect(schema).toContain("gigaLearnTechSessions");
