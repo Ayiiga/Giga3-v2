@@ -329,7 +329,6 @@ export const createUser = mutation({
           eventType: SECURITY_EVENT_TYPES.RATE_LIMIT,
           severity: "medium",
           message: "Auth bootstrap rate limit exceeded",
-          emailHash: email.slice(0, 64),
           dateKey: new Date().toISOString().slice(0, 10),
           createdAt: Date.now(),
         });
@@ -340,7 +339,6 @@ export const createUser = mutation({
       eventType: SECURITY_EVENT_TYPES.AUTH_FAILURE,
       severity: "low",
       message: "Legacy email-only session bootstrap rejected",
-      emailHash: email.slice(0, 64),
       dateKey: new Date().toISOString().slice(0, 10),
       createdAt: Date.now(),
     });
@@ -393,7 +391,6 @@ export const revokeSessionsInternal = internalMutation({
       eventType: SECURITY_EVENT_TYPES.SESSION_ROTATED,
       severity: "low",
       message: `Sessions revoked: ${args.reason}`,
-      emailHash: email.slice(0, 64),
       dateKey: new Date(now).toISOString().slice(0, 10),
       createdAt: now,
     });

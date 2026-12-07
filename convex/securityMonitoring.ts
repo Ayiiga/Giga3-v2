@@ -21,11 +21,6 @@ const severityValidator = v.union(
   v.literal("high")
 );
 
-function hashIdentifier(value: string | undefined): string | undefined {
-  if (!value?.trim()) return undefined;
-  return value.trim().toLowerCase().slice(0, 64);
-}
-
 export const recordSecurityEvent = internalMutation({
   args: {
     eventType: v.string(),
@@ -38,13 +33,11 @@ export const recordSecurityEvent = internalMutation({
   handler: async (ctx, args) => {
     const createdAt = args.createdAt ?? Date.now();
     const dateKey = new Date(createdAt).toISOString().slice(0, 10);
-    const emailHash = hashIdentifier(args.email);
 
     const id = await ctx.db.insert("securityEvents", {
       eventType: args.eventType,
       severity: args.severity,
       message: args.message.slice(0, 500),
-      emailHash,
       metadata: args.metadata?.slice(0, 1000),
       dateKey,
       createdAt,
@@ -53,14 +46,11 @@ export const recordSecurityEvent = internalMutation({
     if (args.severity === "high") {
       console.warn("[security.alert]", {
         eventType: args.eventType,
-        message: args.message,
-        emailHash,
       });
     } else {
       console.info("[security.event]", {
         eventType: args.eventType,
         severity: args.severity,
-        emailHash,
       });
     }
 
@@ -75,7 +65,7 @@ export const getSecurityDashboard = query({
   },
   handler: async (ctx, args) => {
     await ensureAdminAccess(args);
-    const hours = Math.max(1, Math.min(168, args.hours ?? 24));
+    const hours = Number.isFinite(args.hours) ? Math.max(1, Math.min(168, args.hours!)) : 24;
     const since = Date.now() - hours * 60 * 60 * 1000;
     const rows = await ctx.db
       .query("securityEvents")
@@ -94,13 +84,15 @@ export const getSecurityDashboard = query({
     return {
       hours,
       total: recent.length,
+      sampleLimit: 500,
+      sampleMayBeTruncated: rows.length === 500,
       byType,
       bySeverity,
       recent: recent.slice(0, 50).map((row) => ({
         eventType: row.eventType,
         severity: row.severity,
-        message: row.message,
-        emailHash: row.emailHash,
+        // Historical free-form event messages can contain personal data.
+        message: "Event details restricted for privacy.",
         createdAt: row.createdAt,
       })),
     };
