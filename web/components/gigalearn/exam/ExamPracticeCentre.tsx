@@ -211,7 +211,7 @@ function BeceCentreCard() {
       {ready ? (
         <article className="exam-landing-card" data-testid="bece-practice-ready">
           <span className="exam-landing-pill" style={{ background: "#DDD6FE", color: "#4C1D95" }}>
-            {BECE_BANK_SUMMARY.approvedCount} objective items
+            {BECE_BANK_SUMMARY.approvedCount + BECE_BANK_SUMMARY.pendingCount} questions across subjects
           </span>
           <h3 className="mt-3 text-base font-bold text-[#4C1D95]">
             Ghana BECE preparation practice
@@ -222,20 +222,23 @@ function BeceCentreCard() {
           </p>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2" data-testid="bece-subjects-slot" data-ready="true">
             {BECE_SUBJECTS_AVAILABLE.map((s) => (
-              <li key={s.id} className="rounded-xl border border-slate-200 px-3 py-2 text-sm">
-                <span className="font-medium text-slate-800">{s.label}</span>
+              <li key={s.id}>
+                <Link href={`${EXAM_PRACTICE_DESTINATIONS.becePractice}&topic=${encodeURIComponent(s.id)}`}
+                  className="block min-h-11 rounded-xl border border-teal-200 bg-teal-50 px-3 py-2 text-sm text-teal-950 hover:bg-teal-100">
+                <span className="font-semibold">{s.label}</span>
                 {s.questionCount != null ? (
                   <span className="mt-0.5 block text-xs text-slate-500">
                     {s.questionCount} questions
                   </span>
                 ) : null}
+                </Link>
               </li>
             ))}
           </ul>
           <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
             <Link href={EXAM_PRACTICE_DESTINATIONS.becePractice} className="exam-landing-cta">
               <Play className="h-4 w-4 fill-current" aria-hidden />
-              Start free {EXAM_PRACTICE_FREE_QUESTION_COUNT} questions
+              Start a 10-question set
             </Link>
             <Link
               href={EXAM_PRACTICE_DESTINATIONS.beceTimed}
@@ -249,7 +252,7 @@ function BeceCentreCard() {
               className="exam-landing-cta exam-landing-cta--ghost"
               style={{ color: "#4C1D95", background: "#F5F3FF", borderColor: "#DDD6FE" }}
             >
-              Full pack (up to {EXAM_PRACTICE_PREMIUM_QUESTION_COUNT})
+              Practise a full multiple-choice set
             </Link>
             <Link
               href={EXAM_PRACTICE_DESTINATIONS.beceCourse}
@@ -273,9 +276,7 @@ function BeceCentreCard() {
             </Link>
           </div>
           <p className="mt-3 text-xs text-slate-500">
-            Free sessions use {EXAM_PRACTICE_FREE_QUESTION_COUNT} questions.{" "}
-            {EXAM_PRACTICE_PAID_UNLOCK_COPY} unlocks up to {EXAM_PRACTICE_PREMIUM_QUESTION_COUNT}{" "}
-            (capped by bank size). Not an official WAEC/BECE paper bank.
+            All published BECE practice questions are free. The number available per set depends on the subject and format you choose.
           </p>
         </article>
       ) : (

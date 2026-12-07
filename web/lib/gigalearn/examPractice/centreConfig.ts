@@ -77,9 +77,9 @@ export const EXAM_PRACTICE_DESTINATIONS = {
   promotionFreePractice: "/gigalearn/exam/practice/",
   /** Imported BECE objective bank (interactive Academy practice). */
   becePractice:
-    "/gigalearn/academy/tech/?course=exam-bece-prep&mode=learn&count=50",
+    "/gigalearn/academy/tech/?course=exam-bece-prep&mode=learn&count=10",
   beceTimed: "/gigalearn/academy/tech/?course=exam-bece-prep&mode=timed&count=50",
-  /** Full BECE pack — server clamps to 50 without subscription/credits. */
+  /** Start with all available multiple-choice questions for the chosen subject. */
   becePracticeFull:
     "/gigalearn/academy/tech/?course=exam-bece-prep&mode=learn&count=500",
   beceCourse: "/gigalearn/academy/course/?slug=exam-bece-prep",
