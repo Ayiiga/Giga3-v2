@@ -549,7 +549,7 @@ function TechHubInner() {
           className={cn(ACADEMY_SURFACE_CLASS.catalogue, "space-y-4 p-4 sm:p-6")}
           data-testid="tech-practice-results"
         >
-          <div ref={resultsRef} tabIndex={-1} className="rounded-2xl border border-violet-200 bg-violet-50 p-4 text-violet-950">
+          <div ref={resultsRef} tabIndex={-1} className="rounded-2xl bg-gradient-to-br from-indigo-800 to-fuchsia-800 p-4 text-white">
             <h2 className="text-xl font-extrabold">Session complete</h2>
             {openExamPractice && mode !== "revision" ? (
               <button type="button" disabled={busy} onClick={() => void onStart()}
