@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import courses from '../../web/public/gigalearn/academy/workspace/courses.mjs';
 import aiGuides, { aiTools, promptParts } from '../../web/public/gigalearn/academy/workspace/ai-lesson-guides.mjs';
 import aiExamples from '../../web/public/gigalearn/academy/workspace/ai-examples.mjs';
+import * as durations from '../../web/public/gigalearn/academy/workspace/lesson-duration.mjs';
 import * as progress from '../../web/public/gigalearn/academy/workspace/progress.mjs';
 import { getAcademyProjectTrack } from '../../web/lib/gigalearn/academy/projectTracks';
 import { listBuiltinAcademyCourses } from '../../web/lib/gigalearn/academy/courseCatalog';
@@ -14,8 +15,8 @@ const read = (file: string) => readFileSync(resolve(root, file), 'utf8');
 const key = 'gigalearn-academy-progress-v1';
 const source = read('app.mjs').replace(/^import .*;\n/gm, '')
   .replace("window.addEventListener('hashchange',()=>{render();main.focus({preventScroll:true});window.scrollTo(0,0);});", '');
-const names = ['aiGuides', 'aiTools', 'promptParts', 'createCertificateImage', 'courses', 'aiExamples', ...Object.keys(progress)];
-const values = [aiGuides, aiTools, promptParts, ()=>'data:image/png;base64,preview', courses, aiExamples, ...Object.values(progress)];
+const names = ['aiGuides', 'aiTools', 'promptParts', 'createCertificateImage', 'courses', 'aiExamples', ...Object.keys(progress), ...Object.keys(durations)];
+const values = [aiGuides, aiTools, promptParts, ()=>'data:image/png;base64,preview', courses, aiExamples, ...Object.values(progress), ...Object.values(durations)];
 function mount(id: string) {
   document.body.innerHTML = read('index.html').replace(/<link[^>]*>/g, '').replace(/<script[^>]*>[\s\S]*?<\/script>/g, '');
   window.history.replaceState(null, '', `/?view=course/${id}`);
@@ -44,6 +45,20 @@ beforeEach(()=>{
 afterEach(()=>{ vi.unstubAllGlobals(); document.body.innerHTML=''; });
 
 describe('practical Academy learning journeys', ()=>{
+  it('shows lesson estimates and derives each workspace course total from its lessons', () => {
+    for (const course of courses) {
+      const lessons = course.lessons.map((_, index) => durations.lessonDuration(course, index));
+      expect(lessons.every(Boolean)).toBe(true);
+      expect(durations.courseDuration(course)).toEqual({
+        min: lessons.reduce((total, lesson) => total + (lesson?.min ?? 0), 0),
+        max: lessons.reduce((total, lesson) => total + (lesson?.max ?? 0), 0),
+      });
+    }
+    mount('web');
+    expect(document.querySelector('main')?.textContent).toContain('Estimated lesson time: 735–795 min');
+    expect(document.querySelector('summary')?.textContent).toContain('Estimated 75–90 min');
+  });
+
   it('makes the requested digital and teaching tracks discoverable alongside the four developer tracks', ()=>{
     const catalogue = listBuiltinAcademyCourses();
     for (const [slug, id] of [['teacher-lesson-studio-basics','teaching'],['other-digital-technologies','digital']]) {

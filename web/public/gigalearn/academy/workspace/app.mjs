@@ -1,3 +1,4 @@
+import { courseDuration, formatDuration, lessonDuration } from './lesson-duration.mjs?v=1';
 import aiGuides, { aiTools, promptParts } from './ai-lesson-guides.mjs?v=114';
 import { createCertificateImage } from './certificate-image.mjs?v=112';
 import courses from './courses.mjs?v=114';
@@ -75,10 +76,13 @@ function catalog(materials=false) {
       terms.every(term => (materials ? [c.name,...c.material].flat().join(' ') : [c.name,c.field,c.summary,...c.lessons.map(l=>l[0])].join(' ')).toLowerCase().includes(term)));
     const noun = materials ? 'material' : 'course';
     main.querySelector('.count').textContent = found.length+' '+noun+(found.length===1?'':'s');
-    grid.innerHTML = found.map(c=>'<article class="card '+c.color+'">'+badge(c.icon,c.color)+
+    grid.innerHTML = found.map(c=>{
+      const duration = formatDuration(courseDuration(c));
+      return '<article class="card '+c.color+'">'+badge(c.icon,c.color)+
       '<p class="eyebrow">'+(materials?c.name.toUpperCase():c.field)+'</p><h3>'+(materials?c.material[0]:c.name)+'</h3><p>'+(materials?c.material[1]+' · Free to view':c.summary)+'</p>'+
-      '<div class="meta">'+(materials?'Subscriber download and print':c.lessons.length+' lessons · '+(record(c).done.length?record(c).done.length+' completed':'1 assessment'))+'</div>'+
-      (materials?'<button class="btn" type="button" data-material="'+c.id+'">View material'+icon('arrow')+'</button>':button('Open course','#course/'+c.id))+'</article>').join('') ||
+      '<div class="meta">'+(materials?'Subscriber download and print':c.lessons.length+' lessons · '+(duration ? duration+' estimated · ' : '')+(record(c).done.length?record(c).done.length+' completed':'1 assessment'))+'</div>'+
+      (materials?'<button class="btn" type="button" data-material="'+c.id+'">View material'+icon('arrow')+'</button>':button('Open course','#course/'+c.id))+'</article>';
+    }).join('') ||
       '<p>No '+noun+'s match. Try another search or track.</p>';
   }
   search.addEventListener('input',update);
@@ -190,7 +194,7 @@ function openMaterial(course) {
 }
 function aiGuideMarkup(index) {
   const guide = aiGuides[index];
-  const objectives = '<section class="lesson-intro"><h3>Learning objectives</h3><p>'+esc(guide.duration)+'</p>'+list(guide.objectives)+'</section>';
+  const objectives = '<section class="lesson-intro"><h3>Learning objectives</h3>'+list(guide.objectives)+'</section>';
   const explanation = guide.sections.map(([heading,body])=>'<section class="lesson-reading"><h3>'+esc(heading)+'</h3><p>'+esc(body)+'</p></section>').join('');
   if (index !== 0) return objectives + explanation;
   const tools = '<section class="lesson-tools"><h3>Choose and try an AI tool</h3>'+aiTools.map(tool=>
@@ -223,7 +227,7 @@ function practicalGuideMarkup(course, index, state) {
     ['index.html','manifest.webmanifest','sw.js','README.txt'].map(file=>'<details class="source-example"><summary>Read '+esc(file)+'</summary><pre><code data-source="projects/study-hub/'+file+'">Loading source…</code></pre></details>').join('')+'</section>';
   if (course.id === 'robotics' && index === 0) starter = '<section class="project-starter"><h3>Try a soil-alert simulation</h3><p>Use the slider and missing-input control, then record normal, boundary and fault behaviour. The scale is fictional; real hardware needs calibration.</p><a class="btn" href="projects/soil-alert.html" target="_blank" rel="noopener">Open simulator</a> <a class="btn primary" href="projects/soil-alert.html" download>Download simulator source</a><div class="soil-preview"><p>This example uses a fictional 0–100 moisture scale. Alert on below 30, off above 40, retain previous state between thresholds.</p><label for="soil-moisture">Simulated moisture: <span id="soil-reading">50</span> / 100</label><input id="soil-moisture" type="range" min="0" max="100" value="50"><label><input id="soil-fault" type="checkbox"> Simulate missing input</label><p id="soil-status" role="status">Alert OFF — continue observing.</p></div></section>';
   if (course.id === 'mobile' && index === 1) starter = '<section class="project-starter"><h3>Compose revision-app starter</h3><p>Create and run an Android Studio Empty Activity project first. Add this file to your generated source package, retain your package declaration, then call RevisionApp() inside MaterialTheme in the activity’s setContent block. It is a starter composable, not an installable APK.</p><a class="btn primary" href="projects/RevisionApp.kt" download>Download RevisionApp.kt</a><details class="source-example"><summary>Read the Kotlin source</summary><pre><code data-source="projects/RevisionApp.kt">Loading source…</code></pre></details></section>';
-  return '<section class="lesson-intro"><h3>Learning objectives</h3><p>'+esc(guide.duration)+'</p>'+list(guide.objectives)+'</section>'+
+  return '<section class="lesson-intro"><h3>Learning objectives</h3>'+list(guide.objectives)+'</section>'+
     guide.sections.map(([title, body])=>'<section class="lesson-reading"><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p></section>').join('')+starter+resources+
     '<section class="lesson-check" data-check-group="'+index+'"><h3>Lesson '+(index+1)+' knowledge check</h3><p>Answer every question. Score at least '+pass+' out of '+checks.length+' before completing this lesson. You can review the explanation and try again.</p>'+
     checks.map(([question, options], i)=>'<fieldset><legend>'+esc(question)+'</legend>'+options.map((answer,j)=>'<label class="option"><input type="radio" name="lesson-'+index+'-check-'+i+'" value="'+j+'" data-lesson-check="'+index+'" data-question="'+i+'">'+esc(answer)+'</label>').join('')+
@@ -250,13 +254,16 @@ function projectMarkup(course, state) {
 function coursePage(course) {
   const state = record(course);
   const pass = passingScore(course);
+  const duration = formatDuration(courseDuration(course));
   main.innerHTML = '<a class="back" href="#courses">'+icon('back')+' All courses</a>'+head(course.field,course.name,course.summary)+
+    (duration ? '<p>Estimated lesson time: '+duration+'</p>' : '')+
     '<section class="panel"><div class="row"><strong>Course progress</strong><span id="lesson-count"></span></div><progress aria-label="Lessons complete" max="'+course.lessons.length+'"></progress><p id="course-status" class="notice" aria-live="polite"></p></section>'+
     '<h2 class="section-title">Step-by-step lessons</h2><p class="section-subtitle">Complete each practical activity in order to unlock the next lesson.</p>'+
     '<div class="lesson-list">'+course.lessons.map(([title,intro,steps,activity,related],i)=> {
       const example = course.id === 'ai' ? aiExamples[i] : null;
+      const estimate = formatDuration(lessonDuration(course, i));
       return '<details class="panel lesson '+course.color+'" data-step="'+i+'"><summary><span class="lesson-number">'+String(i+1).padStart(2,'0')+'</span>'+
-        '<span class="lesson-title">'+esc(title)+'</span><span class="lesson-state" data-marker="'+i+'"></span></summary>'+
+        '<span class="lesson-title">'+esc(title)+(estimate ? '<br><small>Estimated '+estimate+'</small>' : '')+'</span><span class="lesson-state" data-marker="'+i+'"></span></summary>'+
         '<div class="lesson-content">'+(course.id === 'ai' ? aiGuideMarkup(i) : practicalGuideMarkup(course,i,state))+'<section class="lesson-intro"><h3>What you’ll learn</h3><p>'+esc(intro)+'</p></section>'+
         '<section class="lesson-steps"><h3>Follow the steps</h3>'+list(steps)+'</section>'+
         (example ? '<section class="worked-example"><p class="lesson-label">Worked example</p><h3>'+esc(example[0])+'</h3><p>'+esc(example[1])+'</p></section>' : '')+
