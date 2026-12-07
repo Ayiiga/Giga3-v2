@@ -972,7 +972,7 @@ export const beceCoreBatch2: TechBankQuestion[] = [
       "3 km",
       "300 m",
       "30 km",
-      "0.3 km"
+      "300 km"
     ],
     "correctIndex": 0,
     "explanation": "6 × 50,000 cm = 300,000 cm = 3 km.",
@@ -1842,7 +1842,7 @@ export const beceCoreBatch2: TechBankQuestion[] = [
       "were collecting",
       "are collecting",
       "will collect",
-      "have collect"
+      "will be collecting"
     ],
     "correctIndex": 0,
     "explanation": "The past continuous describes an action in progress at a past time.",
@@ -2017,7 +2017,7 @@ export const beceCoreBatch2: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "english",
     "topicLabel": "English Language",
-    "questionText": "Complete: Let us begin the meeting, ___?",
+    "questionText": "Complete: Let's begin the meeting, ___?",
     "options": [
       "shall we",
       "will they",
@@ -2025,7 +2025,7 @@ export const beceCoreBatch2: TechBankQuestion[] = [
       "aren't we"
     ],
     "correctIndex": 0,
-    "explanation": "Shall we is the conventional tag for let's/let us used as a suggestion.",
+    "explanation": "Shall we is the conventional question tag after let's.",
     "difficulty": "intermediate",
     "questionType": "mcq",
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
