@@ -496,8 +496,9 @@ export const saveTechPracticeAnswer = mutation({
     if (bankQuestion.questionType === "structured") {
       if (typeof args.textAnswer !== "string") throw new Error("Enter a written response.");
       const textAnswer = args.textAnswer.trim();
-      if (textAnswer.length < 2 || textAnswer.length > 5000) {
-        throw new Error("Written responses must contain 2–5,000 characters.");
+      const minimum = session.courseSlug === "exam-bece-prep" ? 1 : 2;
+      if (textAnswer.length < minimum || textAnswer.length > 5000) {
+        throw new Error(`Written responses must contain ${minimum}–5,000 characters.`);
       }
       answerValue = textAnswer;
     } else {
@@ -519,6 +520,10 @@ export const saveTechPracticeAnswer = mutation({
     const answers = parseAnswers(session.answersJson);
     const showsFeedback = techModeShowsImmediateFeedback(session.mode);
     const savedAnswer = answers[args.questionId];
+    const revealWrittenGuide = session.courseSlug === "exam-bece-prep" && session.mode !== "timed" && bankQuestion.questionType === "structured";
+    if (revealWrittenGuide && typeof savedAnswer === "string" && savedAnswer.trim()) {
+      answerValue = savedAnswer;
+    }
     if (showsFeedback && typeof answerValue === "number" && typeof savedAnswer === "number") {
       // A revealed answer cannot be changed. Retrying the save returns the original feedback.
       answerValue = savedAnswer;
@@ -537,7 +542,15 @@ export const saveTechPracticeAnswer = mutation({
           pendingReview: false,
           selfAssessment: true,
           provisionalMatch: false,
-          explanation: "Written response saved. It will not be automatically scored. Submit the session to reveal the self-assessment marking points.",
+          explanation: revealWrittenGuide
+            ? "Compare your response with the marking points below. This is self-assessment, not an automatic grade."
+            : "Written response saved. It will not be automatically scored. Submit the session to reveal the self-assessment marking points.",
+          ...(revealWrittenGuide ? {
+            writtenAnswer: String(answerValue),
+            markingGuide: (bankQuestion.markingGuide ?? []).map((point) => sanitizePracticeExplanation(point)),
+            maxMarks: bankQuestion.maxMarks ?? 0,
+            modelExplanation: sanitizePracticeExplanation(bankQuestion.explanation),
+          } : {}),
           correctIndex: null as number | null,
         },
       };

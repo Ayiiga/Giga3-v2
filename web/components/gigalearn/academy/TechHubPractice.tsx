@@ -48,6 +48,10 @@ type LearnFeedback = {
   selectedIndex?: number;
   pendingReview?: boolean;
   selfAssessment?: boolean;
+  writtenAnswer?: string;
+  markingGuide?: string[];
+  maxMarks?: number;
+  modelExplanation?: string;
   /** Matched provisional key — never drives verified praise rewards. */
   provisionalMatch?: boolean;
   optionExplanations?: string[];
@@ -427,9 +431,9 @@ function TechHubInner() {
   }
 
   async function onSubmitTextAnswer() {
-    if (!sessionToken || !sessionId || !current || current.questionType !== "structured") return;
+    if (!sessionToken || !sessionId || !current || current.questionType !== "structured" || savingAnswerRef.current) return;
     const response = (textAnswers[current.questionId] ?? "").trim();
-    if (response.length < 2) {
+    if (response.length < (requiresBeceSubject ? 1 : 2)) {
       setError("Write your response before saving it.");
       return;
     }
@@ -438,6 +442,7 @@ function TechHubInner() {
       return;
     }
     if (immediateFeedback && feedbackByQuestion[current.questionId] != null) return;
+    savingAnswerRef.current = true;
     setBusy(true);
     setError(null);
     try {
@@ -447,9 +452,26 @@ function TechHubInner() {
         questionId: current.questionId,
         textAnswer: response,
       });
+      if (res.autoSubmitted) {
+        setResults({
+          score: res.autoSubmitted.score ?? 0,
+          maxScore: res.autoSubmitted.maxScore ?? 0,
+          percent: res.autoSubmitted.percent,
+          rewardXp: res.autoSubmitted.rewardXp,
+          rewardLabel: res.autoSubmitted.rewardLabel,
+          totalXp: res.autoSubmitted.totalXp,
+          sessionsCompleted: res.autoSubmitted.sessionsCompleted,
+          results: res.autoSubmitted.results ?? [],
+        });
+        return;
+      }
+      const feedback = res.feedback as LearnFeedback | null;
+      if (feedback?.writtenAnswer !== undefined) {
+        setTextAnswers((prev) => ({ ...prev, [current.questionId]: feedback.writtenAnswer! }));
+      }
       setFeedbackByQuestion((prev) => ({
         ...prev,
-        [current.questionId]: (res.feedback as LearnFeedback) ?? {
+        [current.questionId]: feedback ?? {
           correct: false,
           pendingReview: true,
           explanation: "Written response saved; it is not automatically scored.",
@@ -460,6 +482,7 @@ function TechHubInner() {
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not save written response.");
     } finally {
+      savingAnswerRef.current = false;
       setBusy(false);
     }
   }
@@ -814,6 +837,13 @@ function TechHubInner() {
                       )}
                     </p>
                   </div>
+                  {activeFeedback.selfAssessment && activeFeedback.markingGuide?.length ? (
+                    <div className="mt-2 rounded-lg border border-blue-200 bg-blue-50 p-3" data-testid="immediate-written-marking-guide">
+                      <p className="font-semibold">Model answer / marking points{activeFeedback.maxMarks ? ` · up to ${activeFeedback.maxMarks} marks` : ""}</p>
+                      <ul className="mt-1 list-disc space-y-1 pl-5">{activeFeedback.markingGuide.map((point, pi) => <li key={pi}>{point}</li>)}</ul>
+                      {activeFeedback.modelExplanation && <p className="mt-2">{activeFeedback.modelExplanation}</p>}
+                    </div>
+                  ) : null}
                   {activeFeedback.optionExplanations &&
                   activeFeedback.optionExplanations.length === current.options.length ? (
                     <details className="mt-2">
@@ -867,9 +897,9 @@ function TechHubInner() {
                     value={currentTextAnswer}
                     onChange={(event) => setTextAnswers((prev) => ({ ...prev, [current.questionId]: event.target.value }))}
                     maxLength={5000}
-                    rows={8}
+                    rows={requiresBeceSubject && (current.maxMarks ?? 0) <= 2 ? 2 : 8}
                     disabled={busy || revealed}
-                    placeholder="Write your answer here. Explain your points clearly and use examples where needed."
+                    placeholder={requiresBeceSubject && (current.maxMarks ?? 0) <= 2 ? "Type your short answer here." : "Write your answer here. Explain your points clearly and use examples where needed."}
                     className="min-h-40 w-full rounded-xl border border-slate-300 bg-white p-3 text-base text-slate-900 outline-none focus:border-violet-600 focus:ring-2 focus:ring-violet-200 disabled:bg-slate-50"
                     data-testid="structured-response-input"
                   />
@@ -877,7 +907,7 @@ function TechHubInner() {
                     <span>Written answers are saved securely with your practice session.</span>
                     <span>{currentTextAnswer.length}/5000</span>
                   </div>
-                  <button type="button" onClick={() => void onSubmitTextAnswer()} disabled={busy || revealed || currentTextAnswer.trim().length < 2} className="min-h-11 rounded-xl bg-violet-700 px-5 py-2 font-semibold text-white disabled:opacity-50" data-testid="save-structured-response">
+                  <button type="button" onClick={() => void onSubmitTextAnswer()} disabled={busy || revealed || currentTextAnswer.trim().length < (requiresBeceSubject ? 1 : 2)} className="min-h-11 rounded-xl bg-violet-700 px-5 py-2 font-semibold text-white disabled:opacity-50" data-testid="save-structured-response">
                     {busy ? "Saving…" : revealed ? "Response saved" : "Save written response"}
                   </button>
                 </div>
