@@ -12,8 +12,8 @@ describe("BECE owner content acceptance", () => {
       expect(row.countTargetMet).toBe(row.objectiveCount >= 300 && row.objectiveCount <= 550 && row.shortCount === 100);
     }
     const totals = audit.reduce((a, row) => ({ objective: a.objective + row.objectiveCount, short: a.short + row.shortCount }), { objective: 0, short: 0 });
-    expect(totals.objective).toBe(3007);
-    expect(totals.short).toBe(840);
+    expect(totals.objective).toBe(3057);
+    expect(totals.short).toBe(870);
   });
 
   // Owner's explicit minimum for this release: do not merge/deploy below 50%.
