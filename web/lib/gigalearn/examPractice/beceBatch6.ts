@@ -1216,7 +1216,7 @@ export const beceBatch6: TechBankQuestion[] = [
       "Alkaline",
       "Acidic",
       "Neutral",
-      "Strongly acidic"
+      "Amphotère par définition"
     ],
     "correctIndex": 0,
     "explanation": "A pH above 7 is alkaline at room temperature.",
@@ -2499,7 +2499,7 @@ export const beceBatch6: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "french",
     "topicLabel": "French",
-    "questionText": "Complète : « Je n'ai pas ___ stylo. »",
+    "questionText": "Complète à la forme négative ordinaire : « Je n'ai pas ___ stylo. »",
     "options": [
       "de",
       "du",
@@ -2919,10 +2919,10 @@ export const beceBatch6: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "french",
     "topicLabel": "French",
-    "questionText": "Comment écrit-on 71 ?",
+    "questionText": "Comment écrit-on 71 dans la numération française usuelle enseignée au Ghana (soixante, quatre-vingts) ?",
     "options": [
       "soixante et onze",
-      "septante et un",
+      "soixante-onze",
       "soixante et un",
       "soixante-dix-un"
     ],
