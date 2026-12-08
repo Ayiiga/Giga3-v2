@@ -192,14 +192,14 @@ describe("Technology Learning Hub question banks", () => {
     const teacherMeta = getExamBankMeta("exam-teacher-promotion");
     const ad2Meta = getExamBankMeta("exam-ad2-study-guide");
     expect(beceMeta?.approvedQuestionCount).toBe(232);
-    expect(beceMeta?.pendingQuestionCount).toBe(3765);
+    expect(beceMeta?.pendingQuestionCount).toBe(3885);
     expect(beceMeta?.topics.find((t) => t.id === "ghanaian-language-culture")?.label).toBe("Asante Twi");
     expect(teacherMeta?.approvedQuestionCount).toBe(238);
     expect(teacherMeta?.pendingQuestionCount).toBe(58);
     expect(ad2Meta?.approvedQuestionCount).toBe(0);
 
     const bece = getTechBankQuestions("exam-bece-prep");
-    expect(bece.length).toBe(3997);
+    expect(bece.length).toBe(4117);
     for (const topic of beceMeta?.topics ?? []) {
       const mcq = getTechBankQuestions("exam-bece-prep", { topicId: topic.id, questionType: "mcq", freeTierOnly: true });
       const written = getTechBankQuestions("exam-bece-prep", { topicId: topic.id, questionType: "structured", freeTierOnly: true });
@@ -207,11 +207,11 @@ describe("Technology Learning Hub question banks", () => {
       expect(written.length, topic.id).toBe(topic.structuredCount ?? 0);
     }
     const batch16 = bece.filter((q) => q.questionId.startsWith("exam-bece-batch16-"));
-    expect(batch16).toHaveLength(160);
-    for (const [topicId, count] of Object.entries({ rme: 24, computing: 8, "career-technology": 8, french: 70 })) {
+    expect(batch16).toHaveLength(280);
+    for (const [topicId, count] of Object.entries({ rme: 24, computing: 8, "career-technology": 8, french: 160 })) {
       expect(batch16.filter((q) => q.topicId === topicId && q.questionType === "mcq")).toHaveLength(count);
     }
-    expect(batch16.filter((q) => q.questionType === "structured" && q.topicId === "french")).toHaveLength(50);
+    expect(batch16.filter((q) => q.questionType === "structured" && q.topicId === "french")).toHaveLength(80);
     expect(batch16.every((q) => q.sourceType === "original_practice" && q.verificationStatus === "awaiting_verification" && q.explanation.trim())).toBe(true);
     const batch15 = bece.filter((q) => q.questionId.startsWith("exam-bece-batch15-"));
     expect(batch15).toHaveLength(525);
