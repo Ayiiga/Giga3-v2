@@ -304,11 +304,13 @@ describe("Technology Learning Hub question banks", () => {
       }
     }
     const asanteTwi = getTechBankQuestions("exam-bece-prep", { topicId: "ghanaian-language-culture" });
-    expect(asanteTwi).toHaveLength(306);
+    expect(asanteTwi).toHaveLength(354);
     expect(asanteTwi.every((q) => q.reviewStatus === "pending_review")).toBe(true);
     expect(asanteTwi.every((q) => q.sourceType === "original_practice" && q.verificationStatus === "awaiting_verification")).toBe(true);
     const structured = asanteTwi.filter((q) => q.questionType === "structured");
-    expect(structured).toHaveLength(70);
+    expect(structured).toHaveLength(94);
+    expect(structured.filter((q) => q.tags.includes("short_response"))).toHaveLength(24);
+    expect(structured.filter((q) => !q.tags.includes("short_response"))).toHaveLength(70);
     expect(structured.every((q) => q.options.length === 0 && q.maxMarks && q.maxMarks > 0 && q.markingGuide?.length)).toBe(true);
     const structuredPublic = toPublicTechQuestion(structured[0]!);
     expect(structuredPublic.questionType).toBe("structured");
@@ -323,8 +325,8 @@ describe("Technology Learning Hub question banks", () => {
     expect(written.results[0]?.requiresSelfAssessment).toBe(true);
     expect(written.results[0]?.writtenAnswer).toBe("Me din de Ama. Mefiri Kumasi.");
     expect(written.results[0]?.markingGuide?.length).toBeGreaterThan(0);
-    expect(getTechBankQuestions("exam-bece-prep", { approvedOnly: false, topicId: "ghanaian-language-culture" })).toHaveLength(306);
-    expect(asanteTwi.filter((q) => q.questionType !== "structured" && !q.tags.includes("application"))).toHaveLength(206);
+    expect(getTechBankQuestions("exam-bece-prep", { approvedOnly: false, topicId: "ghanaian-language-culture" })).toHaveLength(354);
+    expect(asanteTwi.filter((q) => q.questionType !== "structured" && !q.tags.includes("application"))).toHaveLength(230);
     expect(asanteTwi.filter((q) => q.tags.includes("application"))).toHaveLength(30);
     const structuredIds = selectTechQuestionIds({
       courseSlug: "exam-bece-prep",
@@ -334,7 +336,7 @@ describe("Technology Learning Hub question banks", () => {
       count: 50,
       seed: 144,
     });
-    // The selector honors the requested session size (50), while the bank retains all 70 structured items.
+    // The selector honors the requested session size (50), while the bank retains all 94 structured items (70 legacy and 24 short responses).
     expect(structuredIds).toHaveLength(50);
     expect(asanteTwi.filter((q) => structuredIds.includes(q.questionId)).every((q) => q.questionType === "structured")).toBe(true);
     expect(getTechCourseMeta("exam-bece-prep")?.awaitingMaterials).toBe(false);
