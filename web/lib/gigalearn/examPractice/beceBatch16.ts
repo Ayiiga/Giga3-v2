@@ -2498,7 +2498,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "french",
     "topicLabel": "French",
-    "questionText": "Complète avec l'article contracté : « Les élèves reviennent ___ stade. »",
+    "questionText": "Complète avec la contraction de de + le : « Les élèves reviennent ___ stade. »",
     "options": [
       "de la",
       "des",
@@ -2750,7 +2750,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "french",
     "topicLabel": "French",
-    "questionText": "Complète : « La maîtresse donne les cahiers aux élèves. Elle ___ donne les cahiers. »",
+    "questionText": "Complète avec le pronom qui remplace « aux élèves » : « La maîtresse donne les cahiers aux élèves. Elle ___ donne les cahiers. »",
     "options": [
       "leur",
       "les",
@@ -4514,7 +4514,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "french",
     "topicLabel": "French",
-    "questionText": "Complète : « La réunion a été annulée ___ la forte pluie. »",
+    "questionText": "Complète avec une expression de cause : « La réunion a été annulée ___ la forte pluie. »",
     "options": [
       "afin de",
       "à cause de",
@@ -5018,7 +5018,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "french",
     "topicLabel": "French",
-    "questionText": "Complète : « Ce panier est ___ lourd pour que l'enfant puisse le porter. »",
+    "questionText": "Complète avec un adverbe exprimant un excès : « Ce panier est ___ lourd pour que l'enfant puisse le porter. »",
     "options": [
       "très",
       "peu",
@@ -5214,7 +5214,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "french",
     "topicLabel": "French",
-    "questionText": "Complète avec la forme correcte de l'adverbe : « La tortue avance ___. »",
+    "questionText": "Complète avec un adverbe de manière : « La tortue avance ___. »",
     "options": [
       "lente",
       "lent",
@@ -5886,7 +5886,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "french",
     "topicLabel": "French",
-    "questionText": "Quel est le contraire de « emprunter » lorsqu'il s'agit de prêter un objet à quelqu'un ?",
+    "questionText": "Quel verbe désigne l'action de confier temporairement un objet à quelqu'un qui devra le rendre ?",
     "options": [
       "cacher",
       "acheter",
