@@ -12,8 +12,15 @@ describe("BECE owner content acceptance", () => {
       expect(row.countTargetMet).toBe(row.objectiveCount >= 300 && row.objectiveCount <= 550 && row.shortCount === 100);
     }
     const totals = audit.reduce((a, row) => ({ objective: a.objective + row.objectiveCount, short: a.short + row.shortCount }), { objective: 0, short: 0 });
-    expect(totals.objective).toBe(726);
-    expect(totals.short).toBe(120);
+    expect(totals.objective).toBe(1667);
+    expect(totals.short).toBe(215);
+  });
+
+  // Owner's explicit minimum for this release: do not merge/deploy below 50%.
+  // Always run this check in CI, even when the full final-acceptance test is disabled.
+  it("meets the 1650-objective release gate", () => {
+    const actual = auditBeceCompletion().reduce((sum, row) => sum + row.objectiveCount, 0);
+    expect(actual, "Owner requires at least 1,650 effective distinct objective questions before deployment").toBeGreaterThanOrEqual(1650);
   });
 
   // Explicit release acceptance check, not a claim that incremental batches are complete.

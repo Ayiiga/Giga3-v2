@@ -6,62 +6,62 @@
       "title": "Ghana BECE Preparation",
       "sourceDocument": "Ghana_BECE_Preparation_500_Objective_Questions_Explained_c887.pdf",
       "approvedQuestionCount": 232,
-      "pendingQuestionCount": 684,
-      "mcqCount": 726,
+      "pendingQuestionCount": 1720,
+      "mcqCount": 1667,
       "trueFalseCount": 0,
       "topics": [
         {
           "id": "integrated-science",
           "label": "Integrated Science",
-          "questionCount": 80,
+          "questionCount": 195,
           "structuredCount": 20
         },
         {
           "id": "social-studies",
           "label": "Social Studies",
-          "questionCount": 54,
-          "structuredCount": 15
+          "questionCount": 179,
+          "structuredCount": 25
         },
         {
           "id": "rme",
           "label": "RME",
-          "questionCount": 51,
-          "structuredCount": 15
+          "questionCount": 141,
+          "structuredCount": 25
         },
         {
           "id": "computing",
           "label": "Computing",
-          "questionCount": 28,
-          "structuredCount": 5
+          "questionCount": 162,
+          "structuredCount": 30
         },
         {
           "id": "career-technology",
           "label": "Career Technology",
-          "questionCount": 27,
-          "structuredCount": 5
+          "questionCount": 162,
+          "structuredCount": 30
         },
         {
           "id": "creative-arts",
           "label": "Creative Arts",
-          "questionCount": 51,
-          "structuredCount": 15
+          "questionCount": 176,
+          "structuredCount": 25
         },
         {
           "id": "mathematics",
           "label": "Mathematics",
-          "questionCount": 95,
+          "questionCount": 210,
           "structuredCount": 20
         },
         {
           "id": "french",
           "label": "French",
-          "questionCount": 35,
-          "structuredCount": 5
+          "questionCount": 160,
+          "structuredCount": 20
         },
         {
           "id": "english",
           "label": "English Language",
-          "questionCount": 189,
+          "questionCount": 261,
           "structuredCount": 20
         },
         {
@@ -71,7 +71,7 @@
           "structuredCount": 70
         }
       ],
-      "structuredCount": 190
+      "structuredCount": 285
     },
     {
       "bankId": "teacher-promotion",
