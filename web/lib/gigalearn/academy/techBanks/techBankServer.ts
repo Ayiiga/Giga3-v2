@@ -9,6 +9,16 @@ import { beceBatch7 } from "../../examPractice/beceBatch7";
 import { beceBatch8 } from "../../examPractice/beceBatch8";
 import { beceBatch9 } from "../../examPractice/beceBatch9";
 import { beceBatch10 } from "../../examPractice/beceBatch10";
+import { beceBatch11 } from "../../examPractice/beceBatch11";
+import { beceBatch12 } from "../../examPractice/beceBatch12";
+import { beceBatch13Math } from "../../examPractice/beceBatch13Math";
+import { beceBatch13Science } from "../../examPractice/beceBatch13Science";
+import { beceBatch13English } from "../../examPractice/beceBatch13English";
+import { beceBatch13Social } from "../../examPractice/beceBatch13Social";
+import { beceBatch13Rme } from "../../examPractice/beceBatch13Rme";
+import { beceBatch13Computing } from "../../examPractice/beceBatch13Computing";
+import { beceBatch13Career } from "../../examPractice/beceBatch13Career";
+import { beceBatch13Creative } from "../../examPractice/beceBatch13Creative";
 import { wassceOriginalItems } from "../../examPractice/wassceOriginalItems";
 import { beceScienceReviewed } from "../../examPractice/beceScienceReviewed";
 import { normalizeExamQuestionStem, selectQualityExamQuestions } from "../../examPractice/examQuestionQuality";
@@ -66,7 +76,7 @@ const BANKS: Record<string, BankFile> = {
   [robotics.courseSlug]: robotics as BankFile,
   [otherDigital.courseSlug]: otherDigital as BankFile,
   [aiMl.courseSlug]: aiMl as BankFile,
-  [becePrep.courseSlug]: { ...(becePrep as BankFile), questions: [...(becePrep as BankFile).questions, ...beceScienceReviewed, ...expandedExamItems.filter((q) => q.courseSlug === becePrep.courseSlug), ...beceDecemberPractice, ...beceCoreBatch2, ...beceBatch3, ...beceBatch4, ...beceBatch5, ...beceBatch6, ...beceBatch7, ...beceBatch8, ...beceBatch9, ...beceBatch10] },
+  [becePrep.courseSlug]: { ...(becePrep as BankFile), questions: [...(becePrep as BankFile).questions, ...beceScienceReviewed, ...expandedExamItems.filter((q) => q.courseSlug === becePrep.courseSlug), ...beceDecemberPractice, ...beceCoreBatch2, ...beceBatch3, ...beceBatch4, ...beceBatch5, ...beceBatch6, ...beceBatch7, ...beceBatch8, ...beceBatch9, ...beceBatch10, ...beceBatch11, ...beceBatch12, ...beceBatch13Math, ...beceBatch13Science, ...beceBatch13English, ...beceBatch13Social, ...beceBatch13Rme, ...beceBatch13Computing, ...beceBatch13Career, ...beceBatch13Creative] },
   [teacherPromotion.courseSlug]: teacherPromotion as BankFile,
   [adIi.courseSlug]: adIi as BankFile,
   [adI.courseSlug]: adI as BankFile,
