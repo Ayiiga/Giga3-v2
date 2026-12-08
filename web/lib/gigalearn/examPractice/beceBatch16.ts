@@ -2302,7 +2302,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "french",
     "topicLabel": "French",
-    "questionText": "Complète : « Cette chemise appartient à toi. C'est ___ chemise. »",
+    "questionText": "Complète : « Tu possèdes une chemise. C'est ___ chemise. »",
     "options": [
       "ta",
       "ton",
@@ -2974,15 +2974,15 @@ export const beceBatch16: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "french",
     "topicLabel": "French",
-    "questionText": "Quelle partie du corps permet principalement d'entendre ?",
+    "questionText": "Quel mot désigne la partie du bras qui permet de le plier entre l'épaule et le poignet ?",
     "options": [
-      "l'oreille",
       "le coude",
-      "le genou",
-      "le poignet"
+      "la cheville",
+      "le menton",
+      "le talon"
     ],
     "correctIndex": 0,
-    "explanation": "L'oreille est l'organe de l'audition.",
+    "explanation": "Le coude est l'articulation entre le bras et l'avant-bras.",
     "difficulty": "intermediate",
     "questionType": "mcq",
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -3226,7 +3226,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "french",
     "topicLabel": "French",
-    "questionText": "Quelle phrase est une invitation ?",
+    "questionText": "Tu organises une fête samedi. Quelle phrase proposes-tu à un ami pour l'inviter ?",
     "options": [
       "Il ne fait pas froid.",
       "Veux-tu venir à ma fête samedi ?",
@@ -3653,7 +3653,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : téléphone"
+      "Model answer (1 mark): téléphone"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -3681,7 +3681,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : soignent"
+      "Model answer (1 mark): soignent"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -3709,7 +3709,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : as regardé"
+      "Model answer (1 mark): as regardé"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -3737,7 +3737,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : lisais"
+      "Model answer (1 mark): lisais"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -3765,7 +3765,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : recevront"
+      "Model answer (1 mark): recevront"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -3793,7 +3793,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : des petites souris grises"
+      "Model answer (1 mark): des petites souris grises"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -3821,7 +3821,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : une actrice talentueuse"
+      "Model answer (1 mark): une actrice talentueuse"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -3849,7 +3849,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : Nous n'avons pas d'oranges."
+      "Model answer (1 mark): Nous n'avons pas d'oranges."
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -3877,7 +3877,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : qui"
+      "Model answer (1 mark): qui"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -3905,7 +3905,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : Je les range."
+      "Model answer (1 mark): Je les range."
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -3933,7 +3933,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : au"
+      "Model answer (1 mark): au"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -3961,7 +3961,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : Les"
+      "Model answer (1 mark): Les"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -3989,7 +3989,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : tes"
+      "Model answer (1 mark): tes"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -4017,7 +4017,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : Fermez"
+      "Model answer (1 mark): Fermez"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -4045,7 +4045,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : mis"
+      "Model answer (1 mark): mis"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -4073,7 +4073,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : quatre-vingt-trois"
+      "Model answer (1 mark): quatre-vingt-trois"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -4101,7 +4101,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : sale"
+      "Model answer (1 mark): sale"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -4129,7 +4129,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : le petit déjeuner (ou le petit-déjeuner)"
+      "Model answer (1 mark): le petit déjeuner (ou le petit-déjeuner)"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -4157,7 +4157,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : coiffeur ou coiffeuse"
+      "Model answer (1 mark): coiffeur ou coiffeuse"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -4185,7 +4185,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : vendredi"
+      "Model answer (1 mark): vendredi"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -4213,7 +4213,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : Bon rétablissement ! (ou Remets-toi vite !)"
+      "Model answer (1 mark): Bon rétablissement ! (ou Remets-toi vite !)"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -4241,7 +4241,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : Puis-je entrer, s'il vous plaît ? (ou Est-ce que je peux entrer ?)"
+      "Model answer (1 mark): Puis-je entrer, s'il vous plaît ? (ou Est-ce que je peux entrer ?)"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -4269,7 +4269,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : Je ne comprends pas la consigne."
+      "Model answer (1 mark): Je ne comprends pas la consigne."
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -4297,7 +4297,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : Quel âge as-tu ? (ou Tu as quel âge ?)"
+      "Model answer (1 mark): Quel âge as-tu ? (ou Tu as quel âge ?)"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -4325,7 +4325,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : Bonsoir."
+      "Model answer (1 mark): Bonsoir."
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -4353,7 +4353,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : 14 h 30"
+      "Model answer (1 mark): 14 h 30"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -4381,7 +4381,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : six (ou 6)"
+      "Model answer (1 mark): six (ou 6)"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -4409,7 +4409,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : Boire de l'eau ou se reposer."
+      "Model answer (1 mark): Boire de l'eau ou se reposer."
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -4437,7 +4437,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : Devant la mairie."
+      "Model answer (1 mark): Devant la mairie."
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -4465,7 +4465,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Réponse modèle (1 point) : Vendredi prochain."
+      "Model answer (1 mark): Vendredi prochain."
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
