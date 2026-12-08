@@ -39,8 +39,8 @@ export const beceBatch8: TechBankQuestion[] = [
     "options": [
       "5.6 × 10⁻⁴",
       "5.6 × 10⁻³",
-      "56 × 10⁻⁵",
-      "0.56 × 10⁻³"
+      "5.6 × 10⁻⁵",
+      "5.6 × 10⁻²"
     ],
     "correctIndex": 0,
     "explanation": "Standard form uses a coefficient at least 1 and less than 10.",
@@ -2051,15 +2051,15 @@ export const beceBatch8: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "integrated-science",
     "topicLabel": "Integrated Science",
-    "questionText": "Which nutrient deficiency is a common cause of iron-deficiency anaemia?",
+    "questionText": "Which mineral is required for the production of haemoglobin in red blood cells?",
     "options": [
       "Iron",
-      "Vitamin D",
       "Iodine",
-      "Vitamin C alone"
+      "Calcium",
+      "Sodium"
     ],
     "correctIndex": 0,
-    "explanation": "Iron is necessary for haemoglobin production.",
+    "explanation": "Iron is a component of haemoglobin and enables oxygen binding.",
     "difficulty": "intermediate",
     "questionType": "mcq",
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
