@@ -818,15 +818,15 @@ export const beceBatch13English: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "english",
     "topicLabel": "English Language",
-    "questionText": "Read: 'After repairing the broken tap, Mensah noticed that the water meter stopped moving.' What suggests the repair worked?",
+    "questionText": "Read: 'All taps were closed. After Mensah repaired the leaking tap, the water meter stopped moving.' Which observation suggests the leak was repaired?",
     "options": [
-      "The meter stopped moving when no water was used.",
-      "The tap broke again.",
-      "Mensah bought another meter.",
-      "The water bill was lost."
+      "The meter stopped moving after the repair.",
+      "The tap began leaking again.",
+      "Mensah replaced the meter.",
+      "The meter showed increasing water usage."
     ],
     "correctIndex": 0,
-    "explanation": "A stationary meter suggests flow ceased.",
+    "explanation": "With all taps closed, a stationary meter suggests the unintended water flow stopped.",
     "difficulty": "intermediate",
     "questionType": "mcq",
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
