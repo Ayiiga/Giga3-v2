@@ -510,15 +510,15 @@ export const beceBatch14Rme: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "rme",
     "topicLabel": "RME",
-    "questionText": "What is empathy?",
+    "questionText": "A pupil notices that a new classmate is anxious about joining a group. Which response best demonstrates empathy?",
     "options": [
-      "Trying to understand another person's feelings or perspective",
-      "Assuming everyone's experience is identical",
-      "Ignoring another person's concerns",
-      "Agreeing with every claim regardless of evidence"
+      "Ask how the classmate feels and offer appropriate support",
+      "Assume the classmate wants no contact without asking",
+      "Laugh at the classmate's anxiety",
+      "Demand that the classmate explain personal matters publicly"
     ],
     "correctIndex": 0,
-    "explanation": "Empathy involves understanding another's perspective.",
+    "explanation": "Empathy involves trying to understand another person's perspective and responding considerately.",
     "difficulty": "intermediate",
     "questionType": "mcq",
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
