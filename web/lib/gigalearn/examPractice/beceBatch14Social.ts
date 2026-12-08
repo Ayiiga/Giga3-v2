@@ -62,7 +62,7 @@ export const beceBatch14Social: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "social-studies",
     "topicLabel": "Social Studies",
-    "questionText": "Which instrument measures atmospheric pressure?",
+    "questionText": "A weather station records falling atmospheric pressure over several hours. Which instrument supplies the pressure readings?",
     "options": [
       "Barometer",
       "Anemometer",
@@ -70,7 +70,7 @@ export const beceBatch14Social: TechBankQuestion[] = [
       "Rain gauge"
     ],
     "correctIndex": 0,
-    "explanation": "A barometer measures air pressure.",
+    "explanation": "A barometer records atmospheric pressure.",
     "difficulty": "intermediate",
     "questionType": "mcq",
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
