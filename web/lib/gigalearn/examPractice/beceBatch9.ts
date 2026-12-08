@@ -819,7 +819,7 @@ export const beceBatch9: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "social-studies",
     "topicLabel": "Social Studies",
-    "questionText": "Which direction does the Prime Meridian measure from east and west?",
+    "questionText": "Which geographic coordinate measures angular distance east or west of the Prime Meridian?",
     "options": [
       "Longitude",
       "Latitude",
@@ -3451,15 +3451,15 @@ export const beceBatch9: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "career-technology",
     "topicLabel": "Career Technology",
-    "questionText": "Which tool is used to check the verticality of a wall during construction?",
+    "questionText": "Which traditional tool uses a suspended weight to establish a true vertical line on a construction site?",
     "options": [
-      "Spirit level used vertically",
+      "Plumb bob",
       "Marking gauge",
       "Sewing gauge",
       "Hand drill"
     ],
     "correctIndex": 0,
-    "explanation": "A suitable spirit level can check plumb orientation.",
+    "explanation": "Gravity aligns the suspended plumb bob with the vertical direction.",
     "difficulty": "intermediate",
     "questionType": "mcq",
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
