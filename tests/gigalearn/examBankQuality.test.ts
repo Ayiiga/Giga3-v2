@@ -57,7 +57,7 @@ describe("BECE and WASSCE question quality", () => {
 
   it("covers the five BECE Science strands and preserves historical question IDs", () => {
     const questions = getTechBankQuestions("exam-bece-prep", { topicId: "integrated-science", questionType: "mcq" });
-    expect(questions).toHaveLength(255);
+    expect(questions).toHaveLength(295);
     expect(new Set(questions.map((q) => q.curriculumStrand)).size).toBe(5);
     expect(new Set(questions.map((q) => q.curriculumSubStrand)).size).toBeGreaterThanOrEqual(21);
     expect(getTechBankQuestionById("exam-bece-prep", "exam-bece-prep-q107")).toBeDefined();
