@@ -6,7 +6,7 @@ export const beceBatch15: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "english",
     "topicLabel": "English Language",
-    "questionText": "Which sentence correctly uses 'neither of the bags' as its subject?",
+    "questionText": "Which sentence uses formal singular verb agreement with the subject 'neither of the bags'?",
     "options": [
       "Neither of the bags belongs to me.",
       "Neither of the bags belong to me.",
@@ -174,14 +174,14 @@ export const beceBatch15: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "english",
     "topicLabel": "English Language",
-    "questionText": "Write the plural of \"analysis\".",
+    "questionText": "Give the plural form of the noun 'thesis'.",
     "options": [],
     "correctIndex": -1,
-    "explanation": "Analysis has the irregular plural analyses.",
+    "explanation": "Thesis changes its ending from -is to -es.",
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Model answer (1 mark): analyses"
+      "Model answer (1 mark): Theses"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -2274,15 +2274,15 @@ export const beceBatch15: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "english",
     "topicLabel": "English Language",
-    "questionText": "Which word has a silent initial letter in standard English?",
+    "questionText": "In the word 'autumn', which final consonant is not pronounced in standard English?",
     "options": [
-      "kettle",
-      "knuckle",
-      "kitten",
-      "kingdom"
+      "m",
+      "n",
+      "t",
+      "u"
     ],
     "correctIndex": 1,
-    "explanation": "The k in knuckle is silent.",
+    "explanation": "The final n in autumn is silent.",
     "difficulty": "intermediate",
     "questionType": "mcq",
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -2330,7 +2330,7 @@ export const beceBatch15: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "english",
     "topicLabel": "English Language",
-    "questionText": "In \"The rain hammered the roof all night\", which literary device is most evident in hammered?",
+    "questionText": "In 'The wind whispered secrets to the sleeping town', which literary device gives the wind a human action?",
     "options": [
       "Alliteration",
       "Euphemism",
@@ -2338,7 +2338,7 @@ export const beceBatch15: TechBankQuestion[] = [
       "Personification"
     ],
     "correctIndex": 3,
-    "explanation": "The rain is described as performing a human-like action.",
+    "explanation": "Whispering secrets is a human action attributed to the wind.",
     "difficulty": "intermediate",
     "questionType": "mcq",
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -2498,15 +2498,15 @@ export const beceBatch15: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "english",
     "topicLabel": "English Language",
-    "questionText": "Which word contains the same vowel sound as \"seat\" in standard English?",
+    "questionText": "In standard English, which word rhymes with 'choice'?",
     "options": [
-      "set",
-      "peace",
-      "said",
-      "sit"
+      "chess",
+      "voice",
+      "chase",
+      "juice"
     ],
     "correctIndex": 1,
-    "explanation": "Peace and seat share the long ee sound.",
+    "explanation": "Voice and choice share the same final vowel and consonant sounds.",
     "difficulty": "intermediate",
     "questionType": "mcq",
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -3226,14 +3226,14 @@ export const beceBatch15: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "mathematics",
     "topicLabel": "Mathematics",
-    "questionText": "Find the circumference of a circle of diameter 14 cm using π=22/7.",
+    "questionText": "A circular garden has radius 10.5 m. Find the length of edging needed to surround it once, using π=22/7.",
     "options": [],
     "correctIndex": -1,
-    "explanation": "Circumference equals πd.",
+    "explanation": "Circumference is 2πr, so 2 × 22/7 × 10.5 = 66.",
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Model answer (1 mark): 44 cm"
+      "Model answer (1 mark): 66 m"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -3758,14 +3758,14 @@ export const beceBatch15: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "integrated-science",
     "topicLabel": "Integrated Science",
-    "questionText": "Which human organ produces bile?",
+    "questionText": "Which muscular organ churns swallowed food and mixes it with gastric juice?",
     "options": [],
     "correctIndex": -1,
-    "explanation": "The liver produces bile; the gallbladder stores it.",
+    "explanation": "The stomach mixes food mechanically and chemically.",
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Model answer (1 mark): Liver"
+      "Model answer (1 mark): Stomach"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
