@@ -1238,7 +1238,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "french",
     "topicLabel": "French",
-    "questionText": "Complète : « Nous irons au marché ___ acheter des légumes. »",
+    "questionText": "Complète avec une préposition exprimant le but : « Nous irons au marché ___ acheter des légumes. »",
     "options": [
       "depuis",
       "chez",
@@ -8577,12 +8577,12 @@ export const beceBatch16: TechBankQuestion[] = [
     "questionText": "Dɛn na yɛde di nkwan wɔ prɛte mu?",
     "options": [
       "Kanea",
-      "Nsenia",
+      "Atɛre",
       "Akonnwa",
       "Mpaboa"
     ],
     "correctIndex": 1,
-    "explanation": "Yɛtumi de nsenia di nkwan.",
+    "explanation": "Yɛtumi de atɛre di nkwan.",
     "difficulty": "intermediate",
     "questionType": "mcq",
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
