@@ -1855,15 +1855,15 @@ export const beceBatch5: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "creative-arts",
     "topicLabel": "Creative Arts",
-    "questionText": "Which design choice would improve the legibility of a directional sign?",
+    "questionText": "A directional sign is viewed from far away. Which choice improves the clarity of individual letters?",
     "options": [
-      "Use simple lettering with strong contrast against the background",
-      "Use many unrelated typefaces of identical weight",
-      "Place small letters over a detailed photograph",
-      "Use pale text on a nearly identical pale background"
+      "Use clear letterforms with adequate spacing",
+      "Compress adjacent letters until they overlap",
+      "Use highly ornate lettering for every word",
+      "Place a decorative symbol inside each letter"
     ],
     "correctIndex": 0,
-    "explanation": "Simple high-contrast text is easier to read.",
+    "explanation": "Clear letterforms and adequate spacing improve recognition at a distance.",
     "difficulty": "intermediate",
     "questionType": "mcq",
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -3927,14 +3927,14 @@ export const beceBatch5: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "career-technology",
     "topicLabel": "Career Technology",
-    "questionText": "Name the property of a material that allows it to absorb water through its pores.",
+    "questionText": "Name the material property describing the proportion of its volume occupied by pores or voids.",
     "options": [],
     "correctIndex": -1,
-    "explanation": "Pores can allow water to enter a material.",
+    "explanation": "Porosity is the fraction of a material's bulk volume occupied by pores.",
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Model answer (1 mark): Porosity (water absorbency accepted)"
+      "Model answer (1 mark): Porosity"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
