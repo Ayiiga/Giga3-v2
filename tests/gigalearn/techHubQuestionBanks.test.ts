@@ -192,20 +192,31 @@ describe("Technology Learning Hub question banks", () => {
     const teacherMeta = getExamBankMeta("exam-teacher-promotion");
     const ad2Meta = getExamBankMeta("exam-ad2-study-guide");
     expect(beceMeta?.approvedQuestionCount).toBe(232);
-    expect(beceMeta?.pendingQuestionCount).toBe(3080);
+    expect(beceMeta?.pendingQuestionCount).toBe(3160);
     expect(beceMeta?.topics.find((t) => t.id === "ghanaian-language-culture")?.label).toBe("Asante Twi");
     expect(teacherMeta?.approvedQuestionCount).toBe(238);
     expect(teacherMeta?.pendingQuestionCount).toBe(58);
     expect(ad2Meta?.approvedQuestionCount).toBe(0);
 
     const bece = getTechBankQuestions("exam-bece-prep");
-    expect(bece.length).toBe(3312);
+    expect(bece.length).toBe(3392);
     for (const topic of beceMeta?.topics ?? []) {
       const mcq = getTechBankQuestions("exam-bece-prep", { topicId: topic.id, questionType: "mcq", freeTierOnly: true });
       const written = getTechBankQuestions("exam-bece-prep", { topicId: topic.id, questionType: "structured", freeTierOnly: true });
       expect(mcq.length, topic.id).toBe(topic.questionCount - (topic.structuredCount ?? 0));
       expect(written.length, topic.id).toBe(topic.structuredCount ?? 0);
     }
+    const batch15 = bece.filter((q) => q.questionId.startsWith("exam-bece-batch15-"));
+    expect(batch15).toHaveLength(80);
+    const batch15Topics = ["english", "mathematics", "integrated-science", "social-studies", "rme", "computing", "career-technology", "creative-arts"];
+    expect(new Set(batch15.map((q) => q.topicId))).toEqual(new Set(batch15Topics));
+    for (const topicId of batch15Topics) {
+      const items = batch15.filter((q) => q.topicId === topicId);
+      expect(items.filter((q) => q.questionType === "mcq")).toHaveLength(5);
+      expect(items.filter((q) => q.questionType === "structured")).toHaveLength(5);
+    }
+    expect(batch15.every((q) => q.sourceType === "original_practice" && q.verificationStatus === "awaiting_verification" && q.explanation.trim())).toBe(true);
+    expect(batch15.filter((q) => q.questionType === "structured").every((q) => q.maxMarks === 1 && q.markingGuide?.length && q.tags.includes("short_response"))).toBe(true);
     const batch14 = bece.filter((q) => q.questionId.startsWith("exam-bece-batch14-"));
     expect(batch14).toHaveLength(560);
     const batch14Topics = ["english", "mathematics", "integrated-science", "social-studies", "rme", "computing", "career-technology", "creative-arts"];
