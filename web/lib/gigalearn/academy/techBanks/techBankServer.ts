@@ -7,6 +7,7 @@ import { beceBatch5 } from "../../examPractice/beceBatch5";
 import { beceBatch6 } from "../../examPractice/beceBatch6";
 import { beceBatch7 } from "../../examPractice/beceBatch7";
 import { beceBatch8 } from "../../examPractice/beceBatch8";
+import { beceBatch9 } from "../../examPractice/beceBatch9";
 import { wassceOriginalItems } from "../../examPractice/wassceOriginalItems";
 import { beceScienceReviewed } from "../../examPractice/beceScienceReviewed";
 import { normalizeExamQuestionStem, selectQualityExamQuestions } from "../../examPractice/examQuestionQuality";
@@ -64,7 +65,7 @@ const BANKS: Record<string, BankFile> = {
   [robotics.courseSlug]: robotics as BankFile,
   [otherDigital.courseSlug]: otherDigital as BankFile,
   [aiMl.courseSlug]: aiMl as BankFile,
-  [becePrep.courseSlug]: { ...(becePrep as BankFile), questions: [...(becePrep as BankFile).questions, ...beceScienceReviewed, ...expandedExamItems.filter((q) => q.courseSlug === becePrep.courseSlug), ...beceDecemberPractice, ...beceCoreBatch2, ...beceBatch3, ...beceBatch4, ...beceBatch5, ...beceBatch6, ...beceBatch7, ...beceBatch8] },
+  [becePrep.courseSlug]: { ...(becePrep as BankFile), questions: [...(becePrep as BankFile).questions, ...beceScienceReviewed, ...expandedExamItems.filter((q) => q.courseSlug === becePrep.courseSlug), ...beceDecemberPractice, ...beceCoreBatch2, ...beceBatch3, ...beceBatch4, ...beceBatch5, ...beceBatch6, ...beceBatch7, ...beceBatch8, ...beceBatch9] },
   [teacherPromotion.courseSlug]: teacherPromotion as BankFile,
   [adIi.courseSlug]: adIi as BankFile,
   [adI.courseSlug]: adI as BankFile,
