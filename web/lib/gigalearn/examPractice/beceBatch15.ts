@@ -10080,5 +10080,4625 @@ export const beceBatch15: TechBankQuestion[] = [
       "Visual Arts and Performing Arts"
     ],
     "curriculumStrand": "Visual Arts and Performing Arts"
+  },
+  {
+    "questionId": "exam-bece-batch15-english-mcq-26",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "english",
+    "topicLabel": "English Language",
+    "questionText": "Choose the sentence with correct agreement after \"a pair of\".",
+    "options": [
+      "A pair of scissors are on the desk.",
+      "A pair of scissors is on the desk.",
+      "A pair of scissors were on the desk now.",
+      "A pair of scissors have been on the desk now."
+    ],
+    "correctIndex": 1,
+    "explanation": "The head noun pair takes a singular verb.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 26,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch15-english-mcq-27",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "english",
+    "topicLabel": "English Language",
+    "questionText": "Complete: The pupils were prevented ___ entering the flooded room.",
+    "options": [
+      "to",
+      "for",
+      "from",
+      "with"
+    ],
+    "correctIndex": 2,
+    "explanation": "Prevent someone from doing something is the standard construction.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 27,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch15-english-mcq-28",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "english",
+    "topicLabel": "English Language",
+    "questionText": "Which word is closest in meaning to \"reluctant\" in \"She was reluctant to speak\"?",
+    "options": [
+      "Delighted",
+      "Certain",
+      "Prepared",
+      "Unwilling"
+    ],
+    "correctIndex": 3,
+    "explanation": "Reluctant means hesitant or unwilling.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 28,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch15-english-mcq-29",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "english",
+    "topicLabel": "English Language",
+    "questionText": "Choose the correct sentence using the past perfect.",
+    "options": [
+      "The visitors had left before we arrived.",
+      "The visitors have left before we arrived yesterday.",
+      "The visitors had leave before we arrived.",
+      "The visitors were left before we had arrive."
+    ],
+    "correctIndex": 0,
+    "explanation": "Past perfect places one past action before another.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 29,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch15-english-mcq-30",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "english",
+    "topicLabel": "English Language",
+    "questionText": "In \"The goalkeeper, exhausted after the match, sat down\", which word describes the goalkeeper's condition?",
+    "options": [
+      "After",
+      "Exhausted",
+      "Match",
+      "Down"
+    ],
+    "correctIndex": 1,
+    "explanation": "Exhausted describes the goalkeeper's state.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 30,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch15-english-mcq-31",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "english",
+    "topicLabel": "English Language",
+    "questionText": "Complete: She asked me whether I ___ the missing book. (Use past perfect.)",
+    "options": [
+      "have found",
+      "had find",
+      "had found",
+      "will found"
+    ],
+    "correctIndex": 2,
+    "explanation": "Had plus past participle forms past perfect.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 31,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch15-english-mcq-32",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "english",
+    "topicLabel": "English Language",
+    "questionText": "Which word contains the same final consonant sound as \"laugh\"?",
+    "options": [
+      "Though",
+      "Bough",
+      "Dough",
+      "Cough"
+    ],
+    "correctIndex": 3,
+    "explanation": "Laugh and cough end in /f/.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 32,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch15-english-mcq-33",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "english",
+    "topicLabel": "English Language",
+    "questionText": "Identify the sentence containing a conditional clause.",
+    "options": [
+      "If the rain stops, we shall play.",
+      "The rain stopped at dawn.",
+      "We played after lunch yesterday.",
+      "The players carried the ball."
+    ],
+    "correctIndex": 0,
+    "explanation": "The clause beginning with if states a condition.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 33,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch15-english-mcq-34",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "english",
+    "topicLabel": "English Language",
+    "questionText": "Which word best describes a person who can adapt easily to changed circumstances?",
+    "options": [
+      "Rigid",
+      "Flexible",
+      "Careless",
+      "Uncertain"
+    ],
+    "correctIndex": 1,
+    "explanation": "A flexible person can adapt.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 34,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch15-english-mcq-35",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "english",
+    "topicLabel": "English Language",
+    "questionText": "Choose the correctly punctuated sentence with an introductory dependent clause.",
+    "options": [
+      "When, the meeting ended we went home.",
+      "When the meeting, ended we went home.",
+      "When the meeting ended, we went home.",
+      "When the meeting ended we, went home."
+    ],
+    "correctIndex": 2,
+    "explanation": "A comma separates the introductory clause from the main clause.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 35,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch15-english-mcq-36",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "english",
+    "topicLabel": "English Language",
+    "questionText": "Complete: The chairperson, as well as the members, ___ present yesterday.",
+    "options": [
+      "were",
+      "have been",
+      "are",
+      "was"
+    ],
+    "correctIndex": 3,
+    "explanation": "The singular subject chairperson controls agreement.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 36,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch15-english-mcq-37",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "english",
+    "topicLabel": "English Language",
+    "questionText": "In \"The stars were diamonds scattered across the sky\", which figure of speech is used?",
+    "options": [
+      "Metaphor",
+      "Simile",
+      "Onomatopoeia",
+      "Euphemism"
+    ],
+    "correctIndex": 0,
+    "explanation": "The stars are directly compared to diamonds without like or as.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 37,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch15-english-mcq-38",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "english",
+    "topicLabel": "English Language",
+    "questionText": "Which connective best completes \"The road was slippery; ___, the driver reduced speed\"?",
+    "options": [
+      "however",
+      "therefore",
+      "meanwhile",
+      "otherwise"
+    ],
+    "correctIndex": 1,
+    "explanation": "Therefore introduces a consequence.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 38,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch15-english-mcq-39",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "english",
+    "topicLabel": "English Language",
+    "questionText": "Which word has a different stress pattern from the others in standard English?",
+    "options": [
+      "table",
+      "window",
+      "begin",
+      "garden"
+    ],
+    "correctIndex": 2,
+    "explanation": "Begin normally stresses its second syllable; the others stress the first.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 39,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch15-english-mcq-40",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "english",
+    "topicLabel": "English Language",
+    "questionText": "Choose the most appropriate closing sentence of an application letter.",
+    "options": [
+      "Anyway, that's all I've got.",
+      "Give me the job right now.",
+      "See you whenever you like.",
+      "I look forward to your favourable consideration."
+    ],
+    "correctIndex": 3,
+    "explanation": "A formal application ends respectfully.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 40,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch15-english-structured-21",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "english",
+    "topicLabel": "English Language",
+    "questionText": "Give the adjective formed from the noun \"courage\".",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Courageous describes someone showing courage.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Courageous"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 21,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch15-english-structured-22",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "english",
+    "topicLabel": "English Language",
+    "questionText": "Rewrite \"The technician is repairing the printer\" in the passive voice.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Present continuous passive uses is being plus past participle.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): The printer is being repaired by the technician."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 22,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch15-english-structured-23",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "english",
+    "topicLabel": "English Language",
+    "questionText": "Identify the conjunction in \"We stayed indoors because the storm was severe\".",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Because introduces a reason clause.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Because"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 23,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch15-english-structured-24",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "english",
+    "topicLabel": "English Language",
+    "questionText": "What is the opposite of \"compulsory\" when describing attendance at an event?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compulsory means required; optional means not required.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Optional or voluntary."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 24,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch15-english-structured-25",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "english",
+    "topicLabel": "English Language",
+    "questionText": "Give the past participle of \"forbid\".",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "The principal forms are forbid, forbade and forbidden.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Forbidden"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 25,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch15-english-structured-26",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "english",
+    "topicLabel": "English Language",
+    "questionText": "In \"The news spread like wildfire\", name the figure of speech.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Like introduces a comparison.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Simile"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 26,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch15-english-structured-27",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "english",
+    "topicLabel": "English Language",
+    "questionText": "State one purpose of using linking expressions between paragraphs.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Transitions show how ideas relate.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): To connect ideas and improve coherence."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 27,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch15-english-structured-28",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "english",
+    "topicLabel": "English Language",
+    "questionText": "Replace \"look into\" with a single verb in \"The committee will look into the complaint\".",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "To look into a complaint is to investigate it.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Investigate"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 28,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch15-english-structured-29",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "english",
+    "topicLabel": "English Language",
+    "questionText": "Write the plural of \"loaf\".",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Loaf forms its plural with -ves.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Loaves"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 29,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch15-english-structured-30",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "english",
+    "topicLabel": "English Language",
+    "questionText": "In the sentence \"The nurse spoke to him kindly\", identify the adverb of manner.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Kindly describes how the nurse spoke.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Kindly"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 30,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch15-mathematics-mcq-26",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "mathematics",
+    "topicLabel": "Mathematics",
+    "questionText": "A cooperative shares GH₵945 among three members in the ratio 2:3:4. How much does the member with the largest share receive?",
+    "options": [
+      "GH₵315",
+      "GH₵210",
+      "GH₵420",
+      "GH₵405"
+    ],
+    "correctIndex": 2,
+    "explanation": "Nine parts make 945; four parts equal 420.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 26,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number"
+    ],
+    "curriculumStrand": "Number"
+  },
+  {
+    "questionId": "exam-bece-batch15-mathematics-mcq-27",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "mathematics",
+    "topicLabel": "Mathematics",
+    "questionText": "Simplify 2(4m−3)−(m+5).",
+    "options": [
+      "7m−1",
+      "9m−11",
+      "7m+2",
+      "7m−11"
+    ],
+    "correctIndex": 3,
+    "explanation": "Expand the brackets then combine like terms.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 27,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra"
+    ],
+    "curriculumStrand": "Algebra"
+  },
+  {
+    "questionId": "exam-bece-batch15-mathematics-mcq-28",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "mathematics",
+    "topicLabel": "Mathematics",
+    "questionText": "A rectangular box has volume 360 cm³, length 12 cm and width 5 cm. Find its height.",
+    "options": [
+      "6 cm",
+      "4 cm",
+      "9 cm",
+      "15 cm"
+    ],
+    "correctIndex": 0,
+    "explanation": "Height is 360 divided by 60.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 28,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Measurement"
+    ],
+    "curriculumStrand": "Geometry and Measurement"
+  },
+  {
+    "questionId": "exam-bece-batch15-mathematics-mcq-29",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "mathematics",
+    "topicLabel": "Mathematics",
+    "questionText": "Five test scores have mean 16. A sixth score of 22 is added. What is the new mean?",
+    "options": [
+      "19",
+      "17",
+      "18",
+      "16"
+    ],
+    "correctIndex": 1,
+    "explanation": "The new total is 80+22=102; divide by six.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 29,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Data and Probability"
+    ],
+    "curriculumStrand": "Data and Probability"
+  },
+  {
+    "questionId": "exam-bece-batch15-mathematics-mcq-30",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "mathematics",
+    "topicLabel": "Mathematics",
+    "questionText": "A shop purchases a product for GH₵320 and sells it at a 15% profit on cost. Find the selling price.",
+    "options": [
+      "GH₵335",
+      "GH₵352",
+      "GH₵368",
+      "GH₵272"
+    ],
+    "correctIndex": 2,
+    "explanation": "15% of 320 is 48; add to cost.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 30,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number"
+    ],
+    "curriculumStrand": "Number"
+  },
+  {
+    "questionId": "exam-bece-batch15-mathematics-mcq-31",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "mathematics",
+    "topicLabel": "Mathematics",
+    "questionText": "Solve simultaneously: x+y=11 and x−y=3. What is x?",
+    "options": [
+      "4",
+      "8",
+      "14",
+      "7"
+    ],
+    "correctIndex": 3,
+    "explanation": "Adding gives 2x=14.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 31,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra"
+    ],
+    "curriculumStrand": "Algebra"
+  },
+  {
+    "questionId": "exam-bece-batch15-mathematics-mcq-32",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "mathematics",
+    "topicLabel": "Mathematics",
+    "questionText": "An isosceles triangle has a vertex angle of 44°. Find each equal base angle.",
+    "options": [
+      "68°",
+      "44°",
+      "136°",
+      "72°"
+    ],
+    "correctIndex": 0,
+    "explanation": "The remaining 136° is shared equally.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 32,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Measurement"
+    ],
+    "curriculumStrand": "Geometry and Measurement"
+  },
+  {
+    "questionId": "exam-bece-batch15-mathematics-mcq-33",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "mathematics",
+    "topicLabel": "Mathematics",
+    "questionText": "Which is the smallest of 0.63, 5/8, 64% and 0.635?",
+    "options": [
+      "0.63",
+      "5/8",
+      "64%",
+      "0.635"
+    ],
+    "correctIndex": 1,
+    "explanation": "5/8 is 0.625.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 33,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number"
+    ],
+    "curriculumStrand": "Number"
+  },
+  {
+    "questionId": "exam-bece-batch15-mathematics-mcq-34",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "mathematics",
+    "topicLabel": "Mathematics",
+    "questionText": "A box contains cards numbered 1 to 12. What is the probability of drawing a multiple of 4?",
+    "options": [
+      "1/3",
+      "1/6",
+      "1/4",
+      "3/4"
+    ],
+    "correctIndex": 2,
+    "explanation": "There are three multiples of four among twelve cards.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 34,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Data and Probability"
+    ],
+    "curriculumStrand": "Data and Probability"
+  },
+  {
+    "questionId": "exam-bece-batch15-mathematics-mcq-35",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "mathematics",
+    "topicLabel": "Mathematics",
+    "questionText": "A car travels 126 km in 1 hour 45 minutes at constant speed. Find its speed.",
+    "options": [
+      "63 km/h",
+      "84 km/h",
+      "70 km/h",
+      "72 km/h"
+    ],
+    "correctIndex": 3,
+    "explanation": "126 divided by 1.75 equals 72.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 35,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Measurement"
+    ],
+    "curriculumStrand": "Geometry and Measurement"
+  },
+  {
+    "questionId": "exam-bece-batch15-mathematics-mcq-36",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "mathematics",
+    "topicLabel": "Mathematics",
+    "questionText": "A bank deposit of GH₵800 earns simple interest at 6% per year for 3 years. Calculate the interest.",
+    "options": [
+      "GH₵144",
+      "GH₵48",
+      "GH₵944",
+      "GH₵96"
+    ],
+    "correctIndex": 0,
+    "explanation": "Simple interest is 800×0.06×3.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 36,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number"
+    ],
+    "curriculumStrand": "Number"
+  },
+  {
+    "questionId": "exam-bece-batch15-mathematics-mcq-37",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "mathematics",
+    "topicLabel": "Mathematics",
+    "questionText": "If the nth term of a sequence is 5n−2, what is the eighth term?",
+    "options": [
+      "42",
+      "38",
+      "33",
+      "40"
+    ],
+    "correctIndex": 1,
+    "explanation": "Substitute n=8 to obtain 40−2.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 37,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra"
+    ],
+    "curriculumStrand": "Algebra"
+  },
+  {
+    "questionId": "exam-bece-batch15-mathematics-mcq-38",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "mathematics",
+    "topicLabel": "Mathematics",
+    "questionText": "A map has scale 1:25000. A road measures 8 cm on the map. What actual distance does this represent?",
+    "options": [
+      "20 km",
+      "0.2 km",
+      "2 km",
+      "200 km"
+    ],
+    "correctIndex": 2,
+    "explanation": "8×25000 cm=200000 cm=2 km.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 38,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Measurement"
+    ],
+    "curriculumStrand": "Geometry and Measurement"
+  },
+  {
+    "questionId": "exam-bece-batch15-mathematics-mcq-39",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "mathematics",
+    "topicLabel": "Mathematics",
+    "questionText": "A frequency table has scores 1, 2 and 3 with frequencies 2, 5 and 3 respectively. Find the mean score.",
+    "options": [
+      "2",
+      "2.3",
+      "3",
+      "2.1"
+    ],
+    "correctIndex": 3,
+    "explanation": "The weighted sum is 21 and the frequency total is ten.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 39,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Data and Probability"
+    ],
+    "curriculumStrand": "Data and Probability"
+  },
+  {
+    "questionId": "exam-bece-batch15-mathematics-mcq-40",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "mathematics",
+    "topicLabel": "Mathematics",
+    "questionText": "Which value is equal to 2.5×10⁻³?",
+    "options": [
+      "0.0025",
+      "0.025",
+      "0.00025",
+      "2500"
+    ],
+    "correctIndex": 0,
+    "explanation": "A negative exponent of three moves the decimal point three places left.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 40,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number"
+    ],
+    "curriculumStrand": "Number"
+  },
+  {
+    "questionId": "exam-bece-batch15-mathematics-structured-21",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "mathematics",
+    "topicLabel": "Mathematics",
+    "questionText": "Find the least common multiple of 14 and 20.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Prime factors are 2×7 and 2²×5; the LCM is 140.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): 140"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 21,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Number"
+    ],
+    "curriculumStrand": "Number"
+  },
+  {
+    "questionId": "exam-bece-batch15-mathematics-structured-22",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "mathematics",
+    "topicLabel": "Mathematics",
+    "questionText": "Express 0.048 as a percentage.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Multiply by 100.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): 4.8%"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 22,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Number"
+    ],
+    "curriculumStrand": "Number"
+  },
+  {
+    "questionId": "exam-bece-batch15-mathematics-structured-23",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "mathematics",
+    "topicLabel": "Mathematics",
+    "questionText": "Evaluate 4a²−3a when a=−2.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "4×4−3×(−2)=22.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): 22"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 23,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Algebra"
+    ],
+    "curriculumStrand": "Algebra"
+  },
+  {
+    "questionId": "exam-bece-batch15-mathematics-structured-24",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "mathematics",
+    "topicLabel": "Mathematics",
+    "questionText": "Find the area of a parallelogram with base 13 cm and perpendicular height 6 cm.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Area is base times perpendicular height.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): 78 cm²"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 24,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Geometry and Measurement"
+    ],
+    "curriculumStrand": "Geometry and Measurement"
+  },
+  {
+    "questionId": "exam-bece-batch15-mathematics-structured-25",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "mathematics",
+    "topicLabel": "Mathematics",
+    "questionText": "A bag has 7 white beads and 5 black beads. Find the probability of not selecting a white bead in one random draw.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "The five black beads are the favourable outcomes.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): 5/12"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 25,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Data and Probability"
+    ],
+    "curriculumStrand": "Data and Probability"
+  },
+  {
+    "questionId": "exam-bece-batch15-mathematics-structured-26",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "mathematics",
+    "topicLabel": "Mathematics",
+    "questionText": "Convert 2.75 litres to millilitres.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "One litre contains 1000 millilitres.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): 2750 mL"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 26,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Geometry and Measurement"
+    ],
+    "curriculumStrand": "Geometry and Measurement"
+  },
+  {
+    "questionId": "exam-bece-batch15-mathematics-structured-27",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "mathematics",
+    "topicLabel": "Mathematics",
+    "questionText": "Find the reciprocal of −7/9.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Invert the numerator and denominator, preserving the sign.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): −9/7"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 27,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Number"
+    ],
+    "curriculumStrand": "Number"
+  },
+  {
+    "questionId": "exam-bece-batch15-mathematics-structured-28",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "mathematics",
+    "topicLabel": "Mathematics",
+    "questionText": "Factorise x²+9x.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Take x as the common factor.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): x(x+9)"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 28,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Algebra"
+    ],
+    "curriculumStrand": "Algebra"
+  },
+  {
+    "questionId": "exam-bece-batch15-mathematics-structured-29",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "mathematics",
+    "topicLabel": "Mathematics",
+    "questionText": "A student saves GH₵45 each week for 13 weeks. How much is saved?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "45 multiplied by 13 equals 585.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): GH₵585"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 29,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Number"
+    ],
+    "curriculumStrand": "Number"
+  },
+  {
+    "questionId": "exam-bece-batch15-mathematics-structured-30",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "mathematics",
+    "topicLabel": "Mathematics",
+    "questionText": "The angles of a quadrilateral are 85°, 92°, 110° and x°. Find x.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "The sum of interior angles is 360°; subtract 287°.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): 73°"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 30,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Geometry and Measurement"
+    ],
+    "curriculumStrand": "Geometry and Measurement"
+  },
+  {
+    "questionId": "exam-bece-batch15-integrated-science-mcq-26",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "integrated-science",
+    "topicLabel": "Integrated Science",
+    "questionText": "Which observation distinguishes a suspension from a true solution after standing?",
+    "options": [
+      "The suspension always becomes a gas.",
+      "A true solution always contains visible crystals.",
+      "The suspension must be a pure element.",
+      "Some solid particles settle out of the suspension."
+    ],
+    "correctIndex": 3,
+    "explanation": "Suspended particles may settle while dissolved particles remain dispersed.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 26,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Diversity of Matter"
+    ],
+    "curriculumStrand": "Diversity of Matter"
+  },
+  {
+    "questionId": "exam-bece-batch15-integrated-science-mcq-27",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "integrated-science",
+    "topicLabel": "Integrated Science",
+    "questionText": "Why is oil generally difficult to remove from water using ordinary filter paper alone?",
+    "options": [
+      "Liquid oil can pass through ordinary filter paper.",
+      "Oil changes into dissolved salt.",
+      "Filter paper magnetises the oil.",
+      "Water cannot pass through filter paper."
+    ],
+    "correctIndex": 0,
+    "explanation": "Ordinary filtration separates insoluble solids from liquids, not necessarily two liquids.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 27,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Diversity of Matter"
+    ],
+    "curriculumStrand": "Diversity of Matter"
+  },
+  {
+    "questionId": "exam-bece-batch15-integrated-science-mcq-28",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "integrated-science",
+    "topicLabel": "Integrated Science",
+    "questionText": "Which pair is made up of two compounds?",
+    "options": [
+      "Oxygen and copper",
+      "Water and carbon dioxide",
+      "Nitrogen and hydrogen",
+      "Iron and sulphur"
+    ],
+    "correctIndex": 1,
+    "explanation": "Both water and carbon dioxide contain chemically combined elements.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 28,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Diversity of Matter"
+    ],
+    "curriculumStrand": "Diversity of Matter"
+  },
+  {
+    "questionId": "exam-bece-batch15-integrated-science-mcq-29",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "integrated-science",
+    "topicLabel": "Integrated Science",
+    "questionText": "Why are leguminous plants useful in crop rotation?",
+    "options": [
+      "They absorb all soil nitrogen permanently.",
+      "They prevent rainfall from entering soil.",
+      "Their root-associated bacteria can fix nitrogen.",
+      "They eliminate every crop pest."
+    ],
+    "correctIndex": 2,
+    "explanation": "Nitrogen-fixing bacteria in root nodules help enrich the nitrogen cycle.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 29,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Cycles"
+    ],
+    "curriculumStrand": "Cycles"
+  },
+  {
+    "questionId": "exam-bece-batch15-integrated-science-mcq-30",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "integrated-science",
+    "topicLabel": "Integrated Science",
+    "questionText": "Which change occurs when moist air rises, cools and becomes saturated?",
+    "options": [
+      "Liquid droplets necessarily freeze instantly.",
+      "Oxygen changes into nitrogen.",
+      "The air stops containing water.",
+      "Water vapour may condense into droplets."
+    ],
+    "correctIndex": 3,
+    "explanation": "Cooling to the dew point can produce condensation.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 30,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Cycles"
+    ],
+    "curriculumStrand": "Cycles"
+  },
+  {
+    "questionId": "exam-bece-batch15-integrated-science-mcq-31",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "integrated-science",
+    "topicLabel": "Integrated Science",
+    "questionText": "Which condition is essential for germination of most viable bean seeds?",
+    "options": [
+      "Adequate moisture, oxygen and suitable temperature",
+      "Continuous bright light only",
+      "Complete absence of oxygen",
+      "Dry soil and freezing temperature"
+    ],
+    "correctIndex": 0,
+    "explanation": "Water, oxygen and suitable warmth support germination.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 31,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Cycles"
+    ],
+    "curriculumStrand": "Cycles"
+  },
+  {
+    "questionId": "exam-bece-batch15-integrated-science-mcq-32",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "integrated-science",
+    "topicLabel": "Integrated Science",
+    "questionText": "Which blood vessel carries oxygenated blood from the lungs to the heart?",
+    "options": [
+      "Pulmonary artery",
+      "Pulmonary vein",
+      "Vena cava",
+      "Hepatic portal vein"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pulmonary veins carry oxygenated blood to the left atrium.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 32,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Systems"
+    ],
+    "curriculumStrand": "Systems"
+  },
+  {
+    "questionId": "exam-bece-batch15-integrated-science-mcq-33",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "integrated-science",
+    "topicLabel": "Integrated Science",
+    "questionText": "Which plant tissue transports sugars produced in leaves to other parts?",
+    "options": [
+      "Xylem",
+      "Cuticle",
+      "Phloem",
+      "Root hairs"
+    ],
+    "correctIndex": 2,
+    "explanation": "Phloem transports organic nutrients.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 33,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Systems"
+    ],
+    "curriculumStrand": "Systems"
+  },
+  {
+    "questionId": "exam-bece-batch15-integrated-science-mcq-34",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "integrated-science",
+    "topicLabel": "Integrated Science",
+    "questionText": "Which joint movement is possible at the shoulder but much more limited at the elbow?",
+    "options": [
+      "Bending and straightening",
+      "Movement caused by muscles",
+      "Movement supported by cartilage",
+      "Rotation in several directions"
+    ],
+    "correctIndex": 3,
+    "explanation": "The shoulder is a ball-and-socket joint while the elbow is mainly a hinge.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 34,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Systems"
+    ],
+    "curriculumStrand": "Systems"
+  },
+  {
+    "questionId": "exam-bece-batch15-integrated-science-mcq-35",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "integrated-science",
+    "topicLabel": "Integrated Science",
+    "questionText": "A 60 W lamp is switched on for 5 seconds. How much electrical energy does it use?",
+    "options": [
+      "300 J",
+      "12 J",
+      "65 J",
+      "120 J"
+    ],
+    "correctIndex": 0,
+    "explanation": "Energy equals power multiplied by time.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 35,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Forces and Energy"
+    ],
+    "curriculumStrand": "Forces and Energy"
+  },
+  {
+    "questionId": "exam-bece-batch15-integrated-science-mcq-36",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "integrated-science",
+    "topicLabel": "Integrated Science",
+    "questionText": "Why does a sound become quieter as a listener moves farther from its source in an open space?",
+    "options": [
+      "The sound frequency must become zero.",
+      "The sound energy spreads over a larger area.",
+      "Air ceases to vibrate everywhere.",
+      "Sound changes entirely into light."
+    ],
+    "correctIndex": 1,
+    "explanation": "Spreading reduces intensity at the listener.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 36,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Forces and Energy"
+    ],
+    "curriculumStrand": "Forces and Energy"
+  },
+  {
+    "questionId": "exam-bece-batch15-integrated-science-mcq-37",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "integrated-science",
+    "topicLabel": "Integrated Science",
+    "questionText": "A block has mass 180 g and volume 60 cm³. Find its density.",
+    "options": [
+      "0.33 g/cm³",
+      "120 g/cm³",
+      "3 g/cm³",
+      "10800 g/cm³"
+    ],
+    "correctIndex": 2,
+    "explanation": "Density equals mass divided by volume.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 37,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Forces and Energy"
+    ],
+    "curriculumStrand": "Forces and Energy"
+  },
+  {
+    "questionId": "exam-bece-batch15-integrated-science-mcq-38",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "integrated-science",
+    "topicLabel": "Integrated Science",
+    "questionText": "Which method is most appropriate for reducing soil erosion on a cultivated slope?",
+    "options": [
+      "Ploughing straight downhill",
+      "Removing all crop cover",
+      "Concentrating runoff in bare furrows",
+      "Ploughing along the contours where appropriate"
+    ],
+    "correctIndex": 3,
+    "explanation": "Contour cultivation slows runoff.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 38,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Humans and the Environment"
+    ],
+    "curriculumStrand": "Humans and the Environment"
+  },
+  {
+    "questionId": "exam-bece-batch15-integrated-science-mcq-39",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "integrated-science",
+    "topicLabel": "Integrated Science",
+    "questionText": "Which household practice can reduce the amount of organic waste sent to a landfill?",
+    "options": [
+      "Composting suitable food and garden scraps",
+      "Mixing batteries into food waste",
+      "Burning all waste indoors",
+      "Pouring plastics into drains"
+    ],
+    "correctIndex": 0,
+    "explanation": "Composting converts suitable organic matter into soil amendment.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 39,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Humans and the Environment"
+    ],
+    "curriculumStrand": "Humans and the Environment"
+  },
+  {
+    "questionId": "exam-bece-batch15-integrated-science-mcq-40",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "integrated-science",
+    "topicLabel": "Integrated Science",
+    "questionText": "Why should medicines be stored away from young children?",
+    "options": [
+      "Medicines lose all mass near children.",
+      "Accidental ingestion can cause poisoning.",
+      "All medicines are harmless at any dose.",
+      "Children make medicines more effective."
+    ],
+    "correctIndex": 1,
+    "explanation": "Medicines may be dangerous when taken incorrectly.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 40,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Humans and the Environment"
+    ],
+    "curriculumStrand": "Humans and the Environment"
+  },
+  {
+    "questionId": "exam-bece-batch15-integrated-science-structured-21",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "integrated-science",
+    "topicLabel": "Integrated Science",
+    "questionText": "Name the method used to separate two miscible liquids with sufficiently different boiling points by heating and condensation.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Distillation exploits boiling point differences.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Distillation"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 21,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Diversity of Matter"
+    ],
+    "curriculumStrand": "Diversity of Matter"
+  },
+  {
+    "questionId": "exam-bece-batch15-integrated-science-structured-22",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "integrated-science",
+    "topicLabel": "Integrated Science",
+    "questionText": "State the name of the positively charged particle in an atomic nucleus.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Protons carry positive charge.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Proton"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 22,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Diversity of Matter"
+    ],
+    "curriculumStrand": "Diversity of Matter"
+  },
+  {
+    "questionId": "exam-bece-batch15-integrated-science-structured-23",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "integrated-science",
+    "topicLabel": "Integrated Science",
+    "questionText": "Name the process through which organisms release energy from glucose.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Respiration releases energy from nutrients.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Cellular respiration"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 23,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Cycles"
+    ],
+    "curriculumStrand": "Cycles"
+  },
+  {
+    "questionId": "exam-bece-batch15-integrated-science-structured-24",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "integrated-science",
+    "topicLabel": "Integrated Science",
+    "questionText": "State one role of sunlight in the carbon cycle.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Plants use light energy to fix carbon.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): It supplies energy for photosynthesis, which removes carbon dioxide from the atmosphere."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 24,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Cycles"
+    ],
+    "curriculumStrand": "Cycles"
+  },
+  {
+    "questionId": "exam-bece-batch15-integrated-science-structured-25",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "integrated-science",
+    "topicLabel": "Integrated Science",
+    "questionText": "Name the valve between the left atrium and left ventricle.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "This valve controls blood flow between the left chambers.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Mitral or bicuspid valve."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 25,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Systems"
+    ],
+    "curriculumStrand": "Systems"
+  },
+  {
+    "questionId": "exam-bece-batch15-integrated-science-structured-26",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "integrated-science",
+    "topicLabel": "Integrated Science",
+    "questionText": "What part of a plant cell controls the passage of substances into and out of the cell?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "The selectively permeable membrane regulates transport.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Cell membrane"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 26,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Systems"
+    ],
+    "curriculumStrand": "Systems"
+  },
+  {
+    "questionId": "exam-bece-batch15-integrated-science-structured-27",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "integrated-science",
+    "topicLabel": "Integrated Science",
+    "questionText": "Calculate the force needed to accelerate a 5 kg object at 3 m/s², ignoring other forces.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Force equals mass times acceleration.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): 15 N"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 27,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Forces and Energy"
+    ],
+    "curriculumStrand": "Forces and Energy"
+  },
+  {
+    "questionId": "exam-bece-batch15-integrated-science-structured-28",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "integrated-science",
+    "topicLabel": "Integrated Science",
+    "questionText": "What form of energy is stored in a stretched elastic band?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Deformation stores energy that can be released.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Elastic potential energy"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 28,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Forces and Energy"
+    ],
+    "curriculumStrand": "Forces and Energy"
+  },
+  {
+    "questionId": "exam-bece-batch15-integrated-science-structured-29",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "integrated-science",
+    "topicLabel": "Integrated Science",
+    "questionText": "State one way to reduce smoke exposure from cooking in an enclosed room.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Ventilation and cleaner fuels reduce indoor air pollution.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Improve ventilation or use a cleaner suitable cooking method."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 29,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Humans and the Environment"
+    ],
+    "curriculumStrand": "Humans and the Environment"
+  },
+  {
+    "questionId": "exam-bece-batch15-integrated-science-structured-30",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "integrated-science",
+    "topicLabel": "Integrated Science",
+    "questionText": "Name one disease transmitted by bites of infected female Anopheles mosquitoes.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Infected Anopheles mosquitoes transmit malaria parasites.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Malaria"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 30,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Humans and the Environment"
+    ],
+    "curriculumStrand": "Humans and the Environment"
+  },
+  {
+    "questionId": "exam-bece-batch15-social-studies-mcq-26",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "social-studies",
+    "topicLabel": "Social Studies",
+    "questionText": "A district establishes a system for residents to track how complaints are handled. Which principle does this support most directly?",
+    "options": [
+      "Accountability",
+      "Hereditary rule",
+      "Political secrecy",
+      "Discrimination"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tracking complaints helps officials answer for decisions.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 26,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Society"
+    ],
+    "curriculumStrand": "Society"
+  },
+  {
+    "questionId": "exam-bece-batch15-social-studies-mcq-27",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "social-studies",
+    "topicLabel": "Social Studies",
+    "questionText": "A community encourages young people to learn traditional oral histories from elders. What is the main purpose?",
+    "options": [
+      "Preventing cultural change entirely",
+      "Preserving cultural heritage",
+      "Replacing formal education",
+      "Reducing intergenerational interaction"
+    ],
+    "correctIndex": 1,
+    "explanation": "Oral histories transmit knowledge and identity.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 27,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Society"
+    ],
+    "curriculumStrand": "Society"
+  },
+  {
+    "questionId": "exam-bece-batch15-social-studies-mcq-28",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "social-studies",
+    "topicLabel": "Social Studies",
+    "questionText": "Which decision best supports sustainable management of a shared forest?",
+    "options": [
+      "Remove all trees before others arrive.",
+      "Permit harvesting without monitoring.",
+      "Agree on harvesting limits and replanting.",
+      "Prohibit all discussion with residents."
+    ],
+    "correctIndex": 2,
+    "explanation": "Managed harvesting supports long-term resource use.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 28,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Society"
+    ],
+    "curriculumStrand": "Society"
+  },
+  {
+    "questionId": "exam-bece-batch15-social-studies-mcq-29",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "social-studies",
+    "topicLabel": "Social Studies",
+    "questionText": "A student identifies the location of a town at 6° north and 1° west. What information is being used?",
+    "options": [
+      "Population density",
+      "Political boundaries only",
+      "Economic output",
+      "Geographical coordinates"
+    ],
+    "correctIndex": 3,
+    "explanation": "Latitude and longitude specify position.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 29,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Society"
+    ],
+    "curriculumStrand": "Society"
+  },
+  {
+    "questionId": "exam-bece-batch15-social-studies-mcq-30",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "social-studies",
+    "topicLabel": "Social Studies",
+    "questionText": "A market association reserves a fund for unexpected repair costs. What financial practice is illustrated?",
+    "options": [
+      "Contingency planning",
+      "Unrecorded borrowing",
+      "Uncontrolled spending",
+      "Price discrimination"
+    ],
+    "correctIndex": 0,
+    "explanation": "A contingency fund prepares for unexpected expenses.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 30,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Society"
+    ],
+    "curriculumStrand": "Society"
+  },
+  {
+    "questionId": "exam-bece-batch15-social-studies-mcq-31",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "social-studies",
+    "topicLabel": "Social Studies",
+    "questionText": "Why is an independent electoral process important?",
+    "options": [
+      "It guarantees every candidate receives equal votes.",
+      "It supports credible and fair elections.",
+      "It eliminates the need for voter education.",
+      "It permits only incumbent candidates to compete."
+    ],
+    "correctIndex": 1,
+    "explanation": "Independence reduces improper influence.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 31,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Society"
+    ],
+    "curriculumStrand": "Society"
+  },
+  {
+    "questionId": "exam-bece-batch15-social-studies-mcq-32",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "social-studies",
+    "topicLabel": "Social Studies",
+    "questionText": "A town provides separate waste bins for recyclable materials. What is the intended benefit?",
+    "options": [
+      "Increased mixing of all waste",
+      "Automatic elimination of all pollution",
+      "Improved recovery of reusable materials",
+      "Reduced opportunity for recycling"
+    ],
+    "correctIndex": 2,
+    "explanation": "Separation makes material recovery easier.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 32,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Society"
+    ],
+    "curriculumStrand": "Society"
+  },
+  {
+    "questionId": "exam-bece-batch15-social-studies-mcq-33",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "social-studies",
+    "topicLabel": "Social Studies",
+    "questionText": "Which factor commonly increases the rate of rural-to-urban migration?",
+    "options": [
+      "More available rural jobs than urban jobs",
+      "Improved access to local rural services only",
+      "Complete absence of transport links",
+      "Better perceived employment opportunities in towns"
+    ],
+    "correctIndex": 3,
+    "explanation": "Employment prospects are a common urban pull factor.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 33,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Society"
+    ],
+    "curriculumStrand": "Society"
+  },
+  {
+    "questionId": "exam-bece-batch15-social-studies-mcq-34",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "social-studies",
+    "topicLabel": "Social Studies",
+    "questionText": "Why should a consumer compare unit prices when packages differ in size?",
+    "options": [
+      "To compare costs for equivalent quantities",
+      "To ensure the smallest package is always cheapest",
+      "To avoid considering product quantity",
+      "To guarantee the highest quality"
+    ],
+    "correctIndex": 0,
+    "explanation": "Unit pricing allows meaningful price comparisons.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 34,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Society"
+    ],
+    "curriculumStrand": "Society"
+  },
+  {
+    "questionId": "exam-bece-batch15-social-studies-mcq-35",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "social-studies",
+    "topicLabel": "Social Studies",
+    "questionText": "Which action demonstrates responsible management of public property?",
+    "options": [
+      "Writing on public walls without permission",
+      "Reporting vandalism and using facilities carefully",
+      "Removing school furniture for private use",
+      "Damaging shared facilities in protest"
+    ],
+    "correctIndex": 1,
+    "explanation": "Public resources should be protected for shared use.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 35,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Society"
+    ],
+    "curriculumStrand": "Society"
+  },
+  {
+    "questionId": "exam-bece-batch15-social-studies-mcq-36",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "social-studies",
+    "topicLabel": "Social Studies",
+    "questionText": "A community health committee learns that households lack safe drinking water. Which action best begins a development plan?",
+    "options": [
+      "Choose an expensive project without assessment.",
+      "Ignore residents' experiences.",
+      "Assess the need and consult residents about feasible solutions.",
+      "Publish an unsupported claim that all water is safe."
+    ],
+    "correctIndex": 2,
+    "explanation": "Needs assessment guides relevant development decisions.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 36,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Society"
+    ],
+    "curriculumStrand": "Society"
+  },
+  {
+    "questionId": "exam-bece-batch15-social-studies-mcq-37",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "social-studies",
+    "topicLabel": "Social Studies",
+    "questionText": "Which situation is most likely to reduce a country's dependence on imported food?",
+    "options": [
+      "Allowing all locally produced food to spoil",
+      "Abandoning viable local agriculture",
+      "Discouraging efficient food distribution",
+      "Improving sustainable local food production and storage"
+    ],
+    "correctIndex": 3,
+    "explanation": "Local production and storage can reduce import dependence.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 37,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Society"
+    ],
+    "curriculumStrand": "Society"
+  },
+  {
+    "questionId": "exam-bece-batch15-social-studies-mcq-38",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "social-studies",
+    "topicLabel": "Social Studies",
+    "questionText": "Why is a population pyramid useful to planners?",
+    "options": [
+      "It shows the age and sex structure of a population.",
+      "It shows the names of all residents.",
+      "It identifies every household's income.",
+      "It measures road distances directly."
+    ],
+    "correctIndex": 0,
+    "explanation": "Age-sex structure helps estimate service needs.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 38,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Society"
+    ],
+    "curriculumStrand": "Society"
+  },
+  {
+    "questionId": "exam-bece-batch15-social-studies-mcq-39",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "social-studies",
+    "topicLabel": "Social Studies",
+    "questionText": "Which approach promotes peaceful integration of new residents into a community?",
+    "options": [
+      "Excluding them from all discussions",
+      "Encouraging mutual respect and participation in shared activities",
+      "Compelling them to abandon their heritage",
+      "Spreading stereotypes about them"
+    ],
+    "correctIndex": 1,
+    "explanation": "Inclusion promotes social cohesion.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 39,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Society"
+    ],
+    "curriculumStrand": "Society"
+  },
+  {
+    "questionId": "exam-bece-batch15-social-studies-mcq-40",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "social-studies",
+    "topicLabel": "Social Studies",
+    "questionText": "A school club elects its treasurer and requires financial reports. Which democratic value is demonstrated by the reports?",
+    "options": [
+      "Censorship",
+      "Intimidation",
+      "Transparency",
+      "Immunity from oversight"
+    ],
+    "correctIndex": 2,
+    "explanation": "Reports make financial activities visible.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 40,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Society"
+    ],
+    "curriculumStrand": "Society"
+  },
+  {
+    "questionId": "exam-bece-batch15-social-studies-structured-21",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "social-studies",
+    "topicLabel": "Social Studies",
+    "questionText": "State one advantage of keeping farm produce in suitable storage facilities after harvest.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Proper storage helps prevent damage and spoilage.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): It reduces post-harvest losses."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 21,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Society"
+    ],
+    "curriculumStrand": "Society"
+  },
+  {
+    "questionId": "exam-bece-batch15-social-studies-structured-22",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "social-studies",
+    "topicLabel": "Social Studies",
+    "questionText": "Name one way a community can prepare for seasonal flooding.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Preparedness reduces exposure to flood risks.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Identify safe evacuation routes, clear drains or heed warnings."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 22,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Society"
+    ],
+    "curriculumStrand": "Society"
+  },
+  {
+    "questionId": "exam-bece-batch15-social-studies-structured-23",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "social-studies",
+    "topicLabel": "Social Studies",
+    "questionText": "What does population density measure?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "It expresses how concentrated a population is.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): The number of people per unit area of land."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 23,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Society"
+    ],
+    "curriculumStrand": "Society"
+  },
+  {
+    "questionId": "exam-bece-batch15-social-studies-structured-24",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "social-studies",
+    "topicLabel": "Social Studies",
+    "questionText": "State one reason citizens should verify information before sharing it on social media.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Verification supports informed communication.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): To avoid spreading false information or causing harm."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 24,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Society"
+    ],
+    "curriculumStrand": "Society"
+  },
+  {
+    "questionId": "exam-bece-batch15-social-studies-structured-25",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "social-studies",
+    "topicLabel": "Social Studies",
+    "questionText": "Give one example of a public decision that can benefit from community consultation.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Consultation helps decisions reflect local needs.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Choosing a school, market, road or water project location."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 25,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Society"
+    ],
+    "curriculumStrand": "Society"
+  },
+  {
+    "questionId": "exam-bece-batch15-rme-mcq-26",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "rme",
+    "topicLabel": "RME",
+    "questionText": "A learner admits being wrong after checking evidence in a disagreement. Which quality is most clearly shown?",
+    "options": [
+      "Vindictiveness",
+      "Intellectual humility",
+      "Boastfulness",
+      "Stubbornness"
+    ],
+    "correctIndex": 1,
+    "explanation": "Humility involves recognising one's limitations and accepting correction.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 26,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Moral Values"
+    ],
+    "curriculumStrand": "Moral Values"
+  },
+  {
+    "questionId": "exam-bece-batch15-rme-mcq-27",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "rme",
+    "topicLabel": "RME",
+    "questionText": "Why is a promise made under deliberate deception morally problematic?",
+    "options": [
+      "It automatically benefits every party.",
+      "It guarantees genuine consent.",
+      "It undermines trust and informed agreement.",
+      "It removes the need for honesty."
+    ],
+    "correctIndex": 2,
+    "explanation": "Deception prevents trustworthy agreement.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 27,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Moral Values"
+    ],
+    "curriculumStrand": "Moral Values"
+  },
+  {
+    "questionId": "exam-bece-batch15-rme-mcq-28",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "rme",
+    "topicLabel": "RME",
+    "questionText": "Which behaviour shows compassion towards someone who has made a mistake?",
+    "options": [
+      "Celebrate their embarrassment.",
+      "Spread their mistake widely.",
+      "Assume they can never improve.",
+      "Offer constructive help while recognising the harm caused."
+    ],
+    "correctIndex": 3,
+    "explanation": "Compassion recognises suffering without ignoring responsibility.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 28,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Moral Values"
+    ],
+    "curriculumStrand": "Moral Values"
+  },
+  {
+    "questionId": "exam-bece-batch15-rme-mcq-29",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "rme",
+    "topicLabel": "RME",
+    "questionText": "A group decides duties according to members' abilities and needs. What ethical principle is reflected?",
+    "options": [
+      "Fairness",
+      "Greed",
+      "Revenge",
+      "Neglect"
+    ],
+    "correctIndex": 0,
+    "explanation": "Fairness considers appropriate treatment and contributions.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 29,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Moral Values"
+    ],
+    "curriculumStrand": "Moral Values"
+  },
+  {
+    "questionId": "exam-bece-batch15-rme-mcq-30",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "rme",
+    "topicLabel": "RME",
+    "questionText": "Which action demonstrates gratitude towards a person who provided assistance?",
+    "options": [
+      "Claim the assistance was deserved and ignore them.",
+      "Express sincere appreciation.",
+      "Demand more without acknowledgement.",
+      "Take credit for their help."
+    ],
+    "correctIndex": 1,
+    "explanation": "Gratitude recognises kindness received.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 30,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Moral Values"
+    ],
+    "curriculumStrand": "Moral Values"
+  },
+  {
+    "questionId": "exam-bece-batch15-rme-mcq-31",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "rme",
+    "topicLabel": "RME",
+    "questionText": "Why should sacred objects belonging to another faith be treated respectfully?",
+    "options": [
+      "Respect requires adopting every belief.",
+      "Sacred objects remove all disagreements.",
+      "They may have deep significance to its followers.",
+      "Only one's own faith deserves respect."
+    ],
+    "correctIndex": 2,
+    "explanation": "Respect protects dignity without requiring agreement.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 31,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Moral Values"
+    ],
+    "curriculumStrand": "Moral Values"
+  },
+  {
+    "questionId": "exam-bece-batch15-rme-mcq-32",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "rme",
+    "topicLabel": "RME",
+    "questionText": "Which practice demonstrates self-discipline in learning?",
+    "options": [
+      "Ignoring agreed responsibilities",
+      "Blaming others for missed tasks",
+      "Working only when rewarded",
+      "Following a study plan despite distractions"
+    ],
+    "correctIndex": 3,
+    "explanation": "Self-discipline supports consistent effort.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 32,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Moral Values"
+    ],
+    "curriculumStrand": "Moral Values"
+  },
+  {
+    "questionId": "exam-bece-batch15-rme-mcq-33",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "rme",
+    "topicLabel": "RME",
+    "questionText": "A pupil sees a friend being excluded because of disability. Which response best expresses moral responsibility?",
+    "options": [
+      "Seek safe ways to include and support the friend.",
+      "Join the exclusion to fit in.",
+      "Laugh at the friend.",
+      "Assume exclusion is always justified."
+    ],
+    "correctIndex": 0,
+    "explanation": "Responsibility involves opposing unfair exclusion.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 33,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Moral Values"
+    ],
+    "curriculumStrand": "Moral Values"
+  },
+  {
+    "questionId": "exam-bece-batch15-rme-mcq-34",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "rme",
+    "topicLabel": "RME",
+    "questionText": "In Christianity, which term commonly refers to turning away from wrongdoing towards God?",
+    "options": [
+      "Pilgrimage alone",
+      "Repentance",
+      "Inheritance",
+      "Retaliation"
+    ],
+    "correctIndex": 1,
+    "explanation": "Repentance involves acknowledging and turning from wrongdoing.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 34,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Moral Values"
+    ],
+    "curriculumStrand": "Moral Values"
+  },
+  {
+    "questionId": "exam-bece-batch15-rme-mcq-35",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "rme",
+    "topicLabel": "RME",
+    "questionText": "In Islamic practice, which term refers to pilgrimage to Mecca undertaken by eligible Muslims?",
+    "options": [
+      "Sawm",
+      "Zakat",
+      "Hajj",
+      "Salah"
+    ],
+    "correctIndex": 2,
+    "explanation": "Hajj is the pilgrimage under prescribed conditions.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 35,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Moral Values"
+    ],
+    "curriculumStrand": "Moral Values"
+  },
+  {
+    "questionId": "exam-bece-batch15-rme-mcq-36",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "rme",
+    "topicLabel": "RME",
+    "questionText": "Why do many Ghanaian traditional communities value proverbs?",
+    "options": [
+      "They replace every legal rule.",
+      "They are used only to confuse children.",
+      "They prevent all creative expression.",
+      "They communicate accumulated wisdom and moral lessons."
+    ],
+    "correctIndex": 3,
+    "explanation": "Proverbs preserve and communicate cultural knowledge.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 36,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Moral Values"
+    ],
+    "curriculumStrand": "Moral Values"
+  },
+  {
+    "questionId": "exam-bece-batch15-rme-mcq-37",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "rme",
+    "topicLabel": "RME",
+    "questionText": "Which behaviour is consistent with respecting human dignity?",
+    "options": [
+      "Avoiding degrading treatment even during disagreements",
+      "Insulting people who have less money",
+      "Treating individuals as objects",
+      "Publicly humiliating those who make errors"
+    ],
+    "correctIndex": 0,
+    "explanation": "Human dignity calls for respectful treatment.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 37,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Moral Values"
+    ],
+    "curriculumStrand": "Moral Values"
+  },
+  {
+    "questionId": "exam-bece-batch15-rme-mcq-38",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "rme",
+    "topicLabel": "RME",
+    "questionText": "Which action best shows responsible generosity?",
+    "options": [
+      "Giving away another person's property without permission",
+      "Giving within one's means to meet a genuine need",
+      "Taking loans secretly to impress others",
+      "Demanding praise before helping"
+    ],
+    "correctIndex": 1,
+    "explanation": "Generosity should respect obligations and others' property.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 38,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Moral Values"
+    ],
+    "curriculumStrand": "Moral Values"
+  },
+  {
+    "questionId": "exam-bece-batch15-rme-mcq-39",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "rme",
+    "topicLabel": "RME",
+    "questionText": "Why is patience important during conflict resolution?",
+    "options": [
+      "It ensures every disagreement ends immediately.",
+      "It requires ignoring all injustice.",
+      "It gives people time to listen and consider solutions.",
+      "It prevents anyone from expressing concerns."
+    ],
+    "correctIndex": 2,
+    "explanation": "Patience supports careful discussion.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 39,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Moral Values"
+    ],
+    "curriculumStrand": "Moral Values"
+  },
+  {
+    "questionId": "exam-bece-batch15-rme-mcq-40",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "rme",
+    "topicLabel": "RME",
+    "questionText": "A class elects a leader who promises to serve all pupils. Which conduct best fulfils that commitment?",
+    "options": [
+      "Helping only campaign supporters",
+      "Ignoring minority concerns",
+      "Using duties for personal advantage",
+      "Representing pupils fairly, including those who opposed the leader"
+    ],
+    "correctIndex": 3,
+    "explanation": "Service-minded leadership considers everyone.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 40,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Moral Values"
+    ],
+    "curriculumStrand": "Moral Values"
+  },
+  {
+    "questionId": "exam-bece-batch15-rme-structured-21",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "rme",
+    "topicLabel": "RME",
+    "questionText": "State one reason truthfulness is important when giving evidence in a dispute.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Truthful evidence supports justice.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): It helps others make fair decisions based on facts."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 21,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Moral Values"
+    ],
+    "curriculumStrand": "Moral Values"
+  },
+  {
+    "questionId": "exam-bece-batch15-rme-structured-22",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "rme",
+    "topicLabel": "RME",
+    "questionText": "Give one example of expressing gratitude without spending money.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Appreciation does not require payment.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Say thank you or write a sincere note."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 22,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Moral Values"
+    ],
+    "curriculumStrand": "Moral Values"
+  },
+  {
+    "questionId": "exam-bece-batch15-rme-structured-23",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "rme",
+    "topicLabel": "RME",
+    "questionText": "Name one virtue that helps people continue doing right despite difficulties.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "These virtues help sustain ethical action.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Perseverance or moral courage."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 23,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Moral Values"
+    ],
+    "curriculumStrand": "Moral Values"
+  },
+  {
+    "questionId": "exam-bece-batch15-rme-structured-24",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "rme",
+    "topicLabel": "RME",
+    "questionText": "State one purpose of communal festivals in many Ghanaian traditional societies.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Festivals can connect generations and reinforce identity.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): To strengthen community unity or preserve heritage."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 24,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Moral Values"
+    ],
+    "curriculumStrand": "Moral Values"
+  },
+  {
+    "questionId": "exam-bece-batch15-rme-structured-25",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "rme",
+    "topicLabel": "RME",
+    "questionText": "Give one practical way to respect classmates who observe different religious festivals.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Respect supports peaceful coexistence.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Avoid ridicule and allow reasonable accommodation."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 25,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Moral Values"
+    ],
+    "curriculumStrand": "Moral Values"
+  },
+  {
+    "questionId": "exam-bece-batch15-computing-mcq-26",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "computing",
+    "topicLabel": "Computing",
+    "questionText": "A spreadsheet formula in B2 is =A2*$D$1. When copied to B3, what does it become?",
+    "options": [
+      "=A2*$D$1",
+      "=A3*$D$2",
+      "=A3*$D$1",
+      "=B3*$D$1"
+    ],
+    "correctIndex": 2,
+    "explanation": "The relative reference changes while the absolute reference stays fixed.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 26,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Digital Literacy"
+    ],
+    "curriculumStrand": "Digital Literacy"
+  },
+  {
+    "questionId": "exam-bece-batch15-computing-mcq-27",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "computing",
+    "topicLabel": "Computing",
+    "questionText": "Which computer component performs most general-purpose instruction processing?",
+    "options": [
+      "Monitor",
+      "Mouse",
+      "Power cord",
+      "Central processing unit"
+    ],
+    "correctIndex": 3,
+    "explanation": "The CPU executes instructions.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 27,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Digital Literacy"
+    ],
+    "curriculumStrand": "Digital Literacy"
+  },
+  {
+    "questionId": "exam-bece-batch15-computing-mcq-28",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "computing",
+    "topicLabel": "Computing",
+    "questionText": "A document has inconsistent heading sizes. Which word processor feature helps apply consistent formatting?",
+    "options": [
+      "Styles",
+      "Random manual colouring",
+      "File compression",
+      "Screen brightness"
+    ],
+    "correctIndex": 0,
+    "explanation": "Styles apply reusable formatting rules.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 28,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Digital Literacy"
+    ],
+    "curriculumStrand": "Digital Literacy"
+  },
+  {
+    "questionId": "exam-bece-batch15-computing-mcq-29",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "computing",
+    "topicLabel": "Computing",
+    "questionText": "Which situation is an example of phishing?",
+    "options": [
+      "A teacher sends an expected lesson file.",
+      "A deceptive message imitates a trusted organisation to steal login details.",
+      "An antivirus program installs a verified update.",
+      "A student creates an offline presentation."
+    ],
+    "correctIndex": 1,
+    "explanation": "Phishing uses deceptive communications to obtain sensitive information.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 29,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Digital Literacy"
+    ],
+    "curriculumStrand": "Digital Literacy"
+  },
+  {
+    "questionId": "exam-bece-batch15-computing-mcq-30",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "computing",
+    "topicLabel": "Computing",
+    "questionText": "Which command usually creates a separate copy of an open document under a new filename?",
+    "options": [
+      "Print Preview",
+      "Undo",
+      "Save As",
+      "Find"
+    ],
+    "correctIndex": 2,
+    "explanation": "Save As allows saving to a new name or location.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 30,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Digital Literacy"
+    ],
+    "curriculumStrand": "Digital Literacy"
+  },
+  {
+    "questionId": "exam-bece-batch15-computing-mcq-31",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "computing",
+    "topicLabel": "Computing",
+    "questionText": "Why is a database filter useful?",
+    "options": [
+      "It permanently deletes every unmatched record.",
+      "It replaces all field names.",
+      "It makes every record identical.",
+      "It shows records matching specified conditions."
+    ],
+    "correctIndex": 3,
+    "explanation": "Filters display a selected subset without necessarily deleting data.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 31,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Digital Literacy"
+    ],
+    "curriculumStrand": "Digital Literacy"
+  },
+  {
+    "questionId": "exam-bece-batch15-computing-mcq-32",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "computing",
+    "topicLabel": "Computing",
+    "questionText": "Which type of software interprets or executes instructions written in a programming language?",
+    "options": [
+      "An interpreter or compiler, depending on the language",
+      "A drawing tablet",
+      "A printer driver alone",
+      "A display cable"
+    ],
+    "correctIndex": 0,
+    "explanation": "Language processors translate or execute program instructions.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 32,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Digital Literacy"
+    ],
+    "curriculumStrand": "Digital Literacy"
+  },
+  {
+    "questionId": "exam-bece-batch15-computing-mcq-33",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "computing",
+    "topicLabel": "Computing",
+    "questionText": "A learner receives permission to use a photo under a licence requiring attribution. What should the learner do?",
+    "options": [
+      "Remove the creator's name.",
+      "Credit the creator according to the licence terms.",
+      "Claim authorship of the photo.",
+      "Ignore the licence if the project is educational."
+    ],
+    "correctIndex": 1,
+    "explanation": "Attribution is required by the specified licence.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 33,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Digital Literacy"
+    ],
+    "curriculumStrand": "Digital Literacy"
+  },
+  {
+    "questionId": "exam-bece-batch15-computing-mcq-34",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "computing",
+    "topicLabel": "Computing",
+    "questionText": "Which device produces a digital reading of room temperature for a computer-controlled system?",
+    "options": [
+      "Speaker",
+      "Projector",
+      "Temperature sensor",
+      "Graphics monitor"
+    ],
+    "correctIndex": 2,
+    "explanation": "A temperature sensor converts physical temperature into input data.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 34,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Digital Literacy"
+    ],
+    "curriculumStrand": "Digital Literacy"
+  },
+  {
+    "questionId": "exam-bece-batch15-computing-mcq-35",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "computing",
+    "topicLabel": "Computing",
+    "questionText": "Which programming concept stores a value that can change during execution?",
+    "options": [
+      "Comment",
+      "Filename extension",
+      "Network cable",
+      "Variable"
+    ],
+    "correctIndex": 3,
+    "explanation": "Variables hold values used by programs.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 35,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Digital Literacy"
+    ],
+    "curriculumStrand": "Digital Literacy"
+  },
+  {
+    "questionId": "exam-bece-batch15-computing-mcq-36",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "computing",
+    "topicLabel": "Computing",
+    "questionText": "What is the binary representation of decimal 9?",
+    "options": [
+      "1001",
+      "1010",
+      "0110",
+      "1100"
+    ],
+    "correctIndex": 0,
+    "explanation": "9 equals 8+1 in binary.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 36,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Digital Literacy"
+    ],
+    "curriculumStrand": "Digital Literacy"
+  },
+  {
+    "questionId": "exam-bece-batch15-computing-mcq-37",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "computing",
+    "topicLabel": "Computing",
+    "questionText": "Which action is most useful before permanently deleting a folder containing important school files?",
+    "options": [
+      "Change the monitor resolution.",
+      "Confirm its contents and create or verify a backup.",
+      "Rename the keyboard.",
+      "Disable the file manager."
+    ],
+    "correctIndex": 1,
+    "explanation": "A verified backup reduces accidental data loss.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 37,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Digital Literacy"
+    ],
+    "curriculumStrand": "Digital Literacy"
+  },
+  {
+    "questionId": "exam-bece-batch15-computing-mcq-38",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "computing",
+    "topicLabel": "Computing",
+    "questionText": "In a flowchart, which symbol conventionally represents a decision?",
+    "options": [
+      "Oval terminator",
+      "Rectangle process",
+      "Diamond",
+      "Arrow connector"
+    ],
+    "correctIndex": 2,
+    "explanation": "A diamond represents branching based on a condition.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 38,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Digital Literacy"
+    ],
+    "curriculumStrand": "Digital Literacy"
+  },
+  {
+    "questionId": "exam-bece-batch15-computing-mcq-39",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "computing",
+    "topicLabel": "Computing",
+    "questionText": "Which type of network commonly connects devices within one school computer laboratory?",
+    "options": [
+      "Wide area network spanning continents",
+      "Satellite-only network",
+      "Offline word processor",
+      "Local area network"
+    ],
+    "correctIndex": 3,
+    "explanation": "A LAN connects devices in a limited area.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 39,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Digital Literacy"
+    ],
+    "curriculumStrand": "Digital Literacy"
+  },
+  {
+    "questionId": "exam-bece-batch15-computing-mcq-40",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "computing",
+    "topicLabel": "Computing",
+    "questionText": "What does the spreadsheet error #REF! commonly indicate?",
+    "options": [
+      "An invalid cell reference",
+      "A valid date format",
+      "Successful data sorting",
+      "A correct sum"
+    ],
+    "correctIndex": 0,
+    "explanation": "The formula refers to a cell or range that is no longer valid.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 40,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Digital Literacy"
+    ],
+    "curriculumStrand": "Digital Literacy"
+  },
+  {
+    "questionId": "exam-bece-batch15-career-technology-mcq-26",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "career-technology",
+    "topicLabel": "Career Technology",
+    "questionText": "Which drawing instrument is particularly useful for constructing an arc of specified radius on paper?",
+    "options": [
+      "Try square",
+      "Claw hammer",
+      "Tape measure",
+      "Compass"
+    ],
+    "correctIndex": 3,
+    "explanation": "A drawing compass sets a radius to draw arcs.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 26,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Health and Safety"
+    ],
+    "curriculumStrand": "Health and Safety"
+  },
+  {
+    "questionId": "exam-bece-batch15-career-technology-mcq-27",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "career-technology",
+    "topicLabel": "Career Technology",
+    "questionText": "Why should a workshop use suitable extraction when a task produces fine dust?",
+    "options": [
+      "To reduce airborne dust exposure",
+      "To increase dust concentration",
+      "To make all protective equipment unnecessary",
+      "To prevent tools from needing maintenance"
+    ],
+    "correctIndex": 0,
+    "explanation": "Extraction removes dust near its source.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 27,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Health and Safety"
+    ],
+    "curriculumStrand": "Health and Safety"
+  },
+  {
+    "questionId": "exam-bece-batch15-career-technology-mcq-28",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "career-technology",
+    "topicLabel": "Career Technology",
+    "questionText": "Which stitch is commonly used to secure a folded garment hem with minimal visible stitching on the right side?",
+    "options": [
+      "Running basting only",
+      "Slip stitch",
+      "Decorative chain stitch only",
+      "Cross stitch embroidery"
+    ],
+    "correctIndex": 1,
+    "explanation": "Slip stitching can produce a discreet hem finish.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 28,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Health and Safety"
+    ],
+    "curriculumStrand": "Health and Safety"
+  },
+  {
+    "questionId": "exam-bece-batch15-career-technology-mcq-29",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "career-technology",
+    "topicLabel": "Career Technology",
+    "questionText": "A cook is planning portions for 24 guests. Why is a standard recipe useful?",
+    "options": [
+      "It guarantees no food will ever be wasted.",
+      "It removes the need for hygiene.",
+      "It helps scale ingredients and maintain consistency.",
+      "It prevents measuring ingredients."
+    ],
+    "correctIndex": 2,
+    "explanation": "Standard recipes support consistent quantities and quality.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 29,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Health and Safety"
+    ],
+    "curriculumStrand": "Health and Safety"
+  },
+  {
+    "questionId": "exam-bece-batch15-career-technology-mcq-30",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "career-technology",
+    "topicLabel": "Career Technology",
+    "questionText": "Which process removes a thin layer of wood to smooth a flat surface using a hand plane?",
+    "options": [
+      "Drilling",
+      "Soldering",
+      "Bending",
+      "Planing"
+    ],
+    "correctIndex": 3,
+    "explanation": "A plane shaves material from wood.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 30,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Health and Safety"
+    ],
+    "curriculumStrand": "Health and Safety"
+  },
+  {
+    "questionId": "exam-bece-batch15-career-technology-mcq-31",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "career-technology",
+    "topicLabel": "Career Technology",
+    "questionText": "A product is returned because its handle breaks during normal use. What should the designer investigate first?",
+    "options": [
+      "The handle's material, design and expected loads",
+      "Only the colour of the packaging",
+      "The owner's school grade",
+      "The selling shop's wall colour"
+    ],
+    "correctIndex": 0,
+    "explanation": "Material selection and load requirements affect strength.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 31,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Health and Safety"
+    ],
+    "curriculumStrand": "Health and Safety"
+  },
+  {
+    "questionId": "exam-bece-batch15-career-technology-mcq-32",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "career-technology",
+    "topicLabel": "Career Technology",
+    "questionText": "What is the purpose of a simple cash-flow forecast for a small business?",
+    "options": [
+      "Guarantee profit regardless of sales",
+      "Estimate when money will enter and leave the business",
+      "Record only product colours",
+      "Eliminate all expenses automatically"
+    ],
+    "correctIndex": 1,
+    "explanation": "Cash-flow forecasts help anticipate shortages.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 32,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Health and Safety"
+    ],
+    "curriculumStrand": "Health and Safety"
+  },
+  {
+    "questionId": "exam-bece-batch15-career-technology-mcq-33",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "career-technology",
+    "topicLabel": "Career Technology",
+    "questionText": "Which food storage condition usually slows spoilage of fresh fish for a short period?",
+    "options": [
+      "Keeping it warm in direct sunlight",
+      "Leaving it uncovered at room temperature indefinitely",
+      "Appropriate refrigeration",
+      "Storing it near a heat source"
+    ],
+    "correctIndex": 2,
+    "explanation": "Cooling slows many spoilage processes.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 33,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Health and Safety"
+    ],
+    "curriculumStrand": "Health and Safety"
+  },
+  {
+    "questionId": "exam-bece-batch15-career-technology-mcq-34",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "career-technology",
+    "topicLabel": "Career Technology",
+    "questionText": "Which property is important when selecting a material for an insulated pot handle?",
+    "options": [
+      "High electrical conductivity alone",
+      "High water solubility",
+      "Strong magnetic attraction",
+      "Low thermal conductivity"
+    ],
+    "correctIndex": 3,
+    "explanation": "Low thermal conductivity limits heat transfer to the hand.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 34,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Health and Safety"
+    ],
+    "curriculumStrand": "Health and Safety"
+  },
+  {
+    "questionId": "exam-bece-batch15-career-technology-mcq-35",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "career-technology",
+    "topicLabel": "Career Technology",
+    "questionText": "A learner is preparing a template for cutting identical shapes. What is its main benefit?",
+    "options": [
+      "It supports consistent size and shape.",
+      "It guarantees every cut without measuring or care.",
+      "It makes material costs zero.",
+      "It prevents all tool wear."
+    ],
+    "correctIndex": 0,
+    "explanation": "Templates guide repeatable marking.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 35,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Health and Safety"
+    ],
+    "curriculumStrand": "Health and Safety"
+  },
+  {
+    "questionId": "exam-bece-batch15-career-technology-mcq-36",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "career-technology",
+    "topicLabel": "Career Technology",
+    "questionText": "Why should a business calculate the cost per unit before setting a selling price?",
+    "options": [
+      "To make every competitor's price identical",
+      "To understand production cost and potential margin",
+      "To avoid recording expenses",
+      "To guarantee customers will buy every item"
+    ],
+    "correctIndex": 1,
+    "explanation": "Unit cost informs pricing decisions.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 36,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Health and Safety"
+    ],
+    "curriculumStrand": "Health and Safety"
+  },
+  {
+    "questionId": "exam-bece-batch15-career-technology-mcq-37",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "career-technology",
+    "topicLabel": "Career Technology",
+    "questionText": "Which material is most suitable for safely insulating the outside of a low-voltage electrical wire in ordinary applications?",
+    "options": [
+      "Bare copper",
+      "Aluminium foil without insulation",
+      "Appropriate insulating plastic",
+      "Wet cloth"
+    ],
+    "correctIndex": 2,
+    "explanation": "Insulating polymers resist current flow.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 37,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Health and Safety"
+    ],
+    "curriculumStrand": "Health and Safety"
+  },
+  {
+    "questionId": "exam-bece-batch15-career-technology-mcq-38",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "career-technology",
+    "topicLabel": "Career Technology",
+    "questionText": "Which instrument is used to check whether a work surface is horizontal?",
+    "options": [
+      "Hand saw",
+      "Pliers",
+      "Needle threader",
+      "Spirit level"
+    ],
+    "correctIndex": 3,
+    "explanation": "A spirit level shows whether a surface is level.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 38,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Health and Safety"
+    ],
+    "curriculumStrand": "Health and Safety"
+  },
+  {
+    "questionId": "exam-bece-batch15-career-technology-mcq-39",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "career-technology",
+    "topicLabel": "Career Technology",
+    "questionText": "Which safety action is appropriate before cleaning a powered kitchen appliance?",
+    "options": [
+      "Switch it off and disconnect it as directed by the manufacturer.",
+      "Wash it while connected to power.",
+      "Insert a wet cloth into electrical openings.",
+      "Hold moving blades with bare hands."
+    ],
+    "correctIndex": 0,
+    "explanation": "Disconnection reduces electrical and moving-part hazards.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 39,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Health and Safety"
+    ],
+    "curriculumStrand": "Health and Safety"
+  },
+  {
+    "questionId": "exam-bece-batch15-career-technology-mcq-40",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "career-technology",
+    "topicLabel": "Career Technology",
+    "questionText": "Why should a product prototype be evaluated against the original design specification?",
+    "options": [
+      "To ensure all faults are ignored",
+      "To check whether it meets the intended requirements",
+      "To prevent user feedback",
+      "To remove all need for improvement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Specifications provide measurable evaluation criteria.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 40,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Health and Safety"
+    ],
+    "curriculumStrand": "Health and Safety"
+  },
+  {
+    "questionId": "exam-bece-batch15-creative-arts-mcq-26",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "creative-arts",
+    "topicLabel": "Creative Arts",
+    "questionText": "Which art element describes the outline of an enclosed two-dimensional area?",
+    "options": [
+      "Shape",
+      "Tempo",
+      "Pitch",
+      "Mass"
+    ],
+    "correctIndex": 0,
+    "explanation": "Shape is an enclosed two-dimensional area.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 26,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Visual Arts and Performing Arts"
+    ],
+    "curriculumStrand": "Visual Arts and Performing Arts"
+  },
+  {
+    "questionId": "exam-bece-batch15-creative-arts-mcq-27",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "creative-arts",
+    "topicLabel": "Creative Arts",
+    "questionText": "A musician gradually plays more softly. Which dynamic instruction represents this change?",
+    "options": [
+      "Crescendo",
+      "Diminuendo",
+      "Accelerando",
+      "Fortissimo"
+    ],
+    "correctIndex": 1,
+    "explanation": "Diminuendo means decreasing loudness.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 27,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Visual Arts and Performing Arts"
+    ],
+    "curriculumStrand": "Visual Arts and Performing Arts"
+  },
+  {
+    "questionId": "exam-bece-batch15-creative-arts-mcq-28",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "creative-arts",
+    "topicLabel": "Creative Arts",
+    "questionText": "Which method creates a repeated fabric design by applying dye-resistant material before dyeing?",
+    "options": [
+      "Assemblage",
+      "Charcoal sketching",
+      "Batik",
+      "Pottery throwing"
+    ],
+    "correctIndex": 2,
+    "explanation": "Batik traditionally uses wax or another resist to block dye.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 28,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Visual Arts and Performing Arts"
+    ],
+    "curriculumStrand": "Visual Arts and Performing Arts"
+  },
+  {
+    "questionId": "exam-bece-batch15-creative-arts-mcq-29",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "creative-arts",
+    "topicLabel": "Creative Arts",
+    "questionText": "A play presents events from an earlier time after showing a present-day scene. Which narrative technique is used?",
+    "options": [
+      "Soliloquy",
+      "Curtain call",
+      "Chorus",
+      "Flashback"
+    ],
+    "correctIndex": 3,
+    "explanation": "A flashback returns to earlier events.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 29,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Visual Arts and Performing Arts"
+    ],
+    "curriculumStrand": "Visual Arts and Performing Arts"
+  },
+  {
+    "questionId": "exam-bece-batch15-creative-arts-mcq-30",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "creative-arts",
+    "topicLabel": "Creative Arts",
+    "questionText": "Which combination of colours is a complementary pair in traditional red-yellow-blue colour theory?",
+    "options": [
+      "Blue and orange",
+      "Blue and green",
+      "Red and orange",
+      "Yellow and green"
+    ],
+    "correctIndex": 0,
+    "explanation": "Blue and orange are opposite on the traditional colour wheel.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 30,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Visual Arts and Performing Arts"
+    ],
+    "curriculumStrand": "Visual Arts and Performing Arts"
+  },
+  {
+    "questionId": "exam-bece-batch15-creative-arts-mcq-31",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "creative-arts",
+    "topicLabel": "Creative Arts",
+    "questionText": "What is the function of a metronome in music practice?",
+    "options": [
+      "Change the pitch of every note",
+      "Provide a steady beat for timing",
+      "Record lyrics automatically",
+      "Increase the instrument's volume"
+    ],
+    "correctIndex": 1,
+    "explanation": "A metronome supplies regular timing pulses.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 31,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Visual Arts and Performing Arts"
+    ],
+    "curriculumStrand": "Visual Arts and Performing Arts"
+  },
+  {
+    "questionId": "exam-bece-batch15-creative-arts-mcq-32",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "creative-arts",
+    "topicLabel": "Creative Arts",
+    "questionText": "An artist uses darker tones beneath an object and lighter tones on its lit side. What is the intended effect?",
+    "options": [
+      "Remove every indication of light",
+      "Make the drawing entirely flat",
+      "Create an illusion of three-dimensional form",
+      "Change all lines into patterns"
+    ],
+    "correctIndex": 2,
+    "explanation": "Shading suggests the effect of light on form.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 32,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Visual Arts and Performing Arts"
+    ],
+    "curriculumStrand": "Visual Arts and Performing Arts"
+  },
+  {
+    "questionId": "exam-bece-batch15-creative-arts-mcq-33",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "creative-arts",
+    "topicLabel": "Creative Arts",
+    "questionText": "Which dance concept describes the amount of force or effort used in movement?",
+    "options": [
+      "Venue",
+      "Costume",
+      "Audience",
+      "Energy"
+    ],
+    "correctIndex": 3,
+    "explanation": "Energy describes movement qualities such as strength and lightness.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 33,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Visual Arts and Performing Arts"
+    ],
+    "curriculumStrand": "Visual Arts and Performing Arts"
+  },
+  {
+    "questionId": "exam-bece-batch15-creative-arts-mcq-34",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "creative-arts",
+    "topicLabel": "Creative Arts",
+    "questionText": "What is the purpose of a rehearsal schedule for a performance?",
+    "options": [
+      "Organise practice time and participants",
+      "Replace every performance instruction",
+      "Guarantee ticket sales",
+      "Eliminate the need to learn parts"
+    ],
+    "correctIndex": 0,
+    "explanation": "Scheduling coordinates rehearsal activities.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 34,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Visual Arts and Performing Arts"
+    ],
+    "curriculumStrand": "Visual Arts and Performing Arts"
+  },
+  {
+    "questionId": "exam-bece-batch15-creative-arts-mcq-35",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "creative-arts",
+    "topicLabel": "Creative Arts",
+    "questionText": "Which technique creates an image on paper by pressing an inked stencil-covered mesh screen?",
+    "options": [
+      "Clay coiling",
+      "Screen printing",
+      "Wood carving",
+      "Fresco painting"
+    ],
+    "correctIndex": 1,
+    "explanation": "Screen printing transfers ink through open areas of mesh.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 35,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Visual Arts and Performing Arts"
+    ],
+    "curriculumStrand": "Visual Arts and Performing Arts"
+  },
+  {
+    "questionId": "exam-bece-batch15-creative-arts-mcq-36",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "creative-arts",
+    "topicLabel": "Creative Arts",
+    "questionText": "Which design feature helps prevent a poster from appearing cluttered?",
+    "options": [
+      "Filling every area with unrelated text",
+      "Using many competing fonts everywhere",
+      "Effective use of negative space",
+      "Removing all margins"
+    ],
+    "correctIndex": 2,
+    "explanation": "Negative space separates and clarifies visual elements.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 36,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Visual Arts and Performing Arts"
+    ],
+    "curriculumStrand": "Visual Arts and Performing Arts"
+  },
+  {
+    "questionId": "exam-bece-batch15-creative-arts-mcq-37",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "creative-arts",
+    "topicLabel": "Creative Arts",
+    "questionText": "A musician sings a series of notes without accompaniment. Which term describes this performance?",
+    "options": [
+      "Instrumental solo",
+      "Overture",
+      "Percussion ensemble",
+      "A cappella"
+    ],
+    "correctIndex": 3,
+    "explanation": "A cappella refers to singing without instrumental accompaniment.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 37,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Visual Arts and Performing Arts"
+    ],
+    "curriculumStrand": "Visual Arts and Performing Arts"
+  },
+  {
+    "questionId": "exam-bece-batch15-creative-arts-mcq-38",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "creative-arts",
+    "topicLabel": "Creative Arts",
+    "questionText": "In a drama, which term describes the central problem that drives the action?",
+    "options": [
+      "Conflict",
+      "Costume",
+      "Backdrop",
+      "Intermission"
+    ],
+    "correctIndex": 0,
+    "explanation": "Conflict creates tension and motivates events.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 38,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Visual Arts and Performing Arts"
+    ],
+    "curriculumStrand": "Visual Arts and Performing Arts"
+  },
+  {
+    "questionId": "exam-bece-batch15-creative-arts-mcq-39",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "creative-arts",
+    "topicLabel": "Creative Arts",
+    "questionText": "A potter builds a vessel by stacking and joining rolls of clay. What technique is being used?",
+    "options": [
+      "Casting metal",
+      "Coiling",
+      "Weaving",
+      "Stippling"
+    ],
+    "correctIndex": 1,
+    "explanation": "Coiling uses rolls of clay to build forms.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 39,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Visual Arts and Performing Arts"
+    ],
+    "curriculumStrand": "Visual Arts and Performing Arts"
+  },
+  {
+    "questionId": "exam-bece-batch15-creative-arts-mcq-40",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "creative-arts",
+    "topicLabel": "Creative Arts",
+    "questionText": "Which practice protects original artwork when displaying it online?",
+    "options": [
+      "Remove signatures and claim ownership.",
+      "Use every image without checking rights.",
+      "Obtain permission when needed and credit the creator appropriately.",
+      "Sell copies regardless of licence."
+    ],
+    "correctIndex": 2,
+    "explanation": "Permission and attribution respect creators' rights.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 40,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Visual Arts and Performing Arts"
+    ],
+    "curriculumStrand": "Visual Arts and Performing Arts"
+  },
+  {
+    "questionId": "exam-bece-batch15-creative-arts-structured-21",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "creative-arts",
+    "topicLabel": "Creative Arts",
+    "questionText": "Name the art term for a three-dimensional object having height, width and depth.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Form describes three-dimensional structure.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Form"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 21,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Visual Arts and Performing Arts"
+    ],
+    "curriculumStrand": "Visual Arts and Performing Arts"
+  },
+  {
+    "questionId": "exam-bece-batch15-creative-arts-structured-22",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "creative-arts",
+    "topicLabel": "Creative Arts",
+    "questionText": "State one function of lighting in a theatre production.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Lighting helps visibility and mood.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): To illuminate performers or create atmosphere."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 22,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Visual Arts and Performing Arts"
+    ],
+    "curriculumStrand": "Visual Arts and Performing Arts"
+  },
+  {
+    "questionId": "exam-bece-batch15-creative-arts-structured-23",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "creative-arts",
+    "topicLabel": "Creative Arts",
+    "questionText": "Name the musical term for gradually increasing speed.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Accelerando directs a gradual increase in tempo.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Accelerando"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 23,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Visual Arts and Performing Arts"
+    ],
+    "curriculumStrand": "Visual Arts and Performing Arts"
+  },
+  {
+    "questionId": "exam-bece-batch15-creative-arts-structured-24",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "creative-arts",
+    "topicLabel": "Creative Arts",
+    "questionText": "What is one reason to include a focal point in a visual composition?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "A focal point directs visual attention.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): To draw the viewer's attention to an important area."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 24,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Visual Arts and Performing Arts"
+    ],
+    "curriculumStrand": "Visual Arts and Performing Arts"
+  },
+  {
+    "questionId": "exam-bece-batch15-creative-arts-structured-25",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "creative-arts",
+    "topicLabel": "Creative Arts",
+    "questionText": "Name one method of documenting the stages of a creative project.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Documentation records decisions and development.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Take progress photographs or keep a design journal."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 25,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Visual Arts and Performing Arts"
+    ],
+    "curriculumStrand": "Visual Arts and Performing Arts"
   }
 ];
