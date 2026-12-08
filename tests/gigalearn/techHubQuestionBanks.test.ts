@@ -169,7 +169,7 @@ describe("Technology Learning Hub question banks", () => {
     if (topicId === "english") {
       const topic = getExamBankMeta(courseSlug)?.topics.find((entry) => entry.id === topicId);
       expect(pool.length).toBe((topic?.questionCount ?? 0) - (topic?.structuredCount ?? 0));
-      expect(pool).toHaveLength(361);
+      expect(pool).toHaveLength(401);
       expect(pool.every((question) => question.explanation.trim() && question.options[question.correctIndex]?.trim())).toBe(true);
       const reading = pool.filter((question) => question.questionId.startsWith("exam-bece-english-reading-"));
       expect(reading).toHaveLength(115);
