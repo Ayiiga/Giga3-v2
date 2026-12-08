@@ -62,15 +62,15 @@ export const beceBatch13Career: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "career-technology",
     "topicLabel": "Career Technology",
-    "questionText": "Which property describes resistance to permanent deformation under an applied load?",
+    "questionText": "Which term describes the stress at which a material begins to deform permanently?",
     "options": [
-      "Strength",
+      "Yield strength",
       "Transparency",
       "Water solubility",
       "Colour saturation"
     ],
     "correctIndex": 0,
-    "explanation": "Strength describes resistance to failure or yielding under loading.",
+    "explanation": "Yield strength indicates the onset of significant permanent deformation under stress.",
     "difficulty": "intermediate",
     "questionType": "mcq",
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
