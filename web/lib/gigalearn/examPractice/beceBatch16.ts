@@ -4480,5 +4480,3365 @@ export const beceBatch16: TechBankQuestion[] = [
       "Compréhension écrite"
     ],
     "curriculumStrand": "Compréhension écrite"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-71",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète avec le pronom tonique : « Ce cadeau est pour ___. » (je)",
+    "options": [
+      "moi",
+      "me",
+      "mon",
+      "ma"
+    ],
+    "correctIndex": 0,
+    "explanation": "Après une préposition, on utilise le pronom tonique moi.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 71,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-72",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète : « La réunion a été annulée ___ la forte pluie. »",
+    "options": [
+      "afin de",
+      "à cause de",
+      "malgré",
+      "pendant que"
+    ],
+    "correctIndex": 1,
+    "explanation": "À cause de introduit la cause devant un groupe nominal.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 72,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-73",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète au présent : « Nous ___ un exercice difficile. » (résoudre)",
+    "options": [
+      "résoudons",
+      "résolvent",
+      "résolvons",
+      "résolvez"
+    ],
+    "correctIndex": 2,
+    "explanation": "Résoudre se conjugue nous résolvons.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 73,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-74",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète au passé composé : « Les garçons ___ de l'autobus. » (descendre, sans complément direct)",
+    "options": [
+      "ont descendu",
+      "sont descendu",
+      "est descendu",
+      "sont descendus"
+    ],
+    "correctIndex": 3,
+    "explanation": "Dans cet emploi, descendre se conjugue avec être ; le participe s'accorde avec le sujet.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 74,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-75",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète au présent : « Vous ___ le bruit de la pluie. » (entendre)",
+    "options": [
+      "entendez",
+      "entendons",
+      "entendent",
+      "entend"
+    ],
+    "correctIndex": 0,
+    "explanation": "La terminaison du présent avec vous est -ez.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 75,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-76",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète au futur simple : « Tu ___ une réponse demain. » (avoir)",
+    "options": [
+      "avais",
+      "auras",
+      "aies",
+      "as eu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le futur d'avoir se construit avec le radical aur-.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 76,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-77",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète à l'imparfait : « Vous ___ souvent à la piscine pendant les vacances. » (nager)",
+    "options": [
+      "nagez",
+      "nagerez",
+      "nagiez",
+      "nageriez"
+    ],
+    "correctIndex": 2,
+    "explanation": "À l'imparfait, vous prend la terminaison -iez.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 77,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-78",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète avec la négation de « toujours » : « Je ne vais ___ au cinéma. »",
+    "options": [
+      "plusieurs",
+      "encore",
+      "aussi",
+      "jamais"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ne… jamais exprime l'absence totale d'une action.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 78,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-79",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète : « Le professeur explique la règle ___ enfants. » (à + les)",
+    "options": [
+      "aux",
+      "au",
+      "du",
+      "des"
+    ],
+    "correctIndex": 0,
+    "explanation": "À + les se contracte en aux.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 79,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-80",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète : « Je voudrais ___ eau fraîche. » (article partitif)",
+    "options": [
+      "du",
+      "de l'",
+      "des",
+      "une"
+    ],
+    "correctIndex": 1,
+    "explanation": "Devant une voyelle, l'article partitif s'élide.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 80,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-81",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète avec le possessif : « Elle a deux sœurs. Ce sont ___ sœurs. »",
+    "options": [
+      "sa",
+      "son",
+      "ses",
+      "leur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Ses accompagne un nom pluriel appartenant à elle.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 81,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-82",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète avec le démonstratif masculin : « ___ arbre donne beaucoup d'ombre. »",
+    "options": [
+      "Ce",
+      "Cette",
+      "Ces",
+      "Cet"
+    ],
+    "correctIndex": 3,
+    "explanation": "Cet précède un nom masculin commençant par une voyelle.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 82,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-83",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète avec le pronom relatif : « C'est le livre ___ je t'ai parlé. »",
+    "options": [
+      "dont",
+      "qui",
+      "que",
+      "où"
+    ],
+    "correctIndex": 0,
+    "explanation": "Parler de quelque chose se reprend par dont.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 83,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-84",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète avec le pronom complément direct : « As-tu vu les clés ? Oui, je ___ ai vues. »",
+    "options": [
+      "leur",
+      "les",
+      "lui",
+      "en"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les remplace le complément direct les clés.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 84,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-85",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète avec le pronom de lieu : « Vas-tu au marché ? Oui, j'___ vais. »",
+    "options": [
+      "en",
+      "le",
+      "y",
+      "lui"
+    ],
+    "correctIndex": 2,
+    "explanation": "Y remplace ici le complément de lieu au marché.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 85,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-86",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète avec le pronom de quantité : « Veux-tu du riz ? Oui, j'___ veux. »",
+    "options": [
+      "y",
+      "le",
+      "lui",
+      "en"
+    ],
+    "correctIndex": 3,
+    "explanation": "En reprend un groupe introduit par un article partitif.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 86,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-87",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète : « Mes deux cousines sont ___. » (sportif)",
+    "options": [
+      "sportives",
+      "sportifs",
+      "sportif",
+      "sportive"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'adjectif s'accorde au féminin pluriel.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 87,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-88",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Choisis le pluriel correct de « un nouveau bureau ».",
+    "options": [
+      "de nouvelles bureaux",
+      "de nouveaux bureaux",
+      "des nouveau bureaux",
+      "de nouveaux bureaus"
+    ],
+    "correctIndex": 1,
+    "explanation": "Nouveau devient nouveaux et bureau prend un x ; devant l'adjectif, des devient généralement de.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 88,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-89",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Choisis le féminin de « un boulanger sérieux ».",
+    "options": [
+      "une boulanger sérieuse",
+      "une boulangère sérieux",
+      "une boulangère sérieuse",
+      "un boulangère sérieuse"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les deux mots s'accordent au féminin.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 89,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-90",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète : « Ce panier est ___ lourd pour que l'enfant puisse le porter. »",
+    "options": [
+      "très",
+      "peu",
+      "aussi",
+      "trop"
+    ],
+    "correctIndex": 3,
+    "explanation": "Trop… pour que indique un excès qui empêche une action.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 90,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-91",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète avec le superlatif : « De toutes les candidates, Afi est ___ jeune. »",
+    "options": [
+      "la plus",
+      "plus",
+      "le plus",
+      "aussi"
+    ],
+    "correctIndex": 0,
+    "explanation": "La plus jeune désigne le degré maximal parmi les candidates.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 91,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-92",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète : « Je me lave les mains ___ manger. »",
+    "options": [
+      "après que",
+      "avant de",
+      "bien que",
+      "depuis que"
+    ],
+    "correctIndex": 1,
+    "explanation": "Avant de suivi de l'infinitif indique l'antériorité.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 92,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-93",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète à l'impératif négatif (tu) : « ___ sur le sol mouillé ! » (ne pas courir)",
+    "options": [
+      "Ne court pas",
+      "Ne courez pas",
+      "Ne cours pas",
+      "Ne courir pas"
+    ],
+    "correctIndex": 2,
+    "explanation": "Avec tu, l'impératif de courir est cours.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 93,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-94",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète : « Il faut ___ le robinet après usage. »",
+    "options": [
+      "fermes",
+      "fermé",
+      "ferment",
+      "fermer"
+    ],
+    "correctIndex": 3,
+    "explanation": "Il faut peut être suivi d'un infinitif.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 94,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-95",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète au conditionnel présent : « Je ___ un verre d'eau, s'il vous plaît. » (vouloir)",
+    "options": [
+      "voudrais",
+      "voudrai",
+      "voulais",
+      "veux"
+    ],
+    "correctIndex": 0,
+    "explanation": "Voudrais est le conditionnel de politesse.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 95,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-96",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète avec le verbe convenable : « Les feuilles ___ en automne. » (tomber, présent)",
+    "options": [
+      "tombe",
+      "tombent",
+      "tombons",
+      "tombez"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le sujet les feuilles correspond à elles.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 96,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-97",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète avec la forme correcte de l'adverbe : « La tortue avance ___. »",
+    "options": [
+      "lente",
+      "lent",
+      "lentement",
+      "lentes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Lentement est un adverbe qui modifie avance.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 97,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-98",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Choisis la question construite avec inversion du sujet :",
+    "options": [
+      "Vous parlez français ?",
+      "Est-ce que vous parlez français ?",
+      "Vous français parlez ?",
+      "Parlez-vous français ?"
+    ],
+    "correctIndex": 3,
+    "explanation": "Dans l'inversion, le verbe précède le pronom sujet.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 98,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-99",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète : « Il est sorti ___ il faisait très chaud. » (conjonction de cause)",
+    "options": [
+      "parce qu'",
+      "bien qu'",
+      "pour qu'",
+      "avant qu'"
+    ],
+    "correctIndex": 0,
+    "explanation": "Parce que introduit une cause et s'élide devant il.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 99,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-100",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète : « Les élèves ont terminé l'exercice, ___ ils ont rangé leurs cahiers. » (succession)",
+    "options": [
+      "pourtant",
+      "puis",
+      "car",
+      "sinon"
+    ],
+    "correctIndex": 1,
+    "explanation": "Puis indique l'action suivante.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 100,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-51",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Conjugue « écrire » au présent avec nous.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Le radical écriv- prend la terminaison -ons.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): écrivons"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 51,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-52",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète à l'imparfait : « Autrefois, tu ___ près de la rivière. » (vivre)",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "La terminaison de tu à l'imparfait est -ais.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): vivais"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 52,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-53",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète au futur simple : « Vous ___ bientôt la vérité. » (savoir)",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Savoir a le radical saur- au futur.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): saurez"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 53,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-54",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète au passé composé : « Elle ___ ses lunettes ce matin. » (perdre)",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Perdre se conjugue avec avoir et le participe perdu.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): a perdu"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 54,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-55",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Transforme en phrase négative avec « ne… jamais » : « Il voyage toujours en train. »",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Jamais remplace toujours dans cette négation.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Il ne voyage jamais en train."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 55,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-56",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Mets au pluriel : « le bateau bleu ».",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Bateau prend un x au pluriel ; bleu prend un s.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): les bateaux bleus"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 56,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-57",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Mets au féminin : « un vendeur actif ».",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Vendeur devient vendeuse et actif devient active.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): une vendeuse active"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 57,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-58",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Écris le pronom tonique qui remplace « nous » dans « Ce gâteau est pour nous ».",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "La forme tonique de nous est également nous.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): nous"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 58,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-59",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète avec la contraction de « de + les » : « Il revient ___ champs. »",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "De + les devient des.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): des"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 59,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-60",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Remplace « à sa sœur » par un pronom : « Il offre un livre à sa sœur. »",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Lui reprend un complément indirect singulier.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Il lui offre un livre."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 60,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-61",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète avec le pronom relatif qui exprime le lieu : « C'est le village ___ je suis né. »",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Où introduit le lieu de naissance.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): où"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 61,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-62",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète avec le comparatif d'infériorité : « Le sac rouge est ___ lourd que le sac vert. »",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Moins… que marque l'infériorité.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): moins"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 62,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-63",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Écris le participe passé de « ouvrir ».",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Ouvert est le participe passé irrégulier d'ouvrir.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): ouvert"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 63,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-64",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Complète à l'impératif (nous) : « ___ le sol après le travail ! » (nettoyer)",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "L'impératif avec nous emploie ici la terminaison -ons.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Nettoyons"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 64,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-65",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Écris l'adverbe formé à partir de l'adjectif « prudent ».",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Les adjectifs en -ent forment généralement des adverbes en -emment.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): prudemment"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 65,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammaire"
+    ],
+    "curriculumStrand": "Grammaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-101",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel professionnel prépare et vend généralement du pain ?",
+    "options": [
+      "le pharmacien",
+      "le maçon",
+      "le boulanger",
+      "le mécanicien"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le boulanger fabrique et vend du pain.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 101,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-102",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel mot désigne une personne qui construit ou répare des murs en briques ?",
+    "options": [
+      "couturier",
+      "libraire",
+      "boucher",
+      "maçon"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le maçon construit notamment des murs.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 102,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-103",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel objet sert à balayer le sol ?",
+    "options": [
+      "un balai",
+      "un tournevis",
+      "un peigne",
+      "une assiette"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le balai permet de ramasser les poussières du sol.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 103,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-104",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel mot désigne le récipient dans lequel on fait généralement cuire une soupe ?",
+    "options": [
+      "une enveloppe",
+      "une casserole",
+      "une serviette",
+      "une armoire"
+    ],
+    "correctIndex": 1,
+    "explanation": "La casserole est un récipient de cuisson.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 104,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-105",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel adjectif décrit un lieu où il y a très peu de bruit ?",
+    "options": [
+      "bruyant",
+      "glissant",
+      "silencieux",
+      "lointain"
+    ],
+    "correctIndex": 2,
+    "explanation": "Silencieux signifie où l'on entend peu ou pas de bruit.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 105,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-106",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel est le contraire de « emprunter » lorsqu'il s'agit de prêter un objet à quelqu'un ?",
+    "options": [
+      "cacher",
+      "acheter",
+      "perdre",
+      "prêter"
+    ],
+    "correctIndex": 3,
+    "explanation": "Emprunter signifie recevoir temporairement ; prêter signifie donner temporairement.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 106,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-107",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel mot appartient au vocabulaire des transports ferroviaires ?",
+    "options": [
+      "wagon",
+      "four",
+      "pinceau",
+      "ardoise"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le wagon fait partie d'un train.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 107,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-108",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel mot désigne le fruit du manguier ?",
+    "options": [
+      "la papaye",
+      "la mangue",
+      "la goyave",
+      "l'ananas"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le manguier produit des mangues.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 108,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-109",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel terme désigne l'endroit où le public peut acheter des médicaments ?",
+    "options": [
+      "la menuiserie",
+      "la mairie",
+      "la pharmacie",
+      "la station-service"
+    ],
+    "correctIndex": 2,
+    "explanation": "La pharmacie fournit des médicaments.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 109,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-110",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel mot désigne le frère de ta mère ?",
+    "options": [
+      "ton neveu",
+      "ton cousin",
+      "ton grand-père",
+      "ton oncle"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le frère d'un parent est un oncle.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 110,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-111",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quelle expression désigne une période de sept jours ?",
+    "options": [
+      "une semaine",
+      "un trimestre",
+      "une décennie",
+      "une année"
+    ],
+    "correctIndex": 0,
+    "explanation": "Une semaine comporte sept jours.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 111,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-112",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel mois vient immédiatement avant septembre ?",
+    "options": [
+      "octobre",
+      "août",
+      "juin",
+      "novembre"
+    ],
+    "correctIndex": 1,
+    "explanation": "Août précède septembre.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 112,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-113",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel nombre correspond à « soixante-douze » ?",
+    "options": [
+      "62",
+      "82",
+      "72",
+      "92"
+    ],
+    "correctIndex": 2,
+    "explanation": "Soixante-douze se compose de 60 + 12.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 113,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-114",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel mot désigne l'argent rendu après un paiement supérieur au prix ?",
+    "options": [
+      "la facture",
+      "la dette",
+      "le salaire",
+      "la monnaie"
+    ],
+    "correctIndex": 3,
+    "explanation": "Rendre la monnaie signifie restituer la différence.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 114,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-115",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel adjectif décrit une personne qui respecte les heures convenues ?",
+    "options": [
+      "ponctuelle",
+      "paresseuse",
+      "distraite",
+      "impatiente"
+    ],
+    "correctIndex": 0,
+    "explanation": "Une personne ponctuelle arrive à l'heure.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 115,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-116",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel verbe convient à l'action de remettre un vêtement en bon état après une déchirure ?",
+    "options": [
+      "arroser",
+      "raccommoder",
+      "balayer",
+      "moudre"
+    ],
+    "correctIndex": 1,
+    "explanation": "Raccommoder signifie réparer un tissu ou un vêtement.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 116,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-117",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel mot désigne une personne qui habite à côté de chez toi ?",
+    "options": [
+      "un passager",
+      "un client",
+      "un voisin",
+      "un témoin"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un voisin habite à proximité.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 117,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-118",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel terme désigne l'action de couper les cheveux ?",
+    "options": [
+      "une récolte",
+      "une couture",
+      "une pesée",
+      "une coupe"
+    ],
+    "correctIndex": 3,
+    "explanation": "Une coupe de cheveux désigne cette action ou son résultat.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 118,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-119",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quelle expression décrit un ciel couvert de nombreux nuages ?",
+    "options": [
+      "un ciel nuageux",
+      "un ciel étoilé",
+      "un ciel dégagé",
+      "un ciel sans nuages"
+    ],
+    "correctIndex": 0,
+    "explanation": "Nuageux signifie couvert de nuages.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 119,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-120",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel objet permet de conserver des aliments au froid à la maison ?",
+    "options": [
+      "un ventilateur",
+      "un réfrigérateur",
+      "un grille-pain",
+      "une bouilloire"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le réfrigérateur maintient les aliments à basse température.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 120,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-121",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel mot désigne le lieu où l'on fait réparer une voiture ?",
+    "options": [
+      "une crèche",
+      "une bibliothèque",
+      "un garage",
+      "une boucherie"
+    ],
+    "correctIndex": 2,
+    "explanation": "Un garage automobile est un lieu de réparation.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 121,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-122",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel adjectif décrit de l'eau que l'on peut boire sans danger dans les conditions normales ?",
+    "options": [
+      "salée",
+      "trouble",
+      "gazeuse",
+      "potable"
+    ],
+    "correctIndex": 3,
+    "explanation": "Potable signifie propre à la consommation.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 122,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-123",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel mot désigne l'ensemble des aliments consommés à midi ?",
+    "options": [
+      "le déjeuner",
+      "le goûter",
+      "le coucher",
+      "le réveil"
+    ],
+    "correctIndex": 0,
+    "explanation": "En français standard, le déjeuner est le repas de midi.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 123,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-124",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel mot désigne la partie d'un arbre qui pousse généralement sous terre ?",
+    "options": [
+      "la branche",
+      "la racine",
+      "le fruit",
+      "la feuille"
+    ],
+    "correctIndex": 1,
+    "explanation": "La racine ancre l'arbre et absorbe l'eau.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 124,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-125",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel verbe signifie « rendre propre en utilisant de l'eau et du savon » ?",
+    "options": [
+      "sécher",
+      "plier",
+      "laver",
+      "couper"
+    ],
+    "correctIndex": 2,
+    "explanation": "Laver signifie nettoyer avec un liquide approprié.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 125,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-126",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel nom désigne une personne qui conduit un autobus ?",
+    "options": [
+      "un facteur",
+      "un peintre",
+      "un bijoutier",
+      "un chauffeur"
+    ],
+    "correctIndex": 3,
+    "explanation": "Un chauffeur conduit un véhicule.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 126,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-127",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel objet utilise-t-on pour protéger ses yeux du soleil ?",
+    "options": [
+      "des lunettes de soleil",
+      "des gants de cuisine",
+      "des bottes de pluie",
+      "un tablier"
+    ],
+    "correctIndex": 0,
+    "explanation": "Les lunettes de soleil protègent les yeux de la lumière solaire.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 127,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-128",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel mot désigne le bruit produit par un chien ?",
+    "options": [
+      "un miaulement",
+      "un aboiement",
+      "un hennissement",
+      "un bêlement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le chien aboie.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 128,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-129",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel adjectif est synonyme de « gratuit » ?",
+    "options": [
+      "très cher",
+      "en retard",
+      "sans frais",
+      "obligatoire"
+    ],
+    "correctIndex": 2,
+    "explanation": "Gratuit signifie sans paiement.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 129,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-130",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel terme désigne un endroit où les élèves se réunissent pour recevoir un enseignement ?",
+    "options": [
+      "un parking",
+      "une cuisine",
+      "un quai",
+      "une salle de classe"
+    ],
+    "correctIndex": 3,
+    "explanation": "La salle de classe est un espace d'apprentissage.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 130,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-66",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Écris en lettres le nombre 96.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "96 se compose de 80 + 16.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): quatre-vingt-seize"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 66,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-67",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel est le contraire de « étroit » lorsqu'on parle d'un chemin ?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Large signifie de grande largeur.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): large"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 67,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-68",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Comment appelle-t-on le petit du mouton ?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "L'agneau est le jeune mouton.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): l'agneau"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 68,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-69",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Nomme le mois qui suit immédiatement février.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Mars est le troisième mois de l'année.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): mars"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 69,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-70",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel mot désigne la personne qui distribue le courrier ?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Cette personne distribue le courrier.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): facteur ou factrice"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 70,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-71",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel instrument indique les directions du nord, du sud, de l'est et de l'ouest ?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "La boussole indique les directions grâce à son aiguille.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): une boussole"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 71,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-72",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel nom désigne la personne qui achète un produit dans un magasin ?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Le client ou la cliente achète un bien ou un service.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): client ou cliente"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 72,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-73",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quel est le contraire de « plein » pour un récipient ?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Un récipient vide ne contient rien.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): vide"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 73,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Vocabulaire"
+    ],
+    "curriculumStrand": "Vocabulaire"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-131",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Tu as besoin d'un stylo pendant un exercice. Quelle demande est la plus polie ?",
+    "options": [
+      "Pourrais-tu me prêter un stylo, s'il te plaît ?",
+      "Donne-moi ton stylo tout de suite !",
+      "Je n'ai aucun respect pour ton travail.",
+      "Tu dois partir maintenant."
+    ],
+    "correctIndex": 0,
+    "explanation": "Pourrais-tu et s'il te plaît rendent la demande polie.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 131,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Communication"
+    ],
+    "curriculumStrand": "Communication"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-132",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Un visiteur arrive dans ton école. Quelle formule lui souhaite la bienvenue ?",
+    "options": [
+      "Bon débarras !",
+      "Bienvenue dans notre école !",
+      "Je suis très fatigué.",
+      "Il n'y a plus de pain."
+    ],
+    "correctIndex": 1,
+    "explanation": "Bienvenue accueille une personne.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 132,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Communication"
+    ],
+    "curriculumStrand": "Communication"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-133",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Au marché, quelle phrase indique que le prix dépasse ton budget ?",
+    "options": [
+      "Je suis arrivé à pied.",
+      "Le marché est ouvert.",
+      "C'est trop cher pour moi.",
+      "J'ai un frère aîné."
+    ],
+    "correctIndex": 2,
+    "explanation": "Trop cher exprime un prix excessif pour l'acheteur.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 133,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Communication"
+    ],
+    "curriculumStrand": "Communication"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-134",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Un ami te propose une sortie que tu dois refuser. Quelle réponse reste courtoise ?",
+    "options": [
+      "Ne me parle plus jamais.",
+      "Ta sortie est ridicule.",
+      "Je veux ton argent.",
+      "Merci de m'avoir invité, mais je ne pourrai pas venir."
+    ],
+    "correctIndex": 3,
+    "explanation": "Un refus peut remercier l'interlocuteur et expliquer l'impossibilité.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 134,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Communication"
+    ],
+    "curriculumStrand": "Communication"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-135",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quelle phrase permet de prendre congé à la fin d'une conversation ?",
+    "options": [
+      "Au revoir et à bientôt !",
+      "Enchanté de vous rencontrer !",
+      "Quel est le prix ?",
+      "J'ai mal au pied."
+    ],
+    "correctIndex": 0,
+    "explanation": "Au revoir sert à prendre congé.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 135,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Communication"
+    ],
+    "curriculumStrand": "Communication"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-136",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Dans une bibliothèque, quelle demande convient pour connaître la durée d'un emprunt ?",
+    "options": [
+      "Combien de portes a la salle ?",
+      "Combien de temps puis-je garder ce livre ?",
+      "Quelle couleur préfères-tu ?",
+      "Où as-tu acheté tes chaussures ?"
+    ],
+    "correctIndex": 1,
+    "explanation": "Combien de temps interroge sur une durée.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 136,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Communication"
+    ],
+    "curriculumStrand": "Communication"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-137",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quelle formule exprime la surprise devant une bonne nouvelle ?",
+    "options": [
+      "Il est interdit de fumer.",
+      "Le bus arrive à midi.",
+      "Quelle merveilleuse nouvelle !",
+      "Je voudrais un kilo de riz."
+    ],
+    "correctIndex": 2,
+    "explanation": "L'exclamation manifeste une réaction enthousiaste.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 137,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Communication"
+    ],
+    "curriculumStrand": "Communication"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-138",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quelle phrase permet de décrire son état de santé au médecin ?",
+    "options": [
+      "Mon frère est au marché.",
+      "J'ai acheté trois oranges.",
+      "La porte est verte.",
+      "J'ai de la fièvre depuis hier."
+    ],
+    "correctIndex": 3,
+    "explanation": "Cette phrase indique un symptôme et sa durée.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 138,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Communication"
+    ],
+    "curriculumStrand": "Communication"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-139",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Quelle question permet de demander à quelqu'un son lieu de résidence ?",
+    "options": [
+      "Où habites-tu ?",
+      "Quand pars-tu ?",
+      "Pourquoi ris-tu ?",
+      "Combien coûte ce livre ?"
+    ],
+    "correctIndex": 0,
+    "explanation": "Où habites-tu interroge sur le lieu où vit une personne.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 139,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Communication"
+    ],
+    "curriculumStrand": "Communication"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-140",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Tu veux proposer une activité commune à tes amis. Quelle phrase convient ?",
+    "options": [
+      "Personne ne doit venir.",
+      "Et si nous jouions au football cet après-midi ?",
+      "Je refuse de vous écouter.",
+      "Le pain est dans le panier."
+    ],
+    "correctIndex": 1,
+    "explanation": "Et si nous… permet de faire une proposition.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 140,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Communication"
+    ],
+    "curriculumStrand": "Communication"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-74",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Écris une formule de salutation polie pour commencer une lettre à une directrice dont tu ne connais pas le nom.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Madame est une formule d'appel formelle.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Madame,"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 74,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Communication"
+    ],
+    "curriculumStrand": "Communication"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-75",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Écris une question pour demander le prix de ce cahier.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Les deux formulations permettent de demander le prix.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Combien coûte ce cahier ? (ou Quel est le prix de ce cahier ?)"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 75,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Communication"
+    ],
+    "curriculumStrand": "Communication"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-76",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "Écris une phrase pour accepter poliment une invitation à une fête.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Cette réponse exprime l'acceptation et la gratitude.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Merci pour l'invitation, je viendrai avec plaisir. (ou formulation équivalente)"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 76,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Communication"
+    ],
+    "curriculumStrand": "Communication"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-141",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "« La famille de Kojo prépare le repas à la maison pour économiser de l'argent. » Pourquoi prépare-t-elle le repas à la maison ?",
+    "options": [
+      "Pour vendre des légumes.",
+      "Pour acheter un réfrigérateur.",
+      "Pour économiser de l'argent.",
+      "Pour éviter de voir des amis."
+    ],
+    "correctIndex": 2,
+    "explanation": "Le texte exprime le but avec pour.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 141,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Compréhension écrite"
+    ],
+    "curriculumStrand": "Compréhension écrite"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-142",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "« Une note indique : aucune livraison le lundi matin ; les livraisons reprennent à quatorze heures. » À quel moment reprennent-elles ?",
+    "options": [
+      "à huit heures",
+      "à midi",
+      "à minuit",
+      "à quatorze heures"
+    ],
+    "correctIndex": 3,
+    "explanation": "La note précise que les livraisons reprennent à 14 heures.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 142,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Compréhension écrite"
+    ],
+    "curriculumStrand": "Compréhension écrite"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-143",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "« Akosua emprunte un roman à la bibliothèque et doit le rendre dans deux semaines. » Quelle est la durée autorisée de l'emprunt ?",
+    "options": [
+      "deux semaines",
+      "deux jours",
+      "un mois",
+      "une année"
+    ],
+    "correctIndex": 0,
+    "explanation": "La durée est donnée à la fin de la phrase.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 143,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Compréhension écrite"
+    ],
+    "curriculumStrand": "Compréhension écrite"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-144",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "« Le boulanger a vendu tous ses pains avant dix heures ; il n'en reste plus. » Pourquoi le client arrivé à onze heures ne peut-il pas acheter de pain ?",
+    "options": [
+      "Le boulanger est parti en voyage.",
+      "Tous les pains ont été vendus.",
+      "Le prix a doublé.",
+      "Le four est neuf."
+    ],
+    "correctIndex": 1,
+    "explanation": "Le texte précise qu'il ne reste plus de pain.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 144,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Compréhension écrite"
+    ],
+    "curriculumStrand": "Compréhension écrite"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-145",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "« Le jardin de l'école comprend trois rangées de dix plants de tomate. » Combien de plants de tomate y a-t-il ?",
+    "options": [
+      "treize",
+      "dix",
+      "trente",
+      "trois"
+    ],
+    "correctIndex": 2,
+    "explanation": "Trois rangées de dix donnent trente plants.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 145,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Compréhension écrite"
+    ],
+    "curriculumStrand": "Compréhension écrite"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-146",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "« Le règlement de la piscine exige une douche avant d'entrer dans l'eau. » Que faut-il faire avant de se baigner ?",
+    "options": [
+      "Acheter un ballon.",
+      "Boire du jus.",
+      "Quitter la piscine.",
+      "Prendre une douche."
+    ],
+    "correctIndex": 3,
+    "explanation": "La douche est une condition préalable.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 146,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Compréhension écrite"
+    ],
+    "curriculumStrand": "Compréhension écrite"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-147",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "« Une association collecte des livres usagés pour les offrir à une école qui manque de matériel. » À qui sont destinés les livres ?",
+    "options": [
+      "À une école qui manque de matériel.",
+      "À un vendeur de voitures.",
+      "À un restaurant.",
+      "À une gare routière."
+    ],
+    "correctIndex": 0,
+    "explanation": "Le destinataire est explicitement indiqué.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 147,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Compréhension écrite"
+    ],
+    "curriculumStrand": "Compréhension écrite"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-148",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "« Le directeur annonce que la cour sera fermée pendant les travaux de réparation. » Pourquoi la cour sera-t-elle fermée ?",
+    "options": [
+      "Pour organiser une fête.",
+      "Pour permettre les réparations.",
+      "Pour vendre des uniformes.",
+      "Pour planter du riz."
+    ],
+    "correctIndex": 1,
+    "explanation": "La fermeture est liée aux travaux.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 148,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Compréhension écrite"
+    ],
+    "curriculumStrand": "Compréhension écrite"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-149",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "« Le matin, Kwaku marche jusqu'à l'arrêt, prend un bus, puis arrive au travail. » Quel moyen de transport prend-il après avoir marché ?",
+    "options": [
+      "un train",
+      "un bateau",
+      "un bus",
+      "une moto"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le texte indique qu'il prend ensuite un bus.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 149,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Compréhension écrite"
+    ],
+    "curriculumStrand": "Compréhension écrite"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-150",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "« Les élèves ont choisi de nettoyer la plage au lieu de faire un pique-nique. » Quelle activité ont-ils finalement choisie ?",
+    "options": [
+      "Faire un pique-nique.",
+      "Jouer aux cartes.",
+      "Visiter un musée.",
+      "Nettoyer la plage."
+    ],
+    "correctIndex": 3,
+    "explanation": "Au lieu de indique l'activité remplacée.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 150,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Compréhension écrite"
+    ],
+    "curriculumStrand": "Compréhension écrite"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-151",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "« Le réparateur demande à son client de revenir demain, car la pièce nécessaire n'est pas encore arrivée. » Pourquoi doit-il revenir demain ?",
+    "options": [
+      "La pièce nécessaire n'est pas arrivée.",
+      "Le client a déjà payé trop cher.",
+      "Le réparateur a terminé le travail.",
+      "Le magasin vient d'ouvrir."
+    ],
+    "correctIndex": 0,
+    "explanation": "La raison est introduite par car.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 151,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Compréhension écrite"
+    ],
+    "curriculumStrand": "Compréhension écrite"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-152",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "« Une affiche indique : entrée gratuite pour les enfants de moins de douze ans. » Un enfant de dix ans doit-il payer son entrée selon l'affiche ?",
+    "options": [
+      "Oui, il doit payer le double.",
+      "Non, son entrée est gratuite.",
+      "Oui, tous les enfants paient.",
+      "L'affiche ne parle pas des enfants."
+    ],
+    "correctIndex": 1,
+    "explanation": "Dix ans est inférieur à douze ans.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 152,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Compréhension écrite"
+    ],
+    "curriculumStrand": "Compréhension écrite"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-153",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "« Abla a perdu son parapluie dans le taxi. Elle appelle la compagnie pour le retrouver. » Que cherche-t-elle à retrouver ?",
+    "options": [
+      "son téléphone",
+      "son cartable",
+      "son parapluie",
+      "son argent"
+    ],
+    "correctIndex": 2,
+    "explanation": "Le parapluie est l'objet perdu.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 153,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Compréhension écrite"
+    ],
+    "curriculumStrand": "Compréhension écrite"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-154",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "« Le comité reporte la réunion à mardi prochain en raison de l'absence de plusieurs membres. » Pour quelle raison la réunion est-elle reportée ?",
+    "options": [
+      "La salle est trop grande.",
+      "Le comité a terminé ses activités.",
+      "La réunion n'a pas d'ordre du jour.",
+      "Plusieurs membres sont absents."
+    ],
+    "correctIndex": 3,
+    "explanation": "L'absence des membres est la raison donnée.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 154,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Compréhension écrite"
+    ],
+    "curriculumStrand": "Compréhension écrite"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-155",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "« Une élève écrit le brouillon de son texte, le corrige, puis le recopie au propre. » Quelle action précède la copie au propre ?",
+    "options": [
+      "Corriger le brouillon.",
+      "Distribuer les cahiers.",
+      "Lire le texte à la radio.",
+      "Jeter le brouillon avant de l'écrire."
+    ],
+    "correctIndex": 0,
+    "explanation": "Le texte présente la correction avant la copie.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 155,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Compréhension écrite"
+    ],
+    "curriculumStrand": "Compréhension écrite"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-156",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "« Dans ce village, un camion apporte de l'eau potable deux fois par semaine. » À quelle fréquence le camion apporte-t-il de l'eau ?",
+    "options": [
+      "tous les jours",
+      "deux fois par semaine",
+      "une fois par mois",
+      "une fois par an"
+    ],
+    "correctIndex": 1,
+    "explanation": "La fréquence est explicitement donnée.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 156,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Compréhension écrite"
+    ],
+    "curriculumStrand": "Compréhension écrite"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-157",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "« La mère conseille à son enfant de mettre les aliments au frais pour éviter qu'ils ne se gâtent. » Pourquoi faut-il les mettre au frais ?",
+    "options": [
+      "Pour changer leur couleur.",
+      "Pour augmenter leur poids.",
+      "Pour éviter leur détérioration.",
+      "Pour les rendre plus salés."
+    ],
+    "correctIndex": 2,
+    "explanation": "Le texte indique que le froid doit limiter la détérioration.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 157,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Compréhension écrite"
+    ],
+    "curriculumStrand": "Compréhension écrite"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-158",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "« Les candidats doivent présenter leur carte d'identité avant d'entrer dans la salle d'examen. » Quel document doivent-ils présenter ?",
+    "options": [
+      "leur carnet de santé",
+      "un billet de bus",
+      "une facture d'eau",
+      "leur carte d'identité"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le document exigé est la carte d'identité.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 158,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Compréhension écrite"
+    ],
+    "curriculumStrand": "Compréhension écrite"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-159",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "« Le vendeur ferme sa boutique pendant une heure pour déjeuner, puis la rouvre. » Combien de temps la boutique reste-t-elle fermée pour le déjeuner ?",
+    "options": [
+      "une heure",
+      "deux heures",
+      "une journée",
+      "quinze minutes"
+    ],
+    "correctIndex": 0,
+    "explanation": "La durée est une heure.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 159,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Compréhension écrite"
+    ],
+    "curriculumStrand": "Compréhension écrite"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-mcq-160",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "« Le club offre des cours de danse le mercredi et des cours de théâtre le vendredi. » Quel cours est proposé le vendredi ?",
+    "options": [
+      "la danse",
+      "le théâtre",
+      "la natation",
+      "le dessin"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le texte associe le vendredi au théâtre.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 160,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Compréhension écrite"
+    ],
+    "curriculumStrand": "Compréhension écrite"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-77",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "« Le ferry quitte le port à dix-sept heures. » Écris l'heure du départ en chiffres.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Dix-sept heures correspond à 17 h.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): 17 h"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 77,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Compréhension écrite"
+    ],
+    "curriculumStrand": "Compréhension écrite"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-78",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "« Adjoa a trois frères et une sœur. » Combien de frères et sœurs a-t-elle au total ?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Trois plus un égale quatre.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): quatre (ou 4)"
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 78,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Compréhension écrite"
+    ],
+    "curriculumStrand": "Compréhension écrite"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-79",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "« Le magasin n'accepte que les paiements en espèces. » Quel moyen de paiement accepte-t-il ?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Ne… que indique la restriction aux espèces.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Les espèces."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 79,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Compréhension écrite"
+    ],
+    "curriculumStrand": "Compréhension écrite"
+  },
+  {
+    "questionId": "exam-bece-batch16-french-structured-80",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "french",
+    "topicLabel": "French",
+    "questionText": "« L'équipe termine la peinture des murs avant de nettoyer le sol. » Quelle est la première action mentionnée ?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Avant de indique que la peinture précède le nettoyage.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Terminer la peinture des murs."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 80,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Compréhension écrite"
+    ],
+    "curriculumStrand": "Compréhension écrite"
   }
 ];
