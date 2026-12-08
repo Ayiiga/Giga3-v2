@@ -1322,14 +1322,14 @@ export const beceBatch14Science: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "integrated-science",
     "topicLabel": "Integrated Science",
-    "questionText": "Name the transfer of pollen from anther to stigma.",
+    "questionText": "Name the flower part through which a pollen tube grows from the stigma towards the ovary.",
     "options": [],
     "correctIndex": -1,
-    "explanation": "Pollination transfers pollen grains.",
+    "explanation": "The pollen tube typically grows through the style towards an ovule.",
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Model answer (1 mark): Pollination"
+      "Model answer (1 mark): Style"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
