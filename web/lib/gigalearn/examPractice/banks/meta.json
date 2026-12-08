@@ -6,8 +6,8 @@
       "title": "Ghana BECE Preparation",
       "sourceDocument": "Ghana_BECE_Preparation_500_Objective_Questions_Explained_c887.pdf",
       "approvedQuestionCount": 232,
-      "pendingQuestionCount": 684,
-      "mcqCount": 726,
+      "pendingQuestionCount": 819,
+      "mcqCount": 816,
       "trueFalseCount": 0,
       "topics": [
         {
@@ -31,14 +31,14 @@
         {
           "id": "computing",
           "label": "Computing",
-          "questionCount": 28,
-          "structuredCount": 5
+          "questionCount": 73,
+          "structuredCount": 20
         },
         {
           "id": "career-technology",
           "label": "Career Technology",
-          "questionCount": 27,
-          "structuredCount": 5
+          "questionCount": 72,
+          "structuredCount": 20
         },
         {
           "id": "creative-arts",
@@ -55,8 +55,8 @@
         {
           "id": "french",
           "label": "French",
-          "questionCount": 35,
-          "structuredCount": 5
+          "questionCount": 80,
+          "structuredCount": 20
         },
         {
           "id": "english",
@@ -71,7 +71,7 @@
           "structuredCount": 70
         }
       ],
-      "structuredCount": 190
+      "structuredCount": 235
     },
     {
       "bankId": "teacher-promotion",
