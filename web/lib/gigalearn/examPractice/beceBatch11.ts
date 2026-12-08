@@ -903,15 +903,15 @@ export const beceBatch11: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "mathematics",
     "topicLabel": "Mathematics",
-    "questionText": "Which shape has exactly one pair of parallel sides?",
+    "questionText": "A quadrilateral has interior angles 75°, 85° and 120°. Find the fourth angle.",
     "options": [
-      "A trapezium with unequal nonparallel sides",
-      "A rectangle",
-      "A square",
-      "A rhombus"
+      "80°",
+      "90°",
+      "100°",
+      "70°"
     ],
     "correctIndex": 0,
-    "explanation": "The stated trapezium has only one pair of parallel sides; the others have two.",
+    "explanation": "The angles sum to 360°; 360 − 75 − 85 − 120 = 80°.",
     "difficulty": "intermediate",
     "questionType": "mcq",
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -3787,15 +3787,15 @@ export const beceBatch11: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "social-studies",
     "topicLabel": "Social Studies",
-    "questionText": "Which Ghanaian historical event is commemorated on Independence Day?",
+    "questionText": "Which change followed Ghana's independence in 1957?",
     "options": [
-      "Ghana's attainment of independence in 1957",
-      "Ghana becoming a republic in 1960",
-      "The start of the Fourth Republic in 1993",
-      "The establishment of the United Nations in 1945"
+      "Ghana gained self-government as an independent sovereign state",
+      "Ghana became a colony of another European power",
+      "Ghana immediately adopted the 1992 Constitution",
+      "Ghana immediately joined the European Union"
     ],
     "correctIndex": 0,
-    "explanation": "Independence Day commemorates the end of colonial rule on 6 March 1957.",
+    "explanation": "Independence ended British colonial rule; the 1992 Constitution came much later.",
     "difficulty": "intermediate",
     "questionType": "mcq",
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -4425,5 +4425,61 @@ export const beceBatch11: TechBankQuestion[] = [
       "Peace"
     ],
     "curriculumStrand": "Peace"
+  },
+  {
+    "questionId": "exam-bece-batch11-mathematics-mcq-12",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "mathematics",
+    "topicLabel": "Mathematics",
+    "questionText": "A water bill consists of a GH₵12 service charge and GH₵4.50 for each unit consumed. Find the bill for 8 units.",
+    "options": [
+      "GH₵48",
+      "GH₵36",
+      "GH₵20",
+      "GH₵132"
+    ],
+    "correctIndex": 0,
+    "explanation": "12 + 4.50 × 8 = 48.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 12,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number"
+    ],
+    "curriculumStrand": "Number"
+  },
+  {
+    "questionId": "exam-bece-batch11-english-mcq-26",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "english",
+    "topicLabel": "English Language",
+    "questionText": "Which spelling correctly completes 'The committee reached a unanimous ___'?",
+    "options": [
+      "agreement",
+      "agrement",
+      "agreeement",
+      "agreemant"
+    ],
+    "correctIndex": 0,
+    "explanation": "Agreement is the correct spelling of the noun formed from agree.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 26,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary"
+    ],
+    "curriculumStrand": "Vocabulary"
   }
 ];
