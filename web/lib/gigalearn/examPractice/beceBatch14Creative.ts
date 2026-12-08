@@ -846,15 +846,15 @@ export const beceBatch14Creative: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "creative-arts",
     "topicLabel": "Creative Arts and Design",
-    "questionText": "What is an ostinato?",
+    "questionText": "A drummer repeats the same short rhythm beneath changing sung phrases. Which musical feature is illustrated?",
     "options": [
-      "A persistently repeated musical pattern",
-      "A single isolated silence only",
-      "A random change of instrument size",
-      "A written page number"
+      "Rhythmic ostinato",
+      "A change of clef",
+      "A solo without accompaniment",
+      "A permanent pause"
     ],
     "correctIndex": 0,
-    "explanation": "An ostinato repeats a motif or rhythm.",
+    "explanation": "A recurring rhythmic figure beneath changing material is a rhythmic ostinato.",
     "difficulty": "intermediate",
     "questionType": "mcq",
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -874,15 +874,15 @@ export const beceBatch14Creative: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "creative-arts",
     "topicLabel": "Creative Arts and Design",
-    "questionText": "What is call-and-response in music?",
+    "questionText": "During a song, a leader sings a phrase and the group answers with a contrasting phrase. Which performance structure is used?",
     "options": [
-      "A musical phrase answered by another performer or group",
-      "Every performer singing unrelated notes",
-      "A performance without any sound",
-      "A permanent change in instrument tuning"
+      "Call-and-response",
+      "Unaccompanied solo throughout",
+      "A single sustained chord without phrases",
+      "Silent mime"
     ],
     "correctIndex": 0,
-    "explanation": "Alternating phrases create a responsive structure.",
+    "explanation": "Call-and-response alternates a leader's musical phrase with an answering phrase.",
     "difficulty": "intermediate",
     "questionType": "mcq",
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
