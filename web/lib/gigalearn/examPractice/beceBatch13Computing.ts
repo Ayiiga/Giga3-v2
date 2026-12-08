@@ -1462,14 +1462,14 @@ export const beceBatch13Computing: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "computing",
     "topicLabel": "Computing",
-    "questionText": "What does URL stand for?",
+    "questionText": "What does the networking abbreviation DHCP stand for?",
     "options": [],
     "correctIndex": -1,
-    "explanation": "A URL identifies a resource location.",
+    "explanation": "DHCP automatically supplies network configuration such as IP addresses to clients.",
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Model answer (1 mark): Uniform Resource Locator"
+      "Model answer (1 mark): Dynamic Host Configuration Protocol"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
