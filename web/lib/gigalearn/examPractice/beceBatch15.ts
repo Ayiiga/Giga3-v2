@@ -8042,15 +8042,15 @@ export const beceBatch15: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "social-studies",
     "topicLabel": "Social Studies",
-    "questionText": "Which situation illustrates an opportunity cost?",
+    "questionText": "A farming household can either buy a water pump or repair its grain store this month. It chooses the pump. What is the opportunity cost if repairing the store was its next best alternative?",
     "options": [
-      "Receiving two gifts without making a choice",
-      "Keeping an unused receipt",
-      "Recording both prices without choosing",
-      "Choosing textbooks instead of a new bag when funds cover only one"
+      "The money saved by using the pump",
+      "The total value of all farm equipment",
+      "The cost of next year's harvest",
+      "The benefit forgone from repairing the grain store"
     ],
     "correctIndex": 3,
-    "explanation": "Opportunity cost is the next best alternative forgone.",
+    "explanation": "Opportunity cost is the benefit of the next best alternative forgone.",
     "difficulty": "intermediate",
     "questionType": "mcq",
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
