@@ -19,6 +19,14 @@ import { beceBatch13Rme } from "../../examPractice/beceBatch13Rme";
 import { beceBatch13Computing } from "../../examPractice/beceBatch13Computing";
 import { beceBatch13Career } from "../../examPractice/beceBatch13Career";
 import { beceBatch13Creative } from "../../examPractice/beceBatch13Creative";
+import { beceBatch14Math } from "../../examPractice/beceBatch14Math";
+import { beceBatch14Science } from "../../examPractice/beceBatch14Science";
+import { beceBatch14English } from "../../examPractice/beceBatch14English";
+import { beceBatch14Social } from "../../examPractice/beceBatch14Social";
+import { beceBatch14Rme } from "../../examPractice/beceBatch14Rme";
+import { beceBatch14Computing } from "../../examPractice/beceBatch14Computing";
+import { beceBatch14Career } from "../../examPractice/beceBatch14Career";
+import { beceBatch14Creative } from "../../examPractice/beceBatch14Creative";
 import { wassceOriginalItems } from "../../examPractice/wassceOriginalItems";
 import { beceScienceReviewed } from "../../examPractice/beceScienceReviewed";
 import { normalizeExamQuestionStem, selectQualityExamQuestions } from "../../examPractice/examQuestionQuality";
@@ -76,7 +84,7 @@ const BANKS: Record<string, BankFile> = {
   [robotics.courseSlug]: robotics as BankFile,
   [otherDigital.courseSlug]: otherDigital as BankFile,
   [aiMl.courseSlug]: aiMl as BankFile,
-  [becePrep.courseSlug]: { ...(becePrep as BankFile), questions: [...(becePrep as BankFile).questions, ...beceScienceReviewed, ...expandedExamItems.filter((q) => q.courseSlug === becePrep.courseSlug), ...beceDecemberPractice, ...beceCoreBatch2, ...beceBatch3, ...beceBatch4, ...beceBatch5, ...beceBatch6, ...beceBatch7, ...beceBatch8, ...beceBatch9, ...beceBatch10, ...beceBatch11, ...beceBatch12, ...beceBatch13Math, ...beceBatch13Science, ...beceBatch13English, ...beceBatch13Social, ...beceBatch13Rme, ...beceBatch13Computing, ...beceBatch13Career, ...beceBatch13Creative] },
+  [becePrep.courseSlug]: { ...(becePrep as BankFile), questions: [...(becePrep as BankFile).questions, ...beceScienceReviewed, ...expandedExamItems.filter((q) => q.courseSlug === becePrep.courseSlug), ...beceDecemberPractice, ...beceCoreBatch2, ...beceBatch3, ...beceBatch4, ...beceBatch5, ...beceBatch6, ...beceBatch7, ...beceBatch8, ...beceBatch9, ...beceBatch10, ...beceBatch11, ...beceBatch12, ...beceBatch13Math, ...beceBatch13Science, ...beceBatch13English, ...beceBatch13Social, ...beceBatch13Rme, ...beceBatch13Computing, ...beceBatch13Career, ...beceBatch13Creative, ...beceBatch14Math, ...beceBatch14Science, ...beceBatch14English, ...beceBatch14Social, ...beceBatch14Rme, ...beceBatch14Computing, ...beceBatch14Career, ...beceBatch14Creative] },
   [teacherPromotion.courseSlug]: teacherPromotion as BankFile,
   [adIi.courseSlug]: adIi as BankFile,
   [adI.courseSlug]: adI as BankFile,

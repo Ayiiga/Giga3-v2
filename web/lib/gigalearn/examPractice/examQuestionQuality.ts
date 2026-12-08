@@ -4,7 +4,7 @@ const generatedBeceLeadIn = /^(?:which statement best explains the concept in th
 const generatedSocialStudiesLeadIn = /^(?:During a school project in [^.]+, learners investigate the situation\.\s*|A local radio discussion raises the concern that\s+|A district planning team receives a report that\s+|During a community clean-up, volunteers realise that\s+|An assembly member is asked to explain why\s+)/i;
 const retiredBeceItems = new Set([153, 154, 155, 157, 158, 160, 161, 163, 212, 218, 219, 304, 307, 309, 310, 311, 312, 313, 314, 315, 319, 320, 356, 365, 366].map((n) => `exam-bece-prep-q${n}`));
 const retiredWassceScienceItems = new Set(["q012", "q107", "q108", "q110", "q139"].map((id) => `exam-wassce-integrated-science-${id}`));
-const sciencePracticeId = /^exam-bece-(?:science-curriculum-v1|integrated-science-curriculum-v2|core-v3-integrated-science-mcq|batch6-integrated-science-mcq|batch8-integrated-science-mcq|batch10-integrated-science-mcq|batch11-integrated-science-mcq|batch13-integrated-science-mcq)-/;
+const sciencePracticeId = /^exam-bece-(?:science-curriculum-v1|integrated-science-curriculum-v2|core-v3-integrated-science-mcq|batch6-integrated-science-mcq|batch8-integrated-science-mcq|batch10-integrated-science-mcq|batch11-integrated-science-mcq|batch13-integrated-science-mcq|batch14-integrated-science-mcq)-/;
 const genericBeceDistractors: Record<string, ReadonlySet<string>> = {
   english: new Set(["a word naming a person or thing", "a word describing an action", "a punctuation mark", "a word with the opposite meaning"]),
   rme: new Set(["a weather condition", "dishonesty", "revenge", "ignoring others"]),
