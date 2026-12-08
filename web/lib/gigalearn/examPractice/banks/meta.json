@@ -6,51 +6,51 @@
       "title": "Ghana BECE Preparation",
       "sourceDocument": "Ghana_BECE_Preparation_500_Objective_Questions_Explained_c887.pdf",
       "approvedQuestionCount": 232,
-      "pendingQuestionCount": 3320,
-      "mcqCount": 2747,
+      "pendingQuestionCount": 3440,
+      "mcqCount": 2827,
       "trueFalseCount": 0,
       "topics": [
         {
           "id": "integrated-science",
           "label": "Integrated Science",
-          "questionCount": 395,
-          "structuredCount": 85
+          "questionCount": 410,
+          "structuredCount": 90
         },
         {
           "id": "social-studies",
           "label": "Social Studies",
-          "questionCount": 379,
-          "structuredCount": 90
+          "questionCount": 394,
+          "structuredCount": 95
         },
         {
           "id": "rme",
           "label": "RME",
-          "questionCount": 341,
-          "structuredCount": 90
+          "questionCount": 356,
+          "structuredCount": 95
         },
         {
           "id": "computing",
           "label": "Computing",
-          "questionCount": 362,
-          "structuredCount": 95
+          "questionCount": 377,
+          "structuredCount": 100
         },
         {
           "id": "career-technology",
           "label": "Career Technology",
-          "questionCount": 362,
-          "structuredCount": 95
+          "questionCount": 377,
+          "structuredCount": 100
         },
         {
           "id": "creative-arts",
           "label": "Creative Arts",
-          "questionCount": 376,
-          "structuredCount": 90
+          "questionCount": 391,
+          "structuredCount": 95
         },
         {
           "id": "mathematics",
           "label": "Mathematics",
-          "questionCount": 410,
-          "structuredCount": 85
+          "questionCount": 425,
+          "structuredCount": 90
         },
         {
           "id": "french",
@@ -61,8 +61,8 @@
         {
           "id": "english",
           "label": "English Language",
-          "questionCount": 461,
-          "structuredCount": 85
+          "questionCount": 476,
+          "structuredCount": 90
         },
         {
           "id": "ghanaian-language-culture",
@@ -71,7 +71,7 @@
           "structuredCount": 70
         }
       ],
-      "structuredCount": 805
+      "structuredCount": 845
     },
     {
       "bankId": "teacher-promotion",
