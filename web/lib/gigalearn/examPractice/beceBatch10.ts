@@ -1155,7 +1155,7 @@ export const beceBatch10: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "creative-arts",
     "topicLabel": "Creative Arts",
-    "questionText": "Which process creates a photograph-like print by pressing an inked design through open areas of a mesh?",
+    "questionText": "Which printing method transfers ink through selected open areas of a mesh stencil?",
     "options": [
       "Screen printing",
       "Wood carving",
@@ -4263,7 +4263,7 @@ export const beceBatch10: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "english",
     "topicLabel": "English Language",
-    "questionText": "Which word has a different initial vowel sound from the others?",
+    "questionText": "Which word begins with a consonant sound although its first written letter is a vowel?",
     "options": [
       "unit",
       "umbrella",
@@ -4271,7 +4271,7 @@ export const beceBatch10: TechBankQuestion[] = [
       "under"
     ],
     "correctIndex": 0,
-    "explanation": "Unit commonly begins /j/ followed by a vowel, while the others start /ʌ/.",
+    "explanation": "Unit begins with the consonant sound /j/ in standard English; the other words begin with /ʌ/.",
     "difficulty": "intermediate",
     "questionType": "mcq",
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
