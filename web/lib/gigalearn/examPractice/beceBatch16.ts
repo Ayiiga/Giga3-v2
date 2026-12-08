@@ -7840,5 +7840,1349 @@ export const beceBatch16: TechBankQuestion[] = [
       "Compréhension écrite"
     ],
     "curriculumStrand": "Compréhension écrite"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-mcq-1",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Abena kɔɔ gua sɛ ɔrekɔtɔ aduane. Ɔhunuu sɛ ne sika sua, enti ɔtɔɔ nneɛma a na ehia no nko ara. Adɛn nti na wantɔ nneɛma pii?",
+    "options": [
+      "Na gua no mu da hɔ kwa.",
+      "Na ɔmpɛ aduane.",
+      "Na ɔrekɔ sukuu.",
+      "Na ne sika sua."
+    ],
+    "correctIndex": 3,
+    "explanation": "Asɛm no kyerɛ sɛ sika a ɔwɔ no sua.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 1,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Reading"
+    ],
+    "curriculumStrand": "Reading"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-mcq-2",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Kwaku ne ne nuabarima kɔɔ afuom. Bere a osu tɔeɛ no, wɔkɔɔ dan bi mu kɔtwɛnee. Dɛn nti na wɔkɔɔ dan no mu?",
+    "options": [
+      "Sɛ wɔbɛtɛ osu.",
+      "Sɛ wɔbɛtɔ ntoma.",
+      "Sɛ wɔbɛsua adeɛ.",
+      "Sɛ wɔbɛyɛ aduane."
+    ],
+    "correctIndex": 0,
+    "explanation": "Osu a ɛtɔeɛ no maa wɔkɔɔ dan no mu.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 2,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Reading"
+    ],
+    "curriculumStrand": "Reading"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-mcq-3",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Kyerɛkyerɛfoɔ no maa adesuafoɔ no dwumadie. Afia wiee ne deɛ ntɛm, na ɔboaa ne yɔnko. Suban bɛn na Afia daa no adi?",
+    "options": [
+      "Abufuo.",
+      "Mmoa a ɔde ma afoforɔ.",
+      "Aniha.",
+      "Atoro."
+    ],
+    "correctIndex": 1,
+    "explanation": "Ɔboaa ne yɔnko wɔ dwumadie no mu.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 3,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Reading"
+    ],
+    "curriculumStrand": "Reading"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-mcq-4",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Nana de dua ketewa bi hyɛɛ fam. Ɔde nsuo guu so daa kɔsii sɛ ɛnyiniiɛ. Dɛn na Nana yɛeɛ maa dua no nyiniiɛ?",
+    "options": [
+      "Ɔtwaa dua no.",
+      "Ɔtutuu dua no.",
+      "Ɔde nsuo guu so daa.",
+      "Ɔde gya too so."
+    ],
+    "correctIndex": 2,
+    "explanation": "Nsuo a ɔde guu so no boaa dua no ma ɛnyiniiɛ.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 4,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Reading"
+    ],
+    "curriculumStrand": "Reading"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-mcq-5",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Sukuupɔn no mu nhomakorabea no, Yaw faa nwoma bi kɔkenkanee. Bere a ɔwieeɛ no, ɔde san kɔɔ hɔ. Suban bɛn na Yaw daa no adi?",
+    "options": [
+      "Ɔsɛee nwoma no.",
+      "Ɔde nwoma no kyɛɛ obi.",
+      "Ɔde nwoma no siee fie daa.",
+      "Ɔhwɛɛ adeɛ a ɔfɛm no so."
+    ],
+    "correctIndex": 3,
+    "explanation": "Ɔde nwoma a ɔfɛm no san kɔɔ baabi a ɔfaa no.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 5,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Reading"
+    ],
+    "curriculumStrand": "Reading"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-mcq-6",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Akosua tee sɛ ne yɔnko yare. Ɔkɔsraa no na ɔde n'adesua nwoma kɔmaa no. Dɛn na Akosua de kɔmaa ne yɔnko?",
+    "options": [
+      "N'adesua nwoma.",
+      "N'adesua pono.",
+      "N'atadeɛ foforɔ.",
+      "N'adaka."
+    ],
+    "correctIndex": 0,
+    "explanation": "Asɛm no kyerɛ sɛ ɔde n'adesua nwoma kɔmaa no.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 6,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Reading"
+    ],
+    "curriculumStrand": "Reading"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-mcq-7",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Kofi pɛɛ sɛ ɔtɔ mpaboa, nanso ne maame ka kyerɛɛ no sɛ ɔmfa ne sika no ntɔ adesua nwoma. Dɛn na ne maame pɛ sɛ ɔtɔ?",
+    "options": [
+      "Mpaboa.",
+      "Adesua nwoma.",
+      "Dadeɛ.",
+      "Kanea."
+    ],
+    "correctIndex": 1,
+    "explanation": "Ne maame ka kyerɛɛ no sɛ ɔntɔ adesua nwoma.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 7,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Reading"
+    ],
+    "curriculumStrand": "Reading"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-mcq-8",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Kurow no mu nnipa hyiaeɛ Dwoda. Wɔyii nwura firii kwan no so na wɔsiesiee hɔ. Dɛn na wɔyii firii kwan no so?",
+    "options": [
+      "Nwoma.",
+      "Ntam.",
+      "Nwura.",
+      "Nnuaba."
+    ],
+    "correctIndex": 2,
+    "explanation": "Wɔyii nwura firii kwan no so.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 8,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Reading"
+    ],
+    "curriculumStrand": "Reading"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-mcq-9",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Ama de ne kotoku too pono no so. Bere a ɔresane akɔ fie no, ɔhunuu sɛ kotoku no nni hɔ. Dɛn na Ama rehwehwɛ?",
+    "options": [
+      "Ne dan.",
+      "Ne pon.",
+      "Ne kyɛw.",
+      "Ne kotoku."
+    ],
+    "correctIndex": 3,
+    "explanation": "Kotoku no na na ɛnni baabi a ɔde tooeɛ.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 9,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Reading"
+    ],
+    "curriculumStrand": "Reading"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-mcq-10",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Kwame kɔɔ ayaresabea ɛfiri sɛ na ne tiri yare no. Dɛn na ɛmaa ɔkɔɔ ayaresabea?",
+    "options": [
+      "Na ne tiri yare no.",
+      "Na ɔrekɔtɔ ntoma.",
+      "Na ɔrehwehwɛ sukuu.",
+      "Na ɔrekɔdi agorɔ."
+    ],
+    "correctIndex": 0,
+    "explanation": "Ne tiri yare no, enti ɔkɔɔ ayaresabea.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 10,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Reading"
+    ],
+    "curriculumStrand": "Reading"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-mcq-11",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Afia de sika kakra siee nnawɔtwe biara. Eduu ɔsram no awieeɛ no, na wanya sika a ɔde bɛtɔ ne nwoma. Dɛn na asɛm no kyerɛ yɛn?",
+    "options": [
+      "Ɛsɛ sɛ yɛsɛe sika nyinaa ntɛm.",
+      "Sika a yɛsie no tumi boa yɛn daakye.",
+      "Ɛnsɛ sɛ yɛtɔ nwoma.",
+      "Sika a yɛsie no nyinaa yera."
+    ],
+    "correctIndex": 1,
+    "explanation": "Sika a Afia siee no boaa no ma ɔtɔɔ nwoma.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 11,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Reading"
+    ],
+    "curriculumStrand": "Reading"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-mcq-12",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Akwasi kɔɔ ne nanabarima nkyɛn. Ɔtenaa ase tiee ne nsɛm a ɔka faa tete amammere ho. Dɛn ho na ne nanabarima kaa asɛm?",
+    "options": [
+      "Kɔmputa agorɔ.",
+      "Ɔkyena aduane.",
+      "Tete amammere.",
+      "Ntomadan foforɔ."
+    ],
+    "correctIndex": 2,
+    "explanation": "Asɛm no kyerɛ sɛ ɔkaa tete amammere ho asɛm.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 12,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Reading"
+    ],
+    "curriculumStrand": "Reading"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-structured-1",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Mansa de akutu mmiɛnsa kɔmaa ne yɔnko. Nnuaba bɛn na Mansa de kɔeɛ?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Akutu na asɛm no ka ho asɛm.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Akutu."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 1,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Reading"
+    ],
+    "curriculumStrand": "Reading"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-structured-2",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Yaw hyɛɛ ne sukuu atadeɛ ansa na ɔrefiri fie. Dɛn na ɔhyɛeɛ?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Ɔhyɛɛ ne sukuu atadeɛ.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Ne sukuu atadeɛ."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 2,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Reading"
+    ],
+    "curriculumStrand": "Reading"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-structured-3",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Ɔkyerɛkyerɛfoɔ no kyerɛɛ adesuafoɔ no sɛ wɔnsiesie wɔn adaka. Dɛn na ɔka kyerɛɛ wɔn sɛ wɔnyɛ?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Dwumadie no yɛ adaka no siesie.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Wɔnsiesie wɔn adaka."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 3,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Reading"
+    ],
+    "curriculumStrand": "Reading"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-structured-4",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Adwoa de nkyene guu nkwan no mu. Dɛn na ɔde guu nkwan no mu?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Nkyene na ɔde guu nkwan no mu.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Nkyene."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 4,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Reading"
+    ],
+    "curriculumStrand": "Reading"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-structured-5",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Kofi kɔɔ adwuma anɔpa, na ɔsan baa fie anwummere. Bere bɛn na ɔsan baa fie?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Asɛm no kyerɛ sɛ ɔsan baeɛ anwummere.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Anwummere."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 5,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Reading"
+    ],
+    "curriculumStrand": "Reading"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-structured-6",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Abena de krataa bi kɔmaa ne wofa. Hwan na ɔde krataa no kɔmaa no?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Ɔde krataa no kɔmaa ne wofa.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Ne wofa."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 6,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Reading"
+    ],
+    "curriculumStrand": "Reading"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-structured-7",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Kojo de sekan twaa borɔdeɛ no. Dɛn na ɔde twaa borɔdeɛ no?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Sekan na ɔde twaa borɔdeɛ no.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Sekan."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 7,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Reading"
+    ],
+    "curriculumStrand": "Reading"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-structured-8",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Akosua kɔɔ gua, na ɔtɔɔ ɛmo ne mako. Bobɔ nneɛma a ɔtɔeɛ no mu baako din.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Asɛm no ka ɛmo ne mako ho asɛm.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Ɛmo anaa mako."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 8,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Reading"
+    ],
+    "curriculumStrand": "Reading"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-structured-9",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Kwabena hwiee nsuo guu fam. Ɔfaa ntoma pepaeɛ. Dɛn na ɔde pepaa nsuo no?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Ɔde ntoma pepaa nsuo no.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Ntoma."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 9,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Reading"
+    ],
+    "curriculumStrand": "Reading"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-structured-10",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Adwoa de ne nwoma too ne kotoku mu ansa na ɔrekɔ sukuu. Ɛhe na ɔde nwoma no tooeɛ?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Ɔde nwoma no too ne kotoku mu.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Ne kotoku mu."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 10,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Reading"
+    ],
+    "curriculumStrand": "Reading"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-structured-11",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Nana kyerɛɛ mmofra no sɛ wɔmfa wɔn nsa nhohoro ansa na wɔadidi. Dɛn na ɛsɛ sɛ mmofra no yɛ ansa na wɔadidi?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Nsa hohoro na Nana kyerɛɛ wɔn.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Wɔmfa wɔn nsa nhohoro."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 11,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Reading"
+    ],
+    "curriculumStrand": "Reading"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-structured-12",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Ama ne ne nuabea kɔɔ asɔre Kwasida. Da bɛn na wɔkɔeɛ?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Kwasida na ɛwɔ asɛm no mu.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Kwasida."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 12,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Reading"
+    ],
+    "curriculumStrand": "Reading"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-mcq-13",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Asɛmfua bɛn na ɛne « foforɔ » bɔ abira?",
+    "options": [
+      "Tenten",
+      "Denden",
+      "Fitaa",
+      "Dedaw"
+    ],
+    "correctIndex": 3,
+    "explanation": "Dedaw ne foforɔ bɔ abira.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 13,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary"
+    ],
+    "curriculumStrand": "Vocabulary"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-mcq-14",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Asɛmfua bɛn na ɛne « anigyeɛ » bɔ abira?",
+    "options": [
+      "Awerɛhoɔ",
+      "Ɔdɔ",
+      "Asomdwoeɛ",
+      "Ayɛyie"
+    ],
+    "correctIndex": 0,
+    "explanation": "Awerɛhoɔ kyerɛ sɛ obi werɛ aho.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 14,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary"
+    ],
+    "curriculumStrand": "Vocabulary"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-mcq-15",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Dɛn na yɛde twitwa ntoma?",
+    "options": [
+      "Kuruwa",
+      "Ntwahonam",
+      "Kanea",
+      "Nwoma"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ntwahonam yɛ adeɛ a yɛde twa ntoma.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 15,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary"
+    ],
+    "curriculumStrand": "Vocabulary"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-mcq-16",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Asɛmfua bɛn na ɛkyerɛ beaeɛ a yɛkɔtɔ nneɛma?",
+    "options": [
+      "Asɔre",
+      "Asubɔnten",
+      "Gua",
+      "Afuom"
+    ],
+    "correctIndex": 2,
+    "explanation": "Gua yɛ baabi a wɔtɔn nneɛma.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 16,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary"
+    ],
+    "curriculumStrand": "Vocabulary"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-mcq-17",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Hwan na ɔhwɛ ayarefoɔ wɔ ayaresabea?",
+    "options": [
+      "Ɔkraman",
+      "Ɔkwantufoɔ",
+      "Ɔdetɔfoɔ",
+      "Ɔyarehwɛfoɔ"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ɔyarehwɛfoɔ hwɛ ayarefoɔ.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 17,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary"
+    ],
+    "curriculumStrand": "Vocabulary"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-mcq-18",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Asɛmfua bɛn na ɛkyerɛ onipa a ɔyɛ afuo?",
+    "options": [
+      "Okuani",
+      "Ɔkenkanfoɔ",
+      "Ɔsafohene",
+      "Ɔsram"
+    ],
+    "correctIndex": 0,
+    "explanation": "Okuani yɛ afuo.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 18,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary"
+    ],
+    "curriculumStrand": "Vocabulary"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-mcq-19",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Dɛn na yɛde hwɛ adeɛ wɔ esum mu?",
+    "options": [
+      "Akonnwa",
+      "Kanea",
+      "Nkuku",
+      "Mpaboa"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kanea ma yɛhunu adeɛ wɔ esum mu.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 19,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary"
+    ],
+    "curriculumStrand": "Vocabulary"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-mcq-20",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Asɛmfua bɛn na ɛne « atoro » bɔ abira?",
+    "options": [
+      "Nnwom",
+      "Akom",
+      "Nokorɛ",
+      "Anadwo"
+    ],
+    "correctIndex": 2,
+    "explanation": "Nokorɛ ne atoro bɔ abira.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 20,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary"
+    ],
+    "curriculumStrand": "Vocabulary"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-structured-13",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Kyerɛw « tenten » abirabɔ asɛmfua.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Tiawa ne tenten bɔ abira.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Tiawa."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 13,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Vocabulary"
+    ],
+    "curriculumStrand": "Vocabulary"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-structured-14",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Hwan na ɔkyerɛ adesuafoɔ adeɛ wɔ sukuu?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Ɔkyerɛkyerɛfoɔ na ɔkyerɛ adeɛ.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Ɔkyerɛkyerɛfoɔ."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 14,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Vocabulary"
+    ],
+    "curriculumStrand": "Vocabulary"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-structured-15",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Dɛn ne « ɔba » dodoɔ?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Mma yɛ ɔba dodoɔ.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Mma."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 15,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Vocabulary"
+    ],
+    "curriculumStrand": "Vocabulary"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-structured-16",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Kyerɛw « ɔbarima » dodoɔ.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Mmarima yɛ ɔbarima dodoɔ.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Mmarima."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 16,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Vocabulary"
+    ],
+    "curriculumStrand": "Vocabulary"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-structured-17",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Dɛn na yɛde tie nsɛm?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Yɛde aso tie nsɛm.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Aso."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 17,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Vocabulary"
+    ],
+    "curriculumStrand": "Vocabulary"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-structured-18",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Dɛn na yɛde hu adeɛ?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Yɛde ani hu adeɛ.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Ani."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 18,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Vocabulary"
+    ],
+    "curriculumStrand": "Vocabulary"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-structured-19",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Kyerɛw da a ɛdi Yawda akyire.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Fida di Yawda akyire.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Fida."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 19,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Vocabulary"
+    ],
+    "curriculumStrand": "Vocabulary"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-structured-20",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Kyerɛw da a ɛdi Wukuada anim.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Benada di Wukuada anim.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Benada."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 20,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Vocabulary"
+    ],
+    "curriculumStrand": "Vocabulary"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-mcq-21",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Wɔ « Ama kenkan nwoma » mu, asɛmfua bɛn na ɛkyerɛ adeyɛ?",
+    "options": [
+      "Ama",
+      "Nwoma",
+      "Mu",
+      "Kenkan"
+    ],
+    "correctIndex": 3,
+    "explanation": "Kenkan na ɛkyerɛ adeɛ a Ama yɛ.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 21,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-mcq-22",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Wɔ « Kofi ne Yaw kɔɔ sukuu » mu, asɛmfua bɛn na ɛka Kofi ne Yaw bom?",
+    "options": [
+      "Ne",
+      "Kofi",
+      "Kɔɔ",
+      "Sukuu"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ne ka din mmienu no bom.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 22,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-mcq-23",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Wɔ « Ɔbaa no de nsuo baa fie » mu, asɛmfua bɛn na ɛkyerɛ baabi a ɔde nsuo no baeɛ?",
+    "options": [
+      "Ɔbaa",
+      "Fie",
+      "Nsuo",
+      "De"
+    ],
+    "correctIndex": 1,
+    "explanation": "Fie kyerɛ beaeɛ no.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 23,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-mcq-24",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Asɛmfua bɛn na yɛde bisa onipa ho asɛm?",
+    "options": [
+      "Bere",
+      "Ɛnnɛ",
+      "Hwan",
+      "Daa"
+    ],
+    "correctIndex": 2,
+    "explanation": "Yɛde hwan bisa onipa ho asɛm.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 24,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-structured-21",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Wɔ « Yaw dii aduane » mu, kyerɛw asɛmfua a ɛkyerɛ adeyɛ no.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Dii na ɛkyerɛ adeɛ a Yaw yɛeɛ.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Dii."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 21,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-structured-22",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Wɔ « Kofi kɔ gua » mu, kyerɛw onipa a ɔyɛ adeyɛ no din.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Kofi na ɔyɛ adeyɛ no.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Kofi."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 22,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-structured-23",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Wɔ « Ɔbaa no tɔɔ atadeɛ kɔkɔɔ » mu, kyerɛw asɛmfua a ɛkyerɛ atadeɛ no ahosu.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Kɔkɔɔ kyerɛ atadeɛ no ahosu.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Kɔkɔɔ."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 23,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
+  },
+  {
+    "questionId": "exam-bece-batch16-asante-twi-structured-24",
+    "courseSlug": "exam-bece-prep",
+    "topicId": "ghanaian-language-culture",
+    "topicLabel": "Asante Twi",
+    "questionText": "Wɔ « Ama ne Akua dii aduane » mu, asɛmfua bɛn na ɛka wɔn din bom?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Ne ka wɔn din bom.",
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "markingGuide": [
+      "Model answer (1 mark): Ne."
+    ],
+    "maxMarks": 1,
+    "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
+    "sourceQuestionNumber": 24,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "short_response",
+      "Grammar"
+    ],
+    "curriculumStrand": "Grammar"
   }
 ];
