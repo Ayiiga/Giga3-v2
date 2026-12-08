@@ -2639,7 +2639,7 @@ export const beceBatch4: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "french",
     "topicLabel": "French",
-    "questionText": "Choisis le possessif : « Awa parle à ___ propre mère. »",
+    "questionText": "Complète avec le possessif qui indique que la mère est celle d'Awa : « Awa parle à ___ mère. »",
     "options": [
       "sa",
       "son",
@@ -2647,7 +2647,7 @@ export const beceBatch4: TechBankQuestion[] = [
       "leur"
     ],
     "correctIndex": 0,
-    "explanation": "Mère est féminin singulier ; sa propre mère désigne la mère d'Awa elle-même.",
+    "explanation": "Le possesseur est Awa et mère est un nom féminin singulier : sa mère.",
     "difficulty": "intermediate",
     "questionType": "mcq",
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
