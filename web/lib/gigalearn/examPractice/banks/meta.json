@@ -6,8 +6,8 @@
       "title": "Ghana BECE Preparation",
       "sourceDocument": "Ghana_BECE_Preparation_500_Objective_Questions_Explained_c887.pdf",
       "approvedQuestionCount": 232,
-      "pendingQuestionCount": 3685,
-      "mcqCount": 3007,
+      "pendingQuestionCount": 3765,
+      "mcqCount": 3057,
       "trueFalseCount": 0,
       "topics": [
         {
@@ -55,8 +55,8 @@
         {
           "id": "french",
           "label": "French",
-          "questionCount": 200,
-          "structuredCount": 40
+          "questionCount": 280,
+          "structuredCount": 70
         },
         {
           "id": "english",
@@ -71,7 +71,7 @@
           "structuredCount": 70
         }
       ],
-      "structuredCount": 910
+      "structuredCount": 940
     },
     {
       "bankId": "teacher-promotion",
