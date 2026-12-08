@@ -6,8 +6,8 @@
       "title": "Ghana BECE Preparation",
       "sourceDocument": "Ghana_BECE_Preparation_500_Objective_Questions_Explained_c887.pdf",
       "approvedQuestionCount": 232,
-      "pendingQuestionCount": 3885,
-      "mcqCount": 3147,
+      "pendingQuestionCount": 3933,
+      "mcqCount": 3171,
       "trueFalseCount": 0,
       "topics": [
         {
@@ -67,11 +67,11 @@
         {
           "id": "ghanaian-language-culture",
           "label": "Asante Twi",
-          "questionCount": 306,
-          "structuredCount": 70
+          "questionCount": 354,
+          "structuredCount": 94
         }
       ],
-      "structuredCount": 970
+      "structuredCount": 994
     },
     {
       "bankId": "teacher-promotion",
