@@ -192,20 +192,27 @@ describe("Technology Learning Hub question banks", () => {
     const teacherMeta = getExamBankMeta("exam-teacher-promotion");
     const ad2Meta = getExamBankMeta("exam-ad2-study-guide");
     expect(beceMeta?.approvedQuestionCount).toBe(232);
-    expect(beceMeta?.pendingQuestionCount).toBe(3605);
+    expect(beceMeta?.pendingQuestionCount).toBe(3685);
     expect(beceMeta?.topics.find((t) => t.id === "ghanaian-language-culture")?.label).toBe("Asante Twi");
     expect(teacherMeta?.approvedQuestionCount).toBe(238);
     expect(teacherMeta?.pendingQuestionCount).toBe(58);
     expect(ad2Meta?.approvedQuestionCount).toBe(0);
 
     const bece = getTechBankQuestions("exam-bece-prep");
-    expect(bece.length).toBe(3837);
+    expect(bece.length).toBe(3917);
     for (const topic of beceMeta?.topics ?? []) {
       const mcq = getTechBankQuestions("exam-bece-prep", { topicId: topic.id, questionType: "mcq", freeTierOnly: true });
       const written = getTechBankQuestions("exam-bece-prep", { topicId: topic.id, questionType: "structured", freeTierOnly: true });
       expect(mcq.length, topic.id).toBe(topic.questionCount - (topic.structuredCount ?? 0));
       expect(written.length, topic.id).toBe(topic.structuredCount ?? 0);
     }
+    const batch16 = bece.filter((q) => q.questionId.startsWith("exam-bece-batch16-"));
+    expect(batch16).toHaveLength(80);
+    for (const [topicId, count] of Object.entries({ rme: 24, computing: 8, "career-technology": 8, french: 20 })) {
+      expect(batch16.filter((q) => q.topicId === topicId && q.questionType === "mcq")).toHaveLength(count);
+    }
+    expect(batch16.filter((q) => q.questionType === "structured" && q.topicId === "french")).toHaveLength(20);
+    expect(batch16.every((q) => q.sourceType === "original_practice" && q.verificationStatus === "awaiting_verification" && q.explanation.trim())).toBe(true);
     const batch15 = bece.filter((q) => q.questionId.startsWith("exam-bece-batch15-"));
     expect(batch15).toHaveLength(525);
     const batch15Topics = ["english", "mathematics", "integrated-science", "social-studies", "rme", "computing", "career-technology", "creative-arts"];
