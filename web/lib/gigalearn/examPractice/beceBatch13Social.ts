@@ -538,15 +538,15 @@ export const beceBatch13Social: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "social-studies",
     "topicLabel": "Social Studies",
-    "questionText": "Why is the date 6 March 1957 important in African history?",
+    "questionText": "What name did the Gold Coast adopt upon independence on 6 March 1957?",
     "options": [
-      "Ghana attained independence from British colonial rule",
-      "The African Union was founded that day",
-      "All African states became independent that day",
-      "The United Nations was founded in Ghana that day"
+      "Ghana",
+      "Guinea",
+      "The Volta Republic",
+      "The Ashanti Federation"
     ],
     "correctIndex": 0,
-    "explanation": "Ghana became independent on that date.",
+    "explanation": "The independent country adopted the name Ghana.",
     "difficulty": "intermediate",
     "questionType": "mcq",
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
