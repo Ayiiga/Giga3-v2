@@ -1216,7 +1216,7 @@ export const beceBatch6: TechBankQuestion[] = [
       "Alkaline",
       "Acidic",
       "Neutral",
-      "Amphotère par définition"
+      "Cannot be classified from its pH"
     ],
     "correctIndex": 0,
     "explanation": "A pH above 7 is alkaline at room temperature.",
