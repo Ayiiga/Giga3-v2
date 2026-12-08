@@ -6,50 +6,50 @@
       "title": "Ghana BECE Preparation",
       "sourceDocument": "Ghana_BECE_Preparation_500_Objective_Questions_Explained_c887.pdf",
       "approvedQuestionCount": 232,
-      "pendingQuestionCount": 1720,
-      "mcqCount": 1667,
+      "pendingQuestionCount": 2040,
+      "mcqCount": 1987,
       "trueFalseCount": 0,
       "topics": [
         {
           "id": "integrated-science",
           "label": "Integrated Science",
-          "questionCount": 195,
+          "questionCount": 235,
           "structuredCount": 20
         },
         {
           "id": "social-studies",
           "label": "Social Studies",
-          "questionCount": 179,
+          "questionCount": 219,
           "structuredCount": 25
         },
         {
           "id": "rme",
           "label": "RME",
-          "questionCount": 141,
+          "questionCount": 181,
           "structuredCount": 25
         },
         {
           "id": "computing",
           "label": "Computing",
-          "questionCount": 162,
+          "questionCount": 202,
           "structuredCount": 30
         },
         {
           "id": "career-technology",
           "label": "Career Technology",
-          "questionCount": 162,
+          "questionCount": 202,
           "structuredCount": 30
         },
         {
           "id": "creative-arts",
           "label": "Creative Arts",
-          "questionCount": 176,
+          "questionCount": 216,
           "structuredCount": 25
         },
         {
           "id": "mathematics",
           "label": "Mathematics",
-          "questionCount": 210,
+          "questionCount": 250,
           "structuredCount": 20
         },
         {
@@ -61,7 +61,7 @@
         {
           "id": "english",
           "label": "English Language",
-          "questionCount": 261,
+          "questionCount": 301,
           "structuredCount": 20
         },
         {
