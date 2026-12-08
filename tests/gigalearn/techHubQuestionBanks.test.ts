@@ -192,20 +192,25 @@ describe("Technology Learning Hub question banks", () => {
     const teacherMeta = getExamBankMeta("exam-teacher-promotion");
     const ad2Meta = getExamBankMeta("exam-ad2-study-guide");
     expect(beceMeta?.approvedQuestionCount).toBe(232);
-    expect(beceMeta?.pendingQuestionCount).toBe(684);
+    expect(beceMeta?.pendingQuestionCount).toBe(819);
     expect(beceMeta?.topics.find((t) => t.id === "ghanaian-language-culture")?.label).toBe("Asante Twi");
     expect(teacherMeta?.approvedQuestionCount).toBe(238);
     expect(teacherMeta?.pendingQuestionCount).toBe(58);
     expect(ad2Meta?.approvedQuestionCount).toBe(0);
 
     const bece = getTechBankQuestions("exam-bece-prep");
-    expect(bece.length).toBe(916);
+    expect(bece.length).toBe(1051);
     for (const topic of beceMeta?.topics ?? []) {
       const mcq = getTechBankQuestions("exam-bece-prep", { topicId: topic.id, questionType: "mcq", freeTierOnly: true });
       const written = getTechBankQuestions("exam-bece-prep", { topicId: topic.id, questionType: "structured", freeTierOnly: true });
       expect(mcq.length, topic.id).toBe(topic.questionCount - (topic.structuredCount ?? 0));
       expect(written.length, topic.id).toBe(topic.structuredCount ?? 0);
     }
+    const fourthBatch = bece.filter((q) => q.questionId.startsWith("exam-bece-batch4-"));
+    expect(fourthBatch.filter((q) => q.questionType === "mcq")).toHaveLength(90);
+    expect(fourthBatch.filter((q) => q.questionType === "structured")).toHaveLength(45);
+    expect(fourthBatch.every((q) => q.sourceType === "original_practice" && q.verificationStatus === "awaiting_verification" && q.explanation.trim())).toBe(true);
+    expect(fourthBatch.filter((q) => q.questionType === "structured").every((q) => q.maxMarks === 1 && q.markingGuide?.length)).toBe(true);
     const thirdBatch = bece.filter((q) => q.questionId.startsWith("exam-bece-batch3-"));
     expect(thirdBatch.filter((q) => q.questionType === "mcq")).toHaveLength(60);
     expect(thirdBatch.filter((q) => q.questionType === "structured")).toHaveLength(30);
