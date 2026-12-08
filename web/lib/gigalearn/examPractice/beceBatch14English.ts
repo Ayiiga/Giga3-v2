@@ -1350,7 +1350,7 @@ export const beceBatch14English: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "english",
     "topicLabel": "English Language",
-    "questionText": "Identify the adverb in 'The children walked quietly home.'",
+    "questionText": "Identify the adverb of manner in 'The children walked quietly home.'",
     "options": [],
     "correctIndex": -1,
     "explanation": "Quietly describes how they walked.",
