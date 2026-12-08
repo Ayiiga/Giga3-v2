@@ -1294,14 +1294,14 @@ export const beceBatch14Computing: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "computing",
     "topicLabel": "Computing",
-    "questionText": "Convert binary 10010 to decimal.",
+    "questionText": "Convert binary 1011010 to decimal.",
     "options": [],
     "correctIndex": -1,
-    "explanation": "16 + 2 = 18.",
+    "explanation": "64 + 16 + 8 + 2 = 90.",
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Model answer (1 mark): 18"
+      "Model answer (1 mark): 90"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -1574,14 +1574,14 @@ export const beceBatch14Computing: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "computing",
     "topicLabel": "Computing",
-    "questionText": "What does LAN stand for?",
+    "questionText": "Name the network device that regenerates or repeats a weakened digital signal to extend its usable transmission distance.",
     "options": [],
     "correctIndex": -1,
-    "explanation": "A LAN covers a limited local area.",
+    "explanation": "A repeater regenerates or retransmits a signal to extend its reach.",
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Model answer (1 mark): Local area network"
+      "Model answer (1 mark): Repeater"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
