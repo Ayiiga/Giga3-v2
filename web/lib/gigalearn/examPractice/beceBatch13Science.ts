@@ -370,15 +370,15 @@ export const beceBatch13Science: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "integrated-science",
     "topicLabel": "Integrated Science",
-    "questionText": "Which term describes recurring seasonal movement of animals between habitats?",
+    "questionText": "Why do some migratory birds move between breeding and non-breeding areas at different times of year?",
     "options": [
-      "Migration",
-      "Germination",
-      "Pollination",
-      "Photosynthesis"
+      "To find suitable food and breeding conditions",
+      "To change from birds into another species",
+      "To prevent every form of predation",
+      "To stop needing energy for flight"
     ],
     "correctIndex": 0,
-    "explanation": "Migration involves movement between locations.",
+    "explanation": "Seasonal movement can help birds exploit changing food supplies and suitable breeding habitats.",
     "difficulty": "intermediate",
     "questionType": "mcq",
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
