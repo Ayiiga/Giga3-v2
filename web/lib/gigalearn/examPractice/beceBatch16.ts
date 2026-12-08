@@ -2554,7 +2554,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "french",
     "topicLabel": "French",
-    "questionText": "Complète : « Voici la maison ___ nous habitons. »",
+    "questionText": "Complète : « Voici la maison ___ nous nous sommes rencontrés pour la première fois. »",
     "options": [
       "qui",
       "où",
@@ -3789,11 +3789,11 @@ export const beceBatch16: TechBankQuestion[] = [
     "questionText": "Mets au pluriel : « une petite souris grise ».",
     "options": [],
     "correctIndex": -1,
-    "explanation": "Souris ne change pas ; les adjectifs s'accordent au pluriel.",
+    "explanation": "Souris ne change pas ; les adjectifs s'accordent au pluriel. En français standard, des devient généralement de devant un adjectif placé avant le nom.",
     "difficulty": "intermediate",
     "questionType": "structured",
     "markingGuide": [
-      "Model answer (1 mark): des petites souris grises"
+      "Model answer (1 mark): de petites souris grises"
     ],
     "maxMarks": 1,
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -3926,7 +3926,7 @@ export const beceBatch16: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "french",
     "topicLabel": "French",
-    "questionText": "Complète avec un article contracté : « Elle parle ___ directeur. »",
+    "questionText": "Complète avec la contraction de à + le : « Elle parle ___ directeur. »",
     "options": [],
     "correctIndex": -1,
     "explanation": "À + le devient au.",
