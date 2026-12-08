@@ -8134,7 +8134,7 @@ export const beceBatch16: TechBankQuestion[] = [
       "Sika a yɛsie no nyinaa yera."
     ],
     "correctIndex": 1,
-    "explanation": "Sika a Afia siee no boaa no ma ɔtɔɔ nwoma.",
+    "explanation": "Sika a Afia siee no ma ɔnyaa sika a ɔde bɛtɔ nwoma.",
     "difficulty": "intermediate",
     "questionType": "mcq",
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
@@ -8574,15 +8574,15 @@ export const beceBatch16: TechBankQuestion[] = [
     "courseSlug": "exam-bece-prep",
     "topicId": "ghanaian-language-culture",
     "topicLabel": "Asante Twi",
-    "questionText": "Dɛn na yɛde twitwa ntoma?",
+    "questionText": "Dɛn na yɛde di nkwan wɔ prɛte mu?",
     "options": [
-      "Kuruwa",
-      "Ntwahonam",
       "Kanea",
-      "Nwoma"
+      "Nsenia",
+      "Akonnwa",
+      "Mpaboa"
     ],
     "correctIndex": 1,
-    "explanation": "Ntwahonam yɛ adeɛ a yɛde twa ntoma.",
+    "explanation": "Yɛtumi de nsenia di nkwan.",
     "difficulty": "intermediate",
     "questionType": "mcq",
     "sourceDocument": "Original GigaLearn BECE-style practice; not an official past paper",
