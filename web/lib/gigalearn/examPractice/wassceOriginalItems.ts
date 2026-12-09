@@ -10072,7 +10072,7 @@ wassceOriginalItems.push(...([
     "topicLabel": "English Language",
     "curriculumStrand": "Grammar",
     "curriculumSubStrand": "Modal verbs",
-    "questionText": "The lights are off and the door is locked; the caretaker ___ have left already.",
+    "questionText": "Choose the modal expressing the strongest deduction from the evidence: The lights are off and the door is locked; the caretaker ___ have left already.",
     "options": [
       "ought to",
       "would rather",
