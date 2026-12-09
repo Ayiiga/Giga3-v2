@@ -5108,3 +5108,1826 @@ wassceOriginalItems.push(...([
     ]
   }
 ] satisfies TechBankQuestion[]));
+
+// Integrated Science expansion.
+wassceOriginalItems.push(...([
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-1",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Cell biology",
+    "questionText": "Which feature distinguishes a typical mature plant cell from an animal cell?",
+    "options": [
+      "Cellulose cell wall",
+      "Cell membrane",
+      "Ribosomes",
+      "Mitochondria"
+    ],
+    "correctIndex": 0,
+    "explanation": "Both cell types have membranes, ribosomes and mitochondria; the cellulose wall is characteristic of plants.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 1,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Cell biology"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-2",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Osmosis",
+    "questionText": "A potato strip becomes firmer after being immersed in distilled water. Which process explains this?",
+    "options": [
+      "Starch moves out by diffusion.",
+      "Water enters its cells by osmosis.",
+      "Solutes enter by active transport.",
+      "Water leaves its cells by osmosis."
+    ],
+    "correctIndex": 1,
+    "explanation": "Water enters cells down a water potential gradient through selectively permeable membranes.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 2,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Osmosis"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-3",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Enzymes",
+    "questionText": "Why does boiling most human digestive enzymes greatly reduce their activity?",
+    "options": [
+      "Their substrates become enzymes.",
+      "Their amino acids all evaporate.",
+      "Their active-site structure is disrupted.",
+      "Their active sites multiply."
+    ],
+    "correctIndex": 2,
+    "explanation": "High temperatures denature the proteins and alter active-site shape.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 3,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Enzymes"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-4",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Transport",
+    "questionText": "Which blood vessel carries oxygenated blood from the lungs to the heart?",
+    "options": [
+      "Pulmonary artery",
+      "Vena cava",
+      "Hepatic portal vein",
+      "Pulmonary vein"
+    ],
+    "correctIndex": 3,
+    "explanation": "The pulmonary veins return oxygenated blood to the left atrium.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 4,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Transport"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-5",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Excretion",
+    "questionText": "Which organ converts much of the toxic ammonia produced during amino acid metabolism into urea?",
+    "options": [
+      "Liver",
+      "Kidney",
+      "Lung",
+      "Pancreas"
+    ],
+    "correctIndex": 0,
+    "explanation": "The liver converts ammonia to urea; kidneys subsequently excrete it.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 5,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Excretion"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-6",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Gas exchange",
+    "questionText": "What property of alveoli most directly reduces the diffusion distance for respiratory gases?",
+    "options": [
+      "They contain mucus-producing glands.",
+      "Their walls are one cell thick.",
+      "They have rings of cartilage.",
+      "They are lined with thick muscle."
+    ],
+    "correctIndex": 1,
+    "explanation": "Thin alveolar walls shorten the distance for diffusion.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 6,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Gas exchange"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-7",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Reproduction",
+    "questionText": "During human reproduction, where does fertilisation normally occur?",
+    "options": [
+      "Uterine cavity",
+      "Cervix",
+      "Fallopian tube",
+      "Ovary"
+    ],
+    "correctIndex": 2,
+    "explanation": "The ovum and sperm usually meet in the oviduct.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 7,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Reproduction"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-8",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Inheritance",
+    "questionText": "In a cross between two heterozygotes Bb and Bb with complete dominance, what proportion of offspring is expected to be homozygous dominant?",
+    "options": [
+      "1/2",
+      "3/4",
+      "1",
+      "1/4"
+    ],
+    "correctIndex": 3,
+    "explanation": "The genotype ratio is BB:Bb:bb = 1:2:1.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 8,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Inheritance"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-9",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Ecology",
+    "questionText": "Which organism in a grassland food chain converts atmospheric carbon dioxide into organic compounds using sunlight?",
+    "options": [
+      "Grass",
+      "Grasshopper",
+      "Lizard",
+      "Hawk"
+    ],
+    "correctIndex": 0,
+    "explanation": "Grass is a photosynthetic producer.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 9,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Ecology"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-10",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Disease prevention",
+    "questionText": "Which intervention specifically interrupts the transmission of malaria by mosquitoes?",
+    "options": [
+      "Drinking boiled water",
+      "Sleeping under an insecticide-treated net",
+      "Covering food containers",
+      "Washing hands before meals"
+    ],
+    "correctIndex": 1,
+    "explanation": "Treated bed nets reduce bites by infected Anopheles mosquitoes.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 10,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Disease prevention"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-11",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Atomic structure",
+    "questionText": "An atom has 17 protons and 18 neutrons. What is its mass number?",
+    "options": [
+      "17",
+      "18",
+      "35",
+      "34"
+    ],
+    "correctIndex": 2,
+    "explanation": "Mass number is the sum of protons and neutrons.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 11,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Atomic structure"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-12",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Periodic table",
+    "questionText": "Why do sodium and potassium have similar chemical properties?",
+    "options": [
+      "They have equal atomic masses.",
+      "They have the same number of occupied shells.",
+      "They have equal neutron numbers.",
+      "They each have one outer-shell electron."
+    ],
+    "correctIndex": 3,
+    "explanation": "Both belong to Group 1 and have one valence electron.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 12,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Periodic table"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-13",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Bonding",
+    "questionText": "Which substance contains an ionic lattice under ordinary solid-state conditions?",
+    "options": [
+      "Magnesium oxide",
+      "Carbon dioxide",
+      "Methane",
+      "Iodine"
+    ],
+    "correctIndex": 0,
+    "explanation": "MgO contains Mg²⁺ and O²⁻ ions in a lattice.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 13,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Bonding"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-14",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Mixtures",
+    "questionText": "A sample contains insoluble sand and dissolved sodium chloride in water. What process first separates the sand?",
+    "options": [
+      "Simple distillation",
+      "Filtration",
+      "Crystallisation",
+      "Chromatography"
+    ],
+    "correctIndex": 1,
+    "explanation": "Filtration retains insoluble particles while the solution passes through.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 14,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Mixtures"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-15",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Acids and bases",
+    "questionText": "Which products form when hydrochloric acid reacts completely with sodium hydroxide?",
+    "options": [
+      "Sodium oxide and hydrogen",
+      "Sodium chloride and oxygen",
+      "Sodium chloride and water",
+      "Chlorine and water"
+    ],
+    "correctIndex": 2,
+    "explanation": "Neutralisation produces a salt and water.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 15,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Acids and bases"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-16",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Oxidation",
+    "questionText": "In the reaction Zn + Cu²⁺ → Zn²⁺ + Cu, which species is oxidised?",
+    "options": [
+      "Cu²⁺",
+      "Cu",
+      "Neither reactant",
+      "Zn"
+    ],
+    "correctIndex": 3,
+    "explanation": "Zinc loses two electrons to become Zn²⁺.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 16,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Oxidation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-17",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Rates",
+    "questionText": "Why does crushing a solid reactant usually increase its reaction rate with a solution?",
+    "options": [
+      "It increases exposed surface area.",
+      "It increases the solid's molar mass.",
+      "It reduces the concentration of the solution.",
+      "It changes the equilibrium constant directly."
+    ],
+    "correctIndex": 0,
+    "explanation": "Greater exposed surface permits more frequent collisions.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 17,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Rates"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-18",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Organic chemistry",
+    "questionText": "Which compound is an alkane?",
+    "options": [
+      "C₃H₆",
+      "C₃H₈",
+      "C₂H₂",
+      "C₂H₄O"
+    ],
+    "correctIndex": 1,
+    "explanation": "Propane satisfies the acyclic alkane formula CₙH₂ₙ₊₂.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 18,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Organic chemistry"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-19",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Stoichiometry",
+    "questionText": "How many moles are in 11 g of carbon dioxide, given its molar mass is 44 g/mol?",
+    "options": [
+      "0.5 mol",
+      "2 mol",
+      "0.25 mol",
+      "4 mol"
+    ],
+    "correctIndex": 2,
+    "explanation": "Amount = mass/molar mass = 11/44.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 19,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Stoichiometry"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-20",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Solutions",
+    "questionText": "What volume of 0.20 mol/dm³ solution contains 0.10 mol of solute?",
+    "options": [
+      "2.00 dm³",
+      "0.02 dm³",
+      "0.10 dm³",
+      "0.50 dm³"
+    ],
+    "correctIndex": 3,
+    "explanation": "V = n/c = 0.10/0.20 = 0.50 dm³.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 20,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Solutions"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-21",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Motion",
+    "questionText": "A cyclist increases speed uniformly from 4 m/s to 16 m/s in 6 s. Find the acceleration.",
+    "options": [
+      "2 m/s²",
+      "3 m/s²",
+      "12 m/s²",
+      "20 m/s²"
+    ],
+    "correctIndex": 0,
+    "explanation": "Acceleration = change in velocity divided by time.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 21,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Motion"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-22",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Momentum",
+    "questionText": "A 3 kg object moves at 8 m/s. Calculate its momentum.",
+    "options": [
+      "11 kg m/s",
+      "24 kg m/s",
+      "2.67 kg m/s",
+      "192 kg m/s"
+    ],
+    "correctIndex": 1,
+    "explanation": "Momentum p = mv = 3 × 8.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 22,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Momentum"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-23",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Pressure",
+    "questionText": "A force of 180 N acts normally on an area of 0.06 m². Find the pressure.",
+    "options": [
+      "1080 Pa",
+      "30 Pa",
+      "3000 Pa",
+      "10.8 Pa"
+    ],
+    "correctIndex": 2,
+    "explanation": "Pressure = force/area = 180/0.06.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 23,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Pressure"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-24",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Work and energy",
+    "questionText": "A worker lifts a 60 N load vertically through 2.5 m. How much work is done against gravity?",
+    "options": [
+      "24 J",
+      "62.5 J",
+      "120 J",
+      "150 J"
+    ],
+    "correctIndex": 3,
+    "explanation": "Work = force × displacement in the force direction.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 24,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Work and energy"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-25",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Power",
+    "questionText": "A machine transfers 4800 J in 40 s. What is its average power?",
+    "options": [
+      "120 W",
+      "192 W",
+      "48 W",
+      "480 W"
+    ],
+    "correctIndex": 0,
+    "explanation": "Power = energy transferred/time = 4800/40.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 25,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Power"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-26",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Electricity",
+    "questionText": "A 12 V supply is connected across a 6 Ω resistor. What current flows?",
+    "options": [
+      "72 A",
+      "2 A",
+      "0.5 A",
+      "6 A"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ohm's law: I = V/R.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 26,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Electricity"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-27",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Electric circuits",
+    "questionText": "Two resistors of 3 Ω and 6 Ω are connected in parallel. Find their equivalent resistance.",
+    "options": [
+      "9 Ω",
+      "4.5 Ω",
+      "2 Ω",
+      "3 Ω"
+    ],
+    "correctIndex": 2,
+    "explanation": "1/R = 1/3 + 1/6 = 1/2.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 27,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Electric circuits"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-28",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Waves",
+    "questionText": "A wave has frequency 20 Hz and wavelength 0.75 m. Find its speed.",
+    "options": [
+      "26.7 m/s",
+      "20.75 m/s",
+      "0.0375 m/s",
+      "15 m/s"
+    ],
+    "correctIndex": 3,
+    "explanation": "Wave speed = frequency × wavelength.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 28,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Waves"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-29",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Heat transfer",
+    "questionText": "Why is a shiny external surface useful on a vacuum flask?",
+    "options": [
+      "It reduces heat transfer by radiation.",
+      "It increases convection inside the vacuum.",
+      "It prevents all conduction through the stopper.",
+      "It increases thermal radiation."
+    ],
+    "correctIndex": 0,
+    "explanation": "Shiny surfaces are poor emitters and absorbers of thermal radiation.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 29,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Heat transfer"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-30",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Optics",
+    "questionText": "A ray enters glass from air at an oblique angle. How does its direction change?",
+    "options": [
+      "It bends away from the normal.",
+      "It bends towards the normal.",
+      "It always reflects at 90°.",
+      "It travels parallel to the surface."
+    ],
+    "correctIndex": 1,
+    "explanation": "Light slows in glass and refracts towards the normal.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 30,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Optics"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-31",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Soil",
+    "questionText": "Which soil property is most directly improved by adding well-decomposed organic matter to sandy soil?",
+    "options": [
+      "Sand grain diameter",
+      "Bedrock depth",
+      "Water-holding capacity",
+      "Mineral particle density"
+    ],
+    "correctIndex": 2,
+    "explanation": "Organic matter increases moisture retention.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 31,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Soil"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-32",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Crop nutrition",
+    "questionText": "Yellowing of older leaves and generally stunted growth can indicate a deficiency of which major nutrient?",
+    "options": [
+      "Calcium",
+      "Iron",
+      "Boron",
+      "Nitrogen"
+    ],
+    "correctIndex": 3,
+    "explanation": "Nitrogen is mobile in plants; deficiency often begins on older leaves.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 32,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Crop nutrition"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-33",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Crop rotation",
+    "questionText": "Why include a suitable legume in a cereal crop rotation?",
+    "options": [
+      "Its associated nitrogen-fixing bacteria can improve nitrogen inputs.",
+      "It removes all soil pathogens permanently.",
+      "It eliminates the need for irrigation.",
+      "It prevents all weeds from germinating."
+    ],
+    "correctIndex": 0,
+    "explanation": "Symbiotic bacteria fix atmospheric nitrogen, some of which can benefit the rotation.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 33,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Crop rotation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-34",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Propagation",
+    "questionText": "Which method is commonly used to propagate cassava vegetatively?",
+    "options": [
+      "Leaf spores",
+      "Stem cuttings",
+      "Root nodules",
+      "Flower pollen"
+    ],
+    "correctIndex": 1,
+    "explanation": "Cassava is normally propagated using pieces of mature stem.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 34,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Propagation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-35",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Pest management",
+    "questionText": "Which action exemplifies biological pest control?",
+    "options": [
+      "Applying a broad-spectrum insecticide",
+      "Burning all crop residues",
+      "Releasing an appropriate natural enemy of the pest",
+      "Increasing nitrogen fertiliser"
+    ],
+    "correctIndex": 2,
+    "explanation": "Biological control uses living organisms to suppress pests.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 35,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Pest management"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-36",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Livestock nutrition",
+    "questionText": "Which nutrient is chiefly required in increased amounts for building body tissues in growing animals?",
+    "options": [
+      "Water",
+      "Carbohydrate",
+      "Mineral salt",
+      "Protein"
+    ],
+    "correctIndex": 3,
+    "explanation": "Protein supplies amino acids for tissue growth.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 36,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Livestock nutrition"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-37",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Poultry",
+    "questionText": "What is the primary purpose of brooding newly hatched chicks?",
+    "options": [
+      "Providing suitable warmth and care before they regulate body temperature well",
+      "Encouraging adult hens to lay more eggs",
+      "Separating eggs according to size",
+      "Preserving feed for the dry season"
+    ],
+    "correctIndex": 0,
+    "explanation": "Chicks require controlled warmth during early development.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 37,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Poultry"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-38",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Farm records",
+    "questionText": "Which record helps a farmer compare the cost of feed with income from egg sales?",
+    "options": [
+      "Rainfall record",
+      "Financial record",
+      "Breeding pedigree",
+      "Vaccination schedule"
+    ],
+    "correctIndex": 1,
+    "explanation": "Financial records track expenses and revenue.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 38,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Farm records"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-39",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Food preservation",
+    "questionText": "Why does refrigeration slow spoilage of fresh produce?",
+    "options": [
+      "It sterilises all produce immediately.",
+      "It removes every water molecule.",
+      "It slows many microbial and enzymatic processes.",
+      "It converts nutrients into preservatives."
+    ],
+    "correctIndex": 2,
+    "explanation": "Lower temperatures generally slow biological activity.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 39,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Food preservation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-mcq-40",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Erosion",
+    "questionText": "Why is planting across a gentle slope along contour lines useful?",
+    "options": [
+      "It accelerates runoff directly downhill.",
+      "It removes the need for drainage in every field.",
+      "It increases wind speed at soil level.",
+      "It slows surface runoff and helps reduce soil loss."
+    ],
+    "correctIndex": 3,
+    "explanation": "Contour planting interrupts downhill flow and reduces erosion.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 40,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Erosion"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-written-1",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Microscopy",
+    "questionText": "A cell image is 45 mm long and the actual cell is 0.075 mm long. Calculate the magnification and explain one limitation of magnification without improved resolution.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking points; equivalent scientifically correct answers are accepted.",
+    "maxMarks": 5,
+    "markingGuide": [
+      "Magnification = image size/actual size. (1)",
+      "45/0.075 = 600×. (2)",
+      "Enlarging an unresolved image does not reveal additional detail. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 1,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Microscopy"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-written-2",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Diffusion and osmosis",
+    "questionText": "Explain two differences between diffusion and osmosis and give a biological example of osmosis.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking points; equivalent scientifically correct answers are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Diffusion can involve many types of particles; osmosis concerns water. (2)",
+      "Osmosis requires a selectively permeable membrane; diffusion need not. (2)",
+      "Example: water uptake into root hair cells through their membranes. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 2,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Diffusion and osmosis"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-written-3",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Blood circulation",
+    "questionText": "Trace blood from the right ventricle to the left ventricle, naming the major chambers and vessels.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking points; equivalent scientifically correct answers are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Right ventricle to pulmonary artery. (1)",
+      "Pulmonary artery to lung capillaries where gas exchange occurs. (2)",
+      "Pulmonary veins to left atrium. (2)",
+      "Through mitral valve into left ventricle. (1)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 3,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Blood circulation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-written-4",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Homeostasis",
+    "questionText": "Explain how sweating and dilation of skin blood vessels help regulate body temperature in a hot environment.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking points; equivalent scientifically correct answers are accepted.",
+    "maxMarks": 4,
+    "markingGuide": [
+      "Sweat evaporates from skin, using heat energy and cooling the body. (2)",
+      "Skin blood vessels dilate, increasing blood flow near the surface and promoting heat loss when surroundings are cooler than skin. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 4,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Homeostasis"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-written-5",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Ecology",
+    "questionText": "A pesticide kills many insects in a field. Explain three possible ecological consequences.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking points; equivalent scientifically correct answers are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Insect-eating predators may have less food. (2)",
+      "Beneficial pollinators may decline, reducing pollination. (2)",
+      "Resistant insects may survive and reproduce or residues may affect non-target organisms. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 5,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Ecology"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-written-6",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Atomic structure",
+    "questionText": "For an isotope with atomic number 12 and mass number 26, determine the numbers of protons, neutrons and electrons in a neutral atom.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking points; equivalent scientifically correct answers are accepted.",
+    "maxMarks": 4,
+    "markingGuide": [
+      "Protons = 12. (1)",
+      "Neutrons = 26 − 12 = 14. (2)",
+      "Electrons = 12 for a neutral atom. (1)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 6,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Atomic structure"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-written-7",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Separation",
+    "questionText": "Describe a procedure for obtaining pure dry salt from a mixture of salt and sand.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking points; equivalent scientifically correct answers are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Add water and stir to dissolve salt. (2)",
+      "Filter to remove insoluble sand. (2)",
+      "Evaporate some water and allow crystallisation; separate and dry the crystals. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 7,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Separation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-written-8",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Neutralisation",
+    "questionText": "Write a balanced equation for sulfuric acid reacting with potassium hydroxide and identify the salt formed.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking points; equivalent scientifically correct answers are accepted.",
+    "maxMarks": 4,
+    "markingGuide": [
+      "H₂SO₄ + 2KOH → K₂SO₄ + 2H₂O. (3)",
+      "Salt: potassium sulfate. (1)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 8,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Neutralisation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-written-9",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Moles",
+    "questionText": "Calculate the mass of 0.35 mol of calcium carbonate, given Ca = 40, C = 12 and O = 16.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking points; equivalent scientifically correct answers are accepted.",
+    "maxMarks": 4,
+    "markingGuide": [
+      "Molar mass = 40 + 12 + 3 × 16 = 100 g/mol. (2)",
+      "Mass = nM. (1)",
+      "Mass = 0.35 × 100 = 35 g. (1)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 9,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Moles"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-written-10",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Corrosion",
+    "questionText": "Explain why iron rusts faster in moist salty conditions and give two protection methods.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking points; equivalent scientifically correct answers are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Water and oxygen are required for ordinary rusting. (2)",
+      "Dissolved salts increase electrolyte conductivity, accelerating electrochemical corrosion. (2)",
+      "Any two: painting, galvanising, oiling, suitable protective coatings; 1 each. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 10,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Corrosion"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-written-11",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Density",
+    "questionText": "A solid has mass 216 g and displaces 80 cm³ of water. Calculate its density in g/cm³ and kg/m³.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking points; equivalent scientifically correct answers are accepted.",
+    "maxMarks": 4,
+    "markingGuide": [
+      "Density = mass/volume = 216/80. (2)",
+      "2.7 g/cm³. (1)",
+      "2700 kg/m³. (1)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 11,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Density"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-written-12",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Momentum",
+    "questionText": "A 0.15 kg ball initially at rest is struck and leaves at 20 m/s. Calculate the change in momentum and average force if contact lasts 0.05 s.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking points; equivalent scientifically correct answers are accepted.",
+    "maxMarks": 5,
+    "markingGuide": [
+      "Change in momentum = 0.15 × 20 − 0 = 3 kg m/s. (2)",
+      "Average force = change in momentum/time = 3/0.05. (2)",
+      "Force = 60 N in the direction of motion. (1)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 12,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Momentum"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-written-13",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Electrical energy",
+    "questionText": "A 900 W appliance operates for 40 minutes. Calculate electrical energy consumed in kWh and joules.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking points; equivalent scientifically correct answers are accepted.",
+    "maxMarks": 5,
+    "markingGuide": [
+      "Time = 2/3 hour or 2400 s. (1)",
+      "Energy = 0.9 × 2/3 = 0.6 kWh. (2)",
+      "Energy = 900 × 2400 = 2,160,000 J. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 13,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Electrical energy"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-written-14",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Series circuits",
+    "questionText": "A 4 Ω and an 8 Ω resistor are connected in series to a 24 V ideal source. Calculate total resistance, current and voltage across the 8 Ω resistor.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking points; equivalent scientifically correct answers are accepted.",
+    "maxMarks": 5,
+    "markingGuide": [
+      "R = 4 + 8 = 12 Ω. (1)",
+      "I = 24/12 = 2 A. (2)",
+      "V = 2 × 8 = 16 V. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 14,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Series circuits"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-written-15",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Heat",
+    "questionText": "Explain how conduction and convection transfer heat, using a saucepan of water as an example.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking points; equivalent scientifically correct answers are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Conduction transfers energy through interactions between neighbouring particles without bulk movement; heat moves through the metal base. (3)",
+      "Convection involves bulk movement of fluid; heated water becomes less dense and rises while cooler water sinks. (3)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 15,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Heat"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-written-16",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Soil conservation",
+    "questionText": "Explain three practical measures for reducing erosion on cultivated sloping land.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking points; equivalent scientifically correct answers are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Contour cultivation slows downhill runoff. (2)",
+      "Mulching or cover crops protect soil from raindrop impact. (2)",
+      "Terracing or vegetative barriers reduce flow velocity and retain soil. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 16,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Soil conservation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-written-17",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Plant nutrition",
+    "questionText": "Explain how nitrogen, phosphorus and potassium contribute to healthy crop growth.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking points; equivalent scientifically correct answers are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Nitrogen supports protein synthesis and vegetative growth. (2)",
+      "Phosphorus supports energy transfer and root development. (2)",
+      "Potassium supports enzyme activity, water regulation and crop quality. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 17,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Plant nutrition"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-written-18",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Integrated pest management",
+    "questionText": "Outline four components of an integrated pest management approach for a vegetable farm.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking points; equivalent scientifically correct answers are accepted.",
+    "maxMarks": 8,
+    "markingGuide": [
+      "Monitor and identify pests and damage. (2)",
+      "Use cultural prevention such as crop rotation or sanitation. (2)",
+      "Protect or introduce appropriate natural enemies. (2)",
+      "Use approved targeted pesticides only when necessary, following labels and safety guidance. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 18,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Integrated pest management"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-written-19",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Livestock health",
+    "questionText": "Explain three reasons for keeping vaccination and disease-treatment records on a livestock farm.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking points; equivalent scientifically correct answers are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Help schedule required vaccinations and avoid missed doses. (2)",
+      "Provide history for veterinary diagnosis and treatment decisions. (2)",
+      "Help track withdrawal periods and protect food safety. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 19,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Livestock health"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-expansion-written-20",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Farm economics",
+    "questionText": "A poultry farmer spends GH₵450 on feed, GH₵150 on other expenses and sells eggs for GH₵840. Calculate total expenditure, profit and profit as a percentage of expenditure.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking points; equivalent scientifically correct answers are accepted.",
+    "maxMarks": 5,
+    "markingGuide": [
+      "Total expenditure = 450 + 150 = GH₵600. (1)",
+      "Profit = 840 − 600 = GH₵240. (2)",
+      "Profit percentage = 240/600 × 100 = 40%. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 20,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Farm economics"
+    ]
+  }
+] satisfies TechBankQuestion[]));
