@@ -17698,3 +17698,1670 @@ wassceOriginalItems.push(...([
     ]
   }
 ] satisfies TechBankQuestion[]));
+
+// Batch 3 social studies.
+wassceOriginalItems.push(...([
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-1",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Personal development",
+    "questionText": "A student accepts constructive feedback and changes an ineffective study habit. Which quality is most clearly demonstrated?",
+    "options": [
+      "Willingness to learn and improve",
+      "Dependence on praise",
+      "Resistance to change",
+      "Uncritical conformity"
+    ],
+    "correctIndex": 0,
+    "explanation": "The student evaluates feedback and makes a constructive adjustment.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 1,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Personal development"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-2",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Decision making",
+    "questionText": "Before choosing a training programme, a school leaver compares cost, interests and career prospects. What skill is being used?",
+    "options": [
+      "Impulsive decision-making",
+      "Informed decision-making",
+      "Delegation of authority",
+      "Avoidance of responsibility"
+    ],
+    "correctIndex": 1,
+    "explanation": "The decision is based on weighing relevant evidence and alternatives.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 2,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Decision making"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-3",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Self identity",
+    "questionText": "Which statement best describes a realistic self-concept?",
+    "options": [
+      "A belief that one's abilities are always superior to others",
+      "An identity determined entirely by peer approval",
+      "An understanding of one's abilities, limitations and values",
+      "A refusal to acknowledge personal weaknesses"
+    ],
+    "correctIndex": 2,
+    "explanation": "Self-concept concerns beliefs and perceptions about oneself.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 3,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Self identity"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-4",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Family",
+    "questionText": "Which example illustrates the economic function of a household?",
+    "options": [
+      "Members elect a district assembly representative.",
+      "Members determine the national interest rate.",
+      "Members issue court judgments.",
+      "Members pool resources to meet shared needs."
+    ],
+    "correctIndex": 3,
+    "explanation": "Pooling resources helps provide material support for household members.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 4,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Family"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-5",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Parenting",
+    "questionText": "Which approach best encourages responsible independence in adolescents?",
+    "options": [
+      "Gradually giving age-appropriate choices with guidance and boundaries",
+      "Making every decision for adolescents without discussion",
+      "Removing all expectations and support",
+      "Using public humiliation to correct mistakes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Supported choices help develop judgement and responsibility.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 5,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Parenting"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-6",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Culture",
+    "questionText": "Why can learning another Ghanaian language strengthen social cohesion?",
+    "options": [
+      "It requires speakers to abandon their original language.",
+      "It can improve communication and understanding across groups.",
+      "It eliminates all differences between communities.",
+      "It guarantees agreement on every public issue."
+    ],
+    "correctIndex": 1,
+    "explanation": "Language learning can facilitate communication while respecting diversity.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 6,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Culture"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-7",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Social change",
+    "questionText": "Which situation illustrates a change in a community's social norms?",
+    "options": [
+      "Rainfall decreases over several seasons.",
+      "A river changes its course after a flood.",
+      "Residents increasingly share childcare duties across gender roles.",
+      "The price of imported fertiliser rises."
+    ],
+    "correctIndex": 2,
+    "explanation": "Social norms are shared expectations about behaviour.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 7,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Social change"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-8",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Adolescent development",
+    "questionText": "Which response best helps a learner manage persistent examination stress?",
+    "options": [
+      "Avoid sleep to maximise every available study hour.",
+      "Use unprescribed medication recommended by friends.",
+      "Withdraw from all classes without seeking help.",
+      "Plan manageable revision, rest adequately and seek appropriate support."
+    ],
+    "correctIndex": 3,
+    "explanation": "Balanced preparation and support can help manage stress safely.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 8,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Adolescent development"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-9",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Education",
+    "questionText": "Why is practical experience valuable alongside classroom instruction in vocational learning?",
+    "options": [
+      "It allows learners to apply knowledge and develop competence.",
+      "It makes theoretical understanding unnecessary.",
+      "It eliminates the need for safety procedures.",
+      "It guarantees employment regardless of skill."
+    ],
+    "correctIndex": 0,
+    "explanation": "Practical application helps develop usable skills and connects theory with practice.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 9,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Education"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-10",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Health",
+    "questionText": "Which community intervention most directly helps prevent the spread of mosquito-borne disease by reducing breeding sites?",
+    "options": [
+      "Increasing the number of untreated open water containers",
+      "Removing unnecessary containers holding stagnant water",
+      "Discarding refuse into uncovered drains",
+      "Reducing access to information about mosquito prevention"
+    ],
+    "correctIndex": 1,
+    "explanation": "Removing stagnant water can reduce suitable breeding habitats.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 10,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Health"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-11",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Environmental management",
+    "questionText": "Which consequence is associated with excessive extraction of groundwater from an aquifer?",
+    "options": [
+      "Permanent increases in groundwater recharge",
+      "Automatic purification of contaminated water",
+      "A falling water table",
+      "Increased water availability without rainfall"
+    ],
+    "correctIndex": 2,
+    "explanation": "Extraction exceeding recharge lowers groundwater storage and water levels.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 11,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Environmental management"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-12",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Environmental pollution",
+    "questionText": "What is a likely consequence of nutrient-rich fertiliser runoff into a lake?",
+    "options": [
+      "A permanent increase in dissolved oxygen at all depths",
+      "Immediate elimination of all aquatic plants",
+      "Conversion of freshwater into seawater",
+      "Excessive algal growth and possible oxygen depletion"
+    ],
+    "correctIndex": 3,
+    "explanation": "Nutrient enrichment can cause eutrophication and oxygen depletion.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 12,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Environmental pollution"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-13",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Climate resilience",
+    "questionText": "Which agricultural measure can help reduce vulnerability to irregular rainfall?",
+    "options": [
+      "Using suitable drought-tolerant crops and conserving soil moisture",
+      "Relying on a single moisture-sensitive crop regardless of conditions",
+      "Removing all vegetation cover during the dry season",
+      "Ignoring seasonal weather information"
+    ],
+    "correctIndex": 0,
+    "explanation": "Appropriate crops and moisture conservation help manage rainfall variability.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 13,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Climate resilience"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-14",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Population",
+    "questionText": "What does population density measure?",
+    "options": [
+      "The number of births per household",
+      "The number of people per unit area",
+      "The proportion of employed adults",
+      "The number of migrants per year"
+    ],
+    "correctIndex": 1,
+    "explanation": "Density relates population size to the land area occupied.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 14,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Population"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-15",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Settlements",
+    "questionText": "Which feature distinguishes a planned settlement from an unplanned one?",
+    "options": [
+      "Every household has the same income.",
+      "All buildings are constructed from the same material.",
+      "Land uses and infrastructure are coordinated through an advance layout.",
+      "Residents are prohibited from changing occupations."
+    ],
+    "correctIndex": 2,
+    "explanation": "Planning coordinates plots, services and land uses.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 15,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Settlements"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-16",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Constitution",
+    "questionText": "What is the principal role of a constitution in a democratic state?",
+    "options": [
+      "Determining every household's expenditure",
+      "Replacing all ordinary legislation and policies",
+      "Selecting the winner of every election in advance",
+      "Establishing the framework of government and fundamental limits on power"
+    ],
+    "correctIndex": 3,
+    "explanation": "A constitution establishes institutions, powers and foundational rules.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 16,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Constitution"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-17",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Separation of powers",
+    "questionText": "Which situation illustrates legislative oversight of the executive?",
+    "options": [
+      "Representatives question a minister about implementation of an approved budget.",
+      "A court decides a dispute between private individuals.",
+      "An agency recruits employees through an approved process.",
+      "A family agrees on its monthly expenditure."
+    ],
+    "correctIndex": 0,
+    "explanation": "Legislative questioning can scrutinise executive actions and spending.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 17,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Separation of powers"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-18",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Judicial independence",
+    "questionText": "Which practice most directly threatens judicial impartiality?",
+    "options": [
+      "Publishing a court's reasoned judgment",
+      "Pressuring a judge to decide a case in favour of a political officeholder",
+      "Allowing parties to present relevant evidence",
+      "Providing lawful opportunities for appeal"
+    ],
+    "correctIndex": 1,
+    "explanation": "Improper pressure undermines independent adjudication.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 18,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Judicial independence"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-19",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Citizenship",
+    "questionText": "What is a constructive response when a citizen disagrees with a proposed public policy?",
+    "options": [
+      "Prevent other citizens from attending consultations.",
+      "Spread false allegations about officials.",
+      "Express concerns peacefully through appropriate lawful channels.",
+      "Damage public property to interrupt discussion."
+    ],
+    "correctIndex": 2,
+    "explanation": "Lawful peaceful participation permits disagreement and protects others' rights.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 19,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Citizenship"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-20",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Public ethics",
+    "questionText": "An officer requests an unofficial personal payment before providing a service to which a citizen is entitled. Which issue is illustrated?",
+    "options": [
+      "Legitimate tax collection",
+      "Transparent budgeting",
+      "Voluntary public consultation",
+      "Corruption through bribery"
+    ],
+    "correctIndex": 3,
+    "explanation": "Soliciting an unofficial personal benefit in exchange for official service is bribery.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 20,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Public ethics"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-21",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Elections",
+    "questionText": "Why is ballot secrecy an important electoral safeguard?",
+    "options": [
+      "It helps voters choose without improper pressure or intimidation.",
+      "It prevents officials from counting votes.",
+      "It requires candidates to conceal their policies.",
+      "It removes the need to verify voter eligibility."
+    ],
+    "correctIndex": 0,
+    "explanation": "Secret voting protects freedom of choice while lawful counting remains possible.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 21,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Elections"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-22",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Human rights",
+    "questionText": "Which response best supports equal access for learners with mobility impairments?",
+    "options": [
+      "Require learners to attend only inaccessible rooms.",
+      "Provide accessible classrooms and reasonable accommodations.",
+      "Exclude learners from shared educational activities.",
+      "Assume all learners need identical physical arrangements."
+    ],
+    "correctIndex": 1,
+    "explanation": "Accessibility removes barriers to participation.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 22,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Human rights"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-23",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Public accountability",
+    "questionText": "Why should public procurement criteria be stated before bids are evaluated?",
+    "options": [
+      "To guarantee that the most expensive bid wins",
+      "To prevent eligible suppliers from submitting bids",
+      "To enable fair comparison against consistent requirements",
+      "To permit criteria to change secretly after bids arrive"
+    ],
+    "correctIndex": 2,
+    "explanation": "Pre-established criteria promote consistency and transparency.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 23,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Public accountability"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-24",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Conflict management",
+    "questionText": "What distinguishes a negotiated settlement from a decision imposed by force?",
+    "options": [
+      "One party must accept terms without being heard.",
+      "A third party always imposes a binding decision.",
+      "Physical coercion determines the outcome.",
+      "The parties voluntarily seek agreement through discussion."
+    ],
+    "correctIndex": 3,
+    "explanation": "Negotiation depends on communication and voluntary agreement.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 24,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Conflict management"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-25",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Conflict prevention",
+    "questionText": "Which action can help reduce rumours that aggravate tensions between communities?",
+    "options": [
+      "Share verified information through trusted communication channels.",
+      "Circulate unconfirmed accusations rapidly.",
+      "Block communication among community representatives.",
+      "Publish anonymous allegations as established facts."
+    ],
+    "correctIndex": 0,
+    "explanation": "Reliable communication reduces misinformation that may intensify tensions.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 25,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Conflict prevention"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-26",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Peacebuilding",
+    "questionText": "Why is reconciliation often important after a conflict has formally ended?",
+    "options": [
+      "It guarantees that all past harm is forgotten immediately.",
+      "It helps rebuild relationships and address continuing mistrust.",
+      "It replaces every lawful accountability process.",
+      "It requires all affected people to agree about every event."
+    ],
+    "correctIndex": 1,
+    "explanation": "Reconciliation can address damaged relationships while respecting justice.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 26,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Peacebuilding"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-27",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Local governance",
+    "questionText": "Which information is most relevant when deciding where to locate a public clinic?",
+    "options": [
+      "The personal preference of a contractor alone",
+      "The colour chosen for the district office",
+      "Population needs, travel distances and existing health-service coverage",
+      "The popularity of unrelated entertainment events"
+    ],
+    "correctIndex": 2,
+    "explanation": "Service location should reflect access needs and current coverage.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 27,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Local governance"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-28",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "National identity",
+    "questionText": "Which practice supports a shared national identity without erasing cultural differences?",
+    "options": [
+      "Making one ethnic identity a condition of citizenship",
+      "Discouraging all minority languages",
+      "Denying public participation to cultural minorities",
+      "Respecting common civic values while recognising diverse traditions"
+    ],
+    "correctIndex": 3,
+    "explanation": "Inclusive national identity can coexist with distinct cultural identities.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 28,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "National identity"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-29",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Economic scarcity",
+    "questionText": "Why must individuals and governments make choices about resource use?",
+    "options": [
+      "Resources are limited relative to competing wants and needs.",
+      "Every available resource can meet every demand simultaneously.",
+      "All goods have identical production costs.",
+      "Choosing an alternative never involves a trade-off."
+    ],
+    "correctIndex": 0,
+    "explanation": "Scarcity requires allocating resources among competing purposes.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 29,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Economic scarcity"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-30",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Demand",
+    "questionText": "Other things equal, how does a fall in the price of a normal market good generally affect its quantity demanded?",
+    "options": [
+      "Quantity demanded necessarily falls.",
+      "Quantity demanded increases.",
+      "The entire demand curve automatically shifts left.",
+      "Quantity demanded becomes zero."
+    ],
+    "correctIndex": 1,
+    "explanation": "A lower price generally causes movement along the demand curve to a higher quantity demanded.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 30,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Demand"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-31",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Supply",
+    "questionText": "A farmer's production cost rises substantially while selling prices remain unchanged. What is a likely effect on the willingness to supply output at those prices?",
+    "options": [
+      "It must increase without limit.",
+      "It becomes independent of production costs.",
+      "It may decrease.",
+      "All production costs automatically disappear."
+    ],
+    "correctIndex": 2,
+    "explanation": "Higher costs reduce profitability at a given price and may reduce supply.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 31,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Supply"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-32",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Productivity",
+    "questionText": "A factory makes 480 units using 60 worker-hours. Find labour productivity.",
+    "options": [
+      "60 units per worker-hour",
+      "420 units per worker-hour",
+      "0.125 units per worker-hour",
+      "8 units per worker-hour"
+    ],
+    "correctIndex": 3,
+    "explanation": "Output divided by worker-hours is 480/60=8.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 32,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Productivity"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-33",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Entrepreneurship",
+    "questionText": "Which record helps a shopkeeper determine whether sales revenue exceeds total expenses?",
+    "options": [
+      "Income and expenditure record",
+      "Employee birthday register",
+      "Building floor plan",
+      "Supplier address list alone"
+    ],
+    "correctIndex": 0,
+    "explanation": "Financial records compare revenue with costs.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 33,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Entrepreneurship"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-34",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Finance",
+    "questionText": "Which distinction between savings and borrowing is correct?",
+    "options": [
+      "Both always require repayment to a lender.",
+      "Saving sets aside existing resources; borrowing creates an obligation to repay.",
+      "Borrowing means retaining income without spending it.",
+      "Saving necessarily incurs interest charges."
+    ],
+    "correctIndex": 1,
+    "explanation": "Borrowing involves debt; saving retains resources for future use.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 34,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Finance"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-35",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Trade",
+    "questionText": "What is an example of an export from Ghana?",
+    "options": [
+      "Imported machinery purchased by a Ghanaian factory",
+      "Locally grown vegetables sold only in the same village",
+      "Ghanaian shea butter sold to a buyer abroad",
+      "A household purchase from a neighbouring local shop"
+    ],
+    "correctIndex": 2,
+    "explanation": "Exports are goods or services supplied to foreign markets.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 35,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Trade"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-36",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Trade",
+    "questionText": "Why may excessive reliance on a single export commodity create economic vulnerability?",
+    "options": [
+      "It guarantees stable foreign exchange income.",
+      "It eliminates the effect of external market demand.",
+      "It ensures all export industries grow equally.",
+      "A fall in its world price can sharply reduce export earnings."
+    ],
+    "correctIndex": 3,
+    "explanation": "Concentration exposes earnings to changes affecting that commodity.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 36,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Trade"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-37",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Employment",
+    "questionText": "What distinguishes underemployment from unemployment?",
+    "options": [
+      "Underemployed people have work but may lack sufficient hours or full use of skills.",
+      "Underemployed people are always entirely without work.",
+      "Unemployed people necessarily work excessive hours.",
+      "Both terms apply only to people outside the labour force."
+    ],
+    "correctIndex": 0,
+    "explanation": "Underemployment concerns inadequate employment, while unemployment concerns being without work and seeking or available for it under standard definitions.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 37,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Employment"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-38",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Technology",
+    "questionText": "Why should a business back up digital records regularly?",
+    "options": [
+      "To make access controls unnecessary",
+      "To reduce the risk of permanent data loss",
+      "To guarantee the accuracy of all original entries",
+      "To prevent all hardware faults"
+    ],
+    "correctIndex": 1,
+    "explanation": "Backups support recovery after loss or damage.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 38,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Technology"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-39",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Public services",
+    "questionText": "Which example best illustrates preventive rather than curative healthcare?",
+    "options": [
+      "Treatment of an existing fracture",
+      "Surgery to repair a damaged organ",
+      "A vaccination campaign",
+      "Prescribing medicine for a diagnosed infection"
+    ],
+    "correctIndex": 2,
+    "explanation": "Vaccination aims to prevent disease or severe outcomes before illness.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 39,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Public services"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-mcq-40",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Development indicators",
+    "questionText": "Which indicator directly measures deaths among infants relative to live births?",
+    "options": [
+      "Literacy rate",
+      "Labour participation rate",
+      "Population density",
+      "Infant mortality rate"
+    ],
+    "correctIndex": 3,
+    "explanation": "Infant mortality is commonly expressed as deaths before age one per thousand live births.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 40,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Development indicators"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-written-1",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Personal development",
+    "questionText": "Explain three ways a learner can respond constructively to repeated academic setbacks.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent valid explanations are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Analyse errors and identify specific weak areas. (2)",
+      "Seek feedback or appropriate assistance. (2)",
+      "Set manageable improvement goals and revise study strategies. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 1,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Personal development"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-written-2",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Family welfare",
+    "questionText": "Explain three ways households can improve communication when members disagree about shared responsibilities.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent valid explanations are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Use respectful listening and allow each member to explain concerns. (2)",
+      "Clarify expectations and agree on a fair division of duties. (2)",
+      "Review the agreement and seek neutral assistance when necessary. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 2,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Family welfare"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-written-3",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Culture",
+    "questionText": "Explain two positive and two potentially negative effects of cultural exchange, with relevant examples.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent valid explanations are accepted.",
+    "maxMarks": 8,
+    "markingGuide": [
+      "Positive: sharing skills or ideas and improving cross-cultural understanding; two explained examples. (4)",
+      "Potential negative: marginalisation of local languages or erosion of practices where exchange is unequal; two explained examples without assuming all change is harmful. (4)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 3,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Culture"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-written-4",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Health and sanitation",
+    "questionText": "A school has inadequate handwashing facilities. Explain three possible consequences and three feasible improvements.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent valid explanations are accepted.",
+    "maxMarks": 9,
+    "markingGuide": [
+      "Consequences include increased risk of infection, absenteeism and poor hygiene habits; any three developed points. (3)",
+      "Provide accessible water and soap, maintain facilities and teach appropriate handwashing practices; three explained measures. (6)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 4,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Health and sanitation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-written-5",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Population",
+    "questionText": "Explain three reasons accurate age-disaggregated population data are important to a district planning authority.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent valid explanations are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Estimating the number of school places required. (2)",
+      "Planning health services for different age groups. (2)",
+      "Anticipating labour-market needs and support for dependants. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 5,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Population"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-written-6",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Climate and livelihoods",
+    "questionText": "Explain three measures that can help smallholder farmers adapt to increasingly variable rainfall.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent valid explanations are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Select crops or varieties suited to local conditions. (2)",
+      "Use soil moisture conservation and appropriate water harvesting or irrigation. (2)",
+      "Use reliable seasonal forecasts to guide planting decisions. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 6,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Climate and livelihoods"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-written-7",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Constitution",
+    "questionText": "Explain three reasons a constitution places limits on the powers of public officials.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent valid explanations are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Prevents arbitrary use of authority. (2)",
+      "Protects fundamental rights through enforceable rules. (2)",
+      "Clarifies responsibilities and provides mechanisms for oversight. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 7,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Constitution"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-written-8",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Electoral participation",
+    "questionText": "Explain three ways eligible citizens can contribute to peaceful elections before polling day.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent valid explanations are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Check registration and understand voting procedures. (2)",
+      "Evaluate policies and information using reliable evidence. (2)",
+      "Avoid intimidation or misinformation and promote respectful discussion. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 8,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Electoral participation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-written-9",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Public ethics",
+    "questionText": "Explain three possible consequences of bribery in public service delivery and three measures to reduce it.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent valid explanations are accepted.",
+    "maxMarks": 12,
+    "markingGuide": [
+      "Consequences: unequal access, higher costs or reduced trust and inefficient allocation; three explained consequences. (6)",
+      "Measures: clear service standards and fees, confidential reporting with fair investigation, and transparent oversight; three explained measures. (6)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 9,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Public ethics"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-written-10",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Conflict prevention",
+    "questionText": "Two neighbouring villages disagree over access to a water source. Propose a four-stage peaceful resolution process.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent valid explanations are accepted.",
+    "maxMarks": 8,
+    "markingGuide": [
+      "Gather information about needs and existing arrangements. (2)",
+      "Invite legitimate representatives to dialogue with a neutral facilitator. (2)",
+      "Agree on fair, feasible access rules respecting applicable rights and law. (2)",
+      "Record and monitor the agreement and provide a channel for resolving future disputes. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 10,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Conflict prevention"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-written-11",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Inclusive governance",
+    "questionText": "Explain three ways public authorities can make consultation accessible to groups often excluded from decision-making.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent valid explanations are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Provide information in accessible formats and relevant languages. (2)",
+      "Choose suitable venues, times and remote or written participation options. (2)",
+      "Actively seek underrepresented perspectives and explain how submissions were considered. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 11,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Inclusive governance"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-written-12",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Scarcity and choice",
+    "questionText": "A school has funds to repair a roof or buy new computers but cannot afford both. Explain opportunity cost and suggest three criteria for prioritising the expenditure.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent valid explanations are accepted.",
+    "maxMarks": 8,
+    "markingGuide": [
+      "Opportunity cost is the benefit of the next-best option forgone. (2)",
+      "Consider safety and urgency of roof repairs. (2)",
+      "Compare expected educational benefits and number of learners affected. (2)",
+      "Consider long-term costs, available alternatives and financial feasibility. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 12,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Scarcity and choice"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-written-13",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Entrepreneurship",
+    "questionText": "Explain three reasons accurate stock records are important in a small retail enterprise.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent valid explanations are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "They help identify products needing replenishment. (2)",
+      "They help detect stock losses or recording errors. (2)",
+      "They support purchasing and cash-flow decisions by showing inventory levels. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 13,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Entrepreneurship"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-written-14",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Trade",
+    "questionText": "Explain three ways domestic processing of agricultural commodities can contribute to economic development.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent valid explanations are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Can increase value added and export earnings. (2)",
+      "Creates employment in processing, packaging and related services. (2)",
+      "Can support supply chains and reduce dependence on exports of raw commodities. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 14,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Trade"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch3-written-15",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Digital economy",
+    "questionText": "Explain three opportunities and two challenges that digital payment systems may create for small businesses.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent valid explanations are accepted.",
+    "maxMarks": 10,
+    "markingGuide": [
+      "Opportunities: convenient transactions, better transaction records and access to remote customers; three developed points. (6)",
+      "Challenges: fraud or cybersecurity risks, connectivity problems or transaction fees; two developed points. (4)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 15,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Digital economy"
+    ]
+  }
+] satisfies TechBankQuestion[]));
