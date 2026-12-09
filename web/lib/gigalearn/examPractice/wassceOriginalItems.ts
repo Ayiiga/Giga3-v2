@@ -8759,3 +8759,3943 @@ wassceOriginalItems.push(...([
     ]
   }
 ] satisfies TechBankQuestion[]));
+
+// December expansion batch 2: diverse original WASSCE revision.
+wassceOriginalItems.push(...([
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-1",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Number",
+    "curriculumSubStrand": "Number bases",
+    "questionText": "Add 1011₂ and 110₂, giving your answer in base two.",
+    "options": [
+      "10001₂",
+      "1111₂",
+      "10000₂",
+      "10101₂"
+    ],
+    "correctIndex": 0,
+    "explanation": "The decimal values are 11 and 6, whose sum 17 is 10001₂.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 1,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number",
+      "Number bases"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-2",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Number",
+    "curriculumSubStrand": "Modular arithmetic",
+    "questionText": "What is the remainder when 7³ is divided by 5?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "1"
+    ],
+    "correctIndex": 1,
+    "explanation": "7³ = 343 = 5 × 68 + 3.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 2,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number",
+      "Modular arithmetic"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-3",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Number",
+    "curriculumSubStrand": "Bounds",
+    "questionText": "A mass of 2.7 kg is rounded to the nearest 0.1 kg. Which interval contains its actual mass m?",
+    "options": [
+      "2.6 ≤ m < 2.8",
+      "2.65 < m ≤ 2.75",
+      "2.65 ≤ m < 2.75",
+      "2.7 ≤ m < 2.8"
+    ],
+    "correctIndex": 2,
+    "explanation": "Half the rounding unit is 0.05 kg; the upper endpoint rounds to 2.8 kg.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 3,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number",
+      "Bounds"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-4",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Number",
+    "curriculumSubStrand": "Indices",
+    "questionText": "Simplify (16/81) raised to the power −3/4.",
+    "options": [
+      "8/27",
+      "9/4",
+      "81/16",
+      "27/8"
+    ],
+    "correctIndex": 3,
+    "explanation": "The fourth root is 2/3; its negative third power is (3/2)³.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 4,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number",
+      "Indices"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-5",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Number",
+    "curriculumSubStrand": "Logarithms",
+    "questionText": "If log₁₀ 2 = 0.3010, find log₁₀ 80.",
+    "options": [
+      "1.9030",
+      "1.3010",
+      "2.9030",
+      "0.9030"
+    ],
+    "correctIndex": 0,
+    "explanation": "80 = 10 × 2³; log is 1 + 3(0.3010).",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 5,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number",
+      "Logarithms"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-6",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Number",
+    "curriculumSubStrand": "Financial arithmetic",
+    "questionText": "A shop reduces the marked price of GH₵360 by 15%, then charges 5% of the reduced price as delivery. What is the total payment?",
+    "options": [
+      "GH₵324.00",
+      "GH₵321.30",
+      "GH₵306.00",
+      "GH₵323.40"
+    ],
+    "correctIndex": 1,
+    "explanation": "Reduced price is 306; delivery is 15.30.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 6,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number",
+      "Financial arithmetic"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-7",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Number",
+    "curriculumSubStrand": "Rates",
+    "questionText": "A tap fills a tank at 18 litres per minute while an outlet drains 6 litres per minute. How long does an initially empty 300-litre tank take to fill?",
+    "options": [
+      "16⅔ minutes",
+      "50 minutes",
+      "25 minutes",
+      "12.5 minutes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Net rate is 12 litres per minute; 300/12 = 25.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 7,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number",
+      "Rates"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-8",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Number",
+    "curriculumSubStrand": "Proportion",
+    "questionText": "Eight workers complete a task in 15 days at equal constant rates. How long would twelve workers take under identical conditions?",
+    "options": [
+      "22.5 days",
+      "12 days",
+      "8 days",
+      "10 days"
+    ],
+    "correctIndex": 3,
+    "explanation": "The work requires 120 worker-days; divide by 12.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 8,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number",
+      "Proportion"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-9",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Polynomials",
+    "questionText": "Find the remainder when x³ − 4x + 7 is divided by x − 2.",
+    "options": [
+      "7",
+      "0",
+      "3",
+      "11"
+    ],
+    "correctIndex": 0,
+    "explanation": "By the remainder theorem, substitute 2: 8 − 8 + 7.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 9,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Polynomials"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-10",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Linear equations",
+    "questionText": "Solve (2x − 1)/3 = (x + 4)/5.",
+    "options": [
+      "7/17",
+      "17/7",
+      "13/7",
+      "17/13"
+    ],
+    "correctIndex": 1,
+    "explanation": "Cross-multiplying gives 10x − 5 = 3x + 12.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 10,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Linear equations"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-11",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Quadratics",
+    "questionText": "Which equation has roots −4 and 3?",
+    "options": [
+      "x² − x − 12 = 0",
+      "x² + x + 12 = 0",
+      "x² + x − 12 = 0",
+      "x² − 7x + 12 = 0"
+    ],
+    "correctIndex": 2,
+    "explanation": "The product (x + 4)(x − 3) expands to x² + x − 12.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 11,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Quadratics"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-12",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Quadratic graphs",
+    "questionText": "Find the minimum value of y = (x − 3)² + 5 for real x.",
+    "options": [
+      "3",
+      "−5",
+      "14",
+      "5"
+    ],
+    "correctIndex": 3,
+    "explanation": "The square is nonnegative and equals zero at x = 3.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 12,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Quadratic graphs"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-13",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Functions",
+    "questionText": "For f(x) = x² − 4 with domain x ≥ 0, find f⁻¹(x).",
+    "options": [
+      "√(x + 4)",
+      "√x − 4",
+      "x² + 4",
+      "√(x − 4)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Solve y = x² − 4 for the nonnegative x.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 13,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Functions"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-14",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Sequences",
+    "questionText": "Find the sum of all positive multiples of 6 from 6 through 60.",
+    "options": [
+      "360",
+      "330",
+      "300",
+      "660"
+    ],
+    "correctIndex": 1,
+    "explanation": "There are ten terms; 10(6 + 60)/2 = 330.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 14,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Sequences"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-15",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Variation",
+    "questionText": "z varies jointly as x and y. If z = 30 when x = 2 and y = 5, find z when x = 4 and y = 3.",
+    "options": [
+      "60",
+      "18",
+      "36",
+      "45"
+    ],
+    "correctIndex": 2,
+    "explanation": "z = kxy gives k = 3; then z = 3 × 4 × 3.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 15,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Variation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-16",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Inequalities",
+    "questionText": "Which integer is the greatest solution of 5x + 2 < 23?",
+    "options": [
+      "5",
+      "3",
+      "6",
+      "4"
+    ],
+    "correctIndex": 3,
+    "explanation": "x < 21/5 = 4.2, so 4 is greatest.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 16,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Inequalities"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-17",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Graphs",
+    "questionText": "Where does the graph y = 3x − 12 cross the x-axis?",
+    "options": [
+      "(4, 0)",
+      "(0, −12)",
+      "(−4, 0)",
+      "(12, 0)"
+    ],
+    "correctIndex": 0,
+    "explanation": "At the x-intercept y = 0, so x = 4.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 17,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Graphs"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-18",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Circle geometry",
+    "questionText": "Two opposite angles of a cyclic quadrilateral are 2x and 3x. Find x.",
+    "options": [
+      "45°",
+      "36°",
+      "60°",
+      "30°"
+    ],
+    "correctIndex": 1,
+    "explanation": "Opposite angles sum to 180°, giving 5x = 180°.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 18,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Circle geometry"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-19",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Vectors",
+    "questionText": "Find the magnitude of the vector (−8, 6).",
+    "options": [
+      "14",
+      "2",
+      "10",
+      "√28"
+    ],
+    "correctIndex": 2,
+    "explanation": "Magnitude is √(64 + 36) = 10.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 19,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Vectors"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-20",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Vectors",
+    "questionText": "If a = (2, −3) and b = (−1, 4), find 2a + b.",
+    "options": [
+      "(5, −10)",
+      "(1, 1)",
+      "(3, 2)",
+      "(3, −2)"
+    ],
+    "correctIndex": 3,
+    "explanation": "2a = (4, −6); adding b gives (3, −2).",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 20,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Vectors"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-21",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Trigonometry",
+    "questionText": "If tan θ = 3/4 and θ is acute, find cos θ.",
+    "options": [
+      "4/5",
+      "3/5",
+      "3/4",
+      "5/4"
+    ],
+    "correctIndex": 0,
+    "explanation": "A corresponding right triangle has opposite 3, adjacent 4 and hypotenuse 5.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 21,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Trigonometry"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-22",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Arc length",
+    "questionText": "A circular arc of radius 21 cm subtends 60° at the centre. Find its length in terms of π.",
+    "options": [
+      "21π cm",
+      "7π cm",
+      "14π cm",
+      "3.5π cm"
+    ],
+    "correctIndex": 1,
+    "explanation": "Arc length is (60/360) × 2π × 21.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 22,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Arc length"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-23",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Mensuration",
+    "questionText": "A sphere has radius 3 cm. Find its surface area.",
+    "options": [
+      "27π cm²",
+      "12π cm²",
+      "36π cm²",
+      "9π cm²"
+    ],
+    "correctIndex": 2,
+    "explanation": "Surface area = 4πr².",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 23,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Mensuration"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-24",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Volume",
+    "questionText": "A rectangular water tank measures 1.2 m by 0.5 m by 0.4 m. What is its capacity in litres?",
+    "options": [
+      "24 L",
+      "2400 L",
+      "0.24 L",
+      "240 L"
+    ],
+    "correctIndex": 3,
+    "explanation": "Volume is 0.24 m³; one cubic metre equals 1000 litres.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 24,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Volume"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-25",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Transformations",
+    "questionText": "Enlarge the point (−2, 3) about the origin by scale factor −2.",
+    "options": [
+      "(4, −6)",
+      "(−4, 6)",
+      "(4, 6)",
+      "(−2, −3)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multiply both coordinates by −2.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 25,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Transformations"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-26",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Similarity",
+    "questionText": "A model is built at a linear scale of 1:5. What is the ratio of model surface area to actual surface area?",
+    "options": [
+      "1:5",
+      "1:25",
+      "1:125",
+      "5:1"
+    ],
+    "correctIndex": 1,
+    "explanation": "Area scales as the square of the linear scale.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 26,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Similarity"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-27",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Statistics and Probability",
+    "curriculumSubStrand": "Quartiles",
+    "questionText": "For the ordered observations 2, 4, 6, 8, 10, 12, 14, 16, find the interquartile range using the median-of-halves method.",
+    "options": [
+      "10",
+      "6",
+      "8",
+      "12"
+    ],
+    "correctIndex": 2,
+    "explanation": "Q₁ = 5 and Q₃ = 13, so IQR = 8.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 27,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Statistics and Probability",
+      "Quartiles"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-28",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Statistics and Probability",
+    "curriculumSubStrand": "Probability",
+    "questionText": "A fair die is rolled once. Given that the result is greater than 3, what is the probability it is even?",
+    "options": [
+      "1/3",
+      "1/2",
+      "1/6",
+      "2/3"
+    ],
+    "correctIndex": 3,
+    "explanation": "The conditional sample space is 4, 5, 6; two results are even.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 28,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Statistics and Probability",
+      "Probability"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-29",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Statistics and Probability",
+    "curriculumSubStrand": "Counting",
+    "questionText": "A student has four shirts and three trousers. How many distinct shirt-and-trouser outfits can be made?",
+    "options": [
+      "12",
+      "7",
+      "24",
+      "9"
+    ],
+    "correctIndex": 0,
+    "explanation": "Each of four shirts can be paired with three trousers.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 29,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Statistics and Probability",
+      "Counting"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-mcq-30",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Statistics and Probability",
+    "curriculumSubStrand": "Weighted mean",
+    "questionText": "A final grade is 30% coursework and 70% examination. A candidate scores 80% and 60% respectively. Find the final grade.",
+    "options": [
+      "70%",
+      "66%",
+      "74%",
+      "62%"
+    ],
+    "correctIndex": 1,
+    "explanation": "0.3 × 80 + 0.7 × 60 = 66.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 30,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Statistics and Probability",
+      "Weighted mean"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-written-1",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Number",
+    "curriculumSubStrand": "Financial arithmetic",
+    "questionText": "A merchant imports goods costing GH₵2400, pays transport of GH₵180 and sells them for GH₵3225. Calculate profit and profit percentage on total cost.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 5,
+    "markingGuide": [
+      "Total cost = GH₵2580. (1)",
+      "Profit = 3225 − 2580 = GH₵645. (2)",
+      "Profit percentage = 645/2580 × 100 = 25%. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 1,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number",
+      "Financial arithmetic"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-written-2",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Number",
+    "curriculumSubStrand": "Number bases",
+    "questionText": "Convert 243 in base five to base ten, then express the result in base two.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 5,
+    "markingGuide": [
+      "2 × 25 + 4 × 5 + 3 = 73. (2)",
+      "73 = 64 + 8 + 1. (1)",
+      "Binary representation = 1001001₂. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 2,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number",
+      "Number bases"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-written-3",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Algebraic fractions",
+    "questionText": "Solve 1/x + 1/(x + 2) = 3/4, stating excluded values.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 7,
+    "markingGuide": [
+      "x ≠ 0, −2. (1)",
+      "Multiply by 4x(x + 2): 4(x + 2) + 4x = 3x(x + 2). (2)",
+      "3x² − 2x − 8 = 0 = (3x + 4)(x − 2). (2)",
+      "x = 2 or −4/3, both allowed. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 3,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Algebraic fractions"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-written-4",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Quadratic modelling",
+    "questionText": "A rectangular garden has length 3 m more than its width and area 54 m². Find its dimensions.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Let width be w and length w + 3. (1)",
+      "w(w + 3) = 54; w² + 3w − 54 = 0. (2)",
+      "(w + 9)(w − 6) = 0; reject negative width. (2)",
+      "Width 6 m, length 9 m. (1)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 4,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Quadratic modelling"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-written-5",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Geometric progression",
+    "questionText": "A geometric progression has second term 12 and fourth term 108, with positive common ratio. Find the first term and sum of the first four terms.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "ar = 12 and ar³ = 108. (2)",
+      "r² = 9; r = 3. (1)",
+      "a = 4. (1)",
+      "Sum = 4 + 12 + 36 + 108 = 160. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 5,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Geometric progression"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-written-6",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Vectors",
+    "questionText": "Given A(−1, 2), B(5, 10) and C(3, −4), find vector AB, its magnitude and vector BC.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "AB = (6, 8). (2)",
+      "Magnitude = √(36 + 64) = 10. (2)",
+      "BC = (−2, −14). (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 6,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Vectors"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-written-7",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Circle sectors",
+    "questionText": "A sector has arc length 8π cm and radius 12 cm. Calculate its central angle in degrees and area in terms of π.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 5,
+    "markingGuide": [
+      "8π = (θ/360) × 24π. (2)",
+      "θ = 120°. (1)",
+      "Area = (120/360)π(12²) = 48π cm². (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 7,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Circle sectors"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-written-8",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Cone",
+    "questionText": "A right circular cone has height 12 cm and radius 5 cm. Find its slant height and total surface area in terms of π.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Slant height = √(12² + 5²) = 13 cm. (2)",
+      "Curved area = π × 5 × 13 = 65π. (2)",
+      "Base area = 25π; total = 90π cm². (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 8,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Cone"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-written-9",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Statistics and Probability",
+    "curriculumSubStrand": "Probability",
+    "questionText": "A box has 6 red and 4 blue counters. Two are drawn without replacement. Find the probability of drawing one of each colour in either order.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "P(red then blue) = 6/10 × 4/9. (2)",
+      "P(blue then red) = 4/10 × 6/9. (2)",
+      "Sum = 48/90 = 8/15. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 9,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Statistics and Probability",
+      "Probability"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch2-written-10",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Statistics and Probability",
+    "curriculumSubStrand": "Frequency tables",
+    "questionText": "A test has scores 2, 4, 6 and 8 with frequencies 3, 5, 4 and 2. Calculate the mean and median.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Total frequency = 14; weighted sum = 66. (2)",
+      "Mean = 66/14 = 33/7. (2)",
+      "The 7th and 8th observations both equal 4; median = 4. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 10,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Statistics and Probability",
+      "Frequency tables"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-mcq-1",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Agreement",
+    "questionText": "The news from the district office ___ encouraging.",
+    "options": [
+      "is",
+      "are",
+      "were",
+      "have been"
+    ],
+    "correctIndex": 0,
+    "explanation": "News is grammatically singular.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 1,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Agreement"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-mcq-2",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Determiners",
+    "questionText": "There are ___ chairs left than we expected.",
+    "options": [
+      "less",
+      "fewer",
+      "least",
+      "little"
+    ],
+    "correctIndex": 1,
+    "explanation": "Fewer modifies plural countable nouns.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 2,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Determiners"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-mcq-3",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Tense",
+    "questionText": "When the bell rang, the students ___ their examination for twenty minutes.",
+    "options": [
+      "have been writing",
+      "will be writing",
+      "had been writing",
+      "are writing"
+    ],
+    "correctIndex": 2,
+    "explanation": "The past perfect continuous describes an ongoing action before a past event.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 3,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Tense"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-mcq-4",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Modal verbs",
+    "questionText": "The lights are off and the door is locked; the caretaker ___ have left already.",
+    "options": [
+      "ought to",
+      "would rather",
+      "need",
+      "must"
+    ],
+    "correctIndex": 3,
+    "explanation": "Must have expresses a strong deduction about the past.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 4,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Modal verbs"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-mcq-5",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Inversion",
+    "questionText": "No sooner had the guests sat down ___ the power went off.",
+    "options": [
+      "than",
+      "when",
+      "while",
+      "as"
+    ],
+    "correctIndex": 0,
+    "explanation": "The established correlative construction is no sooner...than.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 5,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Inversion"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-mcq-6",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Pronouns",
+    "questionText": "The award should go to ___ completes the project first.",
+    "options": [
+      "whomever",
+      "whoever",
+      "whom",
+      "whose"
+    ],
+    "correctIndex": 1,
+    "explanation": "Whoever is the subject of the subordinate clause completes the project.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 6,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Pronouns"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-mcq-7",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Articles",
+    "questionText": "Which sentence uses an indefinite article correctly?",
+    "options": [
+      "She is a honest officer.",
+      "She is an university student.",
+      "She is an honest officer.",
+      "She is an European visitor."
+    ],
+    "correctIndex": 2,
+    "explanation": "Honest begins with a vowel sound because the h is silent.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 7,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Articles"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-mcq-8",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Conjunctions",
+    "questionText": "The workers continued despite the heavy rain. Which alternative retains the meaning?",
+    "options": [
+      "Because it rained heavily, the workers continued.",
+      "The workers continued until it rained.",
+      "The rain stopped because the workers continued.",
+      "Although it rained heavily, the workers continued."
+    ],
+    "correctIndex": 3,
+    "explanation": "Although introduces a concessive clause.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 8,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Conjunctions"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-mcq-9",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Verb forms",
+    "questionText": "Choose the standard completion: The witness denied ___ the document.",
+    "options": [
+      "signing",
+      "to sign",
+      "sign",
+      "to signing"
+    ],
+    "correctIndex": 0,
+    "explanation": "Deny takes a gerund complement.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 9,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Verb forms"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-mcq-10",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Vocabulary",
+    "curriculumSubStrand": "Context",
+    "questionText": "The committee decided to defer its decision until more evidence arrived. Defer means ___.",
+    "options": [
+      "reverse",
+      "postpone",
+      "announce",
+      "confirm"
+    ],
+    "correctIndex": 1,
+    "explanation": "To defer a decision is to delay it.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 10,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary",
+      "Context"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-mcq-11",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Vocabulary",
+    "curriculumSubStrand": "Antonyms",
+    "questionText": "In describing a witness's account, what is the opposite of explicit?",
+    "options": [
+      "precise",
+      "direct",
+      "implicit",
+      "unambiguous"
+    ],
+    "correctIndex": 2,
+    "explanation": "Implicit meaning is suggested rather than stated openly.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 11,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary",
+      "Antonyms"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-mcq-12",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Vocabulary",
+    "curriculumSubStrand": "Collocations",
+    "questionText": "Which expression is conventional?",
+    "options": [
+      "arrive a consensus",
+      "gain to consensus",
+      "make to consensus",
+      "reach a consensus"
+    ],
+    "correctIndex": 3,
+    "explanation": "Reach a consensus means achieve general agreement.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 12,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary",
+      "Collocations"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-mcq-13",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Vocabulary",
+    "curriculumSubStrand": "Idioms",
+    "questionText": "The chairperson asked the members to keep an open mind. What did she mean?",
+    "options": [
+      "Consider different views fairly.",
+      "Reveal confidential information.",
+      "Refuse to revise their opinions.",
+      "Accept every proposal without question."
+    ],
+    "correctIndex": 0,
+    "explanation": "An open mind is receptive to new evidence and views.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 13,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary",
+      "Idioms"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-mcq-14",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Vocabulary",
+    "curriculumSubStrand": "Confusable words",
+    "questionText": "The headteacher gave the visitors a guided tour of the school ___.",
+    "options": [
+      "premise",
+      "premises",
+      "promises",
+      "permissions"
+    ],
+    "correctIndex": 1,
+    "explanation": "Premises refers to a building and associated land.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 14,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary",
+      "Confusable words"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-mcq-15",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Comprehension",
+    "curriculumSubStrand": "Inference",
+    "questionText": "“The apprentice measured the board twice before making a single cut.” What trait is most strongly suggested?",
+    "options": [
+      "Impatience",
+      "Indifference",
+      "Carefulness",
+      "Forgetfulness"
+    ],
+    "correctIndex": 2,
+    "explanation": "Repeated checking before cutting indicates care.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 15,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Comprehension",
+      "Inference"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-mcq-16",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Comprehension",
+    "curriculumSubStrand": "Contrast",
+    "questionText": "“Unlike his brother, who preferred to work alone, Musa invited others to join his project.” What difference is established?",
+    "options": [
+      "Musa disliked his brother's work.",
+      "Both brothers avoided teamwork.",
+      "His brother organised the project.",
+      "Musa preferred collaboration in this project."
+    ],
+    "correctIndex": 3,
+    "explanation": "The stated contrast concerns working alone versus inviting collaborators.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 16,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Comprehension",
+      "Contrast"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-mcq-17",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Writing",
+    "curriculumSubStrand": "Coherence",
+    "questionText": "Which sentence best concludes a paragraph describing three benefits of school gardening?",
+    "options": [
+      "These benefits show why a garden can enrich school life.",
+      "A garden is located behind a building in some schools.",
+      "Next, let us define the word gardening for the first time.",
+      "Some people prefer watching television at home."
+    ],
+    "correctIndex": 0,
+    "explanation": "The sentence synthesises the paragraph's stated benefits.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 17,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Writing",
+      "Coherence"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-mcq-18",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Writing",
+    "curriculumSubStrand": "Punctuation",
+    "questionText": "Which sentence correctly uses a colon to introduce a list?",
+    "options": [
+      "Bring: three items are required for the lesson.",
+      "Bring three items: a ruler, a pencil and an eraser.",
+      "The three items are: a ruler, a pencil and an eraser.",
+      "Bring three: items to the examination hall."
+    ],
+    "correctIndex": 1,
+    "explanation": "A colon follows the complete introductory clause in the first option.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 18,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Writing",
+      "Punctuation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-mcq-19",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Literature",
+    "curriculumSubStrand": "Figurative language",
+    "questionText": "“His promises were castles built on sand.” Which device is most prominent?",
+    "options": [
+      "Simile",
+      "Onomatopoeia",
+      "Metaphor",
+      "Apostrophe"
+    ],
+    "correctIndex": 2,
+    "explanation": "Promises are directly equated with unstable castles without like or as.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 19,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Literature",
+      "Figurative language"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-mcq-20",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Literature",
+    "curriculumSubStrand": "Plot",
+    "questionText": "A story opens with the hero's arrest, then returns to events that led to it. What is the return to earlier events called?",
+    "options": [
+      "Climax",
+      "Foreshadowing",
+      "Resolution",
+      "Flashback"
+    ],
+    "correctIndex": 3,
+    "explanation": "A flashback interrupts chronological order to present earlier events.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 20,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Literature",
+      "Plot"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-written-1",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Concord",
+    "questionText": "Correct the errors: Each of the players have a jersey, and the equipment are in the store.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 2,
+    "markingGuide": [
+      "Each of the players has a jersey. (1)",
+      "The equipment is in the store. (1)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 1,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Concord"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-written-2",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Sentence transformation",
+    "questionText": "Begin with “Not until”: The audience understood the joke only after the speaker explained it.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 3,
+    "markingGuide": [
+      "Not until the speaker explained it did the audience understand the joke. (3)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 2,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Sentence transformation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-written-3",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Conditionals",
+    "questionText": "Rewrite using a third conditional: The driver ignored the warning and therefore damaged the engine.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 3,
+    "markingGuide": [
+      "If the driver had not ignored the warning, the driver would not have damaged the engine. (3; equivalent wording accepted)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 3,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Conditionals"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-written-4",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Vocabulary",
+    "curriculumSubStrand": "Meaning in context",
+    "questionText": "Explain the difference in meaning between economical and economic, and use each in a sentence.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 4,
+    "markingGuide": [
+      "Economical means avoiding waste or expense, with a valid example. (2)",
+      "Economic relates to the economy, with a valid example. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 4,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary",
+      "Meaning in context"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-written-5",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Writing",
+    "curriculumSubStrand": "Report",
+    "questionText": "Write a brief report to your school administration describing two problems observed during a classroom inspection and recommending remedies.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 12,
+    "markingGuide": [
+      "Appropriate report heading and purpose. (2)",
+      "Two clearly described relevant problems. (4)",
+      "Two feasible corresponding remedies. (4)",
+      "Coherent formal expression. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 5,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Writing",
+      "Report"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-written-6",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Writing",
+    "curriculumSubStrand": "Debate",
+    "questionText": "Prepare an opening statement supporting or opposing the motion that every secondary school should have a student-run environmental club.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 8,
+    "markingGuide": [
+      "Address audience and state position. (2)",
+      "Develop two relevant arguments with examples or reasons. (4)",
+      "Use persuasive, respectful language and coherent organisation. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 6,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Writing",
+      "Debate"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-written-7",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Writing",
+    "curriculumSubStrand": "Informal letter",
+    "questionText": "Write a short letter to a cousin describing a skill you recently learned and explaining how it may benefit your future.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 10,
+    "markingGuide": [
+      "Suitable informal opening and closing. (2)",
+      "Clearly describe a skill and how it was learned. (3)",
+      "Explain a plausible future benefit. (3)",
+      "Coherent and appropriate language. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 7,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Writing",
+      "Informal letter"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-written-8",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Comprehension",
+    "curriculumSubStrand": "Inference",
+    "questionText": "Read: “The library opened earlier during revision week, and the attendant noticed that the first seats were occupied before the usual opening time.” Explain what the observation suggests and cite evidence.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 4,
+    "markingGuide": [
+      "Students were willing to use the library earlier or early access met a demand. (2)",
+      "Seats were occupied before the previous normal opening time. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 8,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Comprehension",
+      "Inference"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-written-9",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Summary",
+    "curriculumSubStrand": "Synthesis",
+    "questionText": "In one sentence summarise: “The community replaced broken streetlights. Volunteers also cleared bushes along the footpaths, making the route easier to see after dark.”",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 4,
+    "markingGuide": [
+      "Mention replacement of streetlights and clearing of bushes. (2)",
+      "Express improved visibility or safety without adding unsupported facts. (1)",
+      "One concise grammatical sentence. (1)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 9,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Summary",
+      "Synthesis"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-batch2-written-10",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Literature",
+    "curriculumSubStrand": "Characterisation",
+    "questionText": "Read: “Despite losing the contest, Adjoa congratulated the winner and returned to practise.” Identify two character traits and support each from the extract.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 4,
+    "markingGuide": [
+      "Sportsmanship or generosity, supported by congratulating the winner. (2)",
+      "Determination or resilience, supported by returning to practise. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 10,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Literature",
+      "Characterisation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-mcq-1",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Cell division",
+    "questionText": "Which process produces gametes with half the chromosome number of the parent cell?",
+    "options": [
+      "Meiosis",
+      "Mitosis",
+      "Binary fission",
+      "Budding"
+    ],
+    "correctIndex": 0,
+    "explanation": "Meiosis reduces chromosome number through two divisions after one DNA replication.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 1,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Cell division"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-mcq-2",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Plant transport",
+    "questionText": "Which tissue transports sugars from photosynthetic leaves to other parts of a plant?",
+    "options": [
+      "Xylem",
+      "Phloem",
+      "Epidermis",
+      "Cortex"
+    ],
+    "correctIndex": 1,
+    "explanation": "Phloem translocates sugars and other organic solutes.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 2,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Plant transport"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-mcq-3",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Transpiration",
+    "questionText": "Which environmental change generally decreases transpiration when other conditions remain constant?",
+    "options": [
+      "Increasing wind speed",
+      "Increasing light intensity from darkness",
+      "Increasing relative humidity",
+      "Increasing temperature within normal conditions"
+    ],
+    "correctIndex": 2,
+    "explanation": "Higher humidity reduces the water vapour gradient between leaf and air.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 3,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Transpiration"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-mcq-4",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Nutrition",
+    "questionText": "A persistent deficiency of vitamin C can cause which disorder?",
+    "options": [
+      "Rickets",
+      "Night blindness",
+      "Beriberi",
+      "Scurvy"
+    ],
+    "correctIndex": 3,
+    "explanation": "Vitamin C deficiency impairs collagen formation and causes scurvy.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 4,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Nutrition"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-mcq-5",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Immunity",
+    "questionText": "Which cells can differentiate into antibody-secreting plasma cells?",
+    "options": [
+      "B lymphocytes",
+      "Red blood cells",
+      "Platelets",
+      "Motor neurones"
+    ],
+    "correctIndex": 0,
+    "explanation": "Activated B lymphocytes can differentiate into plasma cells.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 5,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Immunity"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-mcq-6",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Isotopes",
+    "questionText": "Chlorine-35 and chlorine-37 atoms differ in their number of ___.",
+    "options": [
+      "protons",
+      "neutrons",
+      "electrons in neutral atoms",
+      "valence electrons"
+    ],
+    "correctIndex": 1,
+    "explanation": "Isotopes of an element have the same proton number but different neutron numbers.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 6,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Isotopes"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-mcq-7",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Gas tests",
+    "questionText": "Which gas relights a glowing splint?",
+    "options": [
+      "Hydrogen",
+      "Carbon dioxide",
+      "Oxygen",
+      "Nitrogen"
+    ],
+    "correctIndex": 2,
+    "explanation": "Oxygen supports combustion sufficiently to relight a glowing splint.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 7,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Gas tests"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-mcq-8",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Electrolysis",
+    "questionText": "During electrolysis of molten sodium chloride, which substance forms at the cathode?",
+    "options": [
+      "Chlorine",
+      "Sodium hydroxide",
+      "Oxygen",
+      "Sodium"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sodium ions gain electrons at the negative cathode.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 8,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Electrolysis"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-mcq-9",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Acid reactions",
+    "questionText": "When calcium carbonate reacts with dilute hydrochloric acid, which gas is released?",
+    "options": [
+      "Carbon dioxide",
+      "Hydrogen",
+      "Oxygen",
+      "Chlorine"
+    ],
+    "correctIndex": 0,
+    "explanation": "Acid-carbonate reactions yield salt, water and carbon dioxide.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 9,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Acid reactions"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-mcq-10",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Bonding",
+    "questionText": "Why does graphite conduct electricity along its layers?",
+    "options": [
+      "Its carbon atoms are all positively charged ions.",
+      "It contains delocalised electrons that can move along the layers.",
+      "It contains free protons between its layers.",
+      "Its covalent bonds break whenever a voltage is applied."
+    ],
+    "correctIndex": 1,
+    "explanation": "Each carbon contributes an electron to the delocalised system.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 10,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Bonding"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-mcq-11",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Acceleration",
+    "questionText": "An object moves at constant speed in a circle. Why is it accelerating?",
+    "options": [
+      "Its mass changes continuously.",
+      "Its speed increases at every point.",
+      "Its velocity changes direction continuously.",
+      "Its kinetic energy must increase continuously."
+    ],
+    "correctIndex": 2,
+    "explanation": "Velocity includes direction; changing direction implies acceleration.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 11,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Acceleration"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-mcq-12",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Machines",
+    "questionText": "A machine receives 600 J and delivers 450 J of useful work. What is its efficiency?",
+    "options": [
+      "25%",
+      "80%",
+      "133⅓%",
+      "75%"
+    ],
+    "correctIndex": 3,
+    "explanation": "Efficiency = useful output/input × 100 = 450/600 × 100.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 12,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Machines"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-mcq-13",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Electricity",
+    "questionText": "What is the purpose of connecting a fuse in series with an appliance?",
+    "options": [
+      "To interrupt excessive current",
+      "To increase supply voltage",
+      "To store electrical energy",
+      "To maintain a constant current in all conditions"
+    ],
+    "correctIndex": 0,
+    "explanation": "A fuse melts when current exceeds its rating and interrupts the circuit.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 13,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Electricity"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-mcq-14",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Magnetism",
+    "questionText": "Where is the magnetic field generally strongest around a bar magnet?",
+    "options": [
+      "Exactly halfway between its poles outside the magnet",
+      "Near its poles",
+      "At every point equally",
+      "Only at distant points"
+    ],
+    "correctIndex": 1,
+    "explanation": "Field lines are densest near the poles.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 14,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Magnetism"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-mcq-15",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Sound",
+    "questionText": "Which factor determines the pitch of a sound most directly?",
+    "options": [
+      "Amplitude",
+      "Wave intensity",
+      "Frequency",
+      "Duration"
+    ],
+    "correctIndex": 2,
+    "explanation": "Higher frequency generally corresponds to higher pitch.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 15,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Sound"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-mcq-16",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Soil properties",
+    "questionText": "Which soil component consists of decomposed organic matter that helps retain nutrients?",
+    "options": [
+      "Gravel",
+      "Quartz sand",
+      "Bedrock",
+      "Humus"
+    ],
+    "correctIndex": 3,
+    "explanation": "Humus contributes organic matter and nutrient retention.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 16,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Soil properties"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-mcq-17",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Irrigation",
+    "questionText": "Which irrigation method delivers water directly near plant roots through emitters?",
+    "options": [
+      "Drip irrigation",
+      "Flood irrigation",
+      "Overhead sprinkler irrigation",
+      "Basin irrigation"
+    ],
+    "correctIndex": 0,
+    "explanation": "Drip systems deliver controlled water near roots.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 17,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Irrigation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-mcq-18",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Weeds",
+    "questionText": "Why is early weed control important for newly established crops?",
+    "options": [
+      "It guarantees pollination in every crop.",
+      "It reduces competition for light, water and nutrients.",
+      "It removes the need for soil fertility management.",
+      "It prevents all animal diseases."
+    ],
+    "correctIndex": 1,
+    "explanation": "Young crops are vulnerable to resource competition.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 18,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Weeds"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-mcq-19",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Animal production",
+    "questionText": "Which term describes the removal of an animal's testes to prevent reproduction?",
+    "options": [
+      "Dehorning",
+      "Weaning",
+      "Castration",
+      "Culling"
+    ],
+    "correctIndex": 2,
+    "explanation": "Castration involves removal or loss of testicular function.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 19,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Animal production"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-mcq-20",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Storage",
+    "questionText": "Why should harvested grain be protected from moisture during storage?",
+    "options": [
+      "Moisture prevents all insect activity.",
+      "Water increases the dry matter content of grain.",
+      "Moist storage guarantees preservation of seed viability.",
+      "Excess moisture encourages mould and deterioration."
+    ],
+    "correctIndex": 3,
+    "explanation": "Higher moisture supports fungal growth and spoilage.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 20,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Storage"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-written-1",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Plant transport",
+    "questionText": "Compare xylem and phloem with respect to substances transported, direction of transport and structure.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Xylem transports water and dissolved minerals; phloem transports sugars and other organic solutes. (2)",
+      "Xylem transport is mainly from roots upward; phloem moves from sources to sinks in either direction across the plant. (2)",
+      "Mature xylem vessels are dead and lignified; phloem sieve tubes are living and associated with companion cells. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 1,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Plant transport"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-written-2",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Genetics",
+    "questionText": "In a species, tallness T is completely dominant to shortness t. Cross two heterozygous tall plants and give genotype and phenotype ratios.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Parental genotypes Tt × Tt and gametes T, t for each. (2)",
+      "Offspring TT, Tt, Tt, tt; genotype ratio 1:2:1. (2)",
+      "Phenotype ratio 3 tall:1 short. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 2,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Genetics"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-written-3",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Chemical equations",
+    "questionText": "Balance the equation for complete combustion of propane, C₃H₈, and name the products.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 5,
+    "markingGuide": [
+      "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. (3)",
+      "Products: carbon dioxide and water. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 3,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Chemical equations"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-written-4",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Water treatment",
+    "questionText": "Explain how sedimentation, filtration and disinfection contribute to making water safer to drink.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Sedimentation allows heavier suspended particles to settle. (2)",
+      "Filtration removes remaining suspended particles using a suitable medium. (2)",
+      "Disinfection reduces disease-causing microorganisms through an appropriate controlled method. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 4,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Water treatment"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-written-5",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Levers",
+    "questionText": "A 250 N load is placed 0.4 m from a fulcrum. An effort acts at a perpendicular distance of 1 m on the opposite side. Calculate the balancing effort and ideal mechanical advantage.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 5,
+    "markingGuide": [
+      "Load moment = 250 × 0.4 = 100 N m. (2)",
+      "Effort = 100/1 = 100 N. (2)",
+      "Mechanical advantage = 250/100 = 2.5. (1)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 5,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Levers"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-written-6",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Heat capacity",
+    "questionText": "Calculate the energy required to heat 0.5 kg of water from 25°C to 65°C, assuming no heat loss. Specific heat capacity of water = 4200 J/(kg °C).",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 4,
+    "markingGuide": [
+      "Temperature change = 40°C. (1)",
+      "Q = mcΔT. (1)",
+      "Q = 0.5 × 4200 × 40 = 84,000 J. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 6,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Heat capacity"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-written-7",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Electrical circuits",
+    "questionText": "Two resistors of 4 Ω and 12 Ω are connected in parallel across a 12 V supply. Calculate equivalent resistance and total current.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 5,
+    "markingGuide": [
+      "1/R = 1/4 + 1/12 = 1/3. (2)",
+      "R = 3 Ω. (1)",
+      "Total current = 12/3 = 4 A. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 7,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Electrical circuits"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-written-8",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Soil management",
+    "questionText": "Explain three reasons for testing soil before applying fertiliser.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Identifies nutrient deficiencies to select suitable fertiliser. (2)",
+      "Measures acidity or alkalinity to guide appropriate amendments. (2)",
+      "Reduces unnecessary expenditure and risk of nutrient pollution through targeted application. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 8,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Soil management"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-written-9",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Animal husbandry",
+    "questionText": "Explain three features of a suitable housing system for poultry in a warm climate.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Ventilation removes heat and moisture. (2)",
+      "Adequate space reduces crowding and stress. (2)",
+      "Dry, clean litter and secure construction reduce disease and predator risk. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 9,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Animal husbandry"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch2-written-10",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Crop production",
+    "questionText": "Distinguish between direct sowing and transplanting, and give a suitable example of each.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Direct sowing places seeds at their final growing location, e.g. maize. (3)",
+      "Transplanting moves seedlings from a nursery to the final growing location, e.g. tomato or lettuce. (3)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 10,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Crop production"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-mcq-1",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Social institutions",
+    "questionText": "Which institution principally provides a child's earliest socialisation in most households?",
+    "options": [
+      "Family",
+      "Commercial bank",
+      "Political party",
+      "Trade union"
+    ],
+    "correctIndex": 0,
+    "explanation": "The family commonly introduces children to language, values and behaviour.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 1,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Social institutions"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-mcq-2",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Cultural change",
+    "questionText": "A community modifies a traditional festival to accommodate modern public safety arrangements while preserving its central meaning. What does this illustrate?",
+    "options": [
+      "Cultural extinction",
+      "Cultural adaptation",
+      "Political exclusion",
+      "Economic inflation"
+    ],
+    "correctIndex": 1,
+    "explanation": "Adaptation involves modifying practices in response to changing conditions.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 2,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Cultural change"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-mcq-3",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Resource conservation",
+    "questionText": "Which action best illustrates reuse rather than recycling?",
+    "options": [
+      "Melting glass to produce new bottles",
+      "Processing waste paper into pulp",
+      "Refilling an existing glass bottle",
+      "Converting aluminium cans into new metal products"
+    ],
+    "correctIndex": 2,
+    "explanation": "Reuse employs an item again without reprocessing its material.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 3,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Resource conservation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-mcq-4",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Land use",
+    "questionText": "Why should development plans reserve suitable space for drainage channels?",
+    "options": [
+      "To increase the concentration of buildings in waterways",
+      "To replace all sources of drinking water",
+      "To guarantee that flooding cannot occur anywhere",
+      "To reduce obstruction of stormwater flow and flood risk"
+    ],
+    "correctIndex": 3,
+    "explanation": "Functional drainage routes allow stormwater to flow away more effectively.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 4,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Land use"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-mcq-5",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Education",
+    "questionText": "Which learning outcome most directly demonstrates critical thinking?",
+    "options": [
+      "Evaluating competing explanations using evidence",
+      "Repeating every claim without checking",
+      "Memorising a passage without understanding",
+      "Accepting an argument solely because it is popular"
+    ],
+    "correctIndex": 0,
+    "explanation": "Critical thinking involves evaluating evidence and reasoning.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 5,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Education"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-mcq-6",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Health promotion",
+    "questionText": "Which measure most directly reduces transmission of faecal pathogens in school?",
+    "options": [
+      "Increasing classroom seating capacity",
+      "Handwashing with soap after toilet use",
+      "Using louder school bells",
+      "Painting the outside of classrooms"
+    ],
+    "correctIndex": 1,
+    "explanation": "Handwashing interrupts transfer of pathogens from contaminated hands.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 6,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Health promotion"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-mcq-7",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Democracy",
+    "questionText": "Why is political opposition valuable in a multiparty democracy?",
+    "options": [
+      "It guarantees immediate replacement of every government.",
+      "It removes the need for independent institutions.",
+      "It can scrutinise government decisions and propose alternatives.",
+      "It gives one party exclusive authority over elections."
+    ],
+    "correctIndex": 2,
+    "explanation": "Opposition contributes scrutiny and alternative policy ideas.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 7,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Democracy"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-mcq-8",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Human rights",
+    "questionText": "Which response best protects due process when a person is accused of misconduct?",
+    "options": [
+      "Assume guilt because an accusation was made.",
+      "Punish relatives instead of examining the allegation.",
+      "Refuse to consider relevant evidence from the accused.",
+      "Allow the person to respond and assess evidence through a fair procedure."
+    ],
+    "correctIndex": 3,
+    "explanation": "Due process requires fair procedures and an opportunity to respond.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 8,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Human rights"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-mcq-9",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Civil society",
+    "questionText": "Which activity is a typical contribution of a civil society organisation?",
+    "options": [
+      "Monitoring public services and advocating for community concerns",
+      "Issuing binding court judgments without legal authority",
+      "Directly replacing all elected representatives",
+      "Printing national currency independently"
+    ],
+    "correctIndex": 0,
+    "explanation": "Civil society can advocate and monitor institutions without replacing state functions.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 9,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Civil society"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-mcq-10",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Conflict analysis",
+    "questionText": "Two communities disagree over the location of a boundary. What is the most useful initial step toward constructive settlement?",
+    "options": [
+      "Assign blame before hearing either community.",
+      "Establish the competing claims and examine relevant evidence.",
+      "Demand that both abandon all their interests.",
+      "Prevent all representatives from communicating."
+    ],
+    "correctIndex": 1,
+    "explanation": "Understanding the claims and evidence supports informed resolution.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 10,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Conflict analysis"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-mcq-11",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Public participation",
+    "questionText": "A district consults residents before choosing between a clinic and a water project. What is the principal value of consultation?",
+    "options": [
+      "It guarantees that every resident gets a preferred outcome.",
+      "It transfers all statutory authority to meeting attendees.",
+      "It helps identify priorities and concerns before a decision.",
+      "It removes the need to consider costs."
+    ],
+    "correctIndex": 2,
+    "explanation": "Consultation informs decisions with affected people's perspectives.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 11,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Public participation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-mcq-12",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Leadership",
+    "questionText": "A school prefect explains a decision, invites questions and accepts responsibility for its outcome. Which leadership quality is most evident?",
+    "options": [
+      "Intimidation",
+      "Indifference",
+      "Authoritarian secrecy",
+      "Accountability"
+    ],
+    "correctIndex": 3,
+    "explanation": "Accountability involves explaining decisions and accepting responsibility.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 12,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Leadership"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-mcq-13",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Peaceful coexistence",
+    "questionText": "Which action best illustrates tolerance in a religiously diverse community?",
+    "options": [
+      "Respecting others' right to observe their beliefs peacefully",
+      "Requiring everyone to adopt identical beliefs",
+      "Excluding people from public services because of religion",
+      "Prohibiting all discussion of cultural practices"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tolerance permits respectful differences without discrimination.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 13,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Peaceful coexistence"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-mcq-14",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Opportunity cost",
+    "questionText": "A community can fund either a borehole or a market shelter this year. It selects the borehole. What is the opportunity cost, assuming the shelter was its next-best option?",
+    "options": [
+      "The entire annual budget irrespective of alternatives",
+      "The forgone benefit of the market shelter",
+      "The price charged for borehole water",
+      "The physical cost of maintaining both projects"
+    ],
+    "correctIndex": 1,
+    "explanation": "Opportunity cost is the value of the next-best alternative forgone.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 14,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Opportunity cost"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-mcq-15",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Division of labour",
+    "questionText": "Why can division of labour increase output in a workshop?",
+    "options": [
+      "It eliminates all coordination requirements.",
+      "It requires every worker to perform every task simultaneously.",
+      "Workers can specialise and improve efficiency at particular tasks.",
+      "It guarantees that no worker needs training."
+    ],
+    "correctIndex": 2,
+    "explanation": "Specialisation can improve skill and reduce switching between tasks.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 15,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Division of labour"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-mcq-16",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Consumer protection",
+    "questionText": "A trader discovers a defect in goods offered for sale. Which action supports responsible consumer protection?",
+    "options": [
+      "Conceal the defect to protect profit.",
+      "Relabel defective goods as new without inspection.",
+      "Refuse all customer enquiries about quality.",
+      "Disclose the defect and provide an appropriate remedy under applicable rules."
+    ],
+    "correctIndex": 3,
+    "explanation": "Honest disclosure and appropriate remedies support informed purchasing.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 16,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Consumer protection"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-mcq-17",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Economic sectors",
+    "questionText": "Which activity belongs primarily to the secondary sector?",
+    "options": [
+      "Processing cassava into flour",
+      "Growing cassava on a farm",
+      "Selling flour in a retail shop",
+      "Transporting flour to customers"
+    ],
+    "correctIndex": 0,
+    "explanation": "The secondary sector transforms raw materials into manufactured products.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 17,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Economic sectors"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-mcq-18",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Cooperatives",
+    "questionText": "Why might small-scale farmers establish a purchasing cooperative?",
+    "options": [
+      "To prevent members from accessing market information",
+      "To combine demand and negotiate better terms for inputs",
+      "To eliminate every risk of crop failure",
+      "To ensure all farmers produce identical crops"
+    ],
+    "correctIndex": 1,
+    "explanation": "Collective purchasing can reduce transaction costs and improve bargaining power.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 18,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Cooperatives"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-mcq-19",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Public goods",
+    "questionText": "Why is street lighting often provided collectively?",
+    "options": [
+      "It benefits only the owner of the nearest building.",
+      "It requires payment before every pedestrian passes.",
+      "Many people can benefit from it without individually purchasing each use.",
+      "Its usefulness ends whenever more than one person uses it."
+    ],
+    "correctIndex": 2,
+    "explanation": "Street lighting is a common example of a collectively provided benefit.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 19,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Public goods"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-mcq-20",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Digital inclusion",
+    "questionText": "Which intervention most directly helps rural learners participate in online education where connectivity is unreliable?",
+    "options": [
+      "Require high-bandwidth video for every task.",
+      "Replace all downloadable materials with live sessions.",
+      "Restrict learning access to devices with the newest specifications.",
+      "Provide affordable connectivity and suitable offline learning alternatives."
+    ],
+    "correctIndex": 3,
+    "explanation": "Connectivity support and offline options address practical access barriers.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 20,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Digital inclusion"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-written-1",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Social institutions",
+    "questionText": "Explain two ways the family and two ways the school contribute to socialisation.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 8,
+    "markingGuide": [
+      "Family teaches language and everyday cultural practices. (2)",
+      "Family models behaviour and introduces responsibilities. (2)",
+      "School teaches shared rules and civic or social norms. (2)",
+      "School develops cooperation and interaction with diverse peers. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 1,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Social institutions"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-written-2",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Environmental management",
+    "questionText": "A community's drains become blocked by plastic waste. Explain three consequences and propose three corresponding preventive measures.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 9,
+    "markingGuide": [
+      "Consequences: flooding, contaminated standing water or damage to roads/property; any three developed points, 1 each. (3)",
+      "Prevention: reliable waste collection, suitable drain maintenance and education/enforcement against dumping; any three developed corresponding measures, 2 each. (6)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 2,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Environmental management"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-written-3",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "The Environment",
+    "curriculumSubStrand": "Migration",
+    "questionText": "Explain three factors that may encourage rural-to-urban migration and two possible effects on rural communities.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 10,
+    "markingGuide": [
+      "Factors: perceived employment, educational opportunities and access to services; 2 marks per explained factor. (6)",
+      "Effects: potential labour loss and potential remittances or changed household responsibilities; 2 each. (4)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 3,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "The Environment",
+      "Migration"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-written-4",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Democracy",
+    "questionText": "Explain three ways a responsible political opposition can contribute to democratic governance.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Scrutinises government proposals and expenditure. (2)",
+      "Offers alternative policy ideas for public consideration. (2)",
+      "Represents differing public views and supports lawful accountability. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 4,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Democracy"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-written-5",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Human rights",
+    "questionText": "Explain why rights and responsibilities are related, using three examples from school or community life.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Freedom of expression accompanies respect for others' rights and avoidance of threats. (2)",
+      "Access to shared school facilities accompanies care for those facilities. (2)",
+      "Participation in community activities accompanies respect for lawful rules and other participants. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 5,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Human rights"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-written-6",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Governance, Politics and Stability",
+    "curriculumSubStrand": "Leadership",
+    "questionText": "Explain three qualities that can make a community leader effective and trustworthy.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Integrity: acts honestly and avoids misuse of authority. (2)",
+      "Accountability: explains decisions and accepts scrutiny. (2)",
+      "Inclusiveness: listens to affected people and considers different needs. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 6,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Governance, Politics and Stability",
+      "Leadership"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-written-7",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Economic sectors",
+    "questionText": "Distinguish primary, secondary and tertiary economic activities, giving a Ghanaian example of each.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 9,
+    "markingGuide": [
+      "Primary: extraction or production of raw materials, e.g. cocoa farming. (3)",
+      "Secondary: processing raw materials, e.g. cocoa processing. (3)",
+      "Tertiary: providing services, e.g. retail or transport. (3)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 7,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Economic sectors"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-written-8",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Cooperatives",
+    "questionText": "Explain three benefits and one challenge of operating a farmers' cooperative.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 8,
+    "markingGuide": [
+      "Collective purchasing may improve input prices. (2)",
+      "Joint marketing may improve bargaining power or market access. (2)",
+      "Members can share information, training or facilities. (2)",
+      "Challenge: coordination, governance, unequal participation or financing; explain one. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 8,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Cooperatives"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-written-9",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Consumer awareness",
+    "questionText": "Explain four precautions a consumer should take before purchasing an expensive electronic device.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 8,
+    "markingGuide": [
+      "Compare prices and specifications against actual needs. (2)",
+      "Check seller reliability and authenticity. (2)",
+      "Read warranty and return conditions. (2)",
+      "Verify total cost and keep purchase records. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 9,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Consumer awareness"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-social-studies-dec9-batch2-written-10",
+    "courseSlug": "exam-wassce-social-studies",
+    "topicId": "wassce-social-studies",
+    "topicLabel": "Social Studies",
+    "curriculumStrand": "Social and Economic Development",
+    "curriculumSubStrand": "Public finance",
+    "questionText": "Explain three ways transparent use of public revenue can support national development.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the marking points; equivalent valid answers and methods are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Allows scrutiny of expenditure against public priorities. (2)",
+      "Can deter misuse and improve allocation of scarce funds. (2)",
+      "Can strengthen public confidence and willingness to comply with lawful revenue obligations. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 10,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Social and Economic Development",
+      "Public finance"
+    ]
+  }
+] satisfies TechBankQuestion[]));
