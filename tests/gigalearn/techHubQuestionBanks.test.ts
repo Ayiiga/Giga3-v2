@@ -538,10 +538,10 @@ describe("Technology Learning Hub question banks", () => {
 
 describe("December WASSCE written practice", () => {
   it.each([
-    ["exam-wassce-english", "wassce-english", 45, 191],
-    ["exam-wassce-core-mathematics", "wassce-core-mathematics", 45, 157],
-    ["exam-wassce-integrated-science", "wassce-integrated-science", 70, 235],
-    ["exam-wassce-social-studies", "wassce-social-studies", 65, 199],
+    ["exam-wassce-english", "wassce-english", 57, 221],
+    ["exam-wassce-core-mathematics", "wassce-core-mathematics", 57, 197],
+    ["exam-wassce-integrated-science", "wassce-integrated-science", 80, 260],
+    ["exam-wassce-social-studies", "wassce-social-studies", 75, 224],
   ] as const)("keeps written and objective pools separate for %s", (slug, topicId, count, objectiveCount) => {
     const written = getTechBankQuestions(slug, { topicId, questionType: "structured", freeTierOnly: true });
     const objective = getTechBankQuestions(slug, { topicId, questionType: "mcq", freeTierOnly: true });
