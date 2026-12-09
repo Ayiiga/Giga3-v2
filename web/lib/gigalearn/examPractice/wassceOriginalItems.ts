@@ -1,3 +1,5 @@
+import { wassceBatch6LanguageMath } from "./wassceBatch6LanguageMath";
+import { wassceBatch6ScienceSocial } from "./wassceBatch6ScienceSocial";
 import { wassceBatch5LanguageMath } from "./wassceBatch5LanguageMath";
 import { wassceBatch5ScienceSocial } from "./wassceBatch5ScienceSocial";
 import type { TechBankQuestion } from "../academy/techBanks/techBankTypes";
@@ -19542,3 +19544,6 @@ wassceOriginalItems.push(...([
 
 // Batch 5: separately maintained original practice modules.
 wassceOriginalItems.push(...wassceBatch5LanguageMath, ...wassceBatch5ScienceSocial);
+
+// Batch 6: expanded curriculum and written practice.
+wassceOriginalItems.push(...wassceBatch6LanguageMath, ...wassceBatch6ScienceSocial);
