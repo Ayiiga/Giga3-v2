@@ -29,7 +29,7 @@ describe("WASSCE four-core-subject practice banks", () => {
   for (const bank of WASSCE_BANKS) {
     it(`makes ${bank.topic} objective practice available with honest review status`, () => {
       const meta = getExamBankMeta(bank.slug);
-      const questions = getTechBankQuestions(bank.slug);
+      const questions = getTechBankQuestions(bank.slug, { questionType: "mcq" });
       expect(meta?.mcqCount).toBe(questions.length);
       expect(questions.length).toBeGreaterThanOrEqual(bank.minimum);
       const scored = questions.filter((q) => q.reviewStatus === "approved");
