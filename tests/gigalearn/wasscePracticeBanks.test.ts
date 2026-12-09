@@ -3,10 +3,10 @@ import { getExamBankMeta } from "../../web/lib/gigalearn/examPractice/examBankMe
 import { getTechBankQuestions, gradeTechAnswers, listLoadedTechBankSlugs } from "../../web/lib/gigalearn/academy/techBanks/techBankServer";
 
 const WASSCE_BANKS = [
-  { slug: "exam-wassce-english", topic: "English Language", minimum: 60 },
-  { slug: "exam-wassce-core-mathematics", topic: "Core Mathematics", minimum: 20 },
-  { slug: "exam-wassce-integrated-science", topic: "Integrated Science", minimum: 110 },
-  { slug: "exam-wassce-social-studies", topic: "Social Studies", minimum: 90 },
+  { slug: "exam-wassce-english", topic: "English Language", minimum: 400 },
+  { slug: "exam-wassce-core-mathematics", topic: "Core Mathematics", minimum: 400 },
+  { slug: "exam-wassce-integrated-science", topic: "Integrated Science", minimum: 400 },
+  { slug: "exam-wassce-social-studies", topic: "Social Studies", minimum: 400 },
 ] as const;
 
 describe("WASSCE four-core-subject practice banks", () => {
@@ -31,7 +31,7 @@ describe("WASSCE four-core-subject practice banks", () => {
       const meta = getExamBankMeta(bank.slug);
       const questions = getTechBankQuestions(bank.slug, { questionType: "mcq" });
       expect(meta?.mcqCount).toBe(questions.length);
-      expect(questions.length).toBeGreaterThanOrEqual(bank.minimum);
+      expect(questions.length).toBe(bank.minimum);
       const scored = questions.filter((q) => q.reviewStatus === "approved");
       expect(scored.length).toBeGreaterThan(0);
       expect(meta?.approvedQuestionCount).toBe(scored.length);
