@@ -1,3 +1,4 @@
+import { wassceBatch7 } from "./wassceBatch7";
 import { wassceBatch6LanguageMath } from "./wassceBatch6LanguageMath";
 import { wassceBatch6ScienceSocial } from "./wassceBatch6ScienceSocial";
 import { wassceBatch5LanguageMath } from "./wassceBatch5LanguageMath";
@@ -19547,3 +19548,6 @@ wassceOriginalItems.push(...wassceBatch5LanguageMath, ...wassceBatch5ScienceSoci
 
 // Batch 6: expanded curriculum and written practice.
 wassceOriginalItems.push(...wassceBatch6LanguageMath, ...wassceBatch6ScienceSocial);
+
+// Batch 7: all four written practice targets reached.
+wassceOriginalItems.push(...wassceBatch7);
