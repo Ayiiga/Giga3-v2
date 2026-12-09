@@ -16488,7 +16488,7 @@ wassceOriginalItems.push(...([
     "topicLabel": "Integrated Science",
     "curriculumStrand": "Chemistry",
     "curriculumSubStrand": "Chemical equations",
-    "questionText": "Which coefficient belongs before O₂ when balancing 2H₂ + O₂ → 2H₂O?",
+    "questionText": "When H₂ + O₂ → H₂O is balanced using the smallest positive whole-number coefficients, what coefficient is placed before O₂?",
     "options": [
       "2",
       "3",
