@@ -907,15 +907,15 @@
       "title": "WASSCE English Language Practice",
       "sourceDocument": "GigaLearn_WASSCE_English_Current_Syllabus_400.pdf",
       "approvedQuestionCount": 24,
-      "pendingQuestionCount": 289,
-      "mcqCount": 246,
+      "pendingQuestionCount": 339,
+      "mcqCount": 281,
       "trueFalseCount": 0,
       "topics": [
         {
           "id": "wassce-english",
           "label": "English Language",
-          "questionCount": 313,
-          "structuredCount": 67
+          "questionCount": 363,
+          "structuredCount": 82
         }
       ]
     },
@@ -925,15 +925,15 @@
       "title": "WASSCE Core Mathematics Practice",
       "sourceDocument": "GigaLearn_SHS_Mathematics_New_Curriculum_400.pdf",
       "approvedQuestionCount": 15,
-      "pendingQuestionCount": 278,
-      "mcqCount": 226,
+      "pendingQuestionCount": 328,
+      "mcqCount": 262,
       "trueFalseCount": 0,
       "topics": [
         {
           "id": "wassce-core-mathematics",
           "label": "Core Mathematics",
-          "questionCount": 293,
-          "structuredCount": 67
+          "questionCount": 343,
+          "structuredCount": 81
         }
       ]
     },
@@ -943,15 +943,15 @@
       "title": "WASSCE Integrated Science Practice",
       "sourceDocument": "GigaLearn_SHS_General_Science_New_Curriculum_400.pdf",
       "approvedQuestionCount": 12,
-      "pendingQuestionCount": 357,
-      "mcqCount": 279,
+      "pendingQuestionCount": 392,
+      "mcqCount": 304,
       "trueFalseCount": 0,
       "topics": [
         {
           "id": "wassce-integrated-science",
           "label": "Integrated Science",
-          "questionCount": 369,
-          "structuredCount": 90
+          "questionCount": 404,
+          "structuredCount": 100
         }
       ]
     },
@@ -961,15 +961,15 @@
       "title": "WASSCE Social Studies Practice",
       "sourceDocument": "GigaLearn_SHS_Social_Studies_New_Curriculum_400.pdf",
       "approvedQuestionCount": 9,
-      "pendingQuestionCount": 325,
-      "mcqCount": 249,
+      "pendingQuestionCount": 365,
+      "mcqCount": 274,
       "trueFalseCount": 0,
       "topics": [
         {
           "id": "wassce-social-studies",
           "label": "Social Studies",
-          "questionCount": 334,
-          "structuredCount": 85
+          "questionCount": 374,
+          "structuredCount": 100
         }
       ]
     }
