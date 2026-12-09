@@ -1477,3 +1477,1809 @@ wassceOriginalItems.push(...([
     ]
   }
 ] satisfies TechBankQuestion[]));
+
+// WASSCE English expansion: original objective and written revision.
+wassceOriginalItems.push(...([
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-1",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Concord",
+    "questionText": "Neither the drivers nor the conductor ___ willing to accept responsibility.",
+    "options": [
+      "was",
+      "were",
+      "are",
+      "have been"
+    ],
+    "correctIndex": 0,
+    "explanation": "With neither...nor, agreement follows the nearer subject, conductor.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 1,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Concord"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-2",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Concord",
+    "questionText": "A number of applicants ___ submitted their forms already.",
+    "options": [
+      "has",
+      "have",
+      "is",
+      "was"
+    ],
+    "correctIndex": 1,
+    "explanation": "A number of followed by a plural noun takes a plural verb.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 2,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Concord"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-3",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Tense",
+    "questionText": "By next June, Efua ___ at the clinic for ten years.",
+    "options": [
+      "has worked",
+      "had worked",
+      "will have worked",
+      "works"
+    ],
+    "correctIndex": 2,
+    "explanation": "The future perfect indicates completion or accumulated duration by a future point.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 3,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Tense"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-4",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Conditionals",
+    "questionText": "If the alarm had sounded earlier, the occupants ___ sooner.",
+    "options": [
+      "would escape",
+      "will escape",
+      "had escaped",
+      "would have escaped"
+    ],
+    "correctIndex": 3,
+    "explanation": "The unreal past condition takes would have plus a past participle.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 4,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Conditionals"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-5",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Relative clauses",
+    "questionText": "The woman ___ bicycle was stolen reported the incident.",
+    "options": [
+      "whose",
+      "whom",
+      "which",
+      "who"
+    ],
+    "correctIndex": 0,
+    "explanation": "Whose expresses possession.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 5,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Relative clauses"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-6",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Indirect questions",
+    "questionText": "Choose the correct question: Could you explain ___?",
+    "options": [
+      "why did the machine stop",
+      "why the machine stopped",
+      "why does the machine stopped",
+      "why stopped the machine"
+    ],
+    "correctIndex": 1,
+    "explanation": "Embedded questions use statement word order.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 6,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Indirect questions"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-7",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Subjunctive",
+    "questionText": "The committee recommended that each candidate ___ present at the interview.",
+    "options": [
+      "is",
+      "was",
+      "be",
+      "has been"
+    ],
+    "correctIndex": 2,
+    "explanation": "A recommendation may be followed by the mandative subjunctive base form be.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 7,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Subjunctive"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-8",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Comparison",
+    "questionText": "Of the two proposals, the second is the ___.",
+    "options": [
+      "most practical",
+      "much practical",
+      "very practical",
+      "more practical"
+    ],
+    "correctIndex": 3,
+    "explanation": "The comparative form compares two items.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 8,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Comparison"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-9",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Modifiers",
+    "questionText": "Which sentence clearly states that Kojo was carrying the basket?",
+    "options": [
+      "Carrying the basket, Kojo walked past the gate.",
+      "Carrying the basket, the gate was passed by Kojo.",
+      "The gate, carrying the basket, was passed by Kojo.",
+      "Carrying the basket, the path led Kojo to the gate."
+    ],
+    "correctIndex": 0,
+    "explanation": "The introductory participial phrase modifies the following subject, Kojo.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 9,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Modifiers"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-10",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Parallel structure",
+    "questionText": "Choose the sentence with parallel grammatical structure.",
+    "options": [
+      "She enjoys reading, to swim and cycling.",
+      "She enjoys reading, swimming and cycling.",
+      "She enjoys to read, swimming and cycle.",
+      "She enjoys read, to swim and cycling."
+    ],
+    "correctIndex": 1,
+    "explanation": "All three coordinated objects are gerunds.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 10,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Parallel structure"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-11",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Prepositions",
+    "questionText": "The treasurer must account ___ every cedi spent on the project.",
+    "options": [
+      "to",
+      "with",
+      "for",
+      "by"
+    ],
+    "correctIndex": 2,
+    "explanation": "Account for means explain or justify.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 11,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Prepositions"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-12",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Verb patterns",
+    "questionText": "The manager objected to ___ the deadline without consultation.",
+    "options": [
+      "change",
+      "have changed",
+      "be changed",
+      "changing"
+    ],
+    "correctIndex": 3,
+    "explanation": "To here is a preposition and takes a gerund.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 12,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Verb patterns"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-13",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Pronoun reference",
+    "questionText": "In “The committee sent its report to the board, which rejected it,” what does which refer to?",
+    "options": [
+      "the board",
+      "the report",
+      "the committee",
+      "the rejection"
+    ],
+    "correctIndex": 0,
+    "explanation": "The relative clause follows and describes the board.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 13,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Pronoun reference"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-14",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Voice",
+    "questionText": "Choose the passive equivalent of “The technicians are installing the equipment.”",
+    "options": [
+      "The equipment was installed by the technicians.",
+      "The equipment is being installed by the technicians.",
+      "The equipment has been installed by the technicians.",
+      "The equipment is installed by the technicians."
+    ],
+    "correctIndex": 1,
+    "explanation": "Present continuous passive uses is being plus past participle.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 14,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Voice"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-15",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Question tags",
+    "questionText": "The visitors scarcely knew the route, ___?",
+    "options": [
+      "didn't they",
+      "do they",
+      "did they",
+      "weren't they"
+    ],
+    "correctIndex": 2,
+    "explanation": "Scarcely has negative force, so the tag is positive.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 15,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Question tags"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-16",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Vocabulary",
+    "curriculumSubStrand": "Context",
+    "questionText": "The auditor described the missing receipts as a discrepancy. What does discrepancy mean here?",
+    "options": [
+      "an agreement",
+      "a prediction",
+      "a concession",
+      "an inconsistency"
+    ],
+    "correctIndex": 3,
+    "explanation": "A discrepancy is a difference between things expected to agree.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 16,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary",
+      "Context"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-17",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Vocabulary",
+    "curriculumSubStrand": "Context",
+    "questionText": "The lawyer's argument was cogent. Which word is nearest in meaning?",
+    "options": [
+      "convincing",
+      "lengthy",
+      "hesitant",
+      "ambiguous"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cogent describes reasoning that is clear and persuasive.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 17,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary",
+      "Context"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-18",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Vocabulary",
+    "curriculumSubStrand": "Antonyms",
+    "questionText": "Choose the opposite of frugal in the context of spending money.",
+    "options": [
+      "economical",
+      "extravagant",
+      "prudent",
+      "thrifty"
+    ],
+    "correctIndex": 1,
+    "explanation": "A frugal person spends carefully; an extravagant person spends excessively.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 18,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary",
+      "Antonyms"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-19",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Vocabulary",
+    "curriculumSubStrand": "Collocation",
+    "questionText": "Which phrase is standard English?",
+    "options": [
+      "lift an objection",
+      "rise an objection",
+      "raise an objection",
+      "grow an objection"
+    ],
+    "correctIndex": 2,
+    "explanation": "Raise an objection is the conventional collocation.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 19,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary",
+      "Collocation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-20",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Vocabulary",
+    "curriculumSubStrand": "Phrasal verbs",
+    "questionText": "The team decided to put off the inspection until the rains stopped. Put off means ___.",
+    "options": [
+      "cancel permanently",
+      "carry out",
+      "bring forward",
+      "postpone"
+    ],
+    "correctIndex": 3,
+    "explanation": "To put off an event is to delay it.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 20,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary",
+      "Phrasal verbs"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-21",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Vocabulary",
+    "curriculumSubStrand": "Idioms",
+    "questionText": "When the new chairperson broke the ice, the discussion became relaxed. What did she do?",
+    "options": [
+      "Reduced initial social tension",
+      "Ended the discussion abruptly",
+      "Introduced a contentious accusation",
+      "Stopped people from speaking"
+    ],
+    "correctIndex": 0,
+    "explanation": "Breaking the ice means making people feel more comfortable at first.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 21,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary",
+      "Idioms"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-22",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Vocabulary",
+    "curriculumSubStrand": "Register",
+    "questionText": "Which expression is appropriate in a formal report?",
+    "options": [
+      "We found a bunch of weird things.",
+      "The investigation revealed several inconsistencies.",
+      "Things were kind of mixed up.",
+      "You wouldn't believe what we found."
+    ],
+    "correctIndex": 1,
+    "explanation": "The first uses precise neutral formal language.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 22,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary",
+      "Register"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-23",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Vocabulary",
+    "curriculumSubStrand": "Word formation",
+    "questionText": "Which word is the noun corresponding to the adjective resilient?",
+    "options": [
+      "resiliently",
+      "resiliency-free",
+      "resilience",
+      "resilient"
+    ],
+    "correctIndex": 2,
+    "explanation": "Resilience is a noun denoting the capacity to recover.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 23,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary",
+      "Word formation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-24",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Vocabulary",
+    "curriculumSubStrand": "Confusables",
+    "questionText": "The new regulation will ___ the way traders display prices.",
+    "options": [
+      "effect",
+      "affection",
+      "effective",
+      "affect"
+    ],
+    "correctIndex": 3,
+    "explanation": "Affect is a verb meaning influence in this context.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 24,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary",
+      "Confusables"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-25",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Vocabulary",
+    "curriculumSubStrand": "Precision",
+    "questionText": "Which word describes a person who studies birds?",
+    "options": [
+      "ornithologist",
+      "entomologist",
+      "geologist",
+      "botanist"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ornithology is the scientific study of birds.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 25,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary",
+      "Precision"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-26",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Comprehension",
+    "curriculumSubStrand": "Inference",
+    "questionText": "“Although the hall was decorated, the chairs remained stacked and no guests had arrived.” What can reasonably be inferred?",
+    "options": [
+      "The event had been cancelled.",
+      "Preparations were not yet complete.",
+      "The guests had already left.",
+      "The hall had never been used."
+    ],
+    "correctIndex": 1,
+    "explanation": "The chairs are not arranged and guests have yet to arrive.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 26,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Comprehension",
+      "Inference"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-27",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Comprehension",
+    "curriculumSubStrand": "Tone",
+    "questionText": "“What a brilliant idea to leave the only key inside the locked room!” What is the speaker's tone?",
+    "options": [
+      "admiring",
+      "indifferent",
+      "sarcastic",
+      "apologetic"
+    ],
+    "correctIndex": 2,
+    "explanation": "Apparent praise contrasts with an obvious mistake.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 27,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Comprehension",
+      "Tone"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-28",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Comprehension",
+    "curriculumSubStrand": "Purpose",
+    "questionText": "A leaflet compares water-filter methods, explains limitations and gives instructions for maintenance. Its primary purpose is to ___.",
+    "options": [
+      "narrate a personal adventure",
+      "advertise an unspecified brand",
+      "describe an imaginary event",
+      "inform and guide readers"
+    ],
+    "correctIndex": 3,
+    "explanation": "Comparison and instructions supply practical information.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 28,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Comprehension",
+      "Purpose"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-29",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Comprehension",
+    "curriculumSubStrand": "Evidence",
+    "questionText": "“The clinic opened on Sundays after patients reported difficulty attending on weekdays.” Which statement is supported?",
+    "options": [
+      "The change responded to patients' scheduling difficulties.",
+      "The clinic previously opened only at weekends.",
+      "Sunday visits were free of charge.",
+      "Weekday appointments were abolished."
+    ],
+    "correctIndex": 0,
+    "explanation": "The passage explicitly links Sunday opening to reported difficulties.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 29,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Comprehension",
+      "Evidence"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-30",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Comprehension",
+    "curriculumSubStrand": "Reference",
+    "questionText": "“The residents rejected the proposed levy. This prompted the assembly to reconsider its budget.” What does This refer to?",
+    "options": [
+      "the original budget proposal alone",
+      "the residents' rejection of the levy",
+      "the assembly's final decision",
+      "the levy being collected"
+    ],
+    "correctIndex": 1,
+    "explanation": "This refers to the preceding event.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 30,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Comprehension",
+      "Reference"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-31",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Comprehension",
+    "curriculumSubStrand": "Main idea",
+    "questionText": "“The garden produces vegetables for the kitchen. Learners also use it to investigate soil, insects and plant growth.” What is the central idea?",
+    "options": [
+      "The kitchen is responsible for teaching science.",
+      "Insects have destroyed the school garden.",
+      "The garden provides food and learning opportunities.",
+      "Vegetables are grown only for sale."
+    ],
+    "correctIndex": 2,
+    "explanation": "The two stated benefits are food and practical learning.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 31,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Comprehension",
+      "Main idea"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-32",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Summary",
+    "curriculumSubStrand": "Conciseness",
+    "questionText": "Select the most concise accurate version: “At this particular point in time, the bridge is not safe for use.”",
+    "options": [
+      "The bridge has always been unsafe.",
+      "The bridge is now being repaired.",
+      "The bridge is safe at certain times.",
+      "The bridge is currently unsafe."
+    ],
+    "correctIndex": 3,
+    "explanation": "Currently preserves the time qualifier without redundant wording.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 32,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Summary",
+      "Conciseness"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-33",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Summary",
+    "curriculumSubStrand": "Essential information",
+    "questionText": "“After a pump failed, residents shared water from a nearby borehole until repairs were completed.” Which summary preserves the cause and response?",
+    "options": [
+      "Residents used a nearby borehole while the faulty pump was repaired.",
+      "Residents repaired a borehole after sharing a pump.",
+      "The pump failed because residents shared water.",
+      "A new borehole replaced every pump in the area."
+    ],
+    "correctIndex": 0,
+    "explanation": "The key events are pump failure, temporary sharing and repair.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 33,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Summary",
+      "Essential information"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-34",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Writing",
+    "curriculumSubStrand": "Cohesion",
+    "questionText": "“The new library has more books. ___, its opening hours have been extended.” Choose the connector indicating addition.",
+    "options": [
+      "Nevertheless",
+      "Furthermore",
+      "Consequently",
+      "Instead"
+    ],
+    "correctIndex": 1,
+    "explanation": "Furthermore introduces an additional benefit.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 34,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Writing",
+      "Cohesion"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-35",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Writing",
+    "curriculumSubStrand": "Punctuation",
+    "questionText": "Which sentence correctly uses a semicolon between independent clauses?",
+    "options": [
+      "The road; was narrow and steep.",
+      "Because the road was narrow; the bus slowed.",
+      "The road was narrow; the bus proceeded slowly.",
+      "The bus; proceeding slowly along the road."
+    ],
+    "correctIndex": 2,
+    "explanation": "Both sides of the correct semicolon can stand as sentences.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 35,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Writing",
+      "Punctuation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-36",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Writing",
+    "curriculumSubStrand": "Argument",
+    "questionText": "Which statement is a reason supporting a proposal to provide drinking water in schools?",
+    "options": [
+      "Some classrooms are painted blue.",
+      "Schools open at different times across districts.",
+      "A library can contain both fiction and reference books.",
+      "Reliable access to safe water can reduce dehydration during lessons."
+    ],
+    "correctIndex": 3,
+    "explanation": "The reason directly links the proposal with a learner benefit.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 36,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Writing",
+      "Argument"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-37",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Literature",
+    "curriculumSubStrand": "Imagery",
+    "questionText": "“The dry leaves whispered beneath her feet.” Which device attributes a human action to leaves?",
+    "options": [
+      "personification",
+      "hyperbole",
+      "paradox",
+      "allusion"
+    ],
+    "correctIndex": 0,
+    "explanation": "Whispering is a human-like action attributed to leaves.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 37,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Literature",
+      "Imagery"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-38",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Literature",
+    "curriculumSubStrand": "Sound devices",
+    "questionText": "Which expression chiefly illustrates alliteration?",
+    "options": [
+      "The clock struck midnight.",
+      "Bright birds built nests.",
+      "The waves rolled ashore.",
+      "He was as tall as a tree."
+    ],
+    "correctIndex": 1,
+    "explanation": "The initial consonant sound b repeats.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 38,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Literature",
+      "Sound devices"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-39",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Literature",
+    "curriculumSubStrand": "Narrative viewpoint",
+    "questionText": "“I watched the canoe disappear, but I did not know what the fishermen were thinking.” Which viewpoint is used?",
+    "options": [
+      "third-person omniscient",
+      "second-person narration",
+      "first-person limited",
+      "third-person objective"
+    ],
+    "correctIndex": 2,
+    "explanation": "The narrator uses I and cannot access other minds.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 39,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Literature",
+      "Narrative viewpoint"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-mcq-40",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Literature",
+    "curriculumSubStrand": "Dramatic irony",
+    "questionText": "In a play, the audience knows that a letter is forged, but the character receiving it believes it genuine. This is ___.",
+    "options": [
+      "soliloquy",
+      "flashback",
+      "euphemism",
+      "dramatic irony"
+    ],
+    "correctIndex": 3,
+    "explanation": "The audience knows a fact that a character does not.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 40,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Literature",
+      "Dramatic irony"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-written-1",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Sentence transformation",
+    "questionText": "Rewrite in reported speech: “I will deliver the parcel tomorrow,” Akua said.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the model marking points; equivalent correct answers are acceptable.",
+    "maxMarks": 3,
+    "markingGuide": [
+      "Akua said that she would deliver the parcel the following day. (3)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 1,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Sentence transformation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-written-2",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Conditional sentences",
+    "questionText": "Rewrite using unless: If you do not register before Friday, you cannot compete.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the model marking points; equivalent correct answers are acceptable.",
+    "maxMarks": 2,
+    "markingGuide": [
+      "Unless you register before Friday, you cannot compete. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 2,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Conditional sentences"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-written-3",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Editing",
+    "questionText": "Correct the errors in: The list of names were submitted yesterday, but neither of the two forms have been signed.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the model marking points; equivalent correct answers are acceptable.",
+    "maxMarks": 2,
+    "markingGuide": [
+      "The list of names was submitted yesterday. (1)",
+      "Neither of the two forms has been signed. (1)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 3,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Editing"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-written-4",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Voice",
+    "questionText": "Rewrite in the passive voice: The council will announce the successful applicants on Monday.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the model marking points; equivalent correct answers are acceptable.",
+    "maxMarks": 3,
+    "markingGuide": [
+      "The successful applicants will be announced by the council on Monday. (3)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 4,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Voice"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-written-5",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Grammar",
+    "curriculumSubStrand": "Relative clauses",
+    "questionText": "Combine into one sentence using a relative clause: I met a nurse. Her brother teaches at our school.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the model marking points; equivalent correct answers are acceptable.",
+    "maxMarks": 3,
+    "markingGuide": [
+      "I met a nurse whose brother teaches at our school. (3)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 5,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Grammar",
+      "Relative clauses"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-written-6",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Vocabulary",
+    "curriculumSubStrand": "Context",
+    "questionText": "Explain the meaning of reluctant and use it in a sentence that demonstrates the meaning.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the model marking points; equivalent correct answers are acceptable.",
+    "maxMarks": 3,
+    "markingGuide": [
+      "Unwilling or hesitant to do something. (1)",
+      "A grammatical sentence conveying reluctance, e.g. Kofi was reluctant to speak because he feared being misunderstood. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 6,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary",
+      "Context"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-written-7",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Vocabulary",
+    "curriculumSubStrand": "Word formation",
+    "questionText": "Use the appropriate noun and adjective forms of the verb persuade in two separate sentences.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the model marking points; equivalent correct answers are acceptable.",
+    "maxMarks": 4,
+    "markingGuide": [
+      "Noun: persuasion, e.g. Her persuasion encouraged the group to reconsider. (2)",
+      "Adjective: persuasive, e.g. He presented a persuasive argument. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 7,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Vocabulary",
+      "Word formation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-written-8",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Writing",
+    "curriculumSubStrand": "Formal letter",
+    "questionText": "Write the opening paragraph of a letter to a district assembly requesting repair of a damaged footbridge.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the model marking points; equivalent correct answers are acceptable.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Identify the recipient or public authority and purpose of writing. (2)",
+      "Clearly identify the problem and request. (2)",
+      "Use respectful formal language and coherent sentences. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 8,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Writing",
+      "Formal letter"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-written-9",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Writing",
+    "curriculumSubStrand": "Argumentative essay",
+    "questionText": "Write a paragraph arguing for or against a ban on single-use plastics at school.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the model marking points; equivalent correct answers are acceptable.",
+    "maxMarks": 8,
+    "markingGuide": [
+      "State a clear position. (2)",
+      "Develop a relevant reason with an example or explanation. (4)",
+      "Maintain coherence and appropriate language. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 9,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Writing",
+      "Argumentative essay"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-written-10",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Writing",
+    "curriculumSubStrand": "Narrative",
+    "questionText": "Write a short narrative opening in which a character discovers that a planned journey must change unexpectedly.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the model marking points; equivalent correct answers are acceptable.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Establish a credible setting and character. (2)",
+      "Introduce the unexpected complication. (2)",
+      "Use clear, engaging description and coherent tense. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 10,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Writing",
+      "Narrative"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-written-11",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Writing",
+    "curriculumSubStrand": "Article",
+    "questionText": "Write an article introduction and outline three developed points on how young people can use digital technology responsibly.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the model marking points; equivalent correct answers are acceptable.",
+    "maxMarks": 10,
+    "markingGuide": [
+      "Engaging relevant introduction. (2)",
+      "Three developed points such as checking information, protecting personal data and balancing screen time; 2 each. (6)",
+      "Logical organisation and appropriate article register. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 11,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Writing",
+      "Article"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-written-12",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Writing",
+    "curriculumSubStrand": "Speech",
+    "questionText": "Write the opening of a speech encouraging students to report bullying safely.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the model marking points; equivalent correct answers are acceptable.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Appropriate salutation and introduction. (2)",
+      "Clear purpose and supportive message. (2)",
+      "Encourage reporting to trusted adults without blaming affected students. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 12,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Writing",
+      "Speech"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-written-13",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Comprehension",
+    "curriculumSubStrand": "Inference",
+    "questionText": "Read: “Nana checked the sky twice, then moved the chairs into the hall. By evening the courtyard was flooded.” Explain why Nana probably moved the chairs.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the model marking points; equivalent correct answers are acceptable.",
+    "maxMarks": 4,
+    "markingGuide": [
+      "He anticipated rain or flooding. (2)",
+      "His checking the sky and the later flooding support the inference. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 13,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Comprehension",
+      "Inference"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-written-14",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Comprehension",
+    "curriculumSubStrand": "Cause and effect",
+    "questionText": "Read: “When the feeder road was repaired, traders began arriving earlier and vegetables reached the market in better condition.” State two effects and explain one plausible reason.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the model marking points; equivalent correct answers are acceptable.",
+    "maxMarks": 4,
+    "markingGuide": [
+      "Traders arrived earlier. (1)",
+      "Vegetables reached the market in better condition. (1)",
+      "Improved road conditions likely reduced travel delays or damage in transit. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 14,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Comprehension",
+      "Cause and effect"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-written-15",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Comprehension",
+    "curriculumSubStrand": "Tone",
+    "questionText": "Read: “At last, after only three hours of waiting, our punctual bus arrived.” Identify the tone and explain its effect.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the model marking points; equivalent correct answers are acceptable.",
+    "maxMarks": 4,
+    "markingGuide": [
+      "Sarcastic or ironic tone. (2)",
+      "The contrast between punctual and the long delay criticises lateness. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 15,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Comprehension",
+      "Tone"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-written-16",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Summary",
+    "curriculumSubStrand": "Main points",
+    "questionText": "Summarise in one sentence: A school installed rainwater tanks to reduce reliance on piped water. It also introduced regular checks for leaks so that less water would be wasted.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the model marking points; equivalent correct answers are acceptable.",
+    "maxMarks": 4,
+    "markingGuide": [
+      "Mention rainwater tanks reducing reliance on piped water. (2)",
+      "Mention leak checks reducing waste, combined in one concise sentence. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 16,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Summary",
+      "Main points"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-written-17",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Summary",
+    "curriculumSubStrand": "Paraphrase",
+    "questionText": "Rewrite concisely without changing meaning: In spite of the fact that the team had limited funds, it managed to complete the project within the period of time that was available.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the model marking points; equivalent correct answers are acceptable.",
+    "maxMarks": 3,
+    "markingGuide": [
+      "Although the team had limited funds, it completed the project on time. (3)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 17,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Summary",
+      "Paraphrase"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-written-18",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Literature",
+    "curriculumSubStrand": "Poetry",
+    "questionText": "Read: “The moon hung like a silver coin above the roofs.” Identify the literary device and explain its effect.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the model marking points; equivalent correct answers are acceptable.",
+    "maxMarks": 3,
+    "markingGuide": [
+      "Simile. (1)",
+      "The comparison evokes a round, bright or silvery moon and creates a vivid visual image. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 18,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Literature",
+      "Poetry"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-written-19",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Literature",
+    "curriculumSubStrand": "Drama",
+    "questionText": "Explain how a soliloquy differs from dialogue and give a possible dramatic purpose of each.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the model marking points; equivalent correct answers are acceptable.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "A soliloquy reveals a character's thoughts, usually while alone or unheard by others. (2)",
+      "Dialogue is conversation between characters. (2)",
+      "Soliloquy can reveal motives; dialogue can develop conflict or relationships. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 19,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Literature",
+      "Drama"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-english-dec9-expansion-written-20",
+    "courseSlug": "exam-wassce-english",
+    "topicId": "wassce-english",
+    "topicLabel": "English Language",
+    "curriculumStrand": "Literature",
+    "curriculumSubStrand": "Prose",
+    "questionText": "A narrator repeatedly insists that a storm is harmless, although water is rising and neighbours are evacuating. Explain how this may establish an unreliable narrator.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response against the model marking points; equivalent correct answers are acceptable.",
+    "maxMarks": 4,
+    "markingGuide": [
+      "The narrator's claim conflicts with observable evidence. (2)",
+      "Readers may question the narrator's judgement or trustworthiness. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 20,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Literature",
+      "Prose"
+    ]
+  }
+] satisfies TechBankQuestion[]));
