@@ -535,3 +535,32 @@ describe("Technology Learning Hub question banks", () => {
     ).toBe(1092);
   });
 });
+
+describe("December WASSCE written practice", () => {
+  it.each([
+    ["exam-wassce-integrated-science", "wassce-integrated-science", 25, 135],
+    ["exam-wassce-social-studies", "wassce-social-studies", 20, 99],
+  ] as const)("keeps written and objective pools separate for %s", (slug, topicId, count, objectiveCount) => {
+    const written = getTechBankQuestions(slug, { topicId, questionType: "structured", freeTierOnly: true });
+    const objective = getTechBankQuestions(slug, { topicId, questionType: "mcq", freeTierOnly: true });
+    expect(written).toHaveLength(count);
+    expect(objective).toHaveLength(objectiveCount);
+    const topic = getExamBankMeta(slug)?.topics.find((entry) => entry.id === topicId);
+    expect(topic?.structuredCount).toBe(count);
+    expect(topic?.questionCount).toBe(count + objectiveCount);
+    expect(new Set(written.map((q) => q.questionId)).size).toBe(count);
+    for (const item of written) {
+      expect(item.options).toEqual([]);
+      expect(item.correctIndex).toBe(-1);
+      expect(item.maxMarks).toBeGreaterThan(0);
+      expect(item.markingGuide?.length).toBeGreaterThan(0);
+      expect(item.verificationStatus).toBe("awaiting_verification");
+      expect(toPublicTechQuestion(item)).not.toHaveProperty("markingGuide");
+    }
+    const id = written[0]!.questionId;
+    const graded = gradeTechAnswers({ courseSlug: slug, questionIds: [id], answers: { [id]: "My written response" } });
+    expect(graded.maxScore).toBe(0);
+    expect(graded.results[0]?.requiresSelfAssessment).toBe(true);
+    expect(graded.results[0]?.markingGuide?.length).toBeGreaterThan(0);
+  });
+});
