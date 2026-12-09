@@ -534,7 +534,7 @@ export const saveTechPracticeAnswer = mutation({
     const answers = parseAnswers(session.answersJson);
     const showsFeedback = techModeShowsImmediateFeedback(session.mode);
     const savedAnswer = answers[args.questionId];
-    const revealWrittenGuide = session.courseSlug === "exam-bece-prep" && session.mode !== "timed" && bankQuestion.questionType === "structured";
+    const revealWrittenGuide = (session.courseSlug === "exam-bece-prep" || session.courseSlug.startsWith("exam-wassce-")) && session.mode !== "timed" && bankQuestion.questionType === "structured";
     if (revealWrittenGuide && typeof savedAnswer === "string" && savedAnswer.trim()) {
       answerValue = savedAnswer;
     }

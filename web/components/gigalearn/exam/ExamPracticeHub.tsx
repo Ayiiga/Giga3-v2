@@ -76,11 +76,11 @@ export function ExamPracticeHub() {
   const selectedId = selected?.id ?? "";
   const selectedSlug = selected?.slug ?? "";
   const selectedBank = getExamBankMeta(selectedSlug);
-  const catalogTopic = bece?.topics.find((topic) => topic.id === selectedId);
-  const liveTopic = inventory?.find((topic) => topic.id === selectedId);
+  const catalogTopic = exam === "bece" ? bece?.topics.find((topic) => topic.id === selectedId) : selectedBank?.topics[0];
+  const liveTopic = exam === "bece" ? inventory?.find((topic) => topic.id === selectedId) : undefined;
   const writtenCount = liveTopic?.structuredCount ?? catalogTopic?.structuredCount ?? 0;
   const objectiveCount = liveTopic?.mcqCount ?? Math.max(0, (catalogTopic?.questionCount ?? 0) - writtenCount);
-  const subjectCount = exam === "bece"
+  const subjectCount = exam !== "promotion"
     ? (format === "structured" ? writtenCount : objectiveCount)
     : (selectedBank?.pendingQuestionCount ?? 0) + (selectedBank?.approvedQuestionCount ?? 0);
   const available = subjectCount > 0;
@@ -91,7 +91,7 @@ export function ExamPracticeHub() {
   const href = exam === "promotion" && selectedSlug
     ? `/gigalearn/academy/tech/?course=${selectedSlug}&mode=${mode}&count=${count}`
     : selectedSlug
-      ? `${examPracticeHref(selectedSlug, { mode, ...(exam === "bece" ? { topic: selectedId } : {}) })}&count=${freeCount}${exam === "bece" ? `&qtype=${format}` : ""}`
+      ? `${examPracticeHref(selectedSlug, { mode, ...(exam === "bece" ? { topic: selectedId } : exam === "wassce" && catalogTopic ? { topic: catalogTopic.id } : {}) })}&count=${freeCount}${exam !== "promotion" ? `&qtype=${format}` : ""}`
       : "/gigalearn/exam/";
 
   function changeExam(value: Exam) {
@@ -144,12 +144,12 @@ export function ExamPracticeHub() {
         </label>
       </section>
 
-      {exam === "bece" && <fieldset className="space-y-2">
+      {exam !== "promotion" && <fieldset className="space-y-2">
         <legend className="text-sm font-bold text-slate-950">Question type</legend>
         <div className="grid grid-cols-2 gap-2">
-          {([{ id: "mcq", label: "Objective", total: objectiveCount }, { id: "structured", label: "Short / written answer", total: writtenCount }] as const).map((item) => <button key={item.id} type="button" aria-pressed={format === item.id} onClick={() => { setFormat(item.id); setCount("50"); }} className={`min-h-16 rounded-xl border-2 p-2 text-left text-sm font-bold ${format === item.id ? "border-violet-600 bg-violet-50 text-violet-950" : "border-slate-200 bg-white text-slate-800"}`}><span className="block">{item.label}</span><span className="block text-xs font-normal text-slate-700">{item.total} {item.total === 1 ? "question" : "questions"}{item.total === 0 ? " · not available yet" : ""}</span></button>)}
+          {([{ id: "mcq", label: "Objective", total: objectiveCount }, { id: "structured", label: "Short / written answer", total: writtenCount }] as const).map((item) => <button key={item.id} type="button" aria-pressed={format === item.id} onClick={() => { setFormat(item.id); setCount("50"); if (item.id === "structured" && mode === "revision") setMode("practice_test"); }} disabled={item.total === 0} className={`min-h-16 rounded-xl border-2 p-2 text-left text-sm font-bold ${format === item.id ? "border-violet-600 bg-violet-50 text-violet-950" : "border-slate-200 bg-white text-slate-800"}`}><span className="block">{item.label}</span><span className="block text-xs font-normal text-slate-700">{item.total} {item.total === 1 ? "question" : "questions"}{item.total === 0 ? " · not available yet" : ""}</span></button>)}
         </div>
-        {!inventory && <p className="text-xs text-slate-600">Showing last published catalogue counts; live availability may differ.</p>}
+        {exam === "bece" && !inventory && <p className="text-xs text-slate-600">Showing last published catalogue counts; live availability may differ.</p>}
       </fieldset>}
       <section className="space-y-3" aria-label="Practice mode">
         <div className="grid grid-cols-3 gap-2 sm:gap-3">
@@ -157,7 +157,7 @@ export function ExamPracticeHub() {
             { id: "practice_test" as const, label: "Practice", detail: "Learn & get feedback", Icon: Target },
             { id: "timed" as const, label: "Timed", detail: "Real exam feel", Icon: Timer },
             { id: "revision" as const, label: "Revision", detail: "Retry missed questions", Icon: RotateCcw },
-          ]).map(({ id, label, detail, Icon }) => (
+          ]).filter(({ id }) => !(exam !== "promotion" && format === "structured" && id === "revision")).map(({ id, label, detail, Icon }) => (
             <button key={id} type="button" onClick={() => setMode(id)} aria-pressed={mode === id}
               className={`flex min-h-[88px] flex-col items-center justify-center gap-1 rounded-2xl border-2 px-1 py-3 text-center transition ${mode === id ? "border-violet-600 bg-violet-50 text-violet-900 shadow-sm" : "border-slate-200 bg-white text-slate-900"}`}>
               <span className="flex items-center gap-1.5 font-extrabold"><Icon className="h-6 w-6 text-violet-700" />{label}</span>
