@@ -3,6 +3,20 @@ import type { BlogPost } from "./types";
 /** Metadata-only registry — article bodies live in web/content/blog/*.tsx */
 export const BLOG_POST_REGISTRY: readonly BlogPost[] = [
   {
+    slug: "gigasocial-awards-five-original-posts-creator-checklist",
+    title: "GigaSocial Awards: How to Prepare Five Posts That Show Your Original Work",
+    seoTitle: "GigaSocial Awards Creator Checklist for Original Posts",
+    description: "Prepare five original GigaSocial posts, check permissions and understand how version 2 handles nominations, referrals and voting.",
+    excerpt: "Use this checklist to organise your best work, record permissions and check the GigaSocial Awards season rules before you enter or ask supporters to vote.",
+    category: "GigaSocial Awards",
+    tags: ["GigaSocial Awards", "Ghanaian creators", "original content", "creator portfolio"],
+    author: "Giga3 AI Editorial Team",
+    publishedAt: "2026-12-09",
+    featuredImage: "/images/blog/gigasocial-awards-original-work.jpg",
+    featuredImageAlt: "Ghanaian basket weaver recording her work with a smartphone on a tripod",
+    keywords: ["GigaSocial Awards", "original posts", "creator checklist"],
+  },
+  {
     slug: "ghana-national-ai-strategy-opportunities-students-businesses",
     title: "Ghana’s National AI Strategy: What It Means for Students, Workers and Businesses",
     seoTitle: "Ghana National AI Strategy 2025–2035: What It Means for You",
