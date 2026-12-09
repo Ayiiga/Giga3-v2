@@ -16028,3 +16028,1673 @@ wassceOriginalItems.push(...([
     ]
   }
 ] satisfies TechBankQuestion[]));
+
+// Batch 3 integrated science.
+wassceOriginalItems.push(...([
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-1",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Cell structure",
+    "questionText": "Which organelle contains digestive enzymes that break down worn-out components in a typical animal cell?",
+    "options": [
+      "Lysosome",
+      "Ribosome",
+      "Centrosome",
+      "Nucleolus"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lysosomes contain hydrolytic enzymes for intracellular digestion.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 1,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Cell structure"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-2",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Cell metabolism",
+    "questionText": "Which organelle is the main site of aerobic ATP production in a typical eukaryotic cell?",
+    "options": [
+      "Golgi apparatus",
+      "Mitochondrion",
+      "Nucleus",
+      "Vacuole"
+    ],
+    "correctIndex": 1,
+    "explanation": "Most ATP from aerobic respiration is produced by oxidative phosphorylation in mitochondria.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 2,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Cell metabolism"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-3",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Membrane transport",
+    "questionText": "A mineral ion moves into a root cell against its concentration gradient. Which process can achieve this?",
+    "options": [
+      "Simple diffusion",
+      "Osmosis",
+      "Active transport",
+      "Facilitated diffusion alone"
+    ],
+    "correctIndex": 2,
+    "explanation": "Active transport uses energy to move substances against their gradients.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 3,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Membrane transport"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-4",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Cell division",
+    "questionText": "What normally happens to chromosome number in daughter cells after mitosis of a diploid body cell?",
+    "options": [
+      "It becomes haploid.",
+      "It becomes triploid.",
+      "It doubles permanently.",
+      "It remains diploid."
+    ],
+    "correctIndex": 3,
+    "explanation": "Mitosis separates replicated chromosomes to maintain chromosome number in each daughter cell.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 4,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Cell division"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-5",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Photosynthesis",
+    "questionText": "Why is a leaf destarched before an experiment testing the effect of light on starch formation?",
+    "options": [
+      "To reduce pre-existing starch that could affect the result",
+      "To remove all chlorophyll from the leaf",
+      "To increase the concentration of atmospheric oxygen",
+      "To stop water transport permanently"
+    ],
+    "correctIndex": 0,
+    "explanation": "Destarching reduces stored starch so detected starch can be attributed to the test conditions.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 5,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Photosynthesis"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-6",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Plant nutrition",
+    "questionText": "Why can magnesium deficiency cause yellowing in plant leaves?",
+    "options": [
+      "Magnesium directly replaces carbon dioxide in photosynthesis.",
+      "Magnesium is a component of chlorophyll.",
+      "Magnesium forms the cellulose of cell walls.",
+      "Magnesium is the only element in starch."
+    ],
+    "correctIndex": 1,
+    "explanation": "Chlorophyll contains magnesium; deficiency can impair chlorophyll formation.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 6,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Plant nutrition"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-7",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Digestive system",
+    "questionText": "What is the principal digestive role of bile salts?",
+    "options": [
+      "Hydrolysing starch to maltose directly",
+      "Breaking proteins into amino acids directly",
+      "Emulsifying fats to increase their exposed surface area",
+      "Converting glucose into glycogen"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bile salts disperse fat into smaller droplets, facilitating lipase action.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 7,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Digestive system"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-8",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Blood",
+    "questionText": "Which component of blood is principally responsible for transporting oxygen?",
+    "options": [
+      "Platelets",
+      "Blood plasma proteins",
+      "Neutrophils",
+      "Red blood cells"
+    ],
+    "correctIndex": 3,
+    "explanation": "Haemoglobin within red cells binds and transports oxygen.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 8,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Blood"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-9",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Kidney",
+    "questionText": "Which process initially moves small solutes and water from glomerular blood into Bowman's capsule?",
+    "options": [
+      "Ultrafiltration",
+      "Peristalsis",
+      "Osmotic pumping of proteins",
+      "Phagocytosis"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hydrostatic pressure drives ultrafiltration through the glomerular filtration barrier.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 9,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Kidney"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-10",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Endocrine system",
+    "questionText": "Which hormone generally lowers blood glucose concentration after a meal?",
+    "options": [
+      "Glucagon",
+      "Insulin",
+      "Adrenaline",
+      "Thyroxine"
+    ],
+    "correctIndex": 1,
+    "explanation": "Insulin promotes glucose uptake and storage.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 10,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Endocrine system"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-11",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Nervous system",
+    "questionText": "Which part of a neurone conducts impulses away from the cell body toward other cells?",
+    "options": [
+      "Dendrite",
+      "Nucleus",
+      "Axon",
+      "Synaptic cleft"
+    ],
+    "correctIndex": 2,
+    "explanation": "The axon transmits impulses away from the soma.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 11,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Nervous system"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-12",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Ecology",
+    "questionText": "What is the role of decomposers in the carbon cycle?",
+    "options": [
+      "They permanently remove all atmospheric carbon dioxide.",
+      "They manufacture carbon atoms from minerals.",
+      "They stop respiration in other organisms.",
+      "They break down organic material and return carbon compounds to the environment."
+    ],
+    "correctIndex": 3,
+    "explanation": "Decomposition recycles carbon in dead organic matter.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 12,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Ecology"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-13",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Atomic structure",
+    "questionText": "A neutral atom loses two electrons. What is the resulting charge?",
+    "options": [
+      "2+",
+      "2−",
+      "0",
+      "1+"
+    ],
+    "correctIndex": 0,
+    "explanation": "Removing two negative charges gives a net positive charge of two.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 13,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Atomic structure"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-14",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Periodic table",
+    "questionText": "Which trend generally occurs across Period 3 from sodium to chlorine?",
+    "options": [
+      "Number of occupied electron shells increases.",
+      "Atomic radius decreases.",
+      "Atomic number decreases.",
+      "Number of valence electrons stays constant."
+    ],
+    "correctIndex": 1,
+    "explanation": "Increasing effective nuclear attraction pulls electrons in the same principal shell closer.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 14,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Periodic table"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-15",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Bonding",
+    "questionText": "Which interaction is chiefly responsible for the relatively high boiling point of water compared with hydrogen sulfide?",
+    "options": [
+      "Ionic bonding between water molecules",
+      "Metallic bonding between oxygen atoms",
+      "Hydrogen bonding between water molecules",
+      "Covalent bonding between different water molecules"
+    ],
+    "correctIndex": 2,
+    "explanation": "Water molecules form relatively strong intermolecular hydrogen bonds.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 15,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Bonding"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-16",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Chemical equations",
+    "questionText": "Which coefficient belongs before O₂ when balancing 2H₂ + O₂ → 2H₂O?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "1"
+    ],
+    "correctIndex": 3,
+    "explanation": "Two oxygen atoms occur on each side with coefficient one.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 16,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Chemical equations"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-17",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Reactivity",
+    "questionText": "Which metal can displace copper from aqueous copper(II) sulfate under suitable conditions?",
+    "options": [
+      "Iron",
+      "Silver",
+      "Gold",
+      "Platinum"
+    ],
+    "correctIndex": 0,
+    "explanation": "Iron is more reactive than copper and can reduce Cu²⁺ ions.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 17,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Reactivity"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-18",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Acids and bases",
+    "questionText": "Which indicator is typically pink in an alkaline solution and colourless in a sufficiently acidic one?",
+    "options": [
+      "Blue litmus",
+      "Phenolphthalein",
+      "Methyl orange",
+      "Universal indicator paper"
+    ],
+    "correctIndex": 1,
+    "explanation": "Phenolphthalein changes from colourless to pink over its alkaline transition range.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 18,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Acids and bases"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-19",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Gas preparation",
+    "questionText": "Which gas turns limewater milky when bubbled through it in moderate amounts?",
+    "options": [
+      "Nitrogen",
+      "Oxygen",
+      "Carbon dioxide",
+      "Hydrogen"
+    ],
+    "correctIndex": 2,
+    "explanation": "Carbon dioxide reacts with calcium hydroxide to form insoluble calcium carbonate.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 19,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Gas preparation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-20",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Reaction rates",
+    "questionText": "What does a catalyst do in a chemical reaction?",
+    "options": [
+      "Increases the enthalpy change of the reaction",
+      "Changes the equilibrium constant at fixed temperature",
+      "Permanently becomes a product in the balanced equation",
+      "Provides a pathway with lower activation energy"
+    ],
+    "correctIndex": 3,
+    "explanation": "A catalyst lowers the activation barrier without changing thermodynamic equilibrium.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 20,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Reaction rates"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-21",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Solubility",
+    "questionText": "A saturated solution is cooled and crystals form. What explains the crystallisation of a solute whose solubility decreases on cooling?",
+    "options": [
+      "The solution can hold less dissolved solute at the lower temperature.",
+      "Cooling creates new solute atoms.",
+      "The solvent changes entirely into solute.",
+      "The solute becomes permanently insoluble at every temperature."
+    ],
+    "correctIndex": 0,
+    "explanation": "Excess solute separates when the equilibrium solubility falls.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 21,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Solubility"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-22",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Organic chemistry",
+    "questionText": "Which functional group is present in ethanoic acid?",
+    "options": [
+      "Amino",
+      "Carboxyl",
+      "Ester",
+      "Aldehyde"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ethanoic acid contains the −COOH group.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 22,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Organic chemistry"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-23",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Stoichiometry",
+    "questionText": "How many oxygen atoms occur in one formula unit of Al₂(SO₄)₃?",
+    "options": [
+      "4",
+      "7",
+      "12",
+      "16"
+    ],
+    "correctIndex": 2,
+    "explanation": "Three sulfate groups each contain four oxygen atoms.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 23,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Stoichiometry"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-24",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Motion",
+    "questionText": "What does the gradient of a velocity-time graph represent?",
+    "options": [
+      "Displacement",
+      "Momentum",
+      "Kinetic energy",
+      "Acceleration"
+    ],
+    "correctIndex": 3,
+    "explanation": "Acceleration is the rate of change of velocity with time.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 24,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Motion"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-25",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Motion",
+    "questionText": "What does the signed area under a velocity-time graph represent?",
+    "options": [
+      "Displacement",
+      "Acceleration",
+      "Force",
+      "Power"
+    ],
+    "correctIndex": 0,
+    "explanation": "Integrating velocity over time gives displacement.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 25,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Motion"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-26",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Forces",
+    "questionText": "A book rests on a horizontal table. If its weight is 20 N and no other vertical forces act, what is the normal reaction?",
+    "options": [
+      "20 N downward",
+      "20 N upward",
+      "0 N",
+      "40 N upward"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vertical equilibrium requires an equal upward reaction.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 26,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Forces"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-27",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Pressure",
+    "questionText": "Why does a dam wall generally need to be thicker near its base?",
+    "options": [
+      "Atmospheric pressure disappears at the surface.",
+      "Water density becomes zero near the surface.",
+      "Water pressure increases with depth.",
+      "Gravity acts only at the bottom."
+    ],
+    "correctIndex": 2,
+    "explanation": "Hydrostatic gauge pressure equals ρgh.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 27,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Pressure"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-28",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Buoyancy",
+    "questionText": "A fully submerged object displaces 0.002 m³ of water. Given water density 1000 kg/m³ and g=10 m/s², what is the upthrust?",
+    "options": [
+      "2 N",
+      "200 N",
+      "0.2 N",
+      "20 N"
+    ],
+    "correctIndex": 3,
+    "explanation": "Archimedes' principle gives upthrust=ρVg=20 N.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 28,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Buoyancy"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-29",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Energy",
+    "questionText": "A 4 kg body moves at 3 m/s. Find its kinetic energy.",
+    "options": [
+      "18 J",
+      "12 J",
+      "36 J",
+      "6 J"
+    ],
+    "correctIndex": 0,
+    "explanation": "KE=½mv²=½×4×9=18 J.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 29,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Energy"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-30",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Electricity",
+    "questionText": "A current of 0.5 A flows through a conductor for 120 seconds. How much charge passes?",
+    "options": [
+      "240 C",
+      "60 C",
+      "0.00417 C",
+      "120.5 C"
+    ],
+    "correctIndex": 1,
+    "explanation": "Q=It=0.5×120.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 30,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Electricity"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-31",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Electrical power",
+    "questionText": "A lamp operates at 12 V and draws 0.25 A. Find its power.",
+    "options": [
+      "48 W",
+      "12.25 W",
+      "3 W",
+      "0.0208 W"
+    ],
+    "correctIndex": 2,
+    "explanation": "P=VI=12×0.25.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 31,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Electrical power"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-32",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Optics",
+    "questionText": "An object is placed beyond twice the focal length of a converging lens. Which description fits the image on the other side?",
+    "options": [
+      "Virtual, upright and enlarged",
+      "Real, upright and enlarged",
+      "Virtual, inverted and diminished",
+      "Real, inverted and diminished"
+    ],
+    "correctIndex": 3,
+    "explanation": "A convex lens forms a reduced inverted real image between F and 2F.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 32,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Optics"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-33",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Waves",
+    "questionText": "Which property of light explains why white light separates into colours in a prism?",
+    "options": [
+      "Different wavelengths refract by different amounts.",
+      "All wavelengths travel identically in every medium.",
+      "Light has no wave properties.",
+      "A prism emits all colours chemically."
+    ],
+    "correctIndex": 0,
+    "explanation": "Dispersion occurs because refractive index depends on wavelength.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 33,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Waves"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-34",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Electromagnetism",
+    "questionText": "Which change increases the induced emf when a magnet is moved through a coil, other conditions constant?",
+    "options": [
+      "Hold the magnet stationary in the coil.",
+      "Move the magnet faster.",
+      "Reduce the number of turns.",
+      "Replace the magnet with a nonmagnetic rod."
+    ],
+    "correctIndex": 1,
+    "explanation": "A faster change of magnetic flux increases induced emf.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 34,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Electromagnetism"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-35",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Soil pH",
+    "questionText": "A soil test gives pH 5.0. Which amendment can generally raise the pH when applied appropriately?",
+    "options": [
+      "Elemental sulfur",
+      "Ammonium sulfate",
+      "Agricultural lime",
+      "Acidic irrigation solution"
+    ],
+    "correctIndex": 2,
+    "explanation": "Liming materials neutralise soil acidity.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 35,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Soil pH"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-36",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Soil texture",
+    "questionText": "Which soil texture has the greatest proportion of the smallest mineral particles?",
+    "options": [
+      "Sand",
+      "Gravel",
+      "Loamy sand",
+      "Clay"
+    ],
+    "correctIndex": 3,
+    "explanation": "Clay particles are smaller than silt and sand.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 36,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Soil texture"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-37",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Farm tools",
+    "questionText": "Which implement is especially suited to loosening soil and controlling weeds between crop rows?",
+    "options": [
+      "Hoe",
+      "Secateurs",
+      "Watering can",
+      "Sickle"
+    ],
+    "correctIndex": 0,
+    "explanation": "A hoe cultivates soil and removes weeds.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 37,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Farm tools"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-38",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Crop production",
+    "questionText": "Why should planting depth be suitable for seed size and species?",
+    "options": [
+      "All seeds must germinate without any oxygen.",
+      "Seeds need suitable moisture, aeration and a manageable distance to emerge.",
+      "Deep planting always accelerates emergence.",
+      "Seed depth determines the crop's genetic variety."
+    ],
+    "correctIndex": 1,
+    "explanation": "Excessively shallow or deep planting can impair establishment.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 38,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Crop production"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-39",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Animal nutrition",
+    "questionText": "Which feeding component mainly supplies readily available energy in a typical livestock ration?",
+    "options": [
+      "Trace minerals",
+      "Vitamins",
+      "Carbohydrates",
+      "Water"
+    ],
+    "correctIndex": 2,
+    "explanation": "Carbohydrates are a major dietary energy source.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 39,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Animal nutrition"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-mcq-40",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Animal health",
+    "questionText": "Why should newly acquired animals be quarantined before mixing them with an established herd?",
+    "options": [
+      "To ensure immediate genetic uniformity",
+      "To eliminate the need for future vaccinations",
+      "To increase the herd's stocking density",
+      "To allow observation for disease and reduce transmission risk"
+    ],
+    "correctIndex": 3,
+    "explanation": "Quarantine helps identify and manage infectious disease risks before mixing.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 40,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Animal health"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-written-1",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Experimental methods",
+    "questionText": "Describe a controlled experiment to investigate whether light is needed for starch formation in a leaf.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent scientifically valid answers are accepted.",
+    "maxMarks": 8,
+    "markingGuide": [
+      "Destarch a healthy plant in darkness. (1)",
+      "Cover part of a leaf on both sides with opaque material and expose plant to light. (2)",
+      "Remove leaf, kill it in hot water, decolourise using ethanol in a water bath away from flames, rinse and add iodine under supervision. (3)",
+      "Exposed region turns blue-black; covered region remains yellow-brown if starch is absent. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 1,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Experimental methods"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-written-2",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Nutrition",
+    "questionText": "Explain how the villi of the small intestine are adapted for nutrient absorption.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent scientifically valid answers are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Numerous villi and microvilli increase surface area. (2)",
+      "Thin epithelium provides a short transport distance. (2)",
+      "Blood capillaries carry away water-soluble nutrients; lacteals receive much absorbed lipid. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 2,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Nutrition"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-written-3",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Respiration",
+    "questionText": "Compare inhalation and exhalation at rest in humans with respect to the diaphragm, thoracic volume and air pressure.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent scientifically valid answers are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Inhalation: diaphragm contracts and flattens; exhalation: relaxes and domes. (2)",
+      "Thoracic volume increases during inhalation and decreases during exhalation. (2)",
+      "Pressure in lungs falls below atmospheric pressure on inhalation and rises above it on exhalation. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 3,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Respiration"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-written-4",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Biology",
+    "curriculumSubStrand": "Disease prevention",
+    "questionText": "Explain three ways communities can reduce the spread of cholera.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent scientifically valid answers are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Provide safe treated drinking water. (2)",
+      "Improve sanitation and prevent faecal contamination of water and food. (2)",
+      "Promote handwashing with soap and safe food preparation. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 4,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Biology",
+      "Disease prevention"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-written-5",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Atomic structure",
+    "questionText": "An ion has 16 protons, 18 electrons and 16 neutrons. Determine its atomic number, mass number and ionic charge.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent scientifically valid answers are accepted.",
+    "maxMarks": 4,
+    "markingGuide": [
+      "Atomic number=16. (1)",
+      "Mass number=16+16=32. (2)",
+      "Charge=16−18=−2. (1)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 5,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Atomic structure"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-written-6",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Stoichiometry",
+    "questionText": "Calculate the number of moles and mass of oxygen gas in 11.2 dm³ at STP, using molar gas volume 22.4 dm³/mol and O=16.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent scientifically valid answers are accepted.",
+    "maxMarks": 4,
+    "markingGuide": [
+      "n=11.2/22.4=0.5 mol. (2)",
+      "Molar mass O₂=32 g/mol. (1)",
+      "Mass=0.5×32=16 g. (1)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 6,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Stoichiometry"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-written-7",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Acids and bases",
+    "questionText": "Describe how you would prepare dry copper(II) sulfate crystals from copper(II) oxide and dilute sulfuric acid in a supervised laboratory.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent scientifically valid answers are accepted.",
+    "maxMarks": 7,
+    "markingGuide": [
+      "Warm dilute acid carefully and add excess copper(II) oxide while stirring. (2)",
+      "Filter away excess insoluble oxide. (2)",
+      "Concentrate filtrate gently, cool to crystallise, filter and dry crystals. (3)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 7,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Acids and bases"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-written-8",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Chemistry",
+    "curriculumSubStrand": "Redox",
+    "questionText": "For the reaction Mg + 2HCl → MgCl₂ + H₂, identify the species oxidised and reduced, with electron-transfer explanations.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent scientifically valid answers are accepted.",
+    "maxMarks": 4,
+    "markingGuide": [
+      "Mg is oxidised: Mg → Mg²⁺+2e⁻. (2)",
+      "Hydrogen ions are reduced: 2H⁺+2e⁻→H₂. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 8,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Chemistry",
+      "Redox"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-written-9",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Motion",
+    "questionText": "A vehicle accelerates uniformly from rest to 15 m/s in 5 s, then maintains that speed for 12 s. Calculate total distance.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent scientifically valid answers are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Acceleration stage average speed=7.5 m/s. (2)",
+      "First distance=7.5×5=37.5 m. (2)",
+      "Constant-speed distance=15×12=180 m. (1)",
+      "Total=217.5 m. (1)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 9,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Motion"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-written-10",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Pressure",
+    "questionText": "A diver is 4 m below the surface of freshwater. Given density 1000 kg/m³, g=10 m/s² and atmospheric pressure 100,000 Pa, calculate gauge and absolute pressures.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent scientifically valid answers are accepted.",
+    "maxMarks": 5,
+    "markingGuide": [
+      "Gauge=ρgh=1000×10×4=40,000 Pa. (3)",
+      "Absolute=100,000+40,000=140,000 Pa. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 10,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Pressure"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-written-11",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Machines",
+    "questionText": "A pulley system lifts a 300 N load through 0.6 m while an effort of 100 N moves through 2.4 m. Calculate useful work, input work and efficiency.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent scientifically valid answers are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Useful work=300×0.6=180 J. (2)",
+      "Input=100×2.4=240 J. (2)",
+      "Efficiency=180/240×100=75%. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 11,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Machines"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-written-12",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Physics",
+    "curriculumSubStrand": "Waves",
+    "questionText": "A sound echo returns 0.8 s after a pulse is emitted toward a wall. If sound speed is 340 m/s, find the distance to the wall and explain why the total travelled distance must be halved.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent scientifically valid answers are accepted.",
+    "maxMarks": 5,
+    "markingGuide": [
+      "Round-trip distance=340×0.8=272 m. (2)",
+      "The sound travels to the wall and back, covering twice the one-way distance. (2)",
+      "Distance=136 m. (1)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 12,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Physics",
+      "Waves"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-written-13",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Crop production",
+    "questionText": "Explain three advantages of mulching a vegetable garden and one precaution when applying organic mulch.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent scientifically valid answers are accepted.",
+    "maxMarks": 8,
+    "markingGuide": [
+      "Reduces evaporation and conserves moisture. (2)",
+      "Suppresses many weeds by blocking light. (2)",
+      "Protects soil against raindrop impact or adds organic matter as it decomposes. (2)",
+      "Avoid placing thick wet mulch against stems; other relevant precaution accepted. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 13,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Crop production"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-written-14",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Farm management",
+    "questionText": "A farmer harvests 360 kg of maize from 0.6 hectares. Of this, 12% is lost before sale. Calculate yield per hectare and saleable mass.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent scientifically valid answers are accepted.",
+    "maxMarks": 5,
+    "markingGuide": [
+      "Yield=360/0.6=600 kg/ha. (2)",
+      "Loss=360×0.12=43.2 kg. (2)",
+      "Saleable mass=316.8 kg. (1)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 14,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Farm management"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-integrated-science-dec9-batch3-written-15",
+    "courseSlug": "exam-wassce-integrated-science",
+    "topicId": "wassce-integrated-science",
+    "topicLabel": "Integrated Science",
+    "curriculumStrand": "Agricultural Science",
+    "curriculumSubStrand": "Animal health",
+    "questionText": "Explain three benefits of maintaining clean drinking-water facilities for farm animals.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your response with the marking guide; equivalent scientifically valid answers are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Reduces exposure to disease-causing contamination. (2)",
+      "Encourages adequate water intake for physiological functions. (2)",
+      "Supports feed consumption and productivity while reducing avoidable illness. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 15,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Agricultural Science",
+      "Animal health"
+    ]
+  }
+] satisfies TechBankQuestion[]));
