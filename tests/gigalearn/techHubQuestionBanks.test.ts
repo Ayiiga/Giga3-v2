@@ -538,15 +538,27 @@ describe("Technology Learning Hub question banks", () => {
 
 describe("December WASSCE written practice", () => {
   it.each([
-    ["exam-wassce-english", "wassce-english", 100, 310],
-    ["exam-wassce-core-mathematics", "wassce-core-mathematics", 100, 296],
-    ["exam-wassce-integrated-science", "wassce-integrated-science", 100, 324],
-    ["exam-wassce-social-studies", "wassce-social-studies", 100, 294],
+    ["exam-wassce-english", "wassce-english", 100, 400],
+    ["exam-wassce-core-mathematics", "wassce-core-mathematics", 100, 400],
+    ["exam-wassce-integrated-science", "wassce-integrated-science", 100, 400],
+    ["exam-wassce-social-studies", "wassce-social-studies", 100, 400],
   ] as const)("keeps written and objective pools separate for %s", (slug, topicId, count, objectiveCount) => {
     const written = getTechBankQuestions(slug, { topicId, questionType: "structured", freeTierOnly: true });
     const objective = getTechBankQuestions(slug, { topicId, questionType: "mcq", freeTierOnly: true });
     expect(written).toHaveLength(count);
     expect(objective).toHaveLength(objectiveCount);
+    expect(new Set([...written, ...objective].map((item) => item.questionId)).size).toBe(count + objectiveCount);
+    const finalObjective = objective.filter((item) => item.questionId.includes("-issue888-"));
+    const finalCounts: Record<string, number> = { "exam-wassce-english": 90, "exam-wassce-core-mathematics": 104, "exam-wassce-integrated-science": 76, "exam-wassce-social-studies": 106 };
+    expect(finalObjective).toHaveLength(finalCounts[slug]);
+    for (const item of finalObjective) {
+      expect(item.options).toHaveLength(4);
+      expect(new Set(item.options).size).toBe(4);
+      expect(item.correctIndex).toBeGreaterThanOrEqual(0);
+      expect(item.correctIndex).toBeLessThan(4);
+      expect(item.explanation.trim().length).toBeGreaterThan(0);
+      expect(toPublicTechQuestion(item)).not.toHaveProperty("correctIndex");
+    }
     const topic = getExamBankMeta(slug)?.topics.find((entry) => entry.id === topicId);
     expect(topic?.structuredCount).toBe(count);
     expect(topic?.questionCount).toBe(count + objectiveCount);
