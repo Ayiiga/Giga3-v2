@@ -2150,7 +2150,7 @@ wassceOriginalItems.push(...([
     "questionText": "Which word is the noun corresponding to the adjective resilient?",
     "options": [
       "resiliently",
-      "resiliency-free",
+      "resile",
       "resilience",
       "resilient"
     ],
@@ -6017,16 +6017,16 @@ wassceOriginalItems.push(...([
     "topicId": "wassce-integrated-science",
     "topicLabel": "Integrated Science",
     "curriculumStrand": "Agricultural Science",
-    "curriculumSubStrand": "Soil",
-    "questionText": "Which soil property is most directly improved by adding well-decomposed organic matter to sandy soil?",
+    "curriculumSubStrand": "Soil leaching",
+    "questionText": "After repeated heavy rain, soluble nitrate is carried from topsoil into deeper layers beyond the roots of a crop. What is this process called?",
     "options": [
-      "Sand grain diameter",
-      "Bedrock depth",
-      "Water-holding capacity",
-      "Mineral particle density"
+      "Capillary rise",
+      "Mineralisation",
+      "Leaching",
+      "Nitrogen fixation"
     ],
     "correctIndex": 2,
-    "explanation": "Organic matter increases moisture retention.",
+    "explanation": "Leaching is the downward movement of dissolved substances with percolating water.",
     "difficulty": "intermediate",
     "questionType": "mcq",
     "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
@@ -6038,7 +6038,7 @@ wassceOriginalItems.push(...([
     "tags": [
       "original_practice",
       "Agricultural Science",
-      "Soil"
+      "Soil leaching"
     ]
   },
   {
