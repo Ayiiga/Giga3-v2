@@ -941,14 +941,15 @@
       "title": "WASSCE Integrated Science Practice",
       "sourceDocument": "GigaLearn_SHS_General_Science_New_Curriculum_400.pdf",
       "approvedQuestionCount": 12,
-      "pendingQuestionCount": 123,
+      "pendingQuestionCount": 148,
       "mcqCount": 135,
       "trueFalseCount": 0,
       "topics": [
         {
           "id": "wassce-integrated-science",
           "label": "Integrated Science",
-          "questionCount": 135
+          "questionCount": 160,
+          "structuredCount": 25
         }
       ]
     },
@@ -958,14 +959,15 @@
       "title": "WASSCE Social Studies Practice",
       "sourceDocument": "GigaLearn_SHS_Social_Studies_New_Curriculum_400.pdf",
       "approvedQuestionCount": 9,
-      "pendingQuestionCount": 90,
+      "pendingQuestionCount": 110,
       "mcqCount": 99,
       "trueFalseCount": 0,
       "topics": [
         {
           "id": "wassce-social-studies",
           "label": "Social Studies",
-          "questionCount": 99
+          "questionCount": 119,
+          "structuredCount": 20
         }
       ]
     }
