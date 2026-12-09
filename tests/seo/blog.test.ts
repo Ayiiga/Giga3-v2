@@ -44,7 +44,7 @@ describe("blog slug aliases for Search Console / title-inferred URLs", () => {
 
 describe("blog post registry", () => {
   it("has the published articles with valid categories", () => {
-    expect(BLOG_POST_REGISTRY).toHaveLength(37);
+    expect(BLOG_POST_REGISTRY).toHaveLength(38);
     const slugs = BLOG_POST_REGISTRY.map((p) => p.slug);
     expect(slugs).toContain("best-ai-tools-in-ghana-2026");
     expect(slugs).toContain("ai-for-bece-wassce-preparation-ghana");
@@ -74,6 +74,7 @@ describe("blog post registry", () => {
     expect(slugs).toContain("gemini-ai-login-guide");
     expect(slugs).toContain("dollar-to-cedi-usd-ghs-conversion-guide");
     expect(slugs).toContain("how-to-make-money-as-a-content-creator-in-ghana");
+    expect(slugs).toContain("gigasocial-awards-five-original-posts-creator-checklist");
     expect(slugs).toContain("gigasocial-awards-nomination-voting-guide");
     expect(slugs).toContain("gigalearn-academy-courses-guide");
     expect(slugs).toContain("gigalearn-foundation-practicals");
@@ -91,7 +92,7 @@ describe("blog post registry", () => {
 
   it("exposes posts with hrefs and reading time", () => {
     const posts = getRegistryBlogPosts();
-    expect(posts).toHaveLength(37);
+    expect(posts).toHaveLength(38);
     for (const post of posts) {
       expect(post.href).toBe(`/blog/${post.slug}/`);
       expect(post.readingTime).toMatch(/min read/);
