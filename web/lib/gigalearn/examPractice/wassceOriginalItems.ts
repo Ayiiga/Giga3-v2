@@ -12699,3 +12699,1672 @@ wassceOriginalItems.push(...([
     ]
   }
 ] satisfies TechBankQuestion[]));
+
+// Batch 3 mathematics.
+wassceOriginalItems.push(...([
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-1",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Number",
+    "curriculumSubStrand": "Sets",
+    "questionText": "In a class, 24 learners take Art, 19 take Music and 8 take both. If 5 take neither, how many learners are in the class?",
+    "options": [
+      "40",
+      "48",
+      "35",
+      "51"
+    ],
+    "correctIndex": 0,
+    "explanation": "24+19−8+5=40.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 1,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number",
+      "Sets"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-2",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Number",
+    "curriculumSubStrand": "Fractions",
+    "questionText": "What fraction of 2½ is 3/8?",
+    "options": [
+      "15/16",
+      "3/20",
+      "3/5",
+      "5/3"
+    ],
+    "correctIndex": 1,
+    "explanation": "Divide 3/8 by 5/2 to obtain 3/20.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 2,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number",
+      "Fractions"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-3",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Number",
+    "curriculumSubStrand": "Percentages",
+    "questionText": "A salary after a 12% increase is GH₵1680. What was the salary before the increase?",
+    "options": [
+      "GH₵1478.40",
+      "GH₵1881.60",
+      "GH₵1500",
+      "GH₵1560"
+    ],
+    "correctIndex": 2,
+    "explanation": "1680/1.12=1500.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 3,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number",
+      "Percentages"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-4",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Number",
+    "curriculumSubStrand": "Rates",
+    "questionText": "A car uses 8 litres of fuel per 100 km. How far can it travel on 30 litres at this rate?",
+    "options": [
+      "240 km",
+      "300 km",
+      "400 km",
+      "375 km"
+    ],
+    "correctIndex": 3,
+    "explanation": "30×100/8=375.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 4,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number",
+      "Rates"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-5",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Number",
+    "curriculumSubStrand": "Standard form",
+    "questionText": "Evaluate (6×10⁷)/(1.5×10⁻²), giving the result in standard form.",
+    "options": [
+      "4×10⁹",
+      "4×10⁵",
+      "9×10⁹",
+      "4×10⁻⁹"
+    ],
+    "correctIndex": 0,
+    "explanation": "6/1.5=4 and 7−(−2)=9.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 5,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number",
+      "Standard form"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-6",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Number",
+    "curriculumSubStrand": "Indices",
+    "questionText": "Solve 2^(x+1)=32^(x−1).",
+    "options": [
+      "2/3",
+      "3/2",
+      "1",
+      "4/3"
+    ],
+    "correctIndex": 1,
+    "explanation": "32=2⁵, so x+1=5x−5 and x=6/4.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 6,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number",
+      "Indices"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-7",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Number",
+    "curriculumSubStrand": "Logarithms",
+    "questionText": "Solve log₂(x−1)=3.",
+    "options": [
+      "7",
+      "8",
+      "9",
+      "6"
+    ],
+    "correctIndex": 2,
+    "explanation": "x−1=2³=8.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 7,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number",
+      "Logarithms"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-8",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Number",
+    "curriculumSubStrand": "Surds",
+    "questionText": "Simplify (√7+√3)(√7−√3).",
+    "options": [
+      "10",
+      "√4",
+      "2√21",
+      "4"
+    ],
+    "correctIndex": 3,
+    "explanation": "Difference of squares gives 7−3=4.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 8,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number",
+      "Surds"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-9",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Number",
+    "curriculumSubStrand": "Number bases",
+    "questionText": "What is the value of the digit 3 in 1324₅, expressed in base ten?",
+    "options": [
+      "75",
+      "15",
+      "375",
+      "3"
+    ],
+    "correctIndex": 0,
+    "explanation": "The digit is in the 5² place, so its value is 3×25.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 9,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number",
+      "Number bases"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-10",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Number",
+    "curriculumSubStrand": "Financial arithmetic",
+    "questionText": "A loan of GH₵8000 attracts GH₵1440 simple interest in three years. Find the annual interest rate.",
+    "options": [
+      "18%",
+      "6%",
+      "4.5%",
+      "9%"
+    ],
+    "correctIndex": 1,
+    "explanation": "Rate=1440/(8000×3)×100=6%.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 10,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number",
+      "Financial arithmetic"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-11",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Expansion",
+    "questionText": "Expand (2a−3b)².",
+    "options": [
+      "4a²−9b²",
+      "4a²−6ab+9b²",
+      "4a²−12ab+9b²",
+      "4a²+12ab+9b²"
+    ],
+    "correctIndex": 2,
+    "explanation": "Use (u−v)²=u²−2uv+v².",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 11,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Expansion"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-12",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Factorisation",
+    "questionText": "Factorise 4p²−25q².",
+    "options": [
+      "(4p−5q)(p+5q)",
+      "(2p−5q)²",
+      "(4p−25q)(p+q)",
+      "(2p−5q)(2p+5q)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Difference of two squares.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 12,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Factorisation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-13",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Linear equations",
+    "questionText": "Solve 0.4x−1.2=0.1x+0.6.",
+    "options": [
+      "6",
+      "3",
+      "4.5",
+      "−6"
+    ],
+    "correctIndex": 0,
+    "explanation": "0.3x=1.8.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 13,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Linear equations"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-14",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Simultaneous equations",
+    "questionText": "If x+y=11 and x²−y²=33, find x.",
+    "options": [
+      "4",
+      "7",
+      "8",
+      "6"
+    ],
+    "correctIndex": 1,
+    "explanation": "Since (x−y)(x+y)=33, x−y=3. Add equations to get 2x=14.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 14,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Simultaneous equations"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-15",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Quadratic equations",
+    "questionText": "For which value of k does x²−6x+k=0 have equal real roots?",
+    "options": [
+      "36",
+      "3",
+      "9",
+      "−9"
+    ],
+    "correctIndex": 2,
+    "explanation": "Discriminant 36−4k=0.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 15,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Quadratic equations"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-16",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Algebraic fractions",
+    "questionText": "Simplify 1/(x−1)−1/(x+1), for x≠±1.",
+    "options": [
+      "−2/(x²−1)",
+      "2x/(x²−1)",
+      "1/(x²−1)",
+      "2/(x²−1)"
+    ],
+    "correctIndex": 3,
+    "explanation": "The numerator is (x+1)−(x−1)=2.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 16,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Algebraic fractions"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-17",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Inequalities",
+    "questionText": "How many integers satisfy −3<x≤2?",
+    "options": [
+      "5",
+      "4",
+      "6",
+      "3"
+    ],
+    "correctIndex": 0,
+    "explanation": "They are −2,−1,0,1,2.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 17,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Inequalities"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-18",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Variation",
+    "questionText": "y varies directly as √x. If y=12 when x=9, find y when x=25.",
+    "options": [
+      "100/3",
+      "20",
+      "36",
+      "15"
+    ],
+    "correctIndex": 1,
+    "explanation": "y=k√x; k=4, so y=4×5.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 18,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Variation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-19",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Functions",
+    "questionText": "Given f(x)=3x+2 and g(x)=x², find g(f(2)).",
+    "options": [
+      "14",
+      "36",
+      "64",
+      "100"
+    ],
+    "correctIndex": 2,
+    "explanation": "f(2)=8 and g(8)=64.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 19,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Functions"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-20",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Sequences",
+    "questionText": "The sum of the first n terms of a sequence is Sₙ=n²+2n. Find its fourth term.",
+    "options": [
+      "24",
+      "8",
+      "7",
+      "9"
+    ],
+    "correctIndex": 3,
+    "explanation": "a₄=S₄−S₃=24−15=9.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 20,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Sequences"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-21",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Graphs",
+    "questionText": "At what point do y=2x+3 and y=−x+9 intersect?",
+    "options": [
+      "(2,7)",
+      "(3,9)",
+      "(1,5)",
+      "(4,11)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Equate expressions: 3x=6, so x=2 and y=7.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 21,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Graphs"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-22",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Angles",
+    "questionText": "An isosceles triangle has vertex angle 46°. What is each base angle?",
+    "options": [
+      "46°",
+      "67°",
+      "134°",
+      "72°"
+    ],
+    "correctIndex": 1,
+    "explanation": "Remaining 134° is divided equally.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 22,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Angles"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-23",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Circle geometry",
+    "questionText": "A tangent touches a circle at T and O is its centre. What is the angle between OT and the tangent?",
+    "options": [
+      "45°",
+      "60°",
+      "90°",
+      "180°"
+    ],
+    "correctIndex": 2,
+    "explanation": "The tangent is perpendicular to the radius at the contact point.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 23,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Circle geometry"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-24",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Polygons",
+    "questionText": "Find the sum of the interior angles of a decagon.",
+    "options": [
+      "1800°",
+      "1260°",
+      "1620°",
+      "1440°"
+    ],
+    "correctIndex": 3,
+    "explanation": "(10−2)×180=1440.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 24,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Polygons"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-25",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Triangles",
+    "questionText": "A triangle has sides 6 cm, 8 cm and 11 cm. How is it classified by its largest angle?",
+    "options": [
+      "Obtuse-angled",
+      "Right-angled",
+      "Acute-angled",
+      "Equiangular"
+    ],
+    "correctIndex": 0,
+    "explanation": "11²=121 exceeds 6²+8²=100.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 25,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Triangles"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-26",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Mensuration",
+    "questionText": "Find the area of a trapezium whose parallel sides are 9 cm and 15 cm, separated by 7 cm.",
+    "options": [
+      "168 cm²",
+      "84 cm²",
+      "42 cm²",
+      "105 cm²"
+    ],
+    "correctIndex": 1,
+    "explanation": "Area=½(9+15)×7.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 26,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Mensuration"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-27",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Prisms",
+    "questionText": "A triangular prism has a cross-sectional area of 28 cm² and length 15 cm. Find its volume.",
+    "options": [
+      "210 cm³",
+      "43 cm³",
+      "420 cm³",
+      "840 cm³"
+    ],
+    "correctIndex": 2,
+    "explanation": "Volume is cross-sectional area times length.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 27,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Prisms"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-28",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Spheres",
+    "questionText": "Find the volume of a sphere of diameter 6 cm.",
+    "options": [
+      "288π cm³",
+      "27π cm³",
+      "12π cm³",
+      "36π cm³"
+    ],
+    "correctIndex": 3,
+    "explanation": "Radius is 3; volume=4π(27)/3.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 28,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Spheres"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-29",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Coordinate geometry",
+    "questionText": "What is the distance between points (−2,−3) and (2,5)?",
+    "options": [
+      "4√5",
+      "12",
+      "8√2",
+      "√12"
+    ],
+    "correctIndex": 0,
+    "explanation": "Difference vector (4,8); distance √80=4√5.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 29,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Coordinate geometry"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-30",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Transformations",
+    "questionText": "Rotate (3,−2) by 90° anticlockwise about the origin.",
+    "options": [
+      "(−2,−3)",
+      "(2,3)",
+      "(−3,2)",
+      "(3,2)"
+    ],
+    "correctIndex": 1,
+    "explanation": "Rule (x,y)→(−y,x).",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 30,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Transformations"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-31",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Bearings",
+    "questionText": "A point lies due south-west of a reference point. What is its three-figure bearing?",
+    "options": [
+      "135°",
+      "315°",
+      "225°",
+      "045°"
+    ],
+    "correctIndex": 2,
+    "explanation": "South-west is halfway between 180° and 270°.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 31,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Bearings"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-32",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Trigonometry",
+    "questionText": "If sin θ=0.6 for acute θ, calculate cos θ.",
+    "options": [
+      "0.4",
+      "0.36",
+      "1.2",
+      "0.8"
+    ],
+    "correctIndex": 3,
+    "explanation": "cos²θ=1−0.36=0.64; positive root is 0.8.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 32,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Trigonometry"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-33",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Statistics and Probability",
+    "curriculumSubStrand": "Mode",
+    "questionText": "The values 1,2,3,4 occur 3,7,7,2 times respectively. What are the modes?",
+    "options": [
+      "2 and 3",
+      "2 only",
+      "3 only",
+      "7"
+    ],
+    "correctIndex": 0,
+    "explanation": "The greatest frequency occurs at both 2 and 3.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 33,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Statistics and Probability",
+      "Mode"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-34",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Statistics and Probability",
+    "curriculumSubStrand": "Mean",
+    "questionText": "A group of 12 has mean mark 15, and another group of 8 has mean mark 20. Find the combined mean.",
+    "options": [
+      "17.5",
+      "17",
+      "18",
+      "16"
+    ],
+    "correctIndex": 1,
+    "explanation": "Combined total=180+160=340; divide by 20.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 34,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Statistics and Probability",
+      "Mean"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-35",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Statistics and Probability",
+    "curriculumSubStrand": "Data presentation",
+    "questionText": "Which graph is suitable for representing frequencies of continuous data grouped into unequal intervals?",
+    "options": [
+      "Pie chart using class midpoint as angle",
+      "Line graph of individual unordered values",
+      "Histogram using frequency density",
+      "Bar chart with equal heights for all classes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Frequency density makes each bar's area proportional to frequency.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 35,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Statistics and Probability",
+      "Data presentation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-36",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Statistics and Probability",
+    "curriculumSubStrand": "Probability",
+    "questionText": "A card is chosen at random from a standard 52-card deck. What is the probability of a king or a heart?",
+    "options": [
+      "17/52",
+      "1/13",
+      "1/4",
+      "4/13"
+    ],
+    "correctIndex": 3,
+    "explanation": "4 kings+13 hearts−1 overlap=16 cards; 16/52=4/13.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 36,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Statistics and Probability",
+      "Probability"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-37",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Statistics and Probability",
+    "curriculumSubStrand": "Probability",
+    "questionText": "A box contains 5 white and 3 black counters. A counter is drawn, replaced, then another is drawn. Find the probability of two black counters.",
+    "options": [
+      "9/64",
+      "3/28",
+      "3/8",
+      "15/64"
+    ],
+    "correctIndex": 0,
+    "explanation": "Replacement preserves the 3/8 probability; square it.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 37,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Statistics and Probability",
+      "Probability"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-38",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Statistics and Probability",
+    "curriculumSubStrand": "Expected frequency",
+    "questionText": "A fair die is rolled 180 times. What is the expected number of rolls showing a multiple of 3?",
+    "options": [
+      "30",
+      "60",
+      "90",
+      "120"
+    ],
+    "correctIndex": 1,
+    "explanation": "Two of six faces qualify; 180×2/6=60.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 38,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Statistics and Probability",
+      "Expected frequency"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-39",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Statistics and Probability",
+    "curriculumSubStrand": "Range",
+    "questionText": "All observations in a data set are multiplied by −3. How does the range change?",
+    "options": [
+      "It is multiplied by −3.",
+      "It decreases by 3.",
+      "It is multiplied by 3.",
+      "It remains unchanged."
+    ],
+    "correctIndex": 2,
+    "explanation": "The distance between extrema scales by the absolute multiplier.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 39,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Statistics and Probability",
+      "Range"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-mcq-40",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Statistics and Probability",
+    "curriculumSubStrand": "Probability",
+    "questionText": "Events A and B are mutually exclusive, with P(A)=0.35 and P(B)=0.45. Find P(neither A nor B).",
+    "options": [
+      "0.80",
+      "0.1575",
+      "0.55",
+      "0.20"
+    ],
+    "correctIndex": 3,
+    "explanation": "Disjoint union has probability 0.80; its complement is 0.20.",
+    "difficulty": "intermediate",
+    "questionType": "mcq",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 40,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Statistics and Probability",
+      "Probability"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-written-1",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Number",
+    "curriculumSubStrand": "Financial arithmetic",
+    "questionText": "A trader marks goods costing GH₵600 up by 40% and then offers a 10% discount. Find selling price and percentage profit on cost.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your solution with the marking guide; equivalent correct methods are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Marked price=840. (2)",
+      "Selling price=756. (2)",
+      "Profit percentage=156/600×100=26%. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 1,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number",
+      "Financial arithmetic"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-written-2",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Number",
+    "curriculumSubStrand": "Bounds",
+    "questionText": "A rectangular sheet is measured as 12 cm by 8 cm, each to the nearest centimetre. Find its minimum possible area and upper bound for area.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your solution with the marking guide; equivalent correct methods are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "Length bounds 11.5≤L<12.5; width 7.5≤W<8.5. (2)",
+      "Minimum=11.5×7.5=86.25 cm². (2)",
+      "Upper bound=12.5×8.5=106.25 cm². (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 2,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number",
+      "Bounds"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-written-3",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Number",
+    "curriculumSubStrand": "Indices",
+    "questionText": "Solve 9^(x−1)=27^(2x+1).",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your solution with the marking guide; equivalent correct methods are accepted.",
+    "maxMarks": 4,
+    "markingGuide": [
+      "Write as powers of 3. (1)",
+      "2x−2=6x+3. (2)",
+      "x=−5/4. (1)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 3,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number",
+      "Indices"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-written-4",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Number",
+    "curriculumSubStrand": "Sets",
+    "questionText": "In a group of 50, 28 take French and 23 take Computing; 9 take neither. Determine the intersection and number taking exactly one.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your solution with the marking guide; equivalent correct methods are accepted.",
+    "maxMarks": 4,
+    "markingGuide": [
+      "Union=50−9=41. (1)",
+      "Intersection=28+23−41=10. (2)",
+      "Exactly one=41−10=31. (1)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 4,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Number",
+      "Sets"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-written-5",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Quadratic equations",
+    "questionText": "Solve x²+4x−1=0 by completing the square.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your solution with the marking guide; equivalent correct methods are accepted.",
+    "maxMarks": 5,
+    "markingGuide": [
+      "x²+4x=1. (1)",
+      "(x+2)²=5. (2)",
+      "x=−2±√5. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 5,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Quadratic equations"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-written-6",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Linear programming",
+    "questionText": "A school buys x notebooks and y pens. It can spend GH₵100, notebooks cost GH₵5 and pens GH₵2. It requires at least 6 notebooks and 10 pens. Write all constraints and find the maximum number of pens if it buys exactly 6 notebooks.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your solution with the marking guide; equivalent correct methods are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "5x+2y≤100. (2)",
+      "x≥6, y≥10, x and y integers. (2)",
+      "At x=6, 2y≤70; maximum 35 pens. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 6,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Linear programming"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-written-7",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Functions",
+    "questionText": "For f(x)=2x−1 and g(x)=x+4, solve f(g(x))=g(f(x))+6.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your solution with the marking guide; equivalent correct methods are accepted.",
+    "maxMarks": 6,
+    "markingGuide": [
+      "f(g(x))=2x+7. (2)",
+      "g(f(x))=2x+3. (2)",
+      "Equality would require 2x+7=2x+9, impossible; no solution. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 7,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Functions"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-written-8",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Algebra",
+    "curriculumSubStrand": "Sequences",
+    "questionText": "A student saves GH₵10 in week one and increases weekly savings by GH₵3 each week. In which week will weekly savings reach GH₵40, and what total will be saved by that week?",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your solution with the marking guide; equivalent correct methods are accepted.",
+    "maxMarks": 5,
+    "markingGuide": [
+      "10+3(n−1)=40. (2)",
+      "n=11. (1)",
+      "Total=11(10+40)/2=275 cedis. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 8,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Algebra",
+      "Sequences"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-written-9",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Circle geometry",
+    "questionText": "An angle at the circumference subtending a particular minor arc is 35°. Find the angle at the centre subtending that arc and the reflex central angle.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your solution with the marking guide; equivalent correct methods are accepted.",
+    "maxMarks": 4,
+    "markingGuide": [
+      "Central angle=2×35=70°. (2)",
+      "Reflex angle=360−70=290°. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 9,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Circle geometry"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-written-10",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Trigonometry",
+    "questionText": "From a point 20 m from the base of a vertical building on level ground, the angle of elevation to the roof is 35°. Find its height to one decimal place.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your solution with the marking guide; equivalent correct methods are accepted.",
+    "maxMarks": 4,
+    "markingGuide": [
+      "tan35°=h/20. (2)",
+      "h=20tan35°. (1)",
+      "h≈14.0 m. (1)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 10,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Trigonometry"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-written-11",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Mensuration",
+    "questionText": "A cylindrical tank radius 0.7 m and height 2 m is open at the top. Calculate the area of metal needed, in terms of π, ignoring thickness and waste.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your solution with the marking guide; equivalent correct methods are accepted.",
+    "maxMarks": 5,
+    "markingGuide": [
+      "Base area=0.49π. (2)",
+      "Curved area=2π×0.7×2=2.8π. (2)",
+      "Total=3.29π m². (1)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 11,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Mensuration"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-written-12",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Geometry and Mensuration",
+    "curriculumSubStrand": "Vectors",
+    "questionText": "Given u=(3,4) and v=(−2,1), calculate 3u−2v and its magnitude.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your solution with the marking guide; equivalent correct methods are accepted.",
+    "maxMarks": 5,
+    "markingGuide": [
+      "3u=(9,12), 2v=(−4,2). (2)",
+      "Difference=(13,10). (2)",
+      "Magnitude=√269. (1)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 12,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Geometry and Mensuration",
+      "Vectors"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-written-13",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Statistics and Probability",
+    "curriculumSubStrand": "Data interpretation",
+    "questionText": "A survey records daily travel times in minutes: 10,12,15,15,18,20,25. Find median, mode and range, then explain why the mean may be influenced by a very long additional trip.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your solution with the marking guide; equivalent correct methods are accepted.",
+    "maxMarks": 5,
+    "markingGuide": [
+      "Median=15. (1)",
+      "Mode=15. (1)",
+      "Range=15. (1)",
+      "Mean uses every numerical value; a very large added value pulls it upward. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 13,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Statistics and Probability",
+      "Data interpretation"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-written-14",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Statistics and Probability",
+    "curriculumSubStrand": "Probability",
+    "questionText": "A bag holds 4 red, 5 yellow and 1 green ball. Find the probability of drawing no yellow in two successive draws without replacement.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your solution with the marking guide; equivalent correct methods are accepted.",
+    "maxMarks": 5,
+    "markingGuide": [
+      "Five non-yellow balls initially. (1)",
+      "P(first non-yellow)=5/10; P(second)=4/9. (2)",
+      "Product=20/90=2/9. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 14,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Statistics and Probability",
+      "Probability"
+    ]
+  },
+  {
+    "questionId": "exam-wassce-core-mathematics-dec9-batch3-written-15",
+    "courseSlug": "exam-wassce-core-mathematics",
+    "topicId": "wassce-core-mathematics",
+    "topicLabel": "Core Mathematics",
+    "curriculumStrand": "Statistics and Probability",
+    "curriculumSubStrand": "Frequency distribution",
+    "questionText": "A factory records defects per item: 0,1,2,3, with frequencies 16,9,4,1. Calculate the mean number of defects and percentage of items with at least one defect.",
+    "options": [],
+    "correctIndex": -1,
+    "explanation": "Compare your solution with the marking guide; equivalent correct methods are accepted.",
+    "maxMarks": 5,
+    "markingGuide": [
+      "Total=30, weighted defects=0+9+8+3=20. (2)",
+      "Mean=20/30=2/3. (1)",
+      "14/30×100=46⅔%. (2)"
+    ],
+    "difficulty": "intermediate",
+    "questionType": "structured",
+    "sourceDocument": "Original GigaLearn WASSCE-style practice; not an official WAEC examination",
+    "sourceQuestionNumber": 15,
+    "reviewStatus": "pending_review",
+    "sourceType": "original_practice",
+    "verificationStatus": "awaiting_verification",
+    "publicationStatus": "published_practice",
+    "tags": [
+      "original_practice",
+      "Statistics and Probability",
+      "Frequency distribution"
+    ]
+  }
+] satisfies TechBankQuestion[]));
