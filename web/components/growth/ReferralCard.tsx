@@ -6,6 +6,7 @@ import { useMutation, useQuery } from "convex/react";
 import { Copy, Gift, Users } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { InviteShareActions } from "@/components/growth/InviteShareActions";
 
 export function ReferralCard() {
   const sessionToken = getSessionToken();
@@ -22,7 +23,7 @@ export function ReferralCard() {
 
   const shareUrl =
     typeof window !== "undefined" && info?.referralCode
-      ? `${window.location.origin}/chat/login?ref=${info.referralCode}`
+      ? `https://www.giga3ai.com/chat/login?ref=${encodeURIComponent(info.referralCode)}`
       : "";
 
   async function handleCopy() {
@@ -49,7 +50,7 @@ export function ReferralCard() {
         <h3 className="font-semibold">Invite friends</h3>
       </div>
       <p className="mt-2 text-sm text-muted">
-        Share Giga3 with friends. They get bonus credits, and you earn rewards when they join.
+        Invite friends to Giga3 AI. Eligible referred accounts can receive 5 bonus credits when they redeem your code.
       </p>
 
       {info?.referralCode && (
@@ -67,12 +68,14 @@ export function ReferralCard() {
         </div>
       )}
 
+      {shareUrl && <InviteShareActions url={shareUrl} kind="referral" />}
+
       <div className="mt-3 flex items-center gap-4 text-xs text-muted">
         <span className="flex items-center gap-1">
           <Users className="h-3.5 w-3.5" aria-hidden />
           {info?.referralCount ?? 0} referrals
         </span>
-        <span>{info?.totalRewardCredits ?? 0} credits earned</span>
+        <span>{info?.totalRewardCredits ?? 0} credits awarded to invited users</span>
       </div>
 
       <div className="mt-4 border-t border-border pt-4">
