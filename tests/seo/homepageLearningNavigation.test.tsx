@@ -1,0 +1,54 @@
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { Hero } from "../../web/components/sections/Hero";
+import { LEARNING_WORLDS } from "../../web/lib/gigalearn/learningWorlds";
+import { PRODUCT_CATALOG } from "../../web/lib/seo/productCatalog";
+import { FREE_SIGNUP_HREF } from "../../web/lib/payments/marketingPricing";
+
+describe("public education-first homepage", () => {
+  const html = renderToStaticMarkup(<Hero />);
+  it("renders one clear headline and crawlable links to major products", () => {
+    expect(html.match(/<h1[ >]/g)).toHaveLength(1);
+    for (const href of [
+      "/gigalearn/exam/", "/gigalearn/exam/bece/", "/gigalearn/exam/wassce/",
+      "/gigalearn/exam/promotion/", "/gigalearn/academy/workspace/",
+      "/gigalearn/academy/courses/", "/gigalearn/academy/my/", "/gigalearn/creators/",
+      "/gigalearn/learn/", "/gigalearn/resources/", "/gigasocial/awards/",
+      "/chat/", "/creator-studio/", "/documents/", "/business/", "/marketplace/",
+      "/blog/", "/pricing/", "/legal/privacy/", "/legal/security/", "/help/",
+    ]) expect(html).toContain(`href="${href}"`);
+    expect(html).toContain(`href="${FREE_SIGNUP_HREF.replace(/&/g, "&amp;")}"`);
+  });
+  it("covers the public product catalogue and additional education and support routes", () => {
+    const hrefs = Array.from(html.matchAll(/href="([^"]+)"/g), match => match[1].replace(/\/$/, ""));
+    for (const product of PRODUCT_CATALOG) {
+      // Academy workspace and courses are the primary direct destinations;
+      // the public Academy catalogue must also be reachable.
+      expect(hrefs).toContain(product.href.replace(/\/$/, ""));
+    }
+    for (const href of [
+      "/gigalearn/?tab=teacher", "/gigalearn/?tab=parent", "/gigalearn/?tab=insight",
+      "/gigalearn/?tab=my-learning", "/gigalearn/academy/tech/", "/gigalearn/academy/certificates/",
+      "/gigalearn/academy/verify/", "/install/", "/features/", "/about/", "/contact/",
+      "/legal/terms/", "/study-guides/",
+    ]) expect(html).toContain(`href="${href}"`);
+  });
+  it("distinguishes browser-local workspace returns from signed-in Academy records", () => {
+    expect(html).toContain('href="/gigalearn/academy/workspace/#progress"');
+    expect(html).toContain('href="/gigalearn/academy/workspace/#certificates"');
+    expect(html).toContain("Workspace progress (this browser)");
+    expect(html).toContain("Workspace certificates (this browser)");
+    expect(html).toContain("Account courses");
+    expect(html).toContain("Account certificates");
+    expect(html).toContain("browser-local Academy activities");
+  });
+  it("links every real learning world and preserves honest product copy", () => {
+    for (const world of LEARNING_WORLDS) {
+      expect(html).toContain(`href="/gigalearn/?world=${world.id}"`);
+      expect(html).toContain(world.title);
+    }
+    expect(html).not.toMatch(/guaranteed prizes|accredited certificate|unlimited premium|href="\/(?:gigaedits?|media|admin)\//i);
+    expect(html).toContain("Premium tools use credits");
+  });
+});
