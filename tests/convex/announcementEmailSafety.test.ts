@@ -509,7 +509,7 @@ describe("eligibility, segmentation, and tip campaign keys", () => {
     expect(create.bullets.join(" ")).toContain("CV");
     expect(social.ctaPath).toBe("/gigasocial/awards/");
     expect(social.lead).toContain("apply or nominate");
-    expect(social.bullets.join(" ")).toContain("free public votes");
+    expect(social.bullets.join(" ")).toContain("current published rules");
     expect(general.bullets.join(" ")).toContain("Teacher Promotion");
     expect(general.bullets.join(" ")).toContain("research papers");
   });
