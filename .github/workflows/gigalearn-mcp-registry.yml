@@ -1,0 +1,90 @@
+name: Publish GigaLearn to Official MCP Registry
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - integrations/gigalearn-chatgpt/server.json
+      - .github/workflows/gigalearn-mcp-registry.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gigalearn-mcp-registry
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'Ayiiga/Giga3-v2' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify live MCP
+        working-directory: integrations/gigalearn-chatgpt
+        run: |
+          npm ci --omit=dev --ignore-scripts
+          npm run smoke -- https://www.giga3ai.com/mcp
+  publish:
+    needs: verify
+    if: github.repository == 'Ayiiga/Giga3-v2' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned official publisher
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/modelcontextprotocol/registry/releases/download/v1.8.23/mcp-publisher_linux_amd64.tar.gz \
+            -o "$RUNNER_TEMP/mcp-publisher.tar.gz"
+          echo "d338561760933e87af6dfce4673b0b9e76d2bb7b954f8d090a9285a77a2d449c  $RUNNER_TEMP/mcp-publisher.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/mcp-publisher.tar.gz" -C "$RUNNER_TEMP" mcp-publisher
+      - name: Validate metadata and publish via GitHub OIDC
+        working-directory: integrations/gigalearn-chatgpt
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/mcp-publisher" validate server.json
+          version="$(jq -er '.version' server.json)"
+          name="$(jq -er '.name | @uri' server.json)"
+          url="https://registry.modelcontextprotocol.io/v0.1/servers/$name/versions/$version"
+          existing="$RUNNER_TEMP/registry-existing.json"
+          code="$(curl --silent --show-error --retry 3 -o "$existing" -w '%{http_code}' "$url")"
+          if [ "$code" = 200 ]; then
+            # A repeat run may verify an identical listing but must never overwrite one.
+            jq -e --slurpfile expected server.json '
+              .server.name == $expected[0].name and
+              .server.version == $expected[0].version and
+              .server.title == $expected[0].title and
+              .server.description == $expected[0].description and
+              .server.remotes == $expected[0].remotes and
+              ._meta["io.modelcontextprotocol.registry/official"].status == "active"
+            ' "$existing" >/dev/null
+          elif [ "$code" = 404 ]; then
+            "$RUNNER_TEMP/mcp-publisher" login github-oidc
+            "$RUNNER_TEMP/mcp-publisher" publish server.json
+          else
+            echo "Registry lookup failed with HTTP $code" >&2
+            exit 1
+          fi
+          # Check the public record, not only CLI success.
+          curl --fail --silent --show-error --retry 5 --retry-all-errors "$url" -o "$RUNNER_TEMP/registry-published.json"
+          jq -e --slurpfile expected server.json '
+            .server.name == $expected[0].name and
+            .server.version == $expected[0].version and
+            .server.remotes == $expected[0].remotes and
+            ._meta["io.modelcontextprotocol.registry/official"].status == "active"
+          ' "$RUNNER_TEMP/registry-published.json" >/dev/null
+          echo "Verified active registry listing: $url"
+          echo "Verified active registry listing: $url" >> "$GITHUB_STEP_SUMMARY"
