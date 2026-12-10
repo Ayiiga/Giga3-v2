@@ -1,5 +1,7 @@
 import { internalMutation, internalQuery, mutation, query } from "./_generated/server";
 import { v } from "convex/values";
+import { ageCategoryFromAttestation } from "./childSafetyPolicy";
+import type { Doc } from "./_generated/dataModel";
 import { requireSession, tryRequireSession } from "./auth";
 import { sessionArgs } from "./validators";
 import { parseInterestProfile } from "./userLearning";
@@ -24,6 +26,19 @@ import {
 import { engagementRemindersEnabled, getEngagementReminders, type EngagementReminder } from "./engagementReminders";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+const DIGEST_ATTEMPT_PREFIX = "digest-attempt:";
+function canSendPromotionalEmail(user: Doc<"users">, now: number): boolean {
+  return user.emailEngagementOptIn === true && Boolean(user.emailVerificationTime)
+    && user.accountStatus !== "suspended" && ageCategoryFromAttestation(user, now) === "adult";
+}
+function hasRecentDigestAttempt(user: Doc<"users">, now: number): boolean {
+  return (user.sentEngagementReminderKeys ?? []).some((key) => {
+    if (!key.startsWith(DIGEST_ATTEMPT_PREFIX)) return false;
+    const at = Number(key.slice(DIGEST_ATTEMPT_PREFIX.length));
+    return Number.isFinite(at) && at > now - 4 * DAY_MS;
+  });
+}
+
 
 function newUnsubscribeToken(): string {
   const bytes = new Uint8Array(24);
@@ -59,7 +74,7 @@ export const getEngagementPrefs = query({
       .first();
     if (!user) return null;
     return {
-      emailEngagementOptIn: user.emailEngagementOptIn !== false,
+      emailEngagementOptIn: user.emailEngagementOptIn === true,
       personalisedRemindersOptIn: user.emailEngagementOptIn === true,
       lastEngagementEmailAt: user.lastEngagementEmailAt ?? null,
     };
@@ -99,11 +114,13 @@ export const listEngagementCandidatesInternal = internalQuery({
     const minDaysSinceLastEmail = args.minDaysSinceLastEmail ?? 6;
     const now = Date.now();
 
+    if (!(await engagementRemindersEnabled(ctx))) return [];
     const users = await ctx.db.query("users").take(500);
     const candidates: EngagementCandidate[] = [];
 
     for (const user of users) {
       if (candidates.length >= limit) break;
+      if (!canSendPromotionalEmail(user, now) || hasRecentDigestAttempt(user, now)) continue;
       const eligible = evaluateEngagementEligibility({
         emailEngagementOptIn: user.emailEngagementOptIn,
         accountStatus: user.accountStatus,
@@ -139,6 +156,7 @@ export const listEngagementCandidatesInternal = internalQuery({
 export const prepareDigestRecipientInternal = internalMutation({
   args: {
     email: v.string(),
+    claimDelivery: v.optional(v.boolean()),
     minInactiveDays: v.optional(v.number()),
     minDaysSinceLastEmail: v.optional(v.number()),
   },
@@ -146,6 +164,8 @@ export const prepareDigestRecipientInternal = internalMutation({
     const user = await ctx.db.query("users").withIndex("by_email", (q) => q.eq("email", args.email)).first();
     if (!user) return null;
     const now = Date.now();
+    if (!(await engagementRemindersEnabled(ctx)) || !canSendPromotionalEmail(user, now) || hasRecentDigestAttempt(user, now)) return null;
+    if (/^(sending:|uncertain:)/.test(user.lastFeatureAnnouncementCampaignKey ?? "") && (user.lastFeatureAnnouncementAt ?? 0) > now - 4 * DAY_MS) return null;
     const eligible = evaluateEngagementEligibility({
       emailEngagementOptIn: user.emailEngagementOptIn,
       accountStatus: user.accountStatus,
@@ -164,6 +184,13 @@ export const prepareDigestRecipientInternal = internalMutation({
       ? (await getEngagementReminders(ctx, user, now))
           .find((item) => !user.sentEngagementReminderKeys?.includes(item.key))
       : undefined;
+    if (args.claimDelivery) {
+      // Reserve before provider invocation, even if the provider result is uncertain.
+      // A new attempt cannot occur within four days; success keeps its own timestamp.
+      await ctx.db.patch(user._id, {
+        sentEngagementReminderKeys: [DIGEST_ATTEMPT_PREFIX + now, ...(user.sentEngagementReminderKeys ?? []).filter((key) => !key.startsWith(DIGEST_ATTEMPT_PREFIX))].slice(0, 20),
+      });
+    }
     return { token, reminder };
   },
 });
@@ -244,6 +271,7 @@ export const listAnnouncementCandidatesInternal = internalQuery({
         : null;
 
     const candidates: EngagementCandidate[] = [];
+    if (!(await engagementRemindersEnabled(ctx))) return candidates;
 
     if (allowlist) {
       for (const email of allowlist) {
@@ -252,7 +280,7 @@ export const listAnnouncementCandidatesInternal = internalQuery({
           .query("users")
           .withIndex("by_email", (q) => q.eq("email", email))
           .first();
-        if (!user) continue;
+        if (!user || !canSendPromotionalEmail(user, now) || hasRecentDigestAttempt(user, now)) continue;
         const eligible = evaluateEngagementEligibility({
           emailEngagementOptIn: user.emailEngagementOptIn,
           accountStatus: user.accountStatus,
@@ -345,7 +373,7 @@ export const claimFeatureAnnouncementSendInternal = internalMutation({
       .withIndex("by_email", (q) => q.eq("email", email))
       .first();
     if (!user) return { ok: false as const, reason: "not_found" as const };
-    if (user.emailEngagementOptIn === false) {
+    if (!(await engagementRemindersEnabled(ctx)) || !canSendPromotionalEmail(user, Date.now()) || hasRecentDigestAttempt(user, Date.now())) {
       return { ok: false as const, reason: "opted_out" as const };
     }
     const blocked = isCampaignBlockedForRecipient(
