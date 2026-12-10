@@ -3,48 +3,48 @@ import type { BlogPost } from "./types";
 /** Metadata-only registry — article bodies live in web/content/blog/*.tsx */
 export const BLOG_POST_REGISTRY: readonly BlogPost[] = [
   {
-    "slug": "waec-bece-examiner-reports-20-minute-revision-lesson",
-    "title": "How to Turn WAEC’s BECE Examiner Reports Into a 20-Minute Revision Lesson",
-    "seoTitle": "WAEC BECE Examiner Reports: 20-Minute Revision Lesson",
-    "description": "Use WAEC’s 2024 and 2025 BECE examiner reports to choose one skill, practise it and check whether learners can apply it to a fresh question.",
-    "excerpt": "Use WAEC’s 2024 and 2025 BECE examiner reports to choose one skill, practise it and check whether learners can apply it to a fresh question.",
-    "category": "BECE & WASSCE",
-    "tags": [
+    slug: "waec-bece-examiner-reports-20-minute-revision-lesson",
+    title: "How to Turn WAEC’s BECE Examiner Reports Into a 20-Minute Revision Lesson",
+    seoTitle: "WAEC BECE Examiner Reports: 20-Minute Revision Lesson",
+    description: "Use WAEC’s 2024 and 2025 BECE examiner reports to choose one skill, practise it and check whether learners can apply it to a fresh question.",
+    excerpt: "Use WAEC’s 2024 and 2025 BECE examiner reports to choose one skill, practise it and check whether learners can apply it to a fresh question.",
+    category: "BECE & WASSCE",
+    tags: [
       "WAEC",
       "BECE",
       "examiner reports",
       "revision",
       "Ghanaian teachers"
     ],
-    "author": "Giga3 AI Editorial Team",
-    "publishedAt": "2026-12-08",
-    "featuredImage": "/images/blog/support-teacher-planning.jpg",
-    "featuredImageAlt": "Teacher preparing a lesson with notes at a desk",
-    "keywords": [
+    author: "Giga3 AI Editorial Team",
+    publishedAt: "2026-12-08",
+    featuredImage: "/images/blog/support-teacher-planning.jpg",
+    featuredImageAlt: "Teacher preparing a lesson with notes at a desk",
+    keywords: [
       "WAEC BECE examiner reports",
       "BECE revision lesson",
       "BECE chief examiner reports"
     ]
   },
   {
-    "slug": "affiliate-marketing-ghana-trust-first-guide",
-    "title": "Affiliate Marketing in Ghana: A Trust-First Guide to Starting Without Misleading Your Audience",
-    "seoTitle": "Affiliate Marketing in Ghana: A Trust-First Beginner Guide",
-    "description": "Affiliate marketing works best when recommendations are useful, honest and clearly disclosed. Learn how to choose products, create helpful content, track results and avoid income promises.",
-    "excerpt": "Affiliate marketing works best when recommendations are useful, honest and clearly disclosed. Learn how to choose products, create helpful content, track results and avoid income promises.",
-    "category": "Business",
-    "tags": [
+    slug: "affiliate-marketing-ghana-trust-first-guide",
+    title: "Affiliate Marketing in Ghana: A Trust-First Guide to Starting Without Misleading Your Audience",
+    seoTitle: "Affiliate Marketing in Ghana: A Trust-First Beginner Guide",
+    description: "Affiliate marketing works best when recommendations are useful, honest and clearly disclosed. Learn how to choose products, create helpful content, track results and avoid income promises.",
+    excerpt: "Affiliate marketing works best when recommendations are useful, honest and clearly disclosed. Learn how to choose products, create helpful content, track results and avoid income promises.",
+    category: "Business",
+    tags: [
       "affiliate marketing",
       "Ghana",
       "creators",
       "online business",
       "digital literacy"
     ],
-    "author": "Giga3 AI Editorial Team",
-    "publishedAt": "2026-12-05",
-    "featuredImage": "/images/blog/support-creator-editing.jpg",
-    "featuredImageAlt": "Creator working on content with a laptop and phone",
-    "keywords": [
+    author: "Giga3 AI Editorial Team",
+    publishedAt: "2026-12-05",
+    featuredImage: "/images/blog/support-creator-editing.jpg",
+    featuredImageAlt: "Creator working on content with a laptop and phone",
+    keywords: [
       "affiliate marketing Ghana",
       "affiliate disclosure",
       "responsible affiliate marketing"
