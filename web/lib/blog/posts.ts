@@ -48,6 +48,7 @@ import {
   DollarToCediGuide,
 } from "@/content/blog/giga3-product-guides";
 import { GigaSocialAwardsCreatorChecklist } from "@/content/blog/gigasocial-awards-five-original-posts-creator-checklist";
+import { GhanaDeliveryQuoteGuide } from "@/content/blog/how-to-write-delivery-quote-physical-goods-ghana";
 import type { ComponentType } from "react";
 
 export type BlogArticleBodyProps = {
@@ -64,6 +65,7 @@ const BODY_BY_SLUG: Record<string, { Body: ComponentType<BlogArticleBodyProps>; 
   {
     "dollar-to-cedi-usd-ghs-conversion-guide": DollarToCediGuide,
     "how-to-make-money-as-a-content-creator-in-ghana": GhanaCreatorEarningsGuide,
+    "how-to-write-delivery-quote-physical-goods-ghana": GhanaDeliveryQuoteGuide,
     "gigasocial-awards-five-original-posts-creator-checklist": GigaSocialAwardsCreatorChecklist,
     "gigasocial-awards-nomination-voting-guide": GigaSocialAwardsGuide,
     "gigalearn-academy-courses-guide": GigaLearnAcademyGuide,

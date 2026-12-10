@@ -3,6 +3,20 @@ import type { BlogPost } from "./types";
 /** Metadata-only registry — article bodies live in web/content/blog/*.tsx */
 export const BLOG_POST_REGISTRY: readonly BlogPost[] = [
   {
+    slug: "how-to-write-delivery-quote-physical-goods-ghana",
+    title: "How to Write a Delivery Quote for Physical Goods in Ghana",
+    seoTitle: "Delivery Quotes for Small Businesses in Ghana",
+    description: "Write a clear delivery quote for physical goods in Ghana, from the item price and delivery fee to the estimated arrival window and buyer confirmation.",
+    excerpt: "Give buyers the full price, delivery window and next step in one message. Use this simple quote template for physical goods.",
+    category: "Business",
+    tags: ["Ghanaian small businesses", "shipping quotes", "physical goods", "Giga3 AI Marketplace"],
+    author: "Giga3 AI Editorial Team",
+    publishedAt: "2026-12-10",
+    featuredImage: "/images/blog/ghana-delivery-quote.jpg",
+    featuredImageAlt: "Ghanaian shopkeeper preparing a delivery quote beside packed parcels",
+    keywords: ["delivery quote in Ghana", "delivery quote template", "shipping physical goods"],
+  },
+  {
     slug: "gigasocial-awards-five-original-posts-creator-checklist",
     title: "GigaSocial Awards: How to Prepare Five Posts That Show Your Original Work",
     seoTitle: "GigaSocial Awards Creator Checklist for Original Posts",
