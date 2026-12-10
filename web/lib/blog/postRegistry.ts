@@ -3,6 +3,33 @@ import type { BlogPost } from "./types";
 /** Metadata-only registry — article bodies live in web/content/blog/*.tsx */
 export const BLOG_POST_REGISTRY: readonly BlogPost[] = [
   {
+    slug: "how-to-report-cyber-incident-ghana",
+    title: "How to Report a Cyber Incident in Ghana: CSA Contacts, Online Scams and Account Safety",
+    seoTitle: "How to Report Cybercrime in Ghana: Verified CSA Contacts",
+    description: "Verified Cyber Security Authority reporting channels in Ghana, practical steps for phishing, MoMo fraud and hacked accounts, and how to use Giga3 AI responsibly.",
+    excerpt: "Verified Cyber Security Authority reporting channels in Ghana, practical steps for phishing, MoMo fraud and hacked accounts, and how to use Giga3 AI responsibly.",
+    category: "Digital Literacy",
+    tags: [
+      "cybersecurity Ghana",
+      "CSA",
+      "cybercrime reporting",
+      "online safety",
+      "phishing",
+      "Giga3 AI"
+    ],
+    author: "Giga3 AI Editorial Team",
+    publishedAt: "2026-12-10",
+    featuredImage: "/images/blog/digital-literacy-social.jpg",
+    featuredImageAlt: "Young adults in Ghana checking information together on a smartphone",
+    keywords: [
+      "report cybercrime Ghana",
+      "CSA Ghana contacts",
+      "report cyber incident Ghana",
+      "292 cybercrime",
+      "online scam Ghana"
+    ]
+  },
+  {
     slug: "waec-bece-examiner-reports-20-minute-revision-lesson",
     title: "How to Turn WAEC’s BECE Examiner Reports Into a 20-Minute Revision Lesson",
     seoTitle: "WAEC BECE Examiner Reports: 20-Minute Revision Lesson",
