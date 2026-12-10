@@ -1,0 +1,18 @@
+{
+  "name": "gigalearn",
+  "version": "0.2.0",
+  "description": "Giga3 AI education resources, original Ghana exam practice and answer explanations.",
+  "mcpServers": {
+    "gigalearn": {
+      "httpUrl": "https://www.giga3ai.com/mcp",
+      "description": "Read-only GigaLearn public education resources and six original exam samples.",
+      "timeout": 30000,
+      "includeTools": [
+        "find_learning_resources",
+        "get_exam_practice",
+        "check_practice_answer"
+      ]
+    }
+  },
+  "contextFileName": "GIGALEARN-GEMINI.md"
+}
