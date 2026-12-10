@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Ayiiga/gigalearn",
+  "title": "Giga3 AI – GigaLearn",
+  "description": "Original Ghana exam practice, answer feedback and public GigaLearn education resources.",
+  "version": "0.2.0",
+  "websiteUrl": "https://www.giga3ai.com/",
+  "repository": {
+    "url": "https://github.com/Ayiiga/Giga3-v2",
+    "source": "github",
+    "subfolder": "integrations/gigalearn-chatgpt"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.giga3ai.com/mcp"
+    }
+  ]
+}
