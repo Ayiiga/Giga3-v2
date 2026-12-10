@@ -34,6 +34,15 @@ describe("public education-first homepage", () => {
       "/legal/terms/", "/study-guides/",
     ]) expect(html).toContain(`href="${href}"`);
   });
+  it("distinguishes browser-local workspace returns from signed-in Academy records", () => {
+    expect(html).toContain('href="/gigalearn/academy/workspace/#progress"');
+    expect(html).toContain('href="/gigalearn/academy/workspace/#certificates"');
+    expect(html).toContain("Workspace progress (this browser)");
+    expect(html).toContain("Workspace certificates (this browser)");
+    expect(html).toContain("Account courses");
+    expect(html).toContain("Account certificates");
+    expect(html).toContain("browser-local Academy activities");
+  });
   it("links every real learning world and preserves honest product copy", () => {
     for (const world of LEARNING_WORLDS) {
       expect(html).toContain(`href="/gigalearn/?world=${world.id}"`);
