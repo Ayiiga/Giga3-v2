@@ -15,6 +15,30 @@ Official website: https://www.giga3ai.com/
 
 The current feature map lives in [web/lib/seo/productCatalog.ts](web/lib/seo/productCatalog.ts). The live website and [pricing page](https://www.giga3ai.com/pricing/) are the source for public availability and current prices.
 
+## GigaLearn for Gemini CLI
+
+This public repository contains a Gemini CLI extension at its root. It connects to the same read-only GigaLearn MCP server registered in the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Ayiiga%2Fgigalearn/versions/0.2.0). No Giga3 credentials, local server or extra extension dependencies are required. Gemini CLI itself requires its own supported runtime and authentication.
+
+Install the extension after its release:
+
+```sh
+gemini extensions install https://github.com/Ayiiga/Giga3-v2
+gemini extensions list
+```
+
+For a lightweight direct connection without installing the repository as an extension:
+
+```sh
+gemini mcp add --transport http gigalearn https://www.giga3ai.com/mcp
+gemini mcp list
+```
+
+Use one method, not both. In an authenticated Gemini CLI session, run `/mcp` and confirm that the three GigaLearn tools are available. Ask for an original BECE Mathematics question, answer C for the percentage sample, then request Academy and Awards resources. Keep tool approvals enabled. The integration offers six original practice samples and public links, not full course access or official exam papers.
+
+Privacy: https://www.giga3ai.com/legal/privacy/ — Support: https://www.giga3ai.com/contact/
+
+Gallery discovery requires the public repository topic `gemini-cli-extension` and the root manifest. See [Google's release guide](https://geminicli.com/docs/extensions/releasing/). A gallery listing and a real Gemini CLI session must be verified separately.
+
 ## Architecture
 
 | Path | Purpose |
