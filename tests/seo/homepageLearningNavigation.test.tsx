@@ -1,0 +1,30 @@
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { Hero } from "../../web/components/sections/Hero";
+import { LEARNING_WORLDS } from "../../web/lib/gigalearn/learningWorlds";
+import { FREE_SIGNUP_HREF } from "../../web/lib/payments/marketingPricing";
+
+describe("public education-first homepage", () => {
+  const html = renderToStaticMarkup(<Hero />);
+  it("renders one clear headline and crawlable links to major products", () => {
+    expect(html.match(/<h1[ >]/g)).toHaveLength(1);
+    for (const href of [
+      "/gigalearn/exam/", "/gigalearn/exam/bece/", "/gigalearn/exam/wassce/",
+      "/gigalearn/exam/promotion/", "/gigalearn/academy/workspace/",
+      "/gigalearn/academy/courses/", "/gigalearn/academy/my/", "/gigalearn/creators/",
+      "/gigalearn/learn/", "/gigalearn/resources/", "/gigasocial/awards/",
+      "/chat/", "/creator-studio/", "/documents/", "/business/", "/marketplace/",
+      "/blog/", "/pricing/", "/legal/privacy/", "/legal/security/", "/help/",
+    ]) expect(html).toContain(`href="${href}"`);
+    expect(html).toContain(`href="${FREE_SIGNUP_HREF.replace(/&/g, "&amp;")}"`);
+  });
+  it("links every real learning world and preserves honest product copy", () => {
+    for (const world of LEARNING_WORLDS) {
+      expect(html).toContain(`href="/gigalearn/?world=${world.id}"`);
+      expect(html).toContain(world.title);
+    }
+    expect(html).not.toMatch(/guaranteed prizes|accredited certificate|unlimited premium|href="\/(?:gigaedits?|media|admin)\//i);
+    expect(html).toContain("Premium tools use credits");
+  });
+});
