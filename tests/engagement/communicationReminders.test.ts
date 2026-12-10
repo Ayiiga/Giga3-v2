@@ -107,6 +107,16 @@ describe("communication reminders", () => {
     expect(await t.mutation(internal.engagementEmail.prepareDigestRecipientInternal, args)).toBeNull();
   });
 
+  it("does not let ineligible accounts consume the bulk announcement limit", async () => {
+    const t = convexTest(schema, modules);
+    await seedLearner(t, "legacy@example.com");
+    await seedLearner(t, "minor@example.com", { emailEngagementOptIn: true, birthYear: new Date().getUTCFullYear() - 15 });
+    await seedLearner(t, "unverified@example.com", { emailEngagementOptIn: true, emailVerificationTime: undefined });
+    await seedLearner(t, "eligible@example.com", { emailEngagementOptIn: true });
+    const candidates = await t.query(internal.engagementEmail.listAnnouncementCandidatesInternal, { limit: 1, campaignKey: "test_daily_communication" });
+    expect(candidates.map((candidate) => candidate.email)).toEqual(["eligible@example.com"]);
+  });
+
   it("links adult creators to their own monetisation requirements", async () => {
     const t = convexTest(schema, modules);
     const email = "creator@example.com";
