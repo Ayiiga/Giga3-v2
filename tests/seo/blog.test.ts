@@ -49,6 +49,9 @@ describe("blog post registry", () => {
     expect(new Set(slugs).size).toBe(slugs.length);
     expect(slugs).toContain("waec-bece-examiner-reports-20-minute-revision-lesson");
     expect(slugs).toContain("affiliate-marketing-ghana-trust-first-guide");
+    expect(new Set(slugs).size).toBe(slugs.length);
+    expect(slugs).toContain("waec-bece-examiner-reports-20-minute-revision-lesson");
+    expect(slugs).toContain("affiliate-marketing-ghana-trust-first-guide");
     expect(slugs).toContain("best-ai-tools-in-ghana-2026");
     expect(slugs).toContain("ai-for-bece-wassce-preparation-ghana");
     expect(slugs).toContain("top-ai-apps-in-ghana-2026");
@@ -220,7 +223,9 @@ describe("blog sitemap", () => {
   it("ships an RSS feed for blog discovery", () => {
     const rss = readFileSync(resolve(WEB_ROOT, "public/blog/rss.xml"), "utf8");
     expect(rss).toContain("<rss");
-    expect(rss).toContain("wassce-2026-results-ghana");
+    for (const post of getRegistryBlogPosts()) {
+      expect(rss).toContain(`https://www.giga3ai.com${post.href}`);
+    }
     expect(rss).toContain("https://www.giga3ai.com/blog/waec-bece-examiner-reports-20-minute-revision-lesson/");
     expect(rss).toContain("https://www.giga3ai.com/blog/affiliate-marketing-ghana-trust-first-guide/");
   });
