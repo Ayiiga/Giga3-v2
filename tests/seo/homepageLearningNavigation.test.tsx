@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { Hero } from "../../web/components/sections/Hero";
 import { LEARNING_WORLDS } from "../../web/lib/gigalearn/learningWorlds";
+import { PRODUCT_CATALOG } from "../../web/lib/seo/productCatalog";
 import { FREE_SIGNUP_HREF } from "../../web/lib/payments/marketingPricing";
 
 describe("public education-first homepage", () => {
@@ -18,6 +19,20 @@ describe("public education-first homepage", () => {
       "/blog/", "/pricing/", "/legal/privacy/", "/legal/security/", "/help/",
     ]) expect(html).toContain(`href="${href}"`);
     expect(html).toContain(`href="${FREE_SIGNUP_HREF.replace(/&/g, "&amp;")}"`);
+  });
+  it("covers the public product catalogue and additional education and support routes", () => {
+    const hrefs = Array.from(html.matchAll(/href="([^"]+)"/g), match => match[1].replace(/\/$/, ""));
+    for (const product of PRODUCT_CATALOG) {
+      // Academy workspace and courses are the primary direct destinations;
+      // the public Academy catalogue must also be reachable.
+      expect(hrefs).toContain(product.href.replace(/\/$/, ""));
+    }
+    for (const href of [
+      "/gigalearn/?tab=teacher", "/gigalearn/?tab=parent", "/gigalearn/?tab=insight",
+      "/gigalearn/?tab=my-learning", "/gigalearn/academy/tech/", "/gigalearn/academy/certificates/",
+      "/gigalearn/academy/verify/", "/install/", "/features/", "/about/", "/contact/",
+      "/legal/terms/", "/study-guides/",
+    ]) expect(html).toContain(`href="${href}"`);
   });
   it("links every real learning world and preserves honest product copy", () => {
     for (const world of LEARNING_WORLDS) {
