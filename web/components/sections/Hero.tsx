@@ -50,23 +50,29 @@ const extraGroups = [
 const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700";
 const darkFocus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
 
+// The discover-stable shell intentionally disables bg-gradient-to-* utilities.
+// Use static CSS backgrounds here: no image requests, motion or layout changes.
+const heroBackground = "radial-gradient(ellipse 95% 55% at 110% -8%, #12588b 0%, #12588b 44%, transparent 44.5%), radial-gradient(ellipse 90% 50% at 112% 110%, #075985 0%, #075985 48%, transparent 48.5%), linear-gradient(135deg, #24135e 0%, #173b79 58%, #075985 100%)";
+const signupBackground = "linear-gradient(110deg, #5eead4 0%, #38bdf8 100%)";
+const returnBackground = "linear-gradient(135deg, #24135e 0%, #173b79 60%, #075985 100%)";
+
 export function Hero() {
   return (
     <section className="discover-stable bg-slate-50 py-6 text-slate-950 sm:py-10">
       <Container>
         <div className="mx-auto max-w-6xl">
-          <div className="rounded-3xl bg-slate-900 px-5 py-9 text-white sm:px-10 sm:py-12">
+          <div data-home-hero="premium-indigo" className="rounded-3xl border border-indigo-900/20 bg-[#24135e] px-5 py-9 text-white shadow-lg shadow-indigo-950/10 sm:px-10 sm:py-12" style={{ backgroundImage: heroBackground }}>
             <div className="max-w-3xl">
-              <p className="text-sm font-semibold tracking-wide text-cyan-200">Built in Ghana · Learn, create and grow</p>
+              <p className="text-sm font-semibold tracking-wide text-[#a5f3fc]">Built in Ghana · Learn, create and grow</p>
               <h1 className="mt-3 text-3xl font-extrabold leading-tight text-white sm:text-5xl">Your world of learning, creativity and AI</h1>
-              <p className="mt-4 max-w-2xl text-base leading-7 text-slate-100 sm:text-lg">
+              <p className="mt-4 max-w-2xl text-base leading-7 text-[#e0f2fe] sm:text-lg">
                 Prepare for BECE, WASSCE and Teacher Promotion, build digital skills, write with confidence and explore new opportunities — all with Giga3 AI.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link href={FREE_SIGNUP_HREF} className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-cyan-200 px-5 py-3 font-bold text-slate-950 ${darkFocus}`}>Get started free <ArrowRight className="h-4 w-4" aria-hidden /></Link>
-                <Link href="/gigalearn/academy/workspace/#progress" className={`inline-flex min-h-[48px] items-center justify-center rounded-xl border border-slate-300 px-5 py-3 font-semibold text-white ${darkFocus}`}>Continue learning</Link>
+                <Link href={FREE_SIGNUP_HREF} className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#5eead4] px-5 py-3 font-bold text-[#082f49] shadow-sm hover:ring-2 hover:ring-white/70 ${darkFocus}`} style={{ backgroundImage: signupBackground }}>Get started free <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+                <Link href="/gigalearn/academy/workspace/#progress" className={`inline-flex min-h-[48px] items-center justify-center rounded-xl border-2 border-[#cffafe] bg-[#173b79] px-5 py-3 font-semibold text-white hover:bg-[#24135e] ${darkFocus}`}>Continue learning</Link>
               </div>
-              <p className="mt-4 text-sm leading-6 text-slate-200">Explore free resources first. Premium tools use credits; paid plans are priced in Ghana cedis.</p>
+              <p className="mt-4 text-sm leading-6 text-[#e0f2fe]">Explore free resources first. Premium tools use credits; paid plans are priced in Ghana cedis.</p>
             </div>
           </div>
 
@@ -127,7 +133,7 @@ export function Hero() {
             </div>
             <Link href="/features/" className={`mt-4 inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-blue-800 underline underline-offset-4 ${focus}`}>Explore all features <ArrowRight className="h-4 w-4" aria-hidden /></Link>
           </section>
-          <section aria-labelledby="home-return" className="mt-9 rounded-2xl bg-blue-950 p-5 text-white sm:p-7">
+          <section aria-labelledby="home-return" className="mt-9 rounded-2xl bg-[#24135e] p-5 text-white sm:p-7" style={{ backgroundImage: returnBackground }}>
             <h2 id="home-return" className="text-xl font-bold text-white">Keep learning. Keep growing.</h2>
             <p className="mt-2 text-sm leading-6 text-blue-100">Continue browser-local Academy activities on this device, or open your signed-in Academy account records separately. Try a fresh practice set or choose a paid plan when you need additional credits.</p>
             <div className="mt-4 flex flex-wrap gap-3">
