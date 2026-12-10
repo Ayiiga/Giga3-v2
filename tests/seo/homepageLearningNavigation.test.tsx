@@ -8,6 +8,17 @@ import { FREE_SIGNUP_HREF } from "../../web/lib/payments/marketingPricing";
 
 describe("public education-first homepage", () => {
   const html = renderToStaticMarkup(<Hero />);
+  it("renders the premium homepage palette without disabled gradient utilities", () => {
+    expect(html).toContain('data-home-hero="premium-indigo"');
+    expect(html).toContain("linear-gradient(135deg, #24135e 0%, #173b79 58%, #075985 100%)");
+    expect(html).toContain("linear-gradient(110deg, #5eead4 0%, #38bdf8 100%)");
+    expect(html).toContain("text-[#082f49]");
+    expect(html).toContain("text-[#e0f2fe]");
+    expect(html).not.toContain("bg-gradient-to-");
+    expect(html).toContain("focus-visible:outline-white");
+    expect(html).toContain("Continue learning");
+  });
+
   it("renders one clear headline and crawlable links to major products", () => {
     expect(html.match(/<h1[ >]/g)).toHaveLength(1);
     for (const href of [
