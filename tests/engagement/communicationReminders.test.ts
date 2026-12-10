@@ -25,6 +25,8 @@ async function seedLearner(
       starterCreditsGranted: true,
       onboardingState: JSON.stringify({ interests: ["learning"] }),
       emailVerificationTime: Date.now(),
+      birthYear: 1990,
+      birthMonth: 1,
       ...prefs,
     });
   });
@@ -73,7 +75,7 @@ describe("communication reminders", () => {
     await seedLearner(t, optedOut, { emailEngagementOptIn: false });
 
     const prepare = (email: string) => t.mutation(internal.engagementEmail.prepareDigestRecipientInternal, { email });
-    expect((await prepare(legacy))?.reminder).toBeUndefined();
+    expect(await prepare(legacy)).toBeNull();
     expect(await prepare(optedOut)).toBeNull();
     expect((await prepare(optedIn))?.reminder?.key).toBe("academy-discovery");
     await t.mutation(internal.engagementEmail.markEngagementEmailSentInternal, {
@@ -89,7 +91,20 @@ describe("communication reminders", () => {
     const next = "next@example.com";
     await seedLearner(t, next, { emailEngagementOptIn: true });
     await setFlag(t, "engagement.kill_switch", true);
-    expect((await prepare(next))?.reminder).toBeUndefined();
+    expect(await prepare(next)).toBeNull();
+  });
+
+  it("blocks nonconsenting, unverified and underage promotional email and claims before delivery", async () => {
+    const t = convexTest(schema, modules);
+    await seedLearner(t, "unverified@example.com", { emailEngagementOptIn: true, emailVerificationTime: undefined });
+    await seedLearner(t, "teen@example.com", { emailEngagementOptIn: true, birthYear: new Date().getUTCFullYear() - 15 });
+    await seedLearner(t, "adult@example.com", { emailEngagementOptIn: true });
+    for (const email of ["unverified@example.com", "teen@example.com"]) {
+      expect(await t.mutation(internal.engagementEmail.prepareDigestRecipientInternal, { email, claimDelivery: true })).toBeNull();
+    }
+    const args = { email: "adult@example.com", claimDelivery: true };
+    expect(await t.mutation(internal.engagementEmail.prepareDigestRecipientInternal, args)).not.toBeNull();
+    expect(await t.mutation(internal.engagementEmail.prepareDigestRecipientInternal, args)).toBeNull();
   });
 
   it("links adult creators to their own monetisation requirements", async () => {
@@ -125,7 +140,7 @@ describe("communication reminders", () => {
     await t.mutation(internal.notificationsInternal.createEngagementReminders, {});
     expect(await t.run((ctx) => ctx.db.query("platformNotifications").collect())).toEqual([]);
     const prepared = await t.mutation(internal.engagementEmail.prepareDigestRecipientInternal, { email });
-    expect(prepared?.reminder).toBeUndefined();
+    expect(prepared).toBeNull();
   });
 
   it("creates one inbox item across repeated runs and respects notification preferences", async () => {
