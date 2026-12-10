@@ -38,6 +38,20 @@ describe("requireSession", () => {
     expect(email).toBe("owner@example.com");
   });
 
+  it("rejects a revoked session when the backend context is provided", async () => {
+    const token = await createSessionToken("owner@example.com");
+    const ctx = {
+      db: {
+        query: () => ({
+          withIndex: () => ({
+            first: async () => ({ sessionsValidAfter: Date.now() + 1000 }),
+          }),
+        }),
+      },
+    };
+    await expect(requireSession(token, ctx)).rejects.toBeInstanceOf(UnauthorizedError);
+  });
+
   it("returns 401 without a session token", async () => {
     await expect(requireSession(undefined)).rejects.toBeInstanceOf(UnauthorizedError);
   });
