@@ -16,6 +16,9 @@ const CATEGORIES: { id: NotificationCategory | "all"; label: string }[] = [
   { id: "wallet", label: "Wallet" },
   { id: "learning", label: "Learning" },
   { id: "social", label: "Social" },
+  { id: "creator", label: "Creator" },
+  { id: "announcement", label: "Updates" },
+  { id: "security", label: "Security" },
   { id: "system", label: "System" },
 ];
 
@@ -81,6 +84,7 @@ export function NotificationCenter({ open, onClose }: NotificationCenterProps) {
             <button
               key={c.id}
               type="button"
+              aria-pressed={filter === c.id}
               className={`shrink-0 rounded-full px-3 py-1 text-xs ${
                 filter === c.id ? "bg-accent text-white" : "bg-muted/30 text-muted hover:text-foreground"
               }`}
