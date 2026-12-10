@@ -131,3 +131,8 @@
 
 /gigalearn/academy/workspace/
   Cache-Control: public, max-age=0, must-revalidate
+
+/.well-known/openai-apps-challenge
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-store, max-age=0, must-revalidate
+  X-Robots-Tag: noindex, nofollow
