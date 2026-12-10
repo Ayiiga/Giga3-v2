@@ -1,10 +1,18 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { Hero } from "../../web/components/sections/Hero";
 import { LEARNING_WORLDS } from "../../web/lib/gigalearn/learningWorlds";
 import { PRODUCT_CATALOG } from "../../web/lib/seo/productCatalog";
 import { FREE_SIGNUP_HREF } from "../../web/lib/payments/marketingPricing";
+
+// The shared Next Link stub only renders href and children. Preserve anchor
+// presentation props in this suite so the regression checks exercise the CTA.
+vi.mock("next/link", () => ({
+  default: ({ href, children, className, style }: {
+    href: string; children: React.ReactNode; className?: string; style?: React.CSSProperties;
+  }) => <a href={href} className={className} style={style}>{children}</a>,
+}));
 
 describe("public education-first homepage", () => {
   const html = renderToStaticMarkup(<Hero />);
