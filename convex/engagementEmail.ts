@@ -318,6 +318,7 @@ export const listAnnouncementCandidatesInternal = internalQuery({
     const users = await ctx.db.query("users").take(500);
     for (const user of users) {
       if (candidates.length >= limit) break;
+      if (!canSendPromotionalEmail(user, now) || hasRecentDigestAttempt(user, now)) continue;
       const eligible = evaluateEngagementEligibility({
         emailEngagementOptIn: user.emailEngagementOptIn,
         accountStatus: user.accountStatus,
