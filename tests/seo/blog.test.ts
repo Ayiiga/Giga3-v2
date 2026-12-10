@@ -44,8 +44,9 @@ describe("blog slug aliases for Search Console / title-inferred URLs", () => {
 
 describe("blog post registry", () => {
   it("has the published articles with valid categories", () => {
-    expect(BLOG_POST_REGISTRY).toHaveLength(41);
+    expect(BLOG_POST_REGISTRY).toHaveLength(42);
     const slugs = BLOG_POST_REGISTRY.map((p) => p.slug);
+    expect(slugs).toContain("how-to-report-cyber-incident-ghana");
     expect(new Set(slugs).size).toBe(slugs.length);
     expect(slugs).toContain("waec-bece-examiner-reports-20-minute-revision-lesson");
     expect(slugs).toContain("affiliate-marketing-ghana-trust-first-guide");
@@ -99,7 +100,7 @@ describe("blog post registry", () => {
 
   it("exposes posts with hrefs and reading time", () => {
     const posts = getRegistryBlogPosts();
-    expect(posts).toHaveLength(41);
+    expect(posts).toHaveLength(42);
     for (const post of posts) {
       expect(post.href).toBe(`/blog/${post.slug}/`);
       expect(post.readingTime).toMatch(/min read/);
