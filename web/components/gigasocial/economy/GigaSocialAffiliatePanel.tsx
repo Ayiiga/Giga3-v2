@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
+import { InviteShareActions } from "@/components/growth/InviteShareActions";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { formatGhs } from "@/lib/gigasocial/creatorEconomy";
 import { api } from "convex/_generated/api";
@@ -86,6 +87,7 @@ export const GigaSocialAffiliatePanel = memo(function GigaSocialAffiliatePanel({
             Join & generate affiliate link
           </Button>
         )}
+        {affiliate.affiliateLink && <InviteShareActions url={affiliate.affiliateLink} kind="affiliate" />}
         {error ? <p className="mt-2 text-sm text-destructive">{error}</p> : null}
       </div>
 
