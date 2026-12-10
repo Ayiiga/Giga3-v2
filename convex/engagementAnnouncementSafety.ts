@@ -513,7 +513,7 @@ export function digestCopyForSegment(segment: InterestSegment): FeatureEmailCopy
         ctaLabel: "Explore GigaSocial Awards",
         ctaPath: "/gigasocial/awards/",
         bullets: [
-          "Awards participation includes a public candidate profile, free public voting and a shareable voting link when approved",
+          "Awards participation includes a public candidate profile, voting under the current published rules and a shareable voting link when approved",
           "You can also prepare for BECE, WASSCE and Teacher Promotion examinations",
           "Use Giga3 AI for book writing, research writing, CVs and professional documents",
         ],
@@ -526,7 +526,7 @@ export function digestCopyForSegment(segment: InterestSegment): FeatureEmailCopy
         ctaLabel: "Explore Giga3 AI",
         ctaPath: "/",
         bullets: [
-          "Apply or nominate for GigaSocial Awards when applications are open; approved candidates receive a public profile, free public voting and a shareable voting link",
+          "Apply or nominate for GigaSocial Awards when applications are open; approved candidates receive a public profile, voting under the current published rules and a shareable voting link",
           "Practise for BECE, WASSCE and Ghana Teacher Promotion examinations in GigaLearn",
           "Write books, research papers, CVs, reports, proposals and other professional documents with AI assistance",
         ],
@@ -573,7 +573,7 @@ export function announcementCopyForSegment(
         ctaLabel: "Explore Awards",
         ctaPath: "/gigasocial/awards/",
         bullets: [
-          "Approved candidates can receive a public profile, free public votes and a shareable voting link",
+          "Approved candidates can receive a public profile, voting under the current published rules and a shareable voting link",
           "Explore the nomination and application process and review the category requirements",
           "Visit the GigaSocial Earnings Centre to learn about creator eligibility, gifts, tips and qualifying affiliate referrals",
         ],
