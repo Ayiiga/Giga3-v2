@@ -346,20 +346,8 @@
 @media(max-width:767px) {
   #gigasocial-feed-posts {width:100vw;margin-inline:calc(50% - 50vw)}
   #gigasocial-feed-posts .gigasocial-post-card--visual {border:0;border-radius:0;padding:0}
-  #gigasocial-feed-posts .gigasocial-post-card--visual .gigasocial-post-card__media-region {
-    aspect-ratio:auto;height:calc(100svh - var(--primary-nav-offset,4.5rem));background:#100b1b;
-  }
-  #gigasocial-feed-posts .gigasocial-post-card__media-region > .space-y-2,
-  #gigasocial-feed-posts .gigasocial-post-card__media-region .gigasocial-feed-media {
-    width:100%;height:100%;aspect-ratio:auto;margin:0;border:0;border-radius:0;
-  }
-  #gigasocial-feed-posts .gigasocial-feed-media :is(img.gigasocial-feed-media-frame,video.gigasocial-feed-media-frame) {
-    width:100%;height:100%;max-height:none;object-fit:cover;border-radius:0;
-  }
   #gigasocial-feed-posts .gigasocial-post-card__media-region [role="list"] {display:none}
   #gigasocial-feed-posts .gigasocial-feed-media--gallery {touch-action:pan-y}
-  #gigasocial-feed-posts .gigasocial-post-card__media-actions {bottom:4.2rem;right:max(.45rem,env(safe-area-inset-right));gap:.35rem}
-  #gigasocial-feed-posts .gigasocial-slideshow-frame {animation:none}
 }
 .social-feed-dock {display:none}
 @media(max-width:767px) {
@@ -375,8 +363,95 @@
   .social-feed-dock [aria-current="page"] {background:#6322a6}
   .social-feed-dock .social-feed-create svg {box-sizing:content-box;padding:3px 14px;border-radius:14px;background:#8b2fd6}
 }
-html:fullscreen:has([data-social-fullscreen]) {scroll-padding-top:0}
-html:fullscreen:has([data-social-fullscreen]) .marketing-site-header {display:none}
+/* Keep the full media frame clear of post metadata and social actions. */
+#gigasocial-feed-posts .gigasocial-slideshow-frame {animation:none}
+#gigasocial-feed-posts .gigasocial-post-card--visual .gigasocial-post-card__media-region {
+  aspect-ratio: auto;
+  height: auto;
+  max-height: none;
+  background: #100b1b;
+}
+#gigasocial-feed-posts .gigasocial-post-card__media-region .gigasocial-feed-media {
+  height: auto;
+  aspect-ratio: auto;
+}
+#gigasocial-feed-posts .gigasocial-feed-media img.gigasocial-feed-media-frame {
+  width: 100%;
+  height: auto;
+  max-height: 76svh;
+  object-fit: contain;
+}
+#gigasocial-feed-posts .social-stage-caption {
+  position: static;
+  max-height: none;
+  padding: .75rem 1rem;
+  border-radius: 0;
+  background: #191123;
+  text-shadow: none;
+}
+#gigasocial-feed-posts .gigasocial-post-card__media-actions {
+  position: static;
+  flex-flow: row wrap;
+  justify-content: flex-start;
+  gap: .5rem;
+  padding: .5rem 1rem .75rem;
+  background: #191123;
+}
+#gigasocial-feed-posts .social-photo-controls {
+  position: relative;
+  top: auto;
+  left: auto;
+  margin: .35rem .75rem;
+}
+.gigasocial-post-image:not([style*="filter"]), .gigasocial-media-enhanced {
+  filter: brightness(1.06) contrast(1.025) saturate(1.035);
+}
+.gigasocial-adaptive-video {
+  background: #0b0810;
+}
+.gigasocial-feed-media.gigasocial-adaptive-video video.gigasocial-feed-media-frame {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(76svh, 46rem);
+  aspect-ratio: var(--social-video-ratio, 16 / 9);
+  object-fit: contain;
+  border-radius: 0;
+}
+.gigasocial-video-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .4rem;
+  padding: .3rem max(.6rem, env(safe-area-inset-right)) .3rem max(.6rem, env(safe-area-inset-left));
+  background: #191123;
+  color: #fff;
+}
+.gigasocial-video-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  padding-inline: .65rem;
+  border-radius: .75rem;
+  font-size: .8125rem;
+  font-weight: 650;
+}
+.gigasocial-video-toolbar button:hover,
+.gigasocial-video-toolbar button[aria-pressed="true"] { background: #38244e; }
+.gigasocial-video-toolbar button:focus-visible { outline: 2px solid #e2ccff; outline-offset: -2px; }
+.gigasocial-adaptive-video:fullscreen {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: #08060b;
+  padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+}
+.gigasocial-feed-media.gigasocial-adaptive-video:fullscreen video.gigasocial-feed-media-frame {
+  height: 100%;
+  max-height: none;
+  min-height: 0;
+  aspect-ratio: auto;
+}
 .social-tools-toggle {display:none}
 @media(max-width:767px) {
   body:has(.social-watch-feed) :is(.marketing-site-header,.social-seo-header) {display:none}

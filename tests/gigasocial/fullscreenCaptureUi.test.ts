@@ -51,7 +51,7 @@ describe("fullscreen camera / live / teleprompter UI", () => {
       resolve(root, "web/components/gigasocial/template/GigaTemplateStudio.tsx"),
       "utf8"
     );
-    expect(lightbox).toContain('className="h-full w-full object-contain"');
+    expect(lightbox).toContain('"h-full w-full object-contain"');
     expect(lightbox).toContain("!isVideo || mediaItems.length > 1");
     expect(templates).toContain("dialog.showModal()");
     expect(templates).toContain("onCancel=");
