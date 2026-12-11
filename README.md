@@ -1,5 +1,7 @@
 # Giga3 AI
 
+[![mcptry](https://mcptry.com/badge/io.github.Ayiiga/gigalearn)](https://mcptry.com/servers/io.github.Ayiiga/gigalearn)
+
 **Giga3 AI is a Ghana-built AI learning and productivity platform** for students, teachers, creators and businesses. It brings study and exam preparation, AI assistance, content tools and community features into a mobile-friendly progressive web app (PWA).
 
 Official website: https://www.giga3ai.com/
