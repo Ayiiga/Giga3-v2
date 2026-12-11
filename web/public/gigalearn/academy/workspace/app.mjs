@@ -78,10 +78,13 @@ function catalog(materials=false) {
     main.querySelector('.count').textContent = found.length+' '+noun+(found.length===1?'':'s');
     grid.innerHTML = found.map(c=>{
       const duration = formatDuration(courseDuration(c));
+      const completed = materials ? 0 : record(c).done.length;
+      const progressLabel = completed+' of '+c.lessons.length+' lessons complete';
       return '<article class="card '+c.color+'">'+badge(c.icon,c.color)+
       '<p class="eyebrow">'+(materials?c.name.toUpperCase():c.field)+'</p><h3>'+(materials?c.material[0]:c.name)+'</h3><p>'+(materials?c.material[1]+' · Free to view':c.summary)+'</p>'+
-      '<div class="meta">'+(materials?'Subscriber download and print':c.lessons.length+' lessons · '+(duration ? duration+' estimated · ' : '')+(record(c).done.length?record(c).done.length+' completed':'1 assessment'))+'</div>'+
-      (materials?'<button class="btn" type="button" data-material="'+c.id+'">View material'+icon('arrow')+'</button>':button('Open course','#course/'+c.id))+'</article>';
+      '<div class="meta">'+(materials?'Subscriber download and print':c.lessons.length+' lessons · '+(duration ? duration+' estimated · ' : '')+'1 assessment')+'</div>'+
+      (materials?'':'<div class="card-progress"><span>'+progressLabel+'</span><progress aria-label="'+esc(c.name+' progress: '+progressLabel)+'" max="'+c.lessons.length+'" value="'+completed+'"></progress></div>')+
+      (materials?'<button class="btn" type="button" data-material="'+c.id+'">View material'+icon('arrow')+'</button>':button(completed===c.lessons.length?'Review course':completed?'Continue course':'Open course','#course/'+c.id))+'</article>';
     }).join('') ||
       '<p>No '+noun+'s match. Try another search or track.</p>';
   }

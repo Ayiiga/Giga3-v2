@@ -59,6 +59,27 @@ describe('practical Academy learning journeys', ()=>{
     expect(document.querySelector('summary')?.textContent).toContain('Estimated 75–90 min');
   });
 
+  it('shows real browser-local course progress and resume actions without changing material access', () => {
+    const course = courses.find(course => course.id === 'web')!;
+    localStorage.setItem(key, JSON.stringify({ web: { revision: 2, done: [0, 0, -1, 999] } }));
+    mount('catalog');
+    const cards = [...document.querySelectorAll<HTMLElement>('.grid .card')];
+    expect(cards).toHaveLength(courses.length);
+    const web = cards.find(card => card.querySelector('a[href="#course/web"]'))!;
+    const meter = web.querySelector<HTMLProgressElement>('progress')!;
+    expect(meter.value).toBe(1);
+    expect(meter.max).toBe(course.lessons.length);
+    expect(meter.getAttribute('aria-label')).toContain('1 of '+course.lessons.length+' lessons complete');
+    expect(web.querySelector('a')?.textContent).toContain('Continue course');
+    const fresh = cards.find(card => card.querySelector('a[href="#course/mobile"]'))!;
+    expect(fresh.querySelector<HTMLProgressElement>('progress')?.value).toBe(0);
+    expect(fresh.querySelector('a')?.textContent).toContain('Open course');
+    window.history.replaceState(null, '', '/?view=materials');
+    new Function(...names, source)(...values);
+    expect(document.querySelector('.grid progress')).toBeNull();
+    expect(document.querySelectorAll('.grid [data-material]')).toHaveLength(courses.length);
+  });
+
   it('makes the requested digital and teaching tracks discoverable alongside the four developer tracks', ()=>{
     const catalogue = listBuiltinAcademyCourses();
     for (const [slug, id] of [['teacher-lesson-studio-basics','teaching'],['other-digital-technologies','digital']]) {
