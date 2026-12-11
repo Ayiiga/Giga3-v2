@@ -126,6 +126,12 @@ export const createEngagementReminders = internalMutation({
       if (user.accountStatus === "suspended") continue;
       if (parseUserPreferencesJson(user.userPreferences)?.notificationsEnabled === false) continue;
 
+      const recent = await ctx.db.query("platformNotifications")
+        .withIndex("by_user_created", (q) => q.eq("userId", user.email).gte("createdAt", now - 3 * 24 * 60 * 60 * 1000))
+        .order("desc").take(100);
+      // Skip conservatively if the bounded recent-history scan is saturated.
+      if (recent.length === 100 || recent.some((row) => row.dedupeKey?.startsWith(ENGAGEMENT_REMINDER_PUSH_PREFIX))) continue;
+
       for (const reminder of await getEngagementReminders(ctx, user, now)) {
         const dedupeKey = `${ENGAGEMENT_REMINDER_PUSH_PREFIX}${user._id}-${reminder.key}`;
         const { created } = await ctx.runMutation(internal.platformNotifications.createNotificationInternal, {
@@ -163,6 +169,7 @@ export const isEngagementReminderCurrent = internalQuery({
     if (!(await engagementRemindersEnabled(ctx))) return false;
     const user = await ctx.db.query("users").withIndex("by_email", (q) => q.eq("email", args.userId)).first();
     if (!user || user.accountStatus === "suspended") return false;
+    if (parseUserPreferencesJson(user.userPreferences)?.notificationsEnabled === false) return false;
     const reminders = await getEngagementReminders(ctx, user, Date.now());
     return reminders.some((reminder) => args.tag === `${ENGAGEMENT_REMINDER_PUSH_PREFIX}${reminder.key}`);
   },
