@@ -18,6 +18,9 @@ export function readProgress(course, state = {}) {
     recipient: typeof state.recipient === 'string' ? state.recipient.trim().slice(0, 100) : '',
     serial: readSerial(state.serial),
     introductorySerial: readSerial(state.introductorySerial),
+    studyActivity: Array.isArray(state.studyActivity)
+      ? state.studyActivity.filter(validDate).slice(-course.lessons.length)
+      : [],
     done: Array.isArray(state.done)
       ? [...new Set(state.done.filter(i => Number.isInteger(i) && i >= 0 && i < course.lessons.length))]
       : [],

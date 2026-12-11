@@ -1,12 +1,13 @@
+import { createPersonalisation } from './personalise.mjs?v=1';
 import { courseDuration, formatDuration, lessonDuration } from './lesson-duration.mjs?v=1';
 import aiGuides, { aiTools, promptParts } from './ai-lesson-guides.mjs?v=114';
 import { createCertificateImage } from './certificate-image.mjs?v=112';
 import courses from './courses.mjs?v=114';
 import aiExamples from './ai-examples.mjs?v=114';
-import { createCertificateSerial, eligibleForCertificate, lessonUnlocked, lessonsComplete, passingScore, readProgress, projectComplete, projectCriteria, lessonCheckPassed } from './progress.mjs?v=114';
+import { createCertificateSerial, eligibleForCertificate, lessonUnlocked, lessonsComplete, passingScore, readProgress, projectComplete, projectCriteria, lessonCheckPassed } from './progress.mjs?v=115';
 // Older cached workspace documents may still point to the unversioned stylesheet.
 const legacyStylesheet = document.querySelector('link[rel="stylesheet"][href="style.css"]');
-if (legacyStylesheet) legacyStylesheet.href = 'style.css?v=125';
+if (legacyStylesheet) legacyStylesheet.href = 'style.css?v=126';
 
 const main = document.querySelector('main');
 const dialog = document.querySelector('#detail');
@@ -50,6 +51,7 @@ function save(course, state) {
   document.querySelector('footer span:last-child').textContent = storageAvailable
     ? 'Progress is saved in this browser.' : 'Storage is unavailable. Progress lasts until you reload.';
 }
+const personalisation = createPersonalisation({ main, courses, record });
 const list = entries => '<ol>'+entries.map(entry => '<li>'+esc(entry)+'</li>').join('')+'</ol>';
 const button = (label, href, primary=false) => '<a class="btn'+(primary?' primary':'')+'" href="'+href+'">'+label+icon('arrow')+'</a>';
 const head = (label,title,desc) => '<div class="pagehead"><p class="eyebrow">'+label+'</p><h1>'+title+'</h1><p>'+desc+'</p></div>';
@@ -62,7 +64,7 @@ function catalog(materials=false) {
   main.innerHTML = (materials ? head('RESOURCE LIBRARY','Learning materials','View every resource for free. Download and print access is reserved for verified Giga3 Hub subscribers.') :
     '<section class="hero"><div class="hero-text"><p class="eyebrow">GIGA3 HUB / LEARNING WORKSPACE</p><h1>GigaLearn Academy</h1><p>Build practical skills in six focused tracks. Learn step by step, put it into practice, and track your progress.</p>'+
     button(inProgress?'Continue learning':'Browse courses',inProgress?'#course/'+inProgress.id:'#courses',false).replace('class="btn"', 'class="btn" id="hero-action"')+
-    '</div>'+art+'</section><section class="stats" aria-label="Your academy at a glance">'+stats.map(([i,v,l])=>'<div class="stat">'+badge(i)+'<div><strong>'+v+'</strong><small>'+l+'</small></div></div>').join('')+
+    ' <a class="btn" href="#study">My learning plan</a></div>'+art+'</section><section class="stats" aria-label="Your academy at a glance">'+stats.map(([i,v,l])=>'<div class="stat">'+badge(i)+'<div><strong>'+v+'</strong><small>'+l+'</small></div></div>').join('')+
     '</section><h2 class="section-title">Explore courses</h2><p class="section-subtitle">Choose a track and work at your own pace.</p>')+
     '<div class="filters"><label class="search">'+icon('search')+'<input type="search" aria-label="Search '+(materials?'learning materials':'courses')+'" placeholder="Search '+(materials?'materials':'courses')+'…"></label>'+
     '<select aria-label="Filter by track"><option value="">All tracks</option>'+courses.map(c=>'<option value="'+c.id+'">'+c.name+'</option>').join('')+'</select></div>'+
@@ -425,7 +427,9 @@ function coursePage(course) {
     if (!lessonUnlocked(state,index) || state.done.includes(index)) return;
     if (!lessonCheckPassed(course,state,index)) return;
     state.done.push(index);
+    state.studyActivity.push(new Date().toISOString());
     save(course,state);
+    personalisation.reminder();
     update();
   }));
   main.querySelector('#quiz').addEventListener('submit',event=>{
@@ -527,17 +531,33 @@ function openCertificate(course, introductory) {
 dialog.addEventListener('close',()=>dialog.classList.remove('certificate-dialog'));
 function render() {
   if (dialog.open) dialog.close();
-  const [route,id] = (location.hash.slice(1) || new URLSearchParams(location.search).get('view') || '').split('/');
+  const [route,id,lesson] = (location.hash.slice(1) || new URLSearchParams(location.search).get('view') || '').split('/');
   const course = route==='course' ? courses.find(item=>item.id===id) : null;
-  const tab = ['materials','progress','certificates'].includes(route) ? route : 'courses';
+  const tab = ['setup','diagnostic'].includes(route) ? 'study' :
+    ['materials','progress','certificates','study'].includes(route) ? route : 'courses';
   document.querySelectorAll('[data-nav]').forEach(link=>{
     if (link.dataset.nav===tab) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   });
-  document.querySelector('#crumb').textContent = tab[0].toUpperCase()+tab.slice(1);
-  if (course) coursePage(course);
+  document.querySelector('#crumb').textContent = tab === 'study' ? 'My plan' : tab[0].toUpperCase()+tab.slice(1);
+  if (course) {
+    coursePage(course);
+    if (/^\d+$/.test(lesson ?? '') && lessonUnlocked(record(course), Number(lesson))) {
+      const detail = main.querySelector('[data-step="' + Number(lesson) + '"]');
+      if (detail) {
+        detail.open = true;
+        requestAnimationFrame(() => {
+          if (!detail.isConnected) return;
+          detail.querySelector('summary').focus({ preventScroll: true });
+          detail.scrollIntoView({ block: 'start' });
+        });
+      }
+    }
+  }
+  else if (tab === 'study') personalisation[route]();
   else if (tab==='courses' || tab==='materials') catalog(tab==='materials');
   else overview(tab==='certificates');
+  personalisation.reminder();
 }
 document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=icon(el.dataset.icon);});
 document.querySelector('.skip').addEventListener('click',event=>{event.preventDefault();main.focus();});
@@ -552,3 +572,4 @@ main.addEventListener('click',event=>{
 dialog.addEventListener('click',event=>{if(event.target.closest('[data-close]')) dialog.close();});
 window.addEventListener('hashchange',()=>{render();main.focus({preventScroll:true});window.scrollTo(0,0);});
 render();
+window.setInterval(personalisation.reminder, 60_000);
