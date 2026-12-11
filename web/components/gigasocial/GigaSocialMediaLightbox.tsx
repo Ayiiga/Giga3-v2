@@ -52,7 +52,10 @@ export const GigaSocialMediaLightbox = memo(function GigaSocialMediaLightbox({
   const isVideo = current?.kind === "video";
   const videoRef = useRef<HTMLVideoElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const dismiss = useCallback(() => onClose(videoRef.current?.currentTime), [onClose]);
+  const dismiss = useCallback(() => {
+    const video = videoRef.current;
+    onClose(video?.readyState ? video.currentTime : undefined);
+  }, [onClose]);
 
   useEffect(() => {
     if (!mounted) return;

@@ -320,6 +320,7 @@ export const GigaSocialPostMedia = memo(function GigaSocialPostMedia({
   useEffect(() => {
     const video = videoRef.current;
     if (!video || mediaKind !== "video") return;
+    if (document.fullscreenElement && document.fullscreenElement === videoStageRef.current) return;
 
     if (!shouldPlay) {
       video.pause();

@@ -348,7 +348,6 @@
   #gigasocial-feed-posts .gigasocial-post-card--visual {border:0;border-radius:0;padding:0}
   #gigasocial-feed-posts .gigasocial-post-card__media-region [role="list"] {display:none}
   #gigasocial-feed-posts .gigasocial-feed-media--gallery {touch-action:pan-y}
-  #gigasocial-feed-posts .gigasocial-slideshow-frame {animation:none}
 }
 .social-feed-dock {display:none}
 @media(max-width:767px) {
@@ -365,6 +364,7 @@
   .social-feed-dock .social-feed-create svg {box-sizing:content-box;padding:3px 14px;border-radius:14px;background:#8b2fd6}
 }
 /* Keep the full media frame clear of post metadata and social actions. */
+#gigasocial-feed-posts .gigasocial-slideshow-frame {animation:none}
 #gigasocial-feed-posts .gigasocial-post-card--visual .gigasocial-post-card__media-region {
   aspect-ratio: auto;
   height: auto;

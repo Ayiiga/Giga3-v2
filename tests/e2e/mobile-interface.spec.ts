@@ -598,7 +598,18 @@ test("Social media stage fits portrait and landscape videos and opens fullscreen
   await page.setViewportSize({ width: 800, height: 360 });
   await expect(widePost.locator("video")).toHaveCSS("object-fit", "contain");
   await widePost.getByRole("button", { name: "Exit full screen" }).click();
-  await expect(widePost.getByRole("button", { name: "Full screen", exact: true })).toBeVisible();
+  const fullscreen = widePost.getByRole("button", { name: "Full screen", exact: true });
+  await expect(fullscreen).toBeVisible();
+  await widePost.locator(".gigasocial-adaptive-video").evaluate(stage => {
+    stage.requestFullscreen = () => Promise.reject(new DOMException("Fullscreen unavailable", "NotAllowedError"));
+  });
+  await fullscreen.click();
+  const fallback = page.getByRole("dialog", { name: "Full screen video" });
+  await expect(fallback.locator("video")).toHaveCSS("object-fit", "contain");
+  await expect(fallback.getByRole("button", { name: "Close full screen" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(fallback).toBeHidden();
+  await expect(fullscreen).toBeFocused();
 });
 
 test("Learn exposes mobile curriculum aids with sourced images and readable labels", async ({ page }) => {
