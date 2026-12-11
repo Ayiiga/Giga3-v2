@@ -40,6 +40,18 @@ test.describe("public SEO audit", () => {
     });
   }
 
+  test("the Academy workspace serves its study planner at the canonical URL", async ({ page }) => {
+    const path = "/gigalearn/academy/workspace/";
+    const response = await page.goto(auditUrl(path + "#study"));
+    expect(response?.status()).toBe(200);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", site + path);
+    await expect(page.getByRole("heading", { name: "My learning plan" })).toBeVisible();
+    await page.getByRole("link", { name: "Set up my plan" }).click();
+    await expect(page.getByLabel("What is your main learning goal?")).toBeVisible();
+    await page.getByRole("button", { name: "Skip for now" }).click();
+    await expect(page.getByRole("heading", { name: "Explore courses" })).toBeVisible();
+  });
+
   test("priority pages are in published sitemaps and seller tooling is excluded", async ({ request }) => {
     const index = await request.get(auditUrl("/sitemap.xml"));
     expect(index.status()).toBe(200);

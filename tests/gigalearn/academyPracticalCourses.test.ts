@@ -6,6 +6,7 @@ import courses from '../../web/public/gigalearn/academy/workspace/courses.mjs';
 import aiGuides, { aiTools, promptParts } from '../../web/public/gigalearn/academy/workspace/ai-lesson-guides.mjs';
 import aiExamples from '../../web/public/gigalearn/academy/workspace/ai-examples.mjs';
 import * as durations from '../../web/public/gigalearn/academy/workspace/lesson-duration.mjs';
+import { createPersonalisation } from '../../web/public/gigalearn/academy/workspace/personalise.mjs';
 import * as progress from '../../web/public/gigalearn/academy/workspace/progress.mjs';
 import { getAcademyProjectTrack } from '../../web/lib/gigalearn/academy/projectTracks';
 import { listBuiltinAcademyCourses } from '../../web/lib/gigalearn/academy/courseCatalog';
@@ -14,9 +15,10 @@ const root = resolve(__dirname, '../../web/public/gigalearn/academy/workspace');
 const read = (file: string) => readFileSync(resolve(root, file), 'utf8');
 const key = 'gigalearn-academy-progress-v1';
 const source = read('app.mjs').replace(/^import .*;\n/gm, '')
+  .replace('window.setInterval(personalisation.reminder, 60_000);', '')
   .replace("window.addEventListener('hashchange',()=>{render();main.focus({preventScroll:true});window.scrollTo(0,0);});", '');
-const names = ['aiGuides', 'aiTools', 'promptParts', 'createCertificateImage', 'courses', 'aiExamples', ...Object.keys(progress), ...Object.keys(durations)];
-const values = [aiGuides, aiTools, promptParts, ()=>'data:image/png;base64,preview', courses, aiExamples, ...Object.values(progress), ...Object.values(durations)];
+const names = ['createPersonalisation', 'aiGuides', 'aiTools', 'promptParts', 'createCertificateImage', 'courses', 'aiExamples', ...Object.keys(progress), ...Object.keys(durations)];
+const values = [createPersonalisation, aiGuides, aiTools, promptParts, ()=>'data:image/png;base64,preview', courses, aiExamples, ...Object.values(progress), ...Object.values(durations)];
 function mount(id: string) {
   document.body.innerHTML = read('index.html').replace(/<link[^>]*>/g, '').replace(/<script[^>]*>[\s\S]*?<\/script>/g, '');
   window.history.replaceState(null, '', `/?view=course/${id}`);
