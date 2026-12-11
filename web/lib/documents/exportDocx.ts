@@ -6,6 +6,8 @@ import {
   Document,
   HeadingLevel,
   ImageRun,
+  ExternalHyperlink,
+  Math as OfficeMath,
   Packer,
   Paragraph,
   TextRun,
@@ -14,6 +16,9 @@ import {
 } from "docx";
 import type { DocJson, GigaDocument } from "@/lib/documents/types";
 import { DOC_TEXT_COLORS } from "@/lib/documents/types";
+import { documentMathSource } from "@/lib/chat/renderMathMl";
+import { toOfficeMath } from "@/lib/documents/officeMath";
+import { parseInlineMarkdown, readDisplayMath, safeMarkdownHref, type InlineNode } from "@/lib/chat/messageMarkdownParser";
 import { tipTapJsonToMarkdown } from "@/lib/documents/model";
 import { passportPhotoBytes } from "@/lib/documents/profilePhoto";
 
@@ -38,19 +43,51 @@ function colorHex(value?: string): string {
   return "18181B";
 }
 
-function runsFromNode(node: unknown, font: string, heading?: { color: string; size: number }): TextRun[] {
+type WordRun = TextRun | OfficeMath | ExternalHyperlink;
+function equationRun(tex: string, display = false): TextRun | OfficeMath {
+  return toOfficeMath(tex, display) ?? new TextRun(documentMathSource(tex, display));
+}
+function markdownRuns(source: string, bold = false, italic = false): WordRun[] {
+  function render(nodes: InlineNode[], b: boolean, i: boolean): WordRun[] {
+    return nodes.flatMap((node): WordRun[] => {
+      switch (node.type) {
+        case "math": return [equationRun(node.tex, node.display)];
+        case "text": case "code": return [new TextRun({ text: node.text, bold: b, italics: i, ...(node.type === "code" ? { font: "Consolas" } : {}) })];
+        case "strong": return render(node.children, true, i);
+        case "em": return render(node.children, b, true);
+        case "underline": return render(node.children, b, i);
+        case "link": {
+          const children = render(node.children, b, i);
+          const link = node.href && safeMarkdownHref(node.href);
+          if (!link) return children;
+          if (!children.every((child) => child instanceof TextRun)) return [...children, new ExternalHyperlink({ link, children: [new TextRun({ text: " (" + link + ")", style: "Hyperlink" })] })];
+          return [new ExternalHyperlink({ link, children: children as TextRun[] })];
+        }
+      }
+    });
+  }
+  return render(parseInlineMarkdown(source), bold, italic);
+}
+
+function runsFromNode(node: unknown, font: string, heading?: { color: string; size: number }): WordRun[] {
   if (!node || typeof node !== "object") return [];
   const n = node as {
     type?: string;
     text?: string;
-    marks?: Array<{ type: string; attrs?: { color?: string } }>;
+    attrs?: { tex?: string; display?: boolean };
+    marks?: Array<{ type: string; attrs?: { color?: string; href?: string } }>;
     content?: unknown[];
   };
+  if (n.type === "documentMath") {
+    const equation = equationRun(n.attrs?.tex ?? "", n.attrs?.display === true);
+    const href = safeMarkdownHref(n.marks?.find((m) => m.type === "documentLink")?.attrs?.href ?? "");
+    return href ? [equation, new ExternalHyperlink({ link: href, children: [new TextRun({ text: " (" + href + ")", style: "Hyperlink" })] })] : [equation];
+  }
   if (n.type === "hardBreak") return [new TextRun({ break: 1 })];
   if (n.type === "text") {
     const marks = n.marks ?? [];
-    return [
-      new TextRun({
+    const href = safeMarkdownHref(marks.find((m) => m.type === "documentLink")?.attrs?.href ?? "");
+    const run = new TextRun({
         text: n.text ?? "",
         bold: Boolean(heading) || marks.some((m) => m.type === "bold"),
         italics: marks.some((m) => m.type === "italic"),
@@ -58,8 +95,9 @@ function runsFromNode(node: unknown, font: string, heading?: { color: string; si
         color: colorHex(heading?.color === "#ffffff" ? heading.color : marks.find((m) => m.type === "textStyle")?.attrs?.color ?? heading?.color),
         font,
         size: heading?.size ?? 22,
-      }),
-    ];
+        ...(href ? { style: "Hyperlink" } : {}),
+      });
+    return href ? [new ExternalHyperlink({ link: href, children: [run] })] : [run];
   }
   if (Array.isArray(n.content)) return n.content.flatMap((child) => runsFromNode(child, font, heading));
   return [];
@@ -174,14 +212,29 @@ function paragraphsFromMarkdown(markdown: string, appearance: DocumentAppearance
   const flush = () => {
     if (!paragraph.length) return;
     out.push(new Paragraph({
-      text: clean(paragraph.join(" ")),
+      children: markdownRuns(paragraph.join(" ")),
       spacing: { after: 120, line: 276 },
     }));
     paragraph = [];
   };
 
-  for (const source of markdown.replace(/\r\n/g, "\n").split("\n")) {
-    const line = source.trim();
+  const lines = markdown.replace(/\r\n/g, "\n").split("\n");
+  for (let index = 0; index < lines.length; index++) {
+    const line = lines[index]!.trim();
+    if (line.startsWith("\x60\x60\x60")) {
+      flush();
+      const code: string[] = [];
+      while (++index < lines.length && !lines[index]!.trim().startsWith("\x60\x60\x60")) code.push(lines[index]!);
+      out.push(new Paragraph({ children: [new TextRun({ text: code.join("\n"), font: "Consolas" })] }));
+      continue;
+    }
+    const equation = readDisplayMath(lines, index);
+    if (equation) {
+      flush();
+      out.push(new Paragraph({ children: [equationRun(equation.tex, true)], alignment: AlignmentType.CENTER, spacing: { after: 120 } }));
+      index = equation.next - 1;
+      continue;
+    }
     if (!line) {
       flush();
       continue;
@@ -213,13 +266,13 @@ function paragraphsFromMarkdown(markdown: string, appearance: DocumentAppearance
     const bullet = /^[-*+]\s+(.+)$/.exec(line);
     if (bullet) {
       flush();
-      out.push(new Paragraph({ text: clean(bullet[1]), bullet: { level: 0 }, spacing: { after: 60 } }));
+      out.push(new Paragraph({ children: markdownRuns(bullet[1]), bullet: { level: 0 }, spacing: { after: 60 } }));
       continue;
     }
     const numbered = /^\d+[.)]\s+(.+)$/.exec(line);
     if (numbered) {
       flush();
-      out.push(new Paragraph({ text: clean(numbered[1]), numbering: { reference: "doc-numbers", level: 0 }, spacing: { after: 60 } }));
+      out.push(new Paragraph({ children: markdownRuns(numbered[1]), numbering: { reference: "doc-numbers", level: 0 }, spacing: { after: 60 } }));
       continue;
     }
     paragraph.push(line);
