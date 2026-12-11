@@ -30,6 +30,13 @@ export function MediaVideoPlayer({
   const [error, setError] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [fullscreen, setFullscreen] = useState(false);
+
+  useEffect(() => {
+    const onChange = () => setFullscreen(document.fullscreenElement === videoRef.current);
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
+  }, []);
 
   const syncTime = useCallback(() => {
     const video = videoRef.current;
@@ -74,15 +81,17 @@ export function MediaVideoPlayer({
     setCurrentTime(value);
   }, []);
 
-  const enterFullscreen = useCallback(() => {
+  const enterFullscreen = useCallback(async () => {
     const video = videoRef.current;
     if (!video) return;
     if (video.requestFullscreen) {
-      void video.requestFullscreen();
-      return;
+      try {
+        await video.requestFullscreen();
+        return;
+      } catch { /* Try the native mobile player below. */ }
     }
     const webkit = video as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
-    webkit.webkitEnterFullscreen?.();
+    try { webkit.webkitEnterFullscreen?.(); } catch { /* Keep inline playback available. */ }
   }, []);
 
   return (
@@ -95,6 +104,7 @@ export function MediaVideoPlayer({
       <video
         ref={videoRef}
         src={url}
+        controls={fullscreen}
         playsInline
         preload="metadata"
         className="h-full w-full object-contain"

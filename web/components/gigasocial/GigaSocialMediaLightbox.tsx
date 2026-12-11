@@ -11,6 +11,8 @@ export type LightboxMediaItem = {
   url: string;
   kind?: "image" | "video";
   alt?: string;
+  videoState?: { time: number; muted: boolean; playing: boolean };
+  enhanced?: boolean;
 };
 
 export const GigaSocialMediaLightbox = memo(function GigaSocialMediaLightbox({
@@ -26,7 +28,7 @@ export const GigaSocialMediaLightbox = memo(function GigaSocialMediaLightbox({
   alt?: string;
   items?: LightboxMediaItem[];
   initialIndex?: number;
-  onClose: () => void;
+  onClose: (time?: number) => void;
   /** Double-tap / heart — parent can like the post. */
   onAppreciate?: () => void;
 }) {
@@ -48,6 +50,18 @@ export const GigaSocialMediaLightbox = memo(function GigaSocialMediaLightbox({
   const [holding, setHolding] = useState(false);
   const current = mediaItems[index];
   const isVideo = current?.kind === "video";
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const dismiss = useCallback(() => onClose(videoRef.current?.currentTime), [onClose]);
+
+  useEffect(() => {
+    if (!mounted) return;
+    const previous = document.activeElement;
+    closeButtonRef.current?.focus();
+    return () => {
+      if (previous instanceof HTMLElement && previous.isConnected) previous.focus({ preventScroll: true });
+    };
+  }, [mounted]);
 
   useEffect(() => {
     setMounted(true);
@@ -61,7 +75,8 @@ export const GigaSocialMediaLightbox = memo(function GigaSocialMediaLightbox({
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") dismiss();
+      if (isVideo) return;
       if (event.key === "ArrowRight") {
         setIndex((i) => (i + 1) % mediaItems.length);
         setScale(1);
@@ -76,7 +91,7 @@ export const GigaSocialMediaLightbox = memo(function GigaSocialMediaLightbox({
       document.body.style.overflow = prevOverflow;
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [mediaItems.length, onClose]);
+  }, [dismiss, isVideo, mediaItems.length]);
 
   const goNext = useCallback(() => {
     setIndex((i) => (i + 1) % mediaItems.length);
@@ -100,7 +115,7 @@ export const GigaSocialMediaLightbox = memo(function GigaSocialMediaLightbox({
     preferHorizontal: true,
     onSwipeLeft: goNext,
     onSwipeRight: goPrev,
-    onSwipeDown: onClose,
+    onSwipeDown: isVideo ? undefined : dismiss,
     onDoubleTap: isVideo ? undefined : appreciate,
     threshold: 48,
   });
@@ -148,15 +163,16 @@ export const GigaSocialMediaLightbox = memo(function GigaSocialMediaLightbox({
       role="dialog"
       aria-modal="true"
       aria-label={isVideo ? "Full screen video" : "Full size photo"}
-      onClick={onClose}
+      onClick={dismiss}
     >
       <button
         type="button"
         onClick={(event) => {
           event.stopPropagation();
-          onClose();
+          dismiss();
         }}
         className="absolute right-3 top-[max(0.75rem,env(safe-area-inset-top))] z-20 inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/75 text-white"
+        ref={closeButtonRef}
         aria-label="Close full screen"
       >
         <X className="h-5 w-5" aria-hidden />
@@ -203,11 +219,18 @@ export const GigaSocialMediaLightbox = memo(function GigaSocialMediaLightbox({
         {isVideo ? (
           <video
             key={current.url}
+            ref={videoRef}
             src={current.url}
-            className="h-full w-full object-contain"
+            className={cn("h-full w-full object-contain", current.enhanced && "gigasocial-media-enhanced")}
             controls
             playsInline
-            autoPlay
+            muted={current.videoState?.muted}
+            autoPlay={current.videoState?.playing ?? true}
+            onLoadedMetadata={({ currentTarget }) => {
+              if (current.videoState?.time && Number.isFinite(currentTarget.duration)) {
+                currentTarget.currentTime = Math.min(current.videoState.time, currentTarget.duration);
+              }
+            }}
           />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element

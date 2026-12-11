@@ -508,6 +508,7 @@ test("Social media stage loops photos and keeps manual controls on screen", asyn
   const card = page.locator("#gigasocial-feed-posts article").first();
   await card.locator(".gigasocial-post-card__media-region").evaluate(el => el.scrollIntoView({ block: "start" }));
   const controls = card.getByRole("group", { name: "Photo controls" });
+  await expect(card.locator("img.gigasocial-feed-media-frame").first()).toHaveCSS("object-fit", "contain");
   await expect(controls.getByRole("button", { name: "Pause slideshow" })).toBeVisible();
   await expect(controls).toContainText("2 / 2", { timeout: 8500 });
   await controls.getByRole("button", { name: "Pause slideshow" }).click();
@@ -523,6 +524,81 @@ test("Social media stage loops photos and keeps manual controls on screen", asyn
   await expect(card.getByRole("button", { name: "Save post", exact: true })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Feed navigation" }).getByText("Create")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("Social media stage fits portrait and landscape videos and opens fullscreen", async ({ page }) => {
+  const sizes = ["90x160", "160x90"];
+  for (const size of sizes) {
+    await page.route("**/adaptive-test/" + size + ".webm", route => route.fulfill({
+      path: "tests/fixtures/adaptive-media/" + size + ".webm",
+      contentType: "video/webm",
+    }));
+  }
+  await page.goto("/robots.txt");
+  await page.evaluate(async sizes => {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const request = indexedDB.open("giga3-gigasocial-stories-cache", 1);
+      request.onupgradeneeded = () => {
+        request.result.createObjectStore("meta", { keyPath: "postId" });
+        request.result.createObjectStore("blobs");
+      };
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => resolve(request.result);
+    });
+    const now = Date.now();
+    const sources = await Promise.all(sizes.map(async size => {
+      const url = "/adaptive-test/" + size + ".webm";
+      const blob = await (await fetch(url)).blob();
+      return { size, url, blob };
+    }));
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction(["meta", "blobs"], "readwrite");
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+      for (const { size, url, blob } of sources) {
+        tx.objectStore("meta").put({ postId: size, sourceMediaUrl: url, mediaBytes: blob.size, thumbnailBytes: 0, cachedAt: now, viewedAt: now, lastAccessedAt: now });
+        tx.objectStore("blobs").put(blob, size + ":media");
+      }
+    });
+    db.close();
+    localStorage.setItem("gigasocial-feed-offline-snapshot-v1", JSON.stringify({
+      savedAt: now,
+      posts: sources.map(({ size, url }) => ({
+        _id: size, body: size + " video sample", mediaType: "video", postType: "video",
+        mediaItems: [{ type: "video", url }], createdAt: now,
+        author: { displayName: "Science Club", handle: "scienceclub" },
+        likeCount: 0, commentCount: 0, shareCount: 0,
+      })),
+    }));
+  }, sizes);
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "onLine", { get: () => false });
+  });
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/gigasocial/");
+  for (const [index, size] of sizes.entries()) {
+    const post = page.locator("#gigasocial-post-" + size);
+    const video = post.locator("video");
+    const [width, height] = size.split("x").map(Number);
+    await expect.poll(() => video.evaluate(node => (node as HTMLVideoElement).videoWidth)).toBe(width);
+    await expect(video).toHaveCSS("object-fit", "contain");
+    const bounds = (await video.boundingBox())!;
+    expect(bounds.width / bounds.height).toBeCloseTo(width / height, 1);
+    if (index === 0) {
+      const enhance = post.getByRole("button", { name: "Enhance" });
+      await expect(enhance).toHaveAttribute("aria-pressed", "true");
+      await enhance.click();
+      await expect(enhance).toHaveAttribute("aria-pressed", "false");
+      await expect(video).toHaveCSS("filter", "none");
+    }
+  }
+  const widePost = page.locator("#gigasocial-post-160x90");
+  await widePost.getByRole("button", { name: "Full screen", exact: true }).click();
+  await expect(widePost.getByRole("button", { name: "Exit full screen" })).toBeVisible();
+  await page.setViewportSize({ width: 800, height: 360 });
+  await expect(widePost.locator("video")).toHaveCSS("object-fit", "contain");
+  await widePost.getByRole("button", { name: "Exit full screen" }).click();
+  await expect(widePost.getByRole("button", { name: "Full screen", exact: true })).toBeVisible();
 });
 
 test("Learn exposes mobile curriculum aids with sourced images and readable labels", async ({ page }) => {
