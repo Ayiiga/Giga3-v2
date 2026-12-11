@@ -9,6 +9,8 @@ export const goals = {
   business: ['Grow a business', 'ai', 'digital', 'robotics'],
   basics: ['Learn AI from scratch', 'ai', 'digital'],
 };
+export const reminderWindowMinutes = 30;
+export const clockMinutes = value => Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
 export const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 export function recommend(courses, profile, record) {
@@ -59,7 +61,7 @@ export function studyPlan(course, state, profile, now = new Date()) {
   const { date, time } = wallTime(now, profile.zone);
   const today = date.toISOString().slice(0, 10);
   const studiedToday = state.studyDays?.some(day => day === today);
-  if (time > profile.time || studiedToday) date.setUTCDate(date.getUTCDate() + 1);
+  if (clockMinutes(time) - clockMinutes(profile.time) >= reminderWindowMinutes || studiedToday) date.setUTCDate(date.getUTCDate() + 1);
   let first;
   for (let count = 0; ; date.setUTCDate(date.getUTCDate() + 1)) {
     if (!profile.days.includes(date.getUTCDay())) continue;

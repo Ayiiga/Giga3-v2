@@ -1,5 +1,5 @@
 import { formatDuration } from './lesson-duration.mjs?v=1';
-import { goals, mastery, recommend, studyPlan, wallTime, weekdays } from './study-plan.mjs?v=1';
+import { clockMinutes, goals, mastery, recommend, reminderWindowMinutes, studyPlan, wallTime, weekdays } from './study-plan.mjs?v=1';
 
 const key = 'gigalearn-academy-study-plan-v1';
 const defaultZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
@@ -109,9 +109,8 @@ export function createPersonalisation({ main, courses, record }) {
     const next = course.lessons.findIndex((_, index) => !state.done.includes(index));
     const { date, time } = wallTime(new Date(), profile.zone);
     const today = date.toISOString().slice(0, 10);
-    const minutes = value => Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
-    const elapsed = minutes(time) - minutes(profile.time);
-    if (next < 0 || !profile.days.includes(date.getUTCDay()) || state.studyDays.includes(today) || elapsed < 0 || elapsed >= 30) {
+    const elapsed = clockMinutes(time) - clockMinutes(profile.time);
+    if (next < 0 || !profile.days.includes(date.getUTCDay()) || state.studyDays.includes(today) || elapsed < 0 || elapsed >= reminderWindowMinutes) {
       region.hidden = true;
       return;
     }
@@ -208,7 +207,7 @@ export function createPersonalisation({ main, courses, record }) {
     const recommendations = recommend(courses, profile, record);
     const estimate = plan.sessions === undefined ? 'A remaining lesson has no published duration.' :
       plan.sessions === 0 ? 'All lessons complete. Open the course to review your project and assessment.' :
-      plan.minutes + ' min remaining · ' + plan.sessions + ' study sessions · estimated finish ' + dateLabel(plan.last) + '.';
+      plan.minutes + ' min of lesson time remaining · ' + plan.sessions + ' study sessions · estimated finish ' + dateLabel(plan.last) + '.';
     main.innerHTML = '<section class="panel study-panel"><h1>My learning plan</h1><p>Saved in this browser · ' + profile.minutes +
       ' min per study day · ' + streak + ' consecutive study ' + (streak === 1 ? 'day' : 'days') + '</p><a class="btn" href="#setup">Edit learning preferences</a>' +
       (storageError ? '<p role="status">Storage is unavailable. Changes last until you reload.</p>' : '') + '</section>' +

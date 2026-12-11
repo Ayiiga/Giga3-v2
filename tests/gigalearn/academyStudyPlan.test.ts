@@ -5,7 +5,7 @@ import { mastery, recommend, studyPlan, wallTime } from '../../web/public/gigale
 
 const web = courses.find(course => course.id === 'web')!;
 const profile = { minutes: 30, days: [1, 3], time: '19:00', zone: 'America/New_York' };
-const now = new Date('2026-12-12T00:01:00Z');
+const now = new Date('2026-12-12T00:31:00Z');
 const empty = { done: [], studyDays: [] };
 
 describe('Academy study planner', () => {
