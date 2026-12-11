@@ -3,6 +3,109 @@ import type { BlogPost } from "./types";
 /** Metadata-only registry — article bodies live in web/content/blog/*.tsx */
 export const BLOG_POST_REGISTRY: readonly BlogPost[] = [
   {
+    slug: "how-to-report-cyber-incident-ghana",
+    title: "How to Report a Cyber Incident in Ghana: CSA Contacts, Online Scams and Account Safety",
+    seoTitle: "How to Report Cybercrime in Ghana: Verified CSA Contacts",
+    description: "Verified Cyber Security Authority reporting channels in Ghana, practical steps for phishing, MoMo fraud and hacked accounts, and how to use Giga3 AI responsibly.",
+    excerpt: "Verified Cyber Security Authority reporting channels in Ghana, practical steps for phishing, MoMo fraud and hacked accounts, and how to use Giga3 AI responsibly.",
+    category: "Digital Literacy",
+    tags: [
+      "cybersecurity Ghana",
+      "CSA",
+      "cybercrime reporting",
+      "online safety",
+      "phishing",
+      "Giga3 AI"
+    ],
+    author: "Giga3 AI Editorial Team",
+    publishedAt: "2026-12-10",
+    featuredImage: "/images/blog/digital-literacy-social.jpg",
+    featuredImageAlt: "Young adults in Ghana checking information together on a smartphone",
+    keywords: [
+      "report cybercrime Ghana",
+      "CSA Ghana contacts",
+      "report cyber incident Ghana",
+      "292 cybercrime",
+      "online scam Ghana"
+    ]
+  },
+  {
+    slug: "waec-bece-examiner-reports-20-minute-revision-lesson",
+    title: "How to Turn WAEC’s BECE Examiner Reports Into a 20-Minute Revision Lesson",
+    seoTitle: "WAEC BECE Examiner Reports: 20-Minute Revision Lesson",
+    description: "Use WAEC’s 2024 and 2025 BECE examiner reports to choose one skill, practise it and check whether learners can apply it to a fresh question.",
+    excerpt: "Use WAEC’s 2024 and 2025 BECE examiner reports to choose one skill, practise it and check whether learners can apply it to a fresh question.",
+    category: "BECE & WASSCE",
+    tags: [
+      "WAEC",
+      "BECE",
+      "examiner reports",
+      "revision",
+      "Ghanaian teachers"
+    ],
+    author: "Giga3 AI Editorial Team",
+    publishedAt: "2026-12-08",
+    featuredImage: "/images/blog/support-teacher-planning.jpg",
+    featuredImageAlt: "Teacher preparing a lesson with notes at a desk",
+    keywords: [
+      "WAEC BECE examiner reports",
+      "BECE revision lesson",
+      "BECE chief examiner reports"
+    ]
+  },
+  {
+    slug: "affiliate-marketing-ghana-trust-first-guide",
+    title: "Affiliate Marketing in Ghana: A Trust-First Guide to Starting Without Misleading Your Audience",
+    seoTitle: "Affiliate Marketing in Ghana: A Trust-First Beginner Guide",
+    description: "Affiliate marketing works best when recommendations are useful, honest and clearly disclosed. Learn how to choose products, create helpful content, track results and avoid income promises.",
+    excerpt: "Affiliate marketing works best when recommendations are useful, honest and clearly disclosed. Learn how to choose products, create helpful content, track results and avoid income promises.",
+    category: "Business",
+    tags: [
+      "affiliate marketing",
+      "Ghana",
+      "creators",
+      "online business",
+      "digital literacy"
+    ],
+    author: "Giga3 AI Editorial Team",
+    publishedAt: "2026-12-05",
+    featuredImage: "/images/blog/support-creator-editing.jpg",
+    featuredImageAlt: "Creator working on content with a laptop and phone",
+    keywords: [
+      "affiliate marketing Ghana",
+      "affiliate disclosure",
+      "responsible affiliate marketing"
+    ]
+  },
+  {
+    slug: "how-to-write-delivery-quote-physical-goods-ghana",
+    title: "How to Write a Delivery Quote for Physical Goods in Ghana",
+    seoTitle: "Delivery Quotes for Small Businesses in Ghana",
+    description: "Write a clear delivery quote for physical goods in Ghana, from the item price and delivery fee to the estimated arrival window and buyer confirmation.",
+    excerpt: "Give buyers the full price, delivery window and next step in one message. Use this simple quote template for physical goods.",
+    category: "Business",
+    tags: ["Ghanaian small businesses", "shipping quotes", "physical goods", "Giga3 AI Marketplace"],
+    author: "Giga3 AI Editorial Team",
+    publishedAt: "2026-12-10",
+    featuredImage: "/images/blog/ghana-delivery-quote.jpg",
+    featuredImageAlt: "Ghanaian shopkeeper preparing a delivery quote beside packed parcels",
+    keywords: ["delivery quote in Ghana", "delivery quote template", "shipping physical goods"],
+  },
+  {
+    slug: "gigasocial-awards-five-original-posts-creator-checklist",
+    title: "GigaSocial Awards: How to Prepare Five Posts That Show Your Original Work",
+    seoTitle: "GigaSocial Awards Creator Checklist for Original Posts",
+    description: "Prepare five original GigaSocial posts, check permissions and understand how version 2 handles nominations, referrals and voting.",
+    excerpt: "Use this checklist to organise your best work, record permissions and check the GigaSocial Awards season rules before you enter or ask supporters to vote.",
+    category: "GigaSocial Awards",
+    tags: ["GigaSocial Awards", "Ghanaian creators", "original content", "creator portfolio"],
+    author: "Giga3 AI Editorial Team",
+    publishedAt: "2026-12-09",
+    featuredImage: "/images/blog/gigasocial-awards-original-work.jpg",
+    featuredImageAlt: "Ghanaian basket weaver recording her work with a smartphone on a tripod",
+    keywords: ["GigaSocial Awards", "original posts", "creator checklist"],
+  },
+  {
     slug: "ghana-national-ai-strategy-opportunities-students-businesses",
     title: "Ghana’s National AI Strategy: What It Means for Students, Workers and Businesses",
     seoTitle: "Ghana National AI Strategy 2025–2035: What It Means for You",

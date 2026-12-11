@@ -159,19 +159,142 @@ describe("Technology Learning Hub question banks", () => {
     expect(getTechBankQuestions("mobile-app-development")).toHaveLength(0);
   });
 
+  it.each([
+    ["exam-bece-prep", "english"],
+    ["exam-wassce-english", undefined],
+  ])("uses unseen questions before starting a review set for %s", (courseSlug, topicId) => {
+    const pool = getTechBankQuestions(courseSlug, { topicId, questionType: "mcq" });
+    const args = { courseSlug, topicId, mode: "practice_test", questionType: "mcq", count: 10, seed: 31 } as const;
+    expect(pool.length).toBeGreaterThan(20);
+    if (topicId === "english") {
+      const topic = getExamBankMeta(courseSlug)?.topics.find((entry) => entry.id === topicId);
+      expect(pool.length).toBe((topic?.questionCount ?? 0) - (topic?.structuredCount ?? 0));
+      expect(pool).toHaveLength(401);
+      expect(pool.every((question) => question.explanation.trim() && question.options[question.correctIndex]?.trim())).toBe(true);
+      const reading = pool.filter((question) => question.questionId.startsWith("exam-bece-english-reading-"));
+      expect(reading).toHaveLength(115);
+      expect(new Set(reading.map((question) => question.questionText.split("\n\n")[0])).size).toBe(23);
+      expect(pool.filter((question) => question.questionId.startsWith("exam-bece-english-practice-") && question.explanation.trim())).toHaveLength(20);
+    }
+    const first = selectTechQuestionIds(args);
+    const second = selectTechQuestionIds({ ...args, seenQuestionIds: new Set(first) });
+    expect(second).toHaveLength(10);
+    expect(second.every((id) => !first.includes(id))).toBe(true);
+    const remaining = pool.at(-1)!.questionId;
+    const seenQuestionIds = new Set(pool.slice(0, -1).map((question) => question.questionId));
+    expect(selectTechQuestionIds({ ...args, seenQuestionIds })).toEqual([remaining]);
+    seenQuestionIds.add(remaining);
+    expect(selectTechQuestionIds({ ...args, seenQuestionIds })).toHaveLength(10);
+  });
+
   it("wires BECE and Teacher Promotion exam banks into shared practice loader", () => {
     const beceMeta = getExamBankMeta("exam-bece-prep");
     const teacherMeta = getExamBankMeta("exam-teacher-promotion");
     const ad2Meta = getExamBankMeta("exam-ad2-study-guide");
-    expect(beceMeta?.approvedQuestionCount).toBe(97);
-    expect(beceMeta?.pendingQuestionCount).toBe(415);
+    expect(beceMeta?.approvedQuestionCount).toBe(232);
+    expect(beceMeta?.pendingQuestionCount).toBe(3605);
     expect(beceMeta?.topics.find((t) => t.id === "ghanaian-language-culture")?.label).toBe("Asante Twi");
     expect(teacherMeta?.approvedQuestionCount).toBe(238);
     expect(teacherMeta?.pendingQuestionCount).toBe(58);
     expect(ad2Meta?.approvedQuestionCount).toBe(0);
 
     const bece = getTechBankQuestions("exam-bece-prep");
-    expect(bece.length).toBe(512);
+    expect(bece.length).toBe(3837);
+    for (const topic of beceMeta?.topics ?? []) {
+      const mcq = getTechBankQuestions("exam-bece-prep", { topicId: topic.id, questionType: "mcq", freeTierOnly: true });
+      const written = getTechBankQuestions("exam-bece-prep", { topicId: topic.id, questionType: "structured", freeTierOnly: true });
+      expect(mcq.length, topic.id).toBe(topic.questionCount - (topic.structuredCount ?? 0));
+      expect(written.length, topic.id).toBe(topic.structuredCount ?? 0);
+    }
+    const batch15 = bece.filter((q) => q.questionId.startsWith("exam-bece-batch15-"));
+    expect(batch15).toHaveLength(525);
+    const batch15Topics = ["english", "mathematics", "integrated-science", "social-studies", "rme", "computing", "career-technology", "creative-arts"];
+    expect(new Set(batch15.map((q) => q.topicId))).toEqual(new Set(batch15Topics));
+    for (const topicId of batch15Topics) {
+      const items = batch15.filter((q) => q.topicId === topicId);
+      expect(items.filter((q) => q.questionType === "mcq")).toHaveLength(40);
+      expect(items.filter((q) => q.questionType === "structured")).toHaveLength(({ english: 30, mathematics: 30, "integrated-science": 30, "social-studies": 25, rme: 25, computing: 20, "career-technology": 20, "creative-arts": 25 } as Record<string, number>)[topicId]);
+    }
+    expect(batch15.every((q) => q.sourceType === "original_practice" && q.verificationStatus === "awaiting_verification" && q.explanation.trim())).toBe(true);
+    expect(batch15.filter((q) => q.questionType === "structured").every((q) => q.maxMarks === 1 && q.markingGuide?.length && q.tags.includes("short_response"))).toBe(true);
+    const batch14 = bece.filter((q) => q.questionId.startsWith("exam-bece-batch14-"));
+    expect(batch14).toHaveLength(560);
+    const batch14Topics = ["english", "mathematics", "integrated-science", "social-studies", "rme", "computing", "career-technology", "creative-arts"];
+    expect(new Set(batch14.map((q) => q.topicId))).toEqual(new Set(batch14Topics));
+    for (const topicId of batch14Topics) {
+      const items = batch14.filter((q) => q.topicId === topicId);
+      expect(items.filter((q) => q.questionType === "mcq")).toHaveLength(40);
+      expect(items.filter((q) => q.questionType === "structured")).toHaveLength(30);
+    }
+    expect(batch14.every((q) => q.sourceType === "original_practice" && q.verificationStatus === "awaiting_verification" && q.explanation.trim())).toBe(true);
+    expect(batch14.filter((q) => q.questionType === "structured").every((q) => q.maxMarks === 1 && q.markingGuide?.length && q.tags.includes("short_response"))).toBe(true);
+    const furtherBatch = bece.filter((q) => q.questionId.startsWith("exam-bece-batch13-"));
+    expect(furtherBatch).toHaveLength(480);
+    const furtherTopics = ["english", "mathematics", "integrated-science", "social-studies", "rme", "computing", "career-technology", "creative-arts"];
+    expect(new Set(furtherBatch.map((q) => q.topicId))).toEqual(new Set(furtherTopics));
+    for (const topicId of furtherTopics) {
+      const items = furtherBatch.filter((q) => q.topicId === topicId);
+      expect(items.filter((q) => q.questionType === "mcq")).toHaveLength(40);
+      expect(items.filter((q) => q.questionType === "structured")).toHaveLength(20);
+    }
+    expect(furtherBatch.every((q) => q.sourceType === "original_practice" && q.verificationStatus === "awaiting_verification" && q.explanation.trim())).toBe(true);
+    expect(furtherBatch.filter((q) => q.questionType === "structured").every((q) => q.maxMarks === 1 && q.markingGuide?.length && q.tags.includes("short_response"))).toBe(true);
+    const newEightSubjectBatch = bece.filter((q) => /^exam-bece-batch1[12]-/.test(q.questionId));
+    expect(newEightSubjectBatch).toHaveLength(320);
+    const expectedTopics = ["english", "mathematics", "integrated-science", "social-studies", "rme", "computing", "career-technology", "creative-arts"];
+    expect(new Set(newEightSubjectBatch.map((q) => q.topicId))).toEqual(new Set(expectedTopics));
+    for (const topicId of expectedTopics) {
+      expect(newEightSubjectBatch.filter((q) => q.topicId === topicId)).toHaveLength(40);
+    }
+    expect(newEightSubjectBatch.every((q) => q.questionType === "mcq" && q.options.length === 4 && q.sourceType === "original_practice" && q.verificationStatus === "awaiting_verification" && q.explanation.trim())).toBe(true);
+    const tenthBatch = bece.filter((q) => q.questionId.startsWith("exam-bece-batch10-"));
+    expect(tenthBatch).toHaveLength(155);
+    expect(tenthBatch.every((q) => q.questionType === "mcq" && q.sourceType === "original_practice" && q.verificationStatus === "awaiting_verification" && q.explanation.trim())).toBe(true);
+    const ninthBatch = bece.filter((q) => q.questionId.startsWith("exam-bece-batch9-"));
+    expect(ninthBatch).toHaveLength(149);
+    expect(ninthBatch.every((q) => q.questionType === "mcq" && q.sourceType === "original_practice" && q.verificationStatus === "awaiting_verification" && q.explanation.trim())).toBe(true);
+    const eighthBatch = bece.filter((q) => q.questionId.startsWith("exam-bece-batch8-"));
+    expect(eighthBatch).toHaveLength(150);
+    expect(eighthBatch.every((q) => q.questionType === "mcq" && q.sourceType === "original_practice" && q.verificationStatus === "awaiting_verification" && q.explanation.trim())).toBe(true);
+    const seventhBatch = bece.filter((q) => q.questionId.startsWith("exam-bece-batch7-"));
+    expect(seventhBatch).toHaveLength(147);
+    expect(seventhBatch.every((q) => q.questionType === "mcq" && q.sourceType === "original_practice" && q.verificationStatus === "awaiting_verification" && q.explanation.trim())).toBe(true);
+    const sixthBatch = bece.filter((q) => q.questionId.startsWith("exam-bece-batch6-"));
+    expect(sixthBatch).toHaveLength(150);
+    expect(sixthBatch.every((q) => q.questionType === "mcq" && q.sourceType === "original_practice" && q.verificationStatus === "awaiting_verification" && q.explanation.trim())).toBe(true);
+    const fifthBatch = bece.filter((q) => q.questionId.startsWith("exam-bece-batch5-"));
+    expect(fifthBatch.filter((q) => q.questionType === "mcq")).toHaveLength(100);
+    expect(fifthBatch.filter((q) => q.questionType === "structured")).toHaveLength(50);
+    expect(fifthBatch.every((q) => q.sourceType === "original_practice" && q.verificationStatus === "awaiting_verification" && q.explanation.trim())).toBe(true);
+    expect(fifthBatch.filter((q) => q.questionType === "structured").every((q) => q.maxMarks === 1 && q.markingGuide?.length)).toBe(true);
+    const fourthBatch = bece.filter((q) => q.questionId.startsWith("exam-bece-batch4-"));
+    expect(fourthBatch.filter((q) => q.questionType === "mcq")).toHaveLength(90);
+    expect(fourthBatch.filter((q) => q.questionType === "structured")).toHaveLength(45);
+    expect(fourthBatch.every((q) => q.sourceType === "original_practice" && q.verificationStatus === "awaiting_verification" && q.explanation.trim())).toBe(true);
+    expect(fourthBatch.filter((q) => q.questionType === "structured").every((q) => q.maxMarks === 1 && q.markingGuide?.length)).toBe(true);
+    const thirdBatch = bece.filter((q) => q.questionId.startsWith("exam-bece-batch3-"));
+    expect(thirdBatch.filter((q) => q.questionType === "mcq")).toHaveLength(60);
+    expect(thirdBatch.filter((q) => q.questionType === "structured")).toHaveLength(30);
+    expect(thirdBatch.every((q) => q.sourceType === "original_practice" && q.verificationStatus === "awaiting_verification" && q.explanation.trim())).toBe(true);
+    expect(thirdBatch.filter((q) => q.questionType === "structured").every((q) => q.maxMarks === 1 && q.markingGuide?.length)).toBe(true);
+    const coreBatch = bece.filter((q) => q.questionId.startsWith("exam-bece-core-v3-"));
+    expect(coreBatch.filter((q) => q.questionType === "mcq")).toHaveLength(59);
+    expect(coreBatch.filter((q) => q.questionType === "structured")).toHaveLength(30);
+    expect(coreBatch.every((q) => q.sourceType === "original_practice" && q.verificationStatus === "awaiting_verification" && q.explanation.trim())).toBe(true);
+    expect(coreBatch.filter((q) => q.questionType === "structured").every((q) => q.maxMarks === 1 && q.markingGuide?.length)).toBe(true);
+    const newItems = bece.filter((q) => q.questionId.startsWith("exam-bece-dec26-"));
+    expect(newItems.filter((q) => q.questionType === "mcq")).toHaveLength(30);
+    expect(newItems.filter((q) => q.questionType === "structured")).toHaveLength(60);
+    for (const q of newItems) {
+      expect(q.sourceType).toBe("original_practice");
+      expect(q.verificationStatus).toBe("awaiting_verification");
+      expect(q.explanation.trim()).not.toBe("");
+      if (q.questionType === "structured") {
+        expect(q.markingGuide?.length).toBeGreaterThan(0);
+        expect(q.maxMarks).toBe(1);
+        expect(toPublicTechQuestion(q)).not.toHaveProperty("markingGuide");
+      }
+    }
     const asanteTwi = getTechBankQuestions("exam-bece-prep", { topicId: "ghanaian-language-culture" });
     expect(asanteTwi).toHaveLength(306);
     expect(asanteTwi.every((q) => q.reviewStatus === "pending_review")).toBe(true);
@@ -320,6 +443,41 @@ describe("Technology Learning Hub question banks", () => {
     expect(graded.percent).toBe(100);
   });
 
+  it("uses separate BECE objective and written inventories and routes", () => {
+    const server = read("convex/gigaLearnTechBanks.ts");
+    const inventory = server.slice(server.indexOf("export const getBecePracticeInventory"), server.indexOf("export const listTechHubCatalogue"));
+    expect(inventory).toContain('questionType: "mcq"');
+    expect(inventory).toContain('questionType: "structured"');
+    expect(inventory).toContain("freeTierOnly: true");
+    expect(inventory).not.toContain("correctIndex");
+    const hub = read("web/components/gigalearn/exam/ExamPracticeHub.tsx");
+    expect(hub).toContain("getBecePracticeInventory");
+    expect(hub).toContain("qtype=${format}");
+    expect(hub).toContain('format === "structured" ? writtenCount : objectiveCount');
+    expect(hub).toContain("Math.min(subjectCount, EXAM_PRACTICE_PREMIUM_QUESTION_COUNT)");
+    const tech = read("web/components/gigalearn/academy/TechHubPractice.tsx");
+    expect(tech).toContain("getBecePracticeInventory");
+    expect(tech).toContain("text-slate-700");
+  });
+
+  it("guards immediate BECE written feedback until a response is persisted", () => {
+    const server = read("convex/gigaLearnTechBanks.ts");
+    const save = server.slice(server.indexOf("export const saveTechPracticeAnswer"), server.indexOf("export const submitTechPracticeSession"));
+    expect(save).toContain('session.courseSlug === "exam-bece-prep" ? 1 : 2');
+    expect(save).toContain('session.mode !== "timed"');
+    expect(save).toContain('if (revealWrittenGuide && typeof savedAnswer === "string"');
+    expect(save.indexOf("await ctx.db.patch(session._id")).toBeLessThan(save.indexOf("markingGuide: (bankQuestion.markingGuide"));
+    expect(save).toContain("...(revealWrittenGuide ? {");
+    const ui = read("web/components/gigalearn/academy/TechHubPractice.tsx");
+    const submit = ui.slice(ui.indexOf("async function onSubmitTextAnswer"), ui.indexOf("function goToQuestion"));
+    expect(submit).toContain("savingAnswerRef.current = true");
+    expect(submit).toContain("savingAnswerRef.current = false");
+    expect(submit).toContain("res.autoSubmitted");
+    expect(submit).toContain("feedback?.writtenAnswer");
+    expect(ui).toContain('data-testid="immediate-written-marking-guide"');
+    expect(ui).toContain("currentTextAnswer.trim().length < (requiresBeceSubject ? 1 : 2)");
+  });
+
   it("wires Convex tech bank module and session schema", () => {
     const schema = read("convex/schema.ts");
     expect(schema).toContain("gigaLearnTechSessions");
@@ -375,5 +533,36 @@ describe("Technology Learning Hub question banks", () => {
     expect(
       listTechCourseMeta().reduce((n, c) => n + c.approvedQuestionCount, 0)
     ).toBe(1092);
+  });
+});
+
+describe("December WASSCE written practice", () => {
+  it.each([
+    ["exam-wassce-english", "wassce-english", 100, 310],
+    ["exam-wassce-core-mathematics", "wassce-core-mathematics", 100, 296],
+    ["exam-wassce-integrated-science", "wassce-integrated-science", 100, 324],
+    ["exam-wassce-social-studies", "wassce-social-studies", 100, 294],
+  ] as const)("keeps written and objective pools separate for %s", (slug, topicId, count, objectiveCount) => {
+    const written = getTechBankQuestions(slug, { topicId, questionType: "structured", freeTierOnly: true });
+    const objective = getTechBankQuestions(slug, { topicId, questionType: "mcq", freeTierOnly: true });
+    expect(written).toHaveLength(count);
+    expect(objective).toHaveLength(objectiveCount);
+    const topic = getExamBankMeta(slug)?.topics.find((entry) => entry.id === topicId);
+    expect(topic?.structuredCount).toBe(count);
+    expect(topic?.questionCount).toBe(count + objectiveCount);
+    expect(new Set(written.map((q) => q.questionId)).size).toBe(count);
+    for (const item of written) {
+      expect(item.options).toEqual([]);
+      expect(item.correctIndex).toBe(-1);
+      expect(item.maxMarks).toBeGreaterThan(0);
+      expect(item.markingGuide?.length).toBeGreaterThan(0);
+      expect(item.verificationStatus).toBe("awaiting_verification");
+      expect(toPublicTechQuestion(item)).not.toHaveProperty("markingGuide");
+    }
+    const id = written[0]!.questionId;
+    const graded = gradeTechAnswers({ courseSlug: slug, questionIds: [id], answers: { [id]: "My written response" } });
+    expect(graded.maxScore).toBe(0);
+    expect(graded.results[0]?.requiresSelfAssessment).toBe(true);
+    expect(graded.results[0]?.markingGuide?.length).toBeGreaterThan(0);
   });
 });

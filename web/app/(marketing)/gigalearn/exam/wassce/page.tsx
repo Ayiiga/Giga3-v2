@@ -41,15 +41,16 @@ export default function WassceSubjectPage() {
   const subjects = CORE_SUBJECTS.map((subject) => {
     const bank = getExamBankMeta(subject.courseSlug);
     const questionCount =
-      bank?.pendingQuestionCount ?? bank?.approvedQuestionCount ?? 0;
+      (bank?.pendingQuestionCount ?? 0) + (bank?.approvedQuestionCount ?? 0);
     return {
       id: subject.id,
       label: subject.label,
       questionCount,
+      structuredCount: bank?.topics[0]?.structuredCount ?? 0,
       available: questionCount > 0,
       href:
         questionCount > 0
-          ? examPracticeHref(subject.courseSlug, { mode: "learn" })
+          ? examPracticeHref(subject.courseSlug, { mode: "learn", topic: bank?.topics[0]?.id })
           : undefined,
     };
   });
@@ -64,7 +65,7 @@ export default function WassceSubjectPage() {
       <div className="marketing-stable gigalearn-stable px-4 pt-3 pb-6 sm:px-6">
         <ExamSubjectPicker
           title="Choose your WASSCE core subject"
-          description="Start with a short practice set. You will receive feedback and an explanation after each answer."
+          description="Choose objective or written practice where available. Written responses include self-assessment marking guides."
           backHref="/gigalearn/exam/"
           subjects={subjects}
         />

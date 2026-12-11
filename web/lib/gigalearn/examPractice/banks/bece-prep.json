@@ -19143,6 +19143,3531 @@
         "structured_response",
         "editorial_review_required"
       ]
+    },
+    {
+      "questionId": "exam-bece-english-practice-001",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Choose the verb that completes the sentence. Neither of the two keys ___ the back door.",
+      "options": [
+        "opens",
+        "open",
+        "have opened",
+        "were opening"
+      ],
+      "correctIndex": 0,
+      "explanation": "Use the singular verb “opens” because “neither” refers to each key individually.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 1,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-002",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Choose the correct punctuation. Ama asked ___Where did you leave the bag?”",
+      "options": [
+        ": ’",
+        ", “",
+        "; “",
+        ". ’"
+      ],
+      "correctIndex": 1,
+      "explanation": "A comma separates the reporting clause from the direct quotation, which begins with double quotation marks.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 2,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-003",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Which sentence gives the clearest instruction for returning a library book?",
+      "options": [
+        "The desk where books sometimes go is in the library.",
+        "You may perhaps give the book to someone later.",
+        "Return the book to the library desk by Friday.",
+        "It was a book from the library on Friday."
+      ],
+      "correctIndex": 2,
+      "explanation": "A clear instruction tells the reader what to do, where to do it and by when.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 3,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-004",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Choose the pronoun that completes the sentence. The coach thanked Kojo and ___ after the game.",
+      "options": [
+        "I",
+        "mine",
+        "myself",
+        "me"
+      ],
+      "correctIndex": 3,
+      "explanation": "“Me” is the object form of the pronoun. The coach thanked two people, Kojo and me.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 4,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-005",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Which word is closest in meaning to “reluctant” in “The pupil was reluctant to speak before the assembly”?",
+      "options": [
+        "unwilling",
+        "eager",
+        "unable",
+        "prepared"
+      ],
+      "correctIndex": 0,
+      "explanation": "A reluctant person hesitates or does not want to do something. The pupil may still be able to speak.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 5,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-006",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Which sentence uses the apostrophe correctly to show that the books belong to several pupils?",
+      "options": [
+        "The pupil’s books were labelled.",
+        "The pupils’ books were labelled.",
+        "The pupils book’s were labelled.",
+        "The pupil’s book’s were labelled."
+      ],
+      "correctIndex": 1,
+      "explanation": "The regular plural “pupils” already ends in s, so the possessive apostrophe comes after s.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 6,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-007",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Choose the best connector. The path was flooded. ___, we took the longer route.",
+      "options": [
+        "Meanwhile",
+        "However",
+        "Therefore",
+        "Similarly"
+      ],
+      "correctIndex": 2,
+      "explanation": "“Therefore” introduces the result. Taking the longer route was a consequence of the flood.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 7,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-008",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Read the sentence. When Abena arrived, the shopkeeper was turning the sign from OPEN to CLOSED. What can you infer?",
+      "options": [
+        "Abena was starting her shift.",
+        "The shopkeeper had lost the sign.",
+        "The shop had just opened.",
+        "Abena arrived around closing time."
+      ],
+      "correctIndex": 3,
+      "explanation": "The change from OPEN to CLOSED is evidence that the shop was about to stop serving customers.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 8,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-009",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Which sentence correctly reports “I am tired,” said Adjoa?",
+      "options": [
+        "Adjoa said that she was tired.",
+        "Adjoa said that I am tired.",
+        "Adjoa told that she tired.",
+        "Adjoa said she had tired."
+      ],
+      "correctIndex": 0,
+      "explanation": "In this reported statement, “I” becomes “she” and “am” changes to “was” after the past-tense reporting verb.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 9,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-010",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Which sentence uses “affect” correctly?",
+      "options": [
+        "The medicine had a helpful affect.",
+        "Heavy rain can affect the match.",
+        "We studied the affect of drought on crops.",
+        "The new timetable had little affect on attendance."
+      ],
+      "correctIndex": 1,
+      "explanation": "“Affect” is a verb meaning to influence. The other sentences need the noun “effect.”",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 10,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-011",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "What does “keep an eye on” mean in “Please keep an eye on my bicycle while I buy some water”?",
+      "options": [
+        "Repair it before I return.",
+        "Move it to another street.",
+        "Watch it for a short time.",
+        "Find out how much it costs."
+      ],
+      "correctIndex": 2,
+      "explanation": "The idiom “keep an eye on” means to watch or monitor something.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 11,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-012",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Choose the correct form. By the time the bell rang, the class ___ the exercise.",
+      "options": [
+        "has finished",
+        "will finish",
+        "finishes",
+        "had finished"
+      ],
+      "correctIndex": 3,
+      "explanation": "Use the past perfect for the earlier of the two past actions. The class finished before the bell rang.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 12,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-013",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Which sentence is in the passive voice?",
+      "options": [
+        "The notice was posted by the prefect.",
+        "The prefect posted the notice.",
+        "The prefect will post the notice.",
+        "The prefect is posting the notice."
+      ],
+      "correctIndex": 0,
+      "explanation": "In the passive voice, the subject receives the action. Here, the notice receives the action of being posted.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 13,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-014",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Which subject line is most suitable for an email asking the headteacher to repair a classroom window?",
+      "options": [
+        "You must read this now",
+        "Request to repair the JHS 2 classroom window",
+        "Hello from our class",
+        "I have something to say"
+      ],
+      "correctIndex": 1,
+      "explanation": "A useful formal subject line states the purpose and identifies the classroom.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 14,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-015",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Which sentence contains a simile?",
+      "options": [
+        "The stars winked at us.",
+        "The stars were tiny lamps in the sky.",
+        "The stars shone like tiny lamps.",
+        "The stars shone above the roof."
+      ],
+      "correctIndex": 2,
+      "explanation": "The comparison uses “like,” making it a simile. Calling the stars tiny lamps directly would be a metaphor.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 15,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-016",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Choose the correct word. The new shelves have ___ books than the old ones.",
+      "options": [
+        "less",
+        "little",
+        "much",
+        "fewer"
+      ],
+      "correctIndex": 3,
+      "explanation": "“Books” can be counted individually, so use “fewer” when comparing their number.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 16,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-017",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Which detail supports the claim that the garden project saved water?",
+      "options": [
+        "The class reused 20 litres of rainwater each week.",
+        "The class painted the garden sign green.",
+        "Four pupils attended the first meeting.",
+        "The garden was beside the school gate."
+      ],
+      "correctIndex": 0,
+      "explanation": "The figure measures the rainwater reused and directly supports the claim about saving water.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 17,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-018",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "What is the purpose of the final sentence in this paragraph? “The school has added three reading benches. Pupils can use them during break. As a result, more pupils now borrow books.”",
+      "options": [
+        "To tell pupils how to build a bench.",
+        "To describe an outcome of providing the benches.",
+        "To explain why the benches were removed.",
+        "To list the books available to borrow."
+      ],
+      "correctIndex": 1,
+      "explanation": "“As a result” presents increased borrowing as an outcome of the change described earlier.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 18,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-019",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Which sentence contains a direct request in a polite tone?",
+      "options": [
+        "Your voice seems rather loud.",
+        "The room has become noisy.",
+        "Could you please lower your voice?",
+        "Perhaps it will be quieter soon."
+      ],
+      "correctIndex": 2,
+      "explanation": "“Could you please” directly asks the listener to act while keeping the tone polite.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 19,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-practice-020",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Which sentence uses a comma after an introductory clause?",
+      "options": [
+        "When the rain, stopped we resumed the match.",
+        "When, the rain stopped we resumed the match.",
+        "When the rain stopped we, resumed the match.",
+        "When the rain stopped, we resumed the match."
+      ],
+      "correctIndex": 3,
+      "explanation": "The introductory clause ends after “stopped.” A comma separates it from the main clause.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 20,
+      "reviewStatus": "approved",
+      "tags": []
+    },
+    {
+      "questionId": "exam-bece-english-reading-001",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The garden club collected rain in two covered drums. Before collection began, its members watered the beds with six buckets from the tap each week. In the first rainy week, they used only two tap buckets. Ama recorded both figures and noted that she had not measured how much water the drums held.\n\nWhat was the club's main change?",
+      "options": [
+        "It collected rainwater in covered drums.",
+        "It reduced the number of garden beds.",
+        "It installed a second tap.",
+        "It increased the size of its buckets."
+      ],
+      "correctIndex": 0,
+      "explanation": "The first sentence introduces the rain-collection method.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 1,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-002",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The garden club collected rain in two covered drums. Before collection began, its members watered the beds with six buckets from the tap each week. In the first rainy week, they used only two tap buckets. Ama recorded both figures and noted that she had not measured how much water the drums held.\n\nHow many fewer buckets came from the tap that week?",
+      "options": [
+        "Two",
+        "Four",
+        "Six",
+        "Eight"
+      ],
+      "correctIndex": 1,
+      "explanation": "Subtract the two buckets used from the original six.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 2,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-003",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The garden club collected rain in two covered drums. Before collection began, its members watered the beds with six buckets from the tap each week. In the first rainy week, they used only two tap buckets. Ama recorded both figures and noted that she had not measured how much water the drums held.\n\nWhat did Ama leave unmeasured?",
+      "options": [
+        "The new tap-water use",
+        "The original tap-water use",
+        "The quantity held in the drums",
+        "The number of drums"
+      ],
+      "correctIndex": 2,
+      "explanation": "She recorded the tap figures but did not measure the contents of the drums.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 3,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-004",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The garden club collected rain in two covered drums. Before collection began, its members watered the beds with six buckets from the tap each week. In the first rainy week, they used only two tap buckets. Ama recorded both figures and noted that she had not measured how much water the drums held.\n\nWhat is the strongest evidence that tap-water use fell?",
+      "options": [
+        "The use of covers on the drums",
+        "The number of members in the club",
+        "Ama's decision to take notes",
+        "The comparison of six buckets with two"
+      ],
+      "correctIndex": 3,
+      "explanation": "The two observations directly compare use before and after collection.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 4,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-005",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The garden club collected rain in two covered drums. Before collection began, its members watered the beds with six buckets from the tap each week. In the first rainy week, they used only two tap buckets. Ama recorded both figures and noted that she had not measured how much water the drums held.\n\nWhich heading best fits the report?",
+      "options": [
+        "Rainwater reduces demand on the tap",
+        "New crops for the garden",
+        "Repairing the school's taps",
+        "How to measure a drum"
+      ],
+      "correctIndex": 0,
+      "explanation": "The report explains a reduction in reliance on tap water.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 5,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-006",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The first bus was due at seven, but its driver reported a flat tyre. The station attendant told travellers that another bus would leave at half past seven. Yaw could still reach his interview by taking the second bus, provided he walked directly from the station to the office.\n\nWhat caused the first delay?",
+      "options": [
+        "A road closure",
+        "A flat tyre",
+        "An absent attendant",
+        "A change of destination"
+      ],
+      "correctIndex": 1,
+      "explanation": "The driver explicitly reported a flat tyre.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 6,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-007",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The first bus was due at seven, but its driver reported a flat tyre. The station attendant told travellers that another bus would leave at half past seven. Yaw could still reach his interview by taking the second bus, provided he walked directly from the station to the office.\n\nWhat does “provided” mean here?",
+      "options": [
+        "In addition to",
+        "In spite of",
+        "On condition that",
+        "Earlier than"
+      ],
+      "correctIndex": 2,
+      "explanation": "Walking directly is the condition for arriving in time.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 7,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-008",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The first bus was due at seven, but its driver reported a flat tyre. The station attendant told travellers that another bus would leave at half past seven. Yaw could still reach his interview by taking the second bus, provided he walked directly from the station to the office.\n\nWho told travellers about the second bus?",
+      "options": [
+        "Yaw",
+        "The interviewer",
+        "The first driver",
+        "The station attendant"
+      ],
+      "correctIndex": 3,
+      "explanation": "The attendant made the announcement after the driver reported the problem.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 8,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-009",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The first bus was due at seven, but its driver reported a flat tyre. The station attendant told travellers that another bus would leave at half past seven. Yaw could still reach his interview by taking the second bus, provided he walked directly from the station to the office.\n\nAt what time was the second bus expected to leave?",
+      "options": [
+        "7:30",
+        "7:00",
+        "6:30",
+        "8:00"
+      ],
+      "correctIndex": 0,
+      "explanation": "Half past seven means thirty minutes after seven.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 9,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-010",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The first bus was due at seven, but its driver reported a flat tyre. The station attendant told travellers that another bus would leave at half past seven. Yaw could still reach his interview by taking the second bus, provided he walked directly from the station to the office.\n\nWhy did the walk matter to Yaw?",
+      "options": [
+        "The bus only stopped at the office.",
+        "A detour might make him late.",
+        "His interview took place on the bus.",
+        "He had to repair the first bus."
+      ],
+      "correctIndex": 1,
+      "explanation": "The passage makes timely arrival conditional on taking the direct route.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 10,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-011",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A group kept its project figures in one workbook. On Thursday, two members edited separate downloaded copies. When they later tried to combine them, they discovered that both had changed the same line. On Friday, the group chose one shared copy and recorded who made each change.\n\nWhy were the Thursday copies hard to combine?",
+      "options": [
+        "Neither copy contained the original figures.",
+        "The file was too large to open.",
+        "Both copies contained edits to the same line.",
+        "Everyone used one shared document."
+      ],
+      "correctIndex": 2,
+      "explanation": "Different changes to the same line created a conflict.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 11,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-012",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A group kept its project figures in one workbook. On Thursday, two members edited separate downloaded copies. When they later tried to combine them, they discovered that both had changed the same line. On Friday, the group chose one shared copy and recorded who made each change.\n\nWhat change did the group make on Friday?",
+      "options": [
+        "It stopped recording project figures.",
+        "It sent work in printed form only.",
+        "It gave each member a separate workbook.",
+        "It used one shared copy."
+      ],
+      "correctIndex": 3,
+      "explanation": "The last sentence describes the new arrangement.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 12,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-013",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A group kept its project figures in one workbook. On Thursday, two members edited separate downloaded copies. When they later tried to combine them, they discovered that both had changed the same line. On Friday, the group chose one shared copy and recorded who made each change.\n\nWhat does “them” in “combine them” refer to?",
+      "options": [
+        "The downloaded copies",
+        "The two members",
+        "The project figures only",
+        "The recorded names"
+      ],
+      "correctIndex": 0,
+      "explanation": "The group was trying to merge separate versions of the workbook.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 13,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-014",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A group kept its project figures in one workbook. On Thursday, two members edited separate downloaded copies. When they later tried to combine them, they discovered that both had changed the same line. On Friday, the group chose one shared copy and recorded who made each change.\n\nWhat is one benefit of recording who made a change?",
+      "options": [
+        "The workbook no longer needs figures.",
+        "The group can ask the right person about it.",
+        "All changes become correct automatically.",
+        "Nobody can edit the workbook afterward."
+      ],
+      "correctIndex": 1,
+      "explanation": "A record makes each change traceable to its contributor.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 14,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-015",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A group kept its project figures in one workbook. On Thursday, two members edited separate downloaded copies. When they later tried to combine them, they discovered that both had changed the same line. On Friday, the group chose one shared copy and recorded who made each change.\n\nWhich title captures both the problem and solution?",
+      "options": [
+        "Preparing for Thursday's interview",
+        "How to download a workbook",
+        "From conflicting copies to one shared workbook",
+        "Why projects need fewer people"
+      ],
+      "correctIndex": 2,
+      "explanation": "The account contrasts conflicting copies with one tracked version.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 15,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-016",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "After heavy rain, a caretaker found a loose plank on a footbridge. He placed a barrier at each end and reported the fault. A sign directed pedestrians to a longer route. The bridge reopened after a carpenter replaced the plank and the caretaker checked the surface.\n\nWhat problem was found?",
+      "options": [
+        "A missing sign",
+        "An unsafe carpenter's tool",
+        "A broken riverbank pipe",
+        "A loose plank"
+      ],
+      "correctIndex": 3,
+      "explanation": "The loose plank prompted the closure.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 16,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-017",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "After heavy rain, a caretaker found a loose plank on a footbridge. He placed a barrier at each end and reported the fault. A sign directed pedestrians to a longer route. The bridge reopened after a carpenter replaced the plank and the caretaker checked the surface.\n\nWhy were barriers put at both ends?",
+      "options": [
+        "People could approach from either direction.",
+        "The carpenter needed two pieces of wood.",
+        "The rain flowed from both ends.",
+        "Pedestrians had to pay on both sides."
+      ],
+      "correctIndex": 0,
+      "explanation": "Barriers at both access points stop people from entering either way.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 17,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-018",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "After heavy rain, a caretaker found a loose plank on a footbridge. He placed a barrier at each end and reported the fault. A sign directed pedestrians to a longer route. The bridge reopened after a carpenter replaced the plank and the caretaker checked the surface.\n\nWhat did the sign tell people to do?",
+      "options": [
+        "Wait on the bridge.",
+        "Use a longer route.",
+        "Move the barriers themselves.",
+        "Report to the carpenter."
+      ],
+      "correctIndex": 1,
+      "explanation": "The sign provided an alternative route.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 18,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-019",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "After heavy rain, a caretaker found a loose plank on a footbridge. He placed a barrier at each end and reported the fault. A sign directed pedestrians to a longer route. The bridge reopened after a carpenter replaced the plank and the caretaker checked the surface.\n\nWhich event happened immediately before reopening?",
+      "options": [
+        "Heavy rain began.",
+        "The caretaker first spotted the plank.",
+        "The caretaker checked the surface.",
+        "The sign was first put up."
+      ],
+      "correctIndex": 2,
+      "explanation": "The inspection followed replacement and preceded reopening.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 19,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-020",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "After heavy rain, a caretaker found a loose plank on a footbridge. He placed a barrier at each end and reported the fault. A sign directed pedestrians to a longer route. The bridge reopened after a carpenter replaced the plank and the caretaker checked the surface.\n\nWhich idea best sums up the account?",
+      "options": [
+        "Bad weather makes signs hard to read.",
+        "Carpenters should avoid all outdoor work.",
+        "Pedestrians prefer longer routes.",
+        "A hazard was closed off, repaired and checked."
+      ],
+      "correctIndex": 3,
+      "explanation": "The actions form a sequence of isolation, repair and inspection.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 20,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-021",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Abla's class compared two planting trays. Both held the same soil and received equal water. One tray stood beside a bright window while the other stayed in a dark cupboard. After five days, the window seedlings were greener. The class wrote that the result applied to its trial and suggested repeating it.\n\nWhich condition differed between the trays?",
+      "options": [
+        "Light exposure",
+        "Type of soil",
+        "Amount of water",
+        "Duration of the trial"
+      ],
+      "correctIndex": 0,
+      "explanation": "The locations gave the trays different levels of light.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 21,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-022",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Abla's class compared two planting trays. Both held the same soil and received equal water. One tray stood beside a bright window while the other stayed in a dark cupboard. After five days, the window seedlings were greener. The class wrote that the result applied to its trial and suggested repeating it.\n\nWhy did the class use equal amounts of water?",
+      "options": [
+        "To stop the seedlings growing",
+        "To reduce another possible cause of the difference",
+        "To make the cupboard brighter",
+        "To stain the trays the same colour"
+      ],
+      "correctIndex": 1,
+      "explanation": "Keeping water constant makes light a more plausible explanation.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 22,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-023",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Abla's class compared two planting trays. Both held the same soil and received equal water. One tray stood beside a bright window while the other stayed in a dark cupboard. After five days, the window seedlings were greener. The class wrote that the result applied to its trial and suggested repeating it.\n\nWhat did the class observe after five days?",
+      "options": [
+        "Both sets stopped growing.",
+        "The dark cupboard became brighter.",
+        "The window seedlings were greener.",
+        "The trays received different soils."
+      ],
+      "correctIndex": 2,
+      "explanation": "The comparison was about the seedlings' colour.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 23,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-024",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Abla's class compared two planting trays. Both held the same soil and received equal water. One tray stood beside a bright window while the other stayed in a dark cupboard. After five days, the window seedlings were greener. The class wrote that the result applied to its trial and suggested repeating it.\n\nWhy suggest repeating the trial?",
+      "options": [
+        "To change the result already recorded",
+        "To remove the need for measurements",
+        "To prove that all plants need the same soil",
+        "To see if the finding is consistent"
+      ],
+      "correctIndex": 3,
+      "explanation": "Repetition can show whether the pattern occurs again.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 24,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-025",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Abla's class compared two planting trays. Both held the same soil and received equal water. One tray stood beside a bright window while the other stayed in a dark cupboard. After five days, the window seedlings were greener. The class wrote that the result applied to its trial and suggested repeating it.\n\nWhich statement stays within the evidence?",
+      "options": [
+        "In this trial, window seedlings were greener.",
+        "All plants grow best at every bright window.",
+        "Water had no effect on any plant.",
+        "Darkness makes every plant die in five days."
+      ],
+      "correctIndex": 0,
+      "explanation": "Only the observed result is supported directly.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 25,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-026",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The traders' association asked for three estimates before hiring a carpenter. The lowest estimate did not include roofing sheets. Another included sheets and labour but no transport. The secretary put all three estimates in a table and asked each carpenter to quote for the same list of materials and services.\n\nWhy was the lowest figure hard to compare?",
+      "options": [
+        "It was printed in a different colour.",
+        "It left out roofing sheets.",
+        "It covered the largest market stall.",
+        "It included three carpenters' wages."
+      ],
+      "correctIndex": 1,
+      "explanation": "A lower price could reflect missing materials rather than better value.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 26,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-027",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The traders' association asked for three estimates before hiring a carpenter. The lowest estimate did not include roofing sheets. Another included sheets and labour but no transport. The secretary put all three estimates in a table and asked each carpenter to quote for the same list of materials and services.\n\nWhat was excluded from the second estimate?",
+      "options": [
+        "Labour",
+        "Sheets",
+        "Transport",
+        "Timber and labour together"
+      ],
+      "correctIndex": 2,
+      "explanation": "The second estimate included sheets and labour, with transport excluded.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 27,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-028",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The traders' association asked for three estimates before hiring a carpenter. The lowest estimate did not include roofing sheets. Another included sheets and labour but no transport. The secretary put all three estimates in a table and asked each carpenter to quote for the same list of materials and services.\n\nWhat does “quote” mean in the final sentence?",
+      "options": [
+        "Repeat someone else's words",
+        "Name a book from memory",
+        "Measure an angle",
+        "State a proposed price"
+      ],
+      "correctIndex": 3,
+      "explanation": "The carpenters were being asked to price the same work.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 28,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-029",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The traders' association asked for three estimates before hiring a carpenter. The lowest estimate did not include roofing sheets. Another included sheets and labour but no transport. The secretary put all three estimates in a table and asked each carpenter to quote for the same list of materials and services.\n\nWhat did the table help the secretary see?",
+      "options": [
+        "Differences in what each estimate covered",
+        "Which carpenter lived nearest",
+        "Which sheets were already fitted",
+        "The date the roof first leaked"
+      ],
+      "correctIndex": 0,
+      "explanation": "Side-by-side entries make differences in coverage visible.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 29,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-030",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The traders' association asked for three estimates before hiring a carpenter. The lowest estimate did not include roofing sheets. Another included sheets and labour but no transport. The secretary put all three estimates in a table and asked each carpenter to quote for the same list of materials and services.\n\nWhat is the secretary's purpose in fixing one list?",
+      "options": [
+        "To guarantee the cheapest contractor wins",
+        "To compare prices for equivalent work",
+        "To stop all carpenters supplying materials",
+        "To ask every carpenter to use different roofing"
+      ],
+      "correctIndex": 1,
+      "explanation": "A common specification makes comparisons fairer.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 30,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-031",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A notice invited pupils to bring a book in good condition on Wednesday. At lunch, volunteers would check the books and give one exchange ticket for each accepted book. Pupils could use their tickets to select books on Thursday. Books with missing pages would be returned to their owners.\n\nWhen were pupils expected to bring books?",
+      "options": [
+        "Thursday",
+        "Friday",
+        "Wednesday",
+        "Any day after the exchange"
+      ],
+      "correctIndex": 2,
+      "explanation": "The notice separates the day for bringing books from the day for choosing them.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 31,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-032",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A notice invited pupils to bring a book in good condition on Wednesday. At lunch, volunteers would check the books and give one exchange ticket for each accepted book. Pupils could use their tickets to select books on Thursday. Books with missing pages would be returned to their owners.\n\nWho would check the books?",
+      "options": [
+        "Bookshop owners",
+        "Parents",
+        "School visitors",
+        "Volunteers"
+      ],
+      "correctIndex": 3,
+      "explanation": "The second sentence assigns this task to volunteers.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 32,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-033",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A notice invited pupils to bring a book in good condition on Wednesday. At lunch, volunteers would check the books and give one exchange ticket for each accepted book. Pupils could use their tickets to select books on Thursday. Books with missing pages would be returned to their owners.\n\nWhat happened to a book with missing pages?",
+      "options": [
+        "It was returned to its owner.",
+        "It earned two tickets.",
+        "It was exchanged first.",
+        "It went to a bookshop."
+      ],
+      "correctIndex": 0,
+      "explanation": "The final sentence states the condition for returning an unsuitable book.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 33,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-034",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A notice invited pupils to bring a book in good condition on Wednesday. At lunch, volunteers would check the books and give one exchange ticket for each accepted book. Pupils could use their tickets to select books on Thursday. Books with missing pages would be returned to their owners.\n\nHow many tickets would two accepted books earn?",
+      "options": [
+        "One",
+        "Two",
+        "Three",
+        "Four"
+      ],
+      "correctIndex": 1,
+      "explanation": "There was one ticket for each accepted book.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 34,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-035",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A notice invited pupils to bring a book in good condition on Wednesday. At lunch, volunteers would check the books and give one exchange ticket for each accepted book. Pupils could use their tickets to select books on Thursday. Books with missing pages would be returned to their owners.\n\nWhy was the notice written?",
+      "options": [
+        "To recommend a novel to readers",
+        "To advertise a sale of new books",
+        "To explain how to take part in the exchange",
+        "To describe the history of a library"
+      ],
+      "correctIndex": 2,
+      "explanation": "The notice gives rules, dates and steps for participation.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 35,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-036",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Two farmers spread their cocoa beans on raised mats. One turned the beans at regular intervals and moved the mats under cover when rain threatened. The other left a thick layer undisturbed. The first farmer's beans dried more evenly, so the cooperative asked her to show the method at its next meeting.\n\nWhat did both farmers use?",
+      "options": [
+        "Metal ovens",
+        "Covered drums",
+        "Shallow baskets",
+        "Raised mats"
+      ],
+      "correctIndex": 3,
+      "explanation": "The first sentence gives their common equipment.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 36,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-037",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Two farmers spread their cocoa beans on raised mats. One turned the beans at regular intervals and moved the mats under cover when rain threatened. The other left a thick layer undisturbed. The first farmer's beans dried more evenly, so the cooperative asked her to show the method at its next meeting.\n\nWhat did the first farmer do when rain threatened?",
+      "options": [
+        "Move the mats under cover.",
+        "Add water to the beans.",
+        "Heap the beans in a thick layer.",
+        "Stop working for the week."
+      ],
+      "correctIndex": 0,
+      "explanation": "She moved the mats to shelter when rain appeared likely.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 37,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-038",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Two farmers spread their cocoa beans on raised mats. One turned the beans at regular intervals and moved the mats under cover when rain threatened. The other left a thick layer undisturbed. The first farmer's beans dried more evenly, so the cooperative asked her to show the method at its next meeting.\n\nWhy did the cooperative invite her?",
+      "options": [
+        "She owned the largest field.",
+        "Her method produced more even drying.",
+        "Her cocoa was harvested earliest.",
+        "She had bought new mats for everyone."
+      ],
+      "correctIndex": 1,
+      "explanation": "The invitation follows the observed improvement in drying.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 38,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-039",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Two farmers spread their cocoa beans on raised mats. One turned the beans at regular intervals and moved the mats under cover when rain threatened. The other left a thick layer undisturbed. The first farmer's beans dried more evenly, so the cooperative asked her to show the method at its next meeting.\n\nWhat does “undisturbed” mean here?",
+      "options": [
+        "Collected before sunrise",
+        "Dried under direct heat",
+        "Left without being moved",
+        "Turned at fixed times"
+      ],
+      "correctIndex": 2,
+      "explanation": "The contrasting farmer did not turn or move the layer.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 39,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-040",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Two farmers spread their cocoa beans on raised mats. One turned the beans at regular intervals and moved the mats under cover when rain threatened. The other left a thick layer undisturbed. The first farmer's beans dried more evenly, so the cooperative asked her to show the method at its next meeting.\n\nWhich statement describes a practical improvement?",
+      "options": [
+        "Replace the mats with deep buckets of water.",
+        "Keep the layer as thick as possible.",
+        "Wait until the beans are wet before spreading them.",
+        "Turn the beans regularly and protect them from rain."
+      ],
+      "correctIndex": 3,
+      "explanation": "The first farmer's reported method combined turning with rain protection.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 40,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-041",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The school opened a quiet study room at lunch. At first, there was only a handwritten sign at the door, and few pupils came. The prefects announced the opening during assembly. Attendance rose the following week, although the room and its opening hours had not changed.\n\nWhat changed before attendance rose?",
+      "options": [
+        "The opening was announced at assembly.",
+        "The room moved to another building.",
+        "The room opened earlier.",
+        "The school bought more desks."
+      ],
+      "correctIndex": 0,
+      "explanation": "The public announcement was the reported change.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 41,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-042",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The school opened a quiet study room at lunch. At first, there was only a handwritten sign at the door, and few pupils came. The prefects announced the opening during assembly. Attendance rose the following week, although the room and its opening hours had not changed.\n\nWhat does “although” signal in the last sentence?",
+      "options": [
+        "A cause",
+        "A contrast",
+        "A definition",
+        "An instruction"
+      ],
+      "correctIndex": 1,
+      "explanation": "Attendance changed even though the room and its hours stayed the same.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 42,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-043",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The school opened a quiet study room at lunch. At first, there was only a handwritten sign at the door, and few pupils came. The prefects announced the opening during assembly. Attendance rose the following week, although the room and its opening hours had not changed.\n\nWhat was the first method of advertising the room?",
+      "options": [
+        "A radio interview",
+        "An assembly talk",
+        "A handwritten sign",
+        "A letter to each parent"
+      ],
+      "correctIndex": 2,
+      "explanation": "The sign was the first notification mentioned.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 43,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-044",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The school opened a quiet study room at lunch. At first, there was only a handwritten sign at the door, and few pupils came. The prefects announced the opening during assembly. Attendance rose the following week, although the room and its opening hours had not changed.\n\nWhich is a reasonable inference?",
+      "options": [
+        "All pupils attended every day.",
+        "The original sign contained the wrong hours.",
+        "The prefects made attendance compulsory.",
+        "More pupils may have learned about the room."
+      ],
+      "correctIndex": 3,
+      "explanation": "The announcement may have reached learners who had missed the sign.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 44,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-045",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The school opened a quiet study room at lunch. At first, there was only a handwritten sign at the door, and few pupils came. The prefects announced the opening during assembly. Attendance rose the following week, although the room and its opening hours had not changed.\n\nWhat stayed the same?",
+      "options": [
+        "The room's opening hours",
+        "The number of pupils attending",
+        "The way pupils heard about it",
+        "The number of announcements"
+      ],
+      "correctIndex": 0,
+      "explanation": "The final clause expressly says the opening hours did not change.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 45,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-046",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The class monitor found that six pencils had disappeared from a classroom box. Rather than accuse anyone, he compared the borrowing list with the contents. Four pencils had been entered as borrowed for an art project. He asked borrowers to return those four and agreed to check again before reporting two as missing.\n\nHow many pencils were accounted for on the list?",
+      "options": [
+        "Two",
+        "Four",
+        "Six",
+        "Ten"
+      ],
+      "correctIndex": 1,
+      "explanation": "Four were marked as borrowed for the art project.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 46,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-047",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The class monitor found that six pencils had disappeared from a classroom box. Rather than accuse anyone, he compared the borrowing list with the contents. Four pencils had been entered as borrowed for an art project. He asked borrowers to return those four and agreed to check again before reporting two as missing.\n\nWhat did the monitor do before drawing a conclusion?",
+      "options": [
+        "Ask everyone to buy new pencils.",
+        "Report six pencils as stolen.",
+        "Check the borrowing list against the box.",
+        "Close the art project."
+      ],
+      "correctIndex": 2,
+      "explanation": "He compared the written record with the actual contents.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 47,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-048",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The class monitor found that six pencils had disappeared from a classroom box. Rather than accuse anyone, he compared the borrowing list with the contents. Four pencils had been entered as borrowed for an art project. He asked borrowers to return those four and agreed to check again before reporting two as missing.\n\nWhy did he plan to check again?",
+      "options": [
+        "To make the box contain fewer pencils",
+        "To stop art pupils taking part in the project",
+        "To find out how many boxes the school owned",
+        "To avoid reporting items as missing without enough evidence"
+      ],
+      "correctIndex": 3,
+      "explanation": "A further check could distinguish a missing item from a late return.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 48,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-049",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The class monitor found that six pencils had disappeared from a classroom box. Rather than accuse anyone, he compared the borrowing list with the contents. Four pencils had been entered as borrowed for an art project. He asked borrowers to return those four and agreed to check again before reporting two as missing.\n\nIn the final sentence, what does “those four” identify?",
+      "options": [
+        "The pencils known to be borrowed",
+        "The monitors on duty",
+        "The pupils in art class",
+        "The entries already marked as returned"
+      ],
+      "correctIndex": 0,
+      "explanation": "It points back to the four pencils recorded as on loan.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 49,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-050",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The class monitor found that six pencils had disappeared from a classroom box. Rather than accuse anyone, he compared the borrowing list with the contents. Four pencils had been entered as borrowed for an art project. He asked borrowers to return those four and agreed to check again before reporting two as missing.\n\nWhich trait does the monitor show?",
+      "options": [
+        "Impatience",
+        "Fairness",
+        "Carelessness",
+        "Boastfulness"
+      ],
+      "correctIndex": 1,
+      "explanation": "He investigates and asks for returns before blaming anyone.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 50,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-051",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A team agreed to make twenty cloth bags. Its trial run took an hour for four bags. The leader noticed that members spent much of that hour waiting for the scissors. She suggested cutting several pieces in advance and letting another member prepare the handles while sewing continued.\n\nWhat limited progress in the trial?",
+      "options": [
+        "Running out of cloth",
+        "Using two sewing machines",
+        "Waiting for a shared tool",
+        "Making too many handles"
+      ],
+      "correctIndex": 2,
+      "explanation": "The scissors were the bottleneck described.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 51,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-052",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A team agreed to make twenty cloth bags. Its trial run took an hour for four bags. The leader noticed that members spent much of that hour waiting for the scissors. She suggested cutting several pieces in advance and letting another member prepare the handles while sewing continued.\n\nWhat does “in advance” mean here?",
+      "options": [
+        "After the work is over",
+        "At a different shop",
+        "Without a plan",
+        "Before they are needed"
+      ],
+      "correctIndex": 3,
+      "explanation": "Cutting early makes pieces ready for the next stage.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 52,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-053",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A team agreed to make twenty cloth bags. Its trial run took an hour for four bags. The leader noticed that members spent much of that hour waiting for the scissors. She suggested cutting several pieces in advance and letting another member prepare the handles while sewing continued.\n\nHow many bags did the trial produce?",
+      "options": [
+        "Four",
+        "Twenty",
+        "Five",
+        "One"
+      ],
+      "correctIndex": 0,
+      "explanation": "The trial output was four bags in an hour.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 53,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-054",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A team agreed to make twenty cloth bags. Its trial run took an hour for four bags. The leader noticed that members spent much of that hour waiting for the scissors. She suggested cutting several pieces in advance and letting another member prepare the handles while sewing continued.\n\nHow would preparing handles during sewing help?",
+      "options": [
+        "It would increase the time people spent waiting.",
+        "Two tasks could proceed at the same time.",
+        "It would make all bags require larger handles.",
+        "It would remove the need to cut fabric."
+      ],
+      "correctIndex": 1,
+      "explanation": "Working in parallel can reduce idle time.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 54,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-055",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A team agreed to make twenty cloth bags. Its trial run took an hour for four bags. The leader noticed that members spent much of that hour waiting for the scissors. She suggested cutting several pieces in advance and letting another member prepare the handles while sewing continued.\n\nAt the original rate, how long would twenty bags take?",
+      "options": [
+        "Four hours",
+        "Six hours",
+        "Five hours",
+        "Twenty hours"
+      ],
+      "correctIndex": 2,
+      "explanation": "At four bags per hour, twenty divided by four gives five hours.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 55,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-056",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Nana promised to return a football to his cousin before dusk. A neighbour offered him a seat in a van going past the cousin's house. Nana first checked that the van would stop there, because the driver usually used a bypass. Once the driver confirmed the stop, Nana accepted the ride.\n\nWhat did Nana want to do before dusk?",
+      "options": [
+        "Buy a new football",
+        "Learn to drive the van",
+        "Take his cousin to the station",
+        "Return a football"
+      ],
+      "correctIndex": 3,
+      "explanation": "The opening sentence explains his promise.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 56,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-057",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Nana promised to return a football to his cousin before dusk. A neighbour offered him a seat in a van going past the cousin's house. Nana first checked that the van would stop there, because the driver usually used a bypass. Once the driver confirmed the stop, Nana accepted the ride.\n\nWhy did he confirm the stop?",
+      "options": [
+        "The driver often used a different route.",
+        "The cousin lived in the van.",
+        "The football belonged to the driver.",
+        "The neighbour had refused a lift."
+      ],
+      "correctIndex": 0,
+      "explanation": "The bypass might take the van away from the cousin's house.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 57,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-058",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Nana promised to return a football to his cousin before dusk. A neighbour offered him a seat in a van going past the cousin's house. Nana first checked that the van would stop there, because the driver usually used a bypass. Once the driver confirmed the stop, Nana accepted the ride.\n\nWhat does “confirmed” mean here?",
+      "options": [
+        "Warned that it was unsafe",
+        "Stated that it would happen",
+        "Forgot the arrangement",
+        "Bought a ticket"
+      ],
+      "correctIndex": 1,
+      "explanation": "The driver assured Nana that the stop would be made.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 58,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-059",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Nana promised to return a football to his cousin before dusk. A neighbour offered him a seat in a van going past the cousin's house. Nana first checked that the van would stop there, because the driver usually used a bypass. Once the driver confirmed the stop, Nana accepted the ride.\n\nWho offered the seat?",
+      "options": [
+        "The cousin",
+        "Nana",
+        "A neighbour",
+        "A football coach"
+      ],
+      "correctIndex": 2,
+      "explanation": "The neighbour made the offer.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 59,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-060",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Nana promised to return a football to his cousin before dusk. A neighbour offered him a seat in a van going past the cousin's house. Nana first checked that the van would stop there, because the driver usually used a bypass. Once the driver confirmed the stop, Nana accepted the ride.\n\nWhat can be inferred about Nana?",
+      "options": [
+        "He already knew the van never used the bypass.",
+        "He planned to keep the football.",
+        "He had decided to walk regardless of the answer.",
+        "He checked the offer would help him keep his promise."
+      ],
+      "correctIndex": 3,
+      "explanation": "He accepted only after confirming the stop.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 60,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-061",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The canteen first displayed a notice saying, “Changes from next week.” Several pupils asked what would change. The manager replaced it with, “From Monday, lunch orders close at 10 a.m. at the canteen counter.” Afterwards, fewer pupils asked for clarification.\n\nWhat was missing from the first notice?",
+      "options": [
+        "Specific details about the change",
+        "The word “changes”",
+        "Any reference to a future time",
+        "Quotation marks around a time"
+      ],
+      "correctIndex": 0,
+      "explanation": "“Changes” did not say what pupils needed to do differently.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 61,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-062",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The canteen first displayed a notice saying, “Changes from next week.” Several pupils asked what would change. The manager replaced it with, “From Monday, lunch orders close at 10 a.m. at the canteen counter.” Afterwards, fewer pupils asked for clarification.\n\nWhere should pupils place lunch orders?",
+      "options": [
+        "At the school gate",
+        "At the canteen counter",
+        "In their classrooms",
+        "At the library desk"
+      ],
+      "correctIndex": 1,
+      "explanation": "The revised notice specifies the counter.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 62,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-063",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The canteen first displayed a notice saying, “Changes from next week.” Several pupils asked what would change. The manager replaced it with, “From Monday, lunch orders close at 10 a.m. at the canteen counter.” Afterwards, fewer pupils asked for clarification.\n\nWhich detail makes the deadline precise?",
+      "options": [
+        "Next week",
+        "At the counter",
+        "10 a.m.",
+        "Fewer pupils"
+      ],
+      "correctIndex": 2,
+      "explanation": "The time gives an exact closing point for orders.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 63,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-064",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The canteen first displayed a notice saying, “Changes from next week.” Several pupils asked what would change. The manager replaced it with, “From Monday, lunch orders close at 10 a.m. at the canteen counter.” Afterwards, fewer pupils asked for clarification.\n\nWhat does “clarification” mean in the final sentence?",
+      "options": [
+        "An apology for closing early",
+        "A new lunch order",
+        "Permission to visit the counter",
+        "An explanation that makes something clearer"
+      ],
+      "correctIndex": 3,
+      "explanation": "People ask for clarification when something is unclear.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 64,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-065",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The canteen first displayed a notice saying, “Changes from next week.” Several pupils asked what would change. The manager replaced it with, “From Monday, lunch orders close at 10 a.m. at the canteen counter.” Afterwards, fewer pupils asked for clarification.\n\nWhich change improved the notice most?",
+      "options": [
+        "It specified what to do, where and by when.",
+        "It added a longer opening greeting.",
+        "It removed the reference to a day.",
+        "It used fewer words regardless of meaning."
+      ],
+      "correctIndex": 0,
+      "explanation": "Actionable details answered the pupils' questions.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 65,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-066",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The school team lost its first match by two goals. At the next training, the captain asked players to identify one problem they could work on. They chose passing under pressure and practised it in small groups. In their next match, they made fewer hurried passes, although the match ended in a draw.\n\nWhat skill did the team practise?",
+      "options": [
+        "Taking penalties",
+        "Passing under pressure",
+        "Goalkeeping",
+        "Running longer distances"
+      ],
+      "correctIndex": 1,
+      "explanation": "The team selected passing under pressure as its training priority.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 66,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-067",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The school team lost its first match by two goals. At the next training, the captain asked players to identify one problem they could work on. They chose passing under pressure and practised it in small groups. In their next match, they made fewer hurried passes, although the match ended in a draw.\n\nHow did the later match end?",
+      "options": [
+        "In a two-goal defeat",
+        "In a two-goal win",
+        "In a draw",
+        "It was cancelled"
+      ],
+      "correctIndex": 2,
+      "explanation": "The last sentence states that neither team won.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 67,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-068",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The school team lost its first match by two goals. At the next training, the captain asked players to identify one problem they could work on. They chose passing under pressure and practised it in small groups. In their next match, they made fewer hurried passes, although the match ended in a draw.\n\nWhich result suggests progress?",
+      "options": [
+        "The first match ended in defeat.",
+        "The captain chose to hold training.",
+        "The groups were small.",
+        "The team made fewer hurried passes."
+      ],
+      "correctIndex": 3,
+      "explanation": "The observed change directly concerns the skill they practised.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 68,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-069",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The school team lost its first match by two goals. At the next training, the captain asked players to identify one problem they could work on. They chose passing under pressure and practised it in small groups. In their next match, they made fewer hurried passes, although the match ended in a draw.\n\nWhy did the captain ask for one problem?",
+      "options": [
+        "It gave the team a manageable focus.",
+        "It meant only one player could train.",
+        "It prevented the team discussing the match.",
+        "It made a win certain."
+      ],
+      "correctIndex": 0,
+      "explanation": "A specific problem could be addressed with focused practice.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 69,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-070",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The school team lost its first match by two goals. At the next training, the captain asked players to identify one problem they could work on. They chose passing under pressure and practised it in small groups. In their next match, they made fewer hurried passes, although the match ended in a draw.\n\nWhich claim would go beyond the report?",
+      "options": [
+        "The team lost its first match.",
+        "The team will win every future match.",
+        "The players used small groups in training.",
+        "The later match ended in a draw."
+      ],
+      "correctIndex": 1,
+      "explanation": "The account gives no evidence about every future result.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 70,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-071",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A youth committee planned to choose a meeting day. Its chair circulated three possible dates and asked members to rank them by Friday. Two members could not open the online form, so the chair accepted their rankings on paper before the same deadline. The chair then counted all valid submissions together.\n\nWhy were paper rankings accepted?",
+      "options": [
+        "Online rankings counted for everyone twice.",
+        "Paper entries had a later deadline.",
+        "Some members could not open the form.",
+        "The chair wanted to reduce the number of votes."
+      ],
+      "correctIndex": 2,
+      "explanation": "Paper provided an alternative for people who could not access the online form.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 71,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-072",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A youth committee planned to choose a meeting day. Its chair circulated three possible dates and asked members to rank them by Friday. Two members could not open the online form, so the chair accepted their rankings on paper before the same deadline. The chair then counted all valid submissions together.\n\nWhat were members ranking?",
+      "options": [
+        "Candidates for chair",
+        "Approved venues",
+        "Ways to count submissions",
+        "Possible meeting dates"
+      ],
+      "correctIndex": 3,
+      "explanation": "The three choices were proposed dates.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 72,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-073",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A youth committee planned to choose a meeting day. Its chair circulated three possible dates and asked members to rank them by Friday. Two members could not open the online form, so the chair accepted their rankings on paper before the same deadline. The chair then counted all valid submissions together.\n\nWhen was the deadline?",
+      "options": [
+        "Friday",
+        "Monday",
+        "Saturday",
+        "There was no deadline"
+      ],
+      "correctIndex": 0,
+      "explanation": "All submissions were due by Friday regardless of format.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 73,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-074",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A youth committee planned to choose a meeting day. Its chair circulated three possible dates and asked members to rank them by Friday. Two members could not open the online form, so the chair accepted their rankings on paper before the same deadline. The chair then counted all valid submissions together.\n\nWhat did the chair do after collecting the rankings?",
+      "options": [
+        "Discarded every paper form.",
+        "Counted the valid submissions together.",
+        "Selected a fourth date before counting.",
+        "Asked only paper voters to rank a second time."
+      ],
+      "correctIndex": 1,
+      "explanation": "The last sentence explains that all valid entries went into one count.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 74,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-075",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A youth committee planned to choose a meeting day. Its chair circulated three possible dates and asked members to rank them by Friday. Two members could not open the online form, so the chair accepted their rankings on paper before the same deadline. The chair then counted all valid submissions together.\n\nWhich principle is illustrated by accepting two formats?",
+      "options": [
+        "Only one person should know the deadline.",
+        "Access problems justify ignoring some members.",
+        "Participation can be widened while keeping the same rules.",
+        "Online responses should always count more."
+      ],
+      "correctIndex": 2,
+      "explanation": "An accessible alternative kept the task and deadline consistent.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 75,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-076",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Grandmother showed Efua how she tested a stew before adding salt. Instead of giving a fixed amount, she asked Efua to taste a small spoonful because the stock might already be salty. Efua noted the advice and later explained it to her brother as a way to avoid oversalting.\n\nWhy did Grandmother avoid giving a fixed amount?",
+      "options": [
+        "She wanted to remove all the stock.",
+        "Efua could not find a spoon.",
+        "The stew had to remain untasted.",
+        "The stock might already contain enough salt."
+      ],
+      "correctIndex": 3,
+      "explanation": "The amount needed depends on the salt already present.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 76,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-077",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Grandmother showed Efua how she tested a stew before adding salt. Instead of giving a fixed amount, she asked Efua to taste a small spoonful because the stock might already be salty. Efua noted the advice and later explained it to her brother as a way to avoid oversalting.\n\nWhat did Efua do after receiving the advice?",
+      "options": [
+        "She recorded it and shared it.",
+        "She poured in all the salt.",
+        "She gave the stew away.",
+        "She replaced the stock with plain water."
+      ],
+      "correctIndex": 0,
+      "explanation": "The final sentence describes both recording and sharing.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 77,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-078",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Grandmother showed Efua how she tested a stew before adding salt. Instead of giving a fixed amount, she asked Efua to taste a small spoonful because the stock might already be salty. Efua noted the advice and later explained it to her brother as a way to avoid oversalting.\n\nWhat does “it” in “explained it to her brother” mean?",
+      "options": [
+        "The brother's recipe book",
+        "The advice about tasting before adding salt",
+        "The spoon itself",
+        "The quantity of the pot"
+      ],
+      "correctIndex": 1,
+      "explanation": "The pronoun refers to the advice she had noted.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 78,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-079",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Grandmother showed Efua how she tested a stew before adding salt. Instead of giving a fixed amount, she asked Efua to taste a small spoonful because the stock might already be salty. Efua noted the advice and later explained it to her brother as a way to avoid oversalting.\n\nWhich sequence fits the instructions?",
+      "options": [
+        "Add salt first and taste only when serving.",
+        "Discard the stock and taste the salt.",
+        "Taste first, then decide whether to add salt.",
+        "Keep tasting without making a decision."
+      ],
+      "correctIndex": 2,
+      "explanation": "The small taste informs the decision about seasoning.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 79,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-080",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Grandmother showed Efua how she tested a stew before adding salt. Instead of giving a fixed amount, she asked Efua to taste a small spoonful because the stock might already be salty. Efua noted the advice and later explained it to her brother as a way to avoid oversalting.\n\nWhich detail shows the skill was passed on?",
+      "options": [
+        "The stew contained stock.",
+        "Grandmother used a spoon.",
+        "The salt was in the kitchen.",
+        "Efua later explained the advice to her brother."
+      ],
+      "correctIndex": 3,
+      "explanation": "Efua transferred what she learned to another person.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 80,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-081",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A prefect asked twenty pupils what prevented them from using the library. Eight reported that it closed before their clubs ended. Five said they were unsure how to find books. The prefect suggested a later opening once a week and a short introduction to the shelves.\n\nHow many of the pupils reported a problem with the closing time?",
+      "options": [
+        "Eight",
+        "Five",
+        "Twenty",
+        "Thirteen"
+      ],
+      "correctIndex": 0,
+      "explanation": "Eight pupils reported the closing-time issue.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 81,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-082",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A prefect asked twenty pupils what prevented them from using the library. Eight reported that it closed before their clubs ended. Five said they were unsure how to find books. The prefect suggested a later opening once a week and a short introduction to the shelves.\n\nWhich suggestion addresses the difficulty of finding books?",
+      "options": [
+        "Close at the usual time each day.",
+        "Introduce pupils to the shelves.",
+        "Survey a smaller group.",
+        "Ask every club to finish later."
+      ],
+      "correctIndex": 1,
+      "explanation": "An introduction helps pupils understand where books are arranged.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 82,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-083",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A prefect asked twenty pupils what prevented them from using the library. Eight reported that it closed before their clubs ended. Five said they were unsure how to find books. The prefect suggested a later opening once a week and a short introduction to the shelves.\n\nWhat does the survey tell us about all pupils in the school?",
+      "options": [
+        "It proves every pupil needs a later library.",
+        "It shows that no pupil knows how to use the shelves.",
+        "It reports the views of twenty respondents only.",
+        "It shows that five pupils are the whole student body."
+      ],
+      "correctIndex": 2,
+      "explanation": "The sample provides evidence about its respondents, with no complete school count.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 83,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-084",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A prefect asked twenty pupils what prevented them from using the library. Eight reported that it closed before their clubs ended. Five said they were unsure how to find books. The prefect suggested a later opening once a week and a short introduction to the shelves.\n\nWhy was a later opening suggested?",
+      "options": [
+        "To let librarians start work later each morning",
+        "To move the shelves after school",
+        "To prevent club members from visiting at lunch",
+        "To serve pupils whose clubs finish after the library closes"
+      ],
+      "correctIndex": 3,
+      "explanation": "The suggestion responds to the timetable conflict.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 84,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-085",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A prefect asked twenty pupils what prevented them from using the library. Eight reported that it closed before their clubs ended. Five said they were unsure how to find books. The prefect suggested a later opening once a week and a short introduction to the shelves.\n\nWhich sentence best summarises the survey?",
+      "options": [
+        "Pupils reported barriers and the prefect proposed remedies.",
+        "Most pupils asked to replace books with sports equipment.",
+        "Every pupil chose the same solution.",
+        "The school had already extended its opening daily."
+      ],
+      "correctIndex": 0,
+      "explanation": "The survey identified problems and led to proposed changes.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 85,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-086",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A buyer returned to a shop because a calculator would not turn on. She had lost the paper receipt but still had a message showing the date and amount paid. The clerk checked that information against the shop's sales record and arranged an exchange after confirming the purchase.\n\nWhy did the buyer return?",
+      "options": [
+        "She wanted to buy a second calculator.",
+        "The calculator would not turn on.",
+        "She had been given two receipts.",
+        "The clerk had asked her to make another payment."
+      ],
+      "correctIndex": 1,
+      "explanation": "The fault prompted the return.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 86,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-087",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A buyer returned to a shop because a calculator would not turn on. She had lost the paper receipt but still had a message showing the date and amount paid. The clerk checked that information against the shop's sales record and arranged an exchange after confirming the purchase.\n\nWhat evidence did the buyer present?",
+      "options": [
+        "A paper receipt",
+        "A photograph of the shelves",
+        "A payment message with the date and amount",
+        "A letter from another shop"
+      ],
+      "correctIndex": 2,
+      "explanation": "The message provided details the clerk could match.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 87,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-088",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A buyer returned to a shop because a calculator would not turn on. She had lost the paper receipt but still had a message showing the date and amount paid. The clerk checked that information against the shop's sales record and arranged an exchange after confirming the purchase.\n\nHow did the clerk check the buyer's claim?",
+      "options": [
+        "Asked a neighbour to identify the buyer.",
+        "Used the calculator to check the time.",
+        "Printed a receipt for a different sale.",
+        "Compared the message with the sales record."
+      ],
+      "correctIndex": 3,
+      "explanation": "Cross-checking the details verified the transaction.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 88,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-089",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A buyer returned to a shop because a calculator would not turn on. She had lost the paper receipt but still had a message showing the date and amount paid. The clerk checked that information against the shop's sales record and arranged an exchange after confirming the purchase.\n\nWhat happened after confirmation?",
+      "options": [
+        "The clerk arranged an exchange.",
+        "The buyer paid the same amount again.",
+        "The buyer was sent to another shop.",
+        "The sales record was erased."
+      ],
+      "correctIndex": 0,
+      "explanation": "The exchange followed the verification.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 89,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-090",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A buyer returned to a shop because a calculator would not turn on. She had lost the paper receipt but still had a message showing the date and amount paid. The clerk checked that information against the shop's sales record and arranged an exchange after confirming the purchase.\n\nWhat is the role of the word “but” in the second sentence?",
+      "options": [
+        "It introduces a list of dates.",
+        "It contrasts a lost document with evidence still available.",
+        "It gives a calculation.",
+        "It repeats the reason for the fault."
+      ],
+      "correctIndex": 1,
+      "explanation": "The buyer lacked one form of proof but still had another.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 90,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-091",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The community station announced a clean-up for Saturday morning. On Friday evening, the organiser asked the station to correct the venue from the lorry park to the health post. The presenter read out the corrected details twice and asked listeners to pass them on.\n\nWhat information was corrected?",
+      "options": [
+        "The leader's name",
+        "The day of the week",
+        "The venue",
+        "The name of the station"
+      ],
+      "correctIndex": 2,
+      "explanation": "The gathering point changed from the lorry park to the health post.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 91,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-092",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The community station announced a clean-up for Saturday morning. On Friday evening, the organiser asked the station to correct the venue from the lorry park to the health post. The presenter read out the corrected details twice and asked listeners to pass them on.\n\nWhere was the clean-up to begin?",
+      "options": [
+        "At the lorry park",
+        "At the radio studio",
+        "At the district office",
+        "At the health post"
+      ],
+      "correctIndex": 3,
+      "explanation": "The health post is the new venue.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 92,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-093",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The community station announced a clean-up for Saturday morning. On Friday evening, the organiser asked the station to correct the venue from the lorry park to the health post. The presenter read out the corrected details twice and asked listeners to pass them on.\n\nWhen did the organiser ask for the correction?",
+      "options": [
+        "Friday evening",
+        "Saturday morning",
+        "Friday morning",
+        "Sunday afternoon"
+      ],
+      "correctIndex": 0,
+      "explanation": "The organiser acted on Friday evening.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 93,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-094",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The community station announced a clean-up for Saturday morning. On Friday evening, the organiser asked the station to correct the venue from the lorry park to the health post. The presenter read out the corrected details twice and asked listeners to pass them on.\n\nWhy did the presenter read the correction twice?",
+      "options": [
+        "To change the date a second time",
+        "To help listeners hear and remember the new venue",
+        "To announce two different gatherings",
+        "To avoid naming the health post"
+      ],
+      "correctIndex": 1,
+      "explanation": "Repetition reinforces an important corrected detail.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 94,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-095",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The community station announced a clean-up for Saturday morning. On Friday evening, the organiser asked the station to correct the venue from the lorry park to the health post. The presenter read out the corrected details twice and asked listeners to pass them on.\n\nWhat does “pass them on” mean here?",
+      "options": [
+        "Move the clean-up to another day",
+        "Send the presenter to the venue",
+        "Share the updated details with others",
+        "Stop people from hearing the update"
+      ],
+      "correctIndex": 2,
+      "explanation": "Listeners were asked to relay the information.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 95,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-096",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The dance group usually learnt a new rhythm by watching its leader. During one practice, the leader asked everyone to listen without playing first. Then the players clapped the pattern before trying it on drums. They noticed sooner when a beat was missing and corrected it together.\n\nWhat happened before the players clapped?",
+      "options": [
+        "They played the whole pattern on drums.",
+        "They learnt a different dance.",
+        "They finished the rehearsal.",
+        "They listened without playing."
+      ],
+      "correctIndex": 3,
+      "explanation": "The leader introduced a listen-first stage.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 96,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-097",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The dance group usually learnt a new rhythm by watching its leader. During one practice, the leader asked everyone to listen without playing first. Then the players clapped the pattern before trying it on drums. They noticed sooner when a beat was missing and corrected it together.\n\nWhat did the group notice sooner?",
+      "options": [
+        "A missing beat",
+        "A damaged drum skin",
+        "A dancer leaving the room",
+        "A change in the rehearsal venue"
+      ],
+      "correctIndex": 0,
+      "explanation": "The passage identifies a missing beat.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 97,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-098",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The dance group usually learnt a new rhythm by watching its leader. During one practice, the leader asked everyone to listen without playing first. Then the players clapped the pattern before trying it on drums. They noticed sooner when a beat was missing and corrected it together.\n\nWhy was clapping useful?",
+      "options": [
+        "It changed every beat into a different rhythm.",
+        "It let the players practise the pattern before using instruments.",
+        "It showed that listening was unnecessary.",
+        "It made the drums sound louder."
+      ],
+      "correctIndex": 1,
+      "explanation": "Clapping offered a simpler way to establish the pattern first.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 98,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-099",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The dance group usually learnt a new rhythm by watching its leader. During one practice, the leader asked everyone to listen without playing first. Then the players clapped the pattern before trying it on drums. They noticed sooner when a beat was missing and corrected it together.\n\nWhat does “together” show about the correction?",
+      "options": [
+        "The leader corrected it alone.",
+        "Only the dancers corrected it.",
+        "The group worked on it collectively.",
+        "Every player made a separate recording."
+      ],
+      "correctIndex": 2,
+      "explanation": "The players jointly adjusted their performance.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 99,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-100",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The dance group usually learnt a new rhythm by watching its leader. During one practice, the leader asked everyone to listen without playing first. Then the players clapped the pattern before trying it on drums. They noticed sooner when a beat was missing and corrected it together.\n\nWhich order matches the rehearsal?",
+      "options": [
+        "Play, listen, then clap.",
+        "Clap, play, then listen.",
+        "Listen, play, then finish without clapping.",
+        "Listen, clap, then play."
+      ],
+      "correctIndex": 3,
+      "explanation": "The sequence builds from hearing the pattern to performing it.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 100,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-101",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Mina saved a school video while connected to the library's Wi-Fi. At home, she watched the saved copy without using mobile data. When a teacher posted a corrected version the next morning, Mina replaced her copy so she would not practise an outdated method.\n\nWhy did Mina save the video at the library?",
+      "options": [
+        "She could use Wi-Fi there.",
+        "She needed to delete every school video.",
+        "Her teacher had banned watching videos at home.",
+        "Her phone could only play videos inside the library."
+      ],
+      "correctIndex": 0,
+      "explanation": "The library connection let her download before going home.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 101,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-102",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Mina saved a school video while connected to the library's Wi-Fi. At home, she watched the saved copy without using mobile data. When a teacher posted a corrected version the next morning, Mina replaced her copy so she would not practise an outdated method.\n\nWhat did Mina watch at home?",
+      "options": [
+        "A live broadcast from the library",
+        "The copy she had already saved",
+        "The corrected copy posted the next day",
+        "A different school's video"
+      ],
+      "correctIndex": 1,
+      "explanation": "She watched the saved file without needing mobile data.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 102,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-103",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Mina saved a school video while connected to the library's Wi-Fi. At home, she watched the saved copy without using mobile data. When a teacher posted a corrected version the next morning, Mina replaced her copy so she would not practise an outdated method.\n\nWhy did she replace the file?",
+      "options": [
+        "Her data allowance had increased.",
+        "The original topic was no longer taught anywhere.",
+        "The teacher posted a correction.",
+        "The library changed its location."
+      ],
+      "correctIndex": 2,
+      "explanation": "The new version contained a correction she needed.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 103,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-104",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Mina saved a school video while connected to the library's Wi-Fi. At home, she watched the saved copy without using mobile data. When a teacher posted a corrected version the next morning, Mina replaced her copy so she would not practise an outdated method.\n\nWhat does “outdated” mean here?",
+      "options": [
+        "Too expensive to access",
+        "Unreadable on every phone",
+        "Written without a date",
+        "Superseded by newer information"
+      ],
+      "correctIndex": 3,
+      "explanation": "The old method had been corrected in the newer version.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 104,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-105",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "Mina saved a school video while connected to the library's Wi-Fi. At home, she watched the saved copy without using mobile data. When a teacher posted a corrected version the next morning, Mina replaced her copy so she would not practise an outdated method.\n\nWhich activity saved mobile data?",
+      "options": [
+        "Watching an existing local copy",
+        "Streaming the video at home",
+        "Sharing the video while travelling",
+        "Loading the school site every minute"
+      ],
+      "correctIndex": 0,
+      "explanation": "A saved file can be viewed without fetching video data again.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 105,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-106",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A shopkeeper noticed that new customers often asked whether they should join a queue or pay at once. She added a short sign in English and Asante Twi showing the order: pick an item, queue, then pay at the counter. Fewer customers asked what to do after the sign went up.\n\nWhat problem was the sign meant to address?",
+      "options": [
+        "The shop had run out of goods.",
+        "Customers were unsure of the steps.",
+        "Customers could not see the opening hours.",
+        "The shopkeeper had no payment counter."
+      ],
+      "correctIndex": 1,
+      "explanation": "The repeated question showed uncertainty about how to proceed.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 106,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-107",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A shopkeeper noticed that new customers often asked whether they should join a queue or pay at once. She added a short sign in English and Asante Twi showing the order: pick an item, queue, then pay at the counter. Fewer customers asked what to do after the sign went up.\n\nWhat should a customer do after choosing an item?",
+      "options": [
+        "Pay immediately from the shelf.",
+        "Leave the shop.",
+        "Join the queue.",
+        "Ask for the opening times."
+      ],
+      "correctIndex": 2,
+      "explanation": "The sign explicitly puts queuing between choosing and paying.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 107,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-108",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A shopkeeper noticed that new customers often asked whether they should join a queue or pay at once. She added a short sign in English and Asante Twi showing the order: pick an item, queue, then pay at the counter. Fewer customers asked what to do after the sign went up.\n\nWhy were two languages used?",
+      "options": [
+        "To give English and Twi readers different steps",
+        "To announce two payment counters",
+        "To hide the instructions from new customers",
+        "To help more customers understand the instructions"
+      ],
+      "correctIndex": 3,
+      "explanation": "Presenting the same directions in two languages broadens access.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 108,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-109",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A shopkeeper noticed that new customers often asked whether they should join a queue or pay at once. She added a short sign in English and Asante Twi showing the order: pick an item, queue, then pay at the counter. Fewer customers asked what to do after the sign went up.\n\nWhat evidence suggests the sign helped?",
+      "options": [
+        "Fewer customers asked what to do.",
+        "The sign was short.",
+        "The shop had a counter.",
+        "The queue still existed."
+      ],
+      "correctIndex": 0,
+      "explanation": "The change in the number of questions indicates greater clarity.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 109,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-110",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "A shopkeeper noticed that new customers often asked whether they should join a queue or pay at once. She added a short sign in English and Asante Twi showing the order: pick an item, queue, then pay at the counter. Fewer customers asked what to do after the sign went up.\n\nWhere did payment take place?",
+      "options": [
+        "At the entrance",
+        "At the counter",
+        "Beside the shelves",
+        "Outside the shop"
+      ],
+      "correctIndex": 1,
+      "explanation": "The instructions specify payment at the counter.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 110,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-111",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The environmental club did not agree on who would collect the sorted waste. Its secretary wrote that the decision was postponed. She also recorded the agreed collection point and assigned Kofi to ask the caretaker about pickup times. At the next meeting, the members used the notes to continue the discussion.\n\nWhat was already agreed?",
+      "options": [
+        "Who would collect the waste",
+        "All pickup times",
+        "The collection point",
+        "The club's next election date"
+      ],
+      "correctIndex": 2,
+      "explanation": "The secretary recorded the agreed location separately from the unresolved task.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 111,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-112",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The environmental club did not agree on who would collect the sorted waste. Its secretary wrote that the decision was postponed. She also recorded the agreed collection point and assigned Kofi to ask the caretaker about pickup times. At the next meeting, the members used the notes to continue the discussion.\n\nWhat does “postponed” mean here?",
+      "options": [
+        "Agreed immediately",
+        "Issued as a written order",
+        "Forgotten permanently",
+        "Put off until later"
+      ],
+      "correctIndex": 3,
+      "explanation": "The decision was delayed so it could be discussed again.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 112,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-113",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The environmental club did not agree on who would collect the sorted waste. Its secretary wrote that the decision was postponed. She also recorded the agreed collection point and assigned Kofi to ask the caretaker about pickup times. At the next meeting, the members used the notes to continue the discussion.\n\nWhat was Kofi asked to do?",
+      "options": [
+        "Ask about pickup times.",
+        "Choose the collector without consulting anyone.",
+        "Move the collection point.",
+        "Write the minutes already recorded."
+      ],
+      "correctIndex": 0,
+      "explanation": "Kofi was assigned to consult the caretaker.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 113,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-114",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The environmental club did not agree on who would collect the sorted waste. Its secretary wrote that the decision was postponed. She also recorded the agreed collection point and assigned Kofi to ask the caretaker about pickup times. At the next meeting, the members used the notes to continue the discussion.\n\nWhy were the notes useful at the next meeting?",
+      "options": [
+        "They removed every need for further discussion.",
+        "They showed what had been decided and what was still open.",
+        "They listed members of a different club.",
+        "They made the assigned task disappear."
+      ],
+      "correctIndex": 1,
+      "explanation": "The notes preserved both decisions and unresolved business.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 114,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
+    },
+    {
+      "questionId": "exam-bece-english-reading-115",
+      "courseSlug": "exam-bece-prep",
+      "topicId": "english",
+      "topicLabel": "English Language",
+      "questionText": "The environmental club did not agree on who would collect the sorted waste. Its secretary wrote that the decision was postponed. She also recorded the agreed collection point and assigned Kofi to ask the caretaker about pickup times. At the next meeting, the members used the notes to continue the discussion.\n\nWhich statement would accurately appear in the minutes?",
+      "options": [
+        "Kofi was appointed collector.",
+        "No collection point was agreed.",
+        "Collector to be decided later.",
+        "Pickup times were confirmed."
+      ],
+      "correctIndex": 2,
+      "explanation": "The club explicitly deferred the decision about who would collect the waste.",
+      "difficulty": "intermediate",
+      "questionType": "mcq",
+      "sourceDocument": "GigaLearn original BECE-style English practice",
+      "sourceQuestionNumber": 115,
+      "reviewStatus": "approved",
+      "sourceType": "original_practice",
+      "tags": [
+        "Reading",
+        "Comprehension"
+      ],
+      "curriculumStrand": "Reading",
+      "curriculumSubStrand": "Comprehension"
     }
   ]
 }

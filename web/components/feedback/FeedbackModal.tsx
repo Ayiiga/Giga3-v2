@@ -129,7 +129,7 @@ export function FeedbackModal({
                   className={`flex items-center gap-1 rounded-full border px-3 py-1 text-xs ${
                     type === t.id ? "border-accent bg-accent/10" : "border-border"
                   }`}
-                  onClick={() => setType(t.id)}
+                  onClick={() => { setType(t.id); setRating(0); }}
                 >
                   <t.icon className="h-3 w-3" aria-hidden />
                   {t.label}
@@ -148,21 +148,23 @@ export function FeedbackModal({
             <textarea
               value={body}
               onChange={(e) => setBody(e.target.value)}
-              placeholder="Tell us more…"
+              placeholder="What worked well? What could we improve? What would make you return?"
               required
               rows={4}
               className="input-surface w-full resize-none"
             />
 
-            {(type === "ai_rating" || type === "incorrect_info") && (
-              <div className="flex gap-1">
+            {(type === "general" || type === "usability" || type === "ai_rating" || type === "incorrect_info") && (
+              <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Optional satisfaction rating">
+                <span className="w-full text-xs text-muted">How satisfied are you? (optional)</span>
                 {[1, 2, 3, 4, 5].map((n) => (
                   <button
                     key={n}
                     type="button"
                     className={`rounded p-1 ${rating >= n ? "text-accent" : "text-muted"}`}
-                    onClick={() => setRating(n)}
+                    onClick={() => setRating(rating === n ? 0 : n)}
                     aria-label={`Rate ${n} stars`}
+                    aria-pressed={rating === n}
                   >
                     <Star className="h-5 w-5" fill={rating >= n ? "currentColor" : "none"} />
                   </button>

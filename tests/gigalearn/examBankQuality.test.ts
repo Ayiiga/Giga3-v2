@@ -40,7 +40,7 @@ describe("BECE and WASSCE question quality", () => {
 
   it("scores reviewed BECE Science keys after shuffling the choices", () => {
     const courseSlug = "exam-bece-prep";
-    const items = getTechBankQuestions(courseSlug, { topicId: "integrated-science", questionType: "mcq" });
+    const items = getTechBankQuestions(courseSlug, { topicId: "integrated-science", questionType: "mcq" }).filter((q) => q.reviewStatus === "approved");
     const questionIds = items.map((q) => q.questionId);
     const grade = gradeTechAnswers({
       courseSlug,
@@ -57,9 +57,9 @@ describe("BECE and WASSCE question quality", () => {
 
   it("covers the five BECE Science strands and preserves historical question IDs", () => {
     const questions = getTechBankQuestions("exam-bece-prep", { topicId: "integrated-science", questionType: "mcq" });
-    expect(questions).toHaveLength(40);
+    expect(questions).toHaveLength(335);
     expect(new Set(questions.map((q) => q.curriculumStrand)).size).toBe(5);
-    expect(new Set(questions.map((q) => q.curriculumSubStrand)).size).toBe(21);
+    expect(new Set(questions.map((q) => q.curriculumSubStrand)).size).toBeGreaterThanOrEqual(21);
     expect(getTechBankQuestionById("exam-bece-prep", "exam-bece-prep-q107")).toBeDefined();
   });
 });

@@ -13,9 +13,9 @@ import {
 import { FREE_SIGNUP_HREF } from "@/lib/payments/marketingPricing";
 
 const HOME_DESCRIPTION =
-  "Prepare for BECE and WASSCE, create AI images and social posts, and get help with everyday work. Giga3 AI is built in Ghana, with plans priced in Ghana cedis.";
+  "Practise for BECE, WASSCE and Teacher Promotion, explore GigaLearn Academy, learning worlds, academic writing and AI tools. Built in Ghana for learners and creators.";
 
-const HOME_TITLE = "Giga3 AI | BECE & WASSCE Practice, AI Chat and Creation";
+const HOME_TITLE = "Giga3 AI | Exams Practice, GigaLearn Academy & AI Tools";
 
 export const metadata = publicMetadata({
   path: "/",

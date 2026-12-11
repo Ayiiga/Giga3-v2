@@ -223,6 +223,7 @@ export const sendEngagementDigests = internalAction({
     for (const candidate of candidates as Candidate[]) {
       const ensured = await ctx.runMutation(internal.engagementEmail.prepareDigestRecipientInternal, {
         email: candidate.email,
+        claimDelivery: true,
         minInactiveDays: args.minInactiveDays,
         minDaysSinceLastEmail: args.minDaysSinceLastEmail,
       });
@@ -261,7 +262,7 @@ export const sendEngagementDigests = internalAction({
       console.error(
         `[engagementEmail] send failed reason=${result.reason} to=${redacted} attempts=${result.attempts}`
       );
-      // Ambiguous network_error: do not bump lastEngagementEmailAt (already only on ok).
+      // The pre-send reservation suppresses another digest attempt during the cooldown.
       if (shouldAbortAnnouncementBatch(result.reason)) {
         abortedReason = result.reason;
         console.error(

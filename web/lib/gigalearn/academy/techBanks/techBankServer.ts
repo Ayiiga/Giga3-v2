@@ -1,4 +1,33 @@
 import { expandedExamItems } from "../../examPractice/expandedExamItems";
+import { beceDecemberPractice } from "../../examPractice/beceDecemberPractice";
+import { beceCoreBatch2 } from "../../examPractice/beceCoreBatch2";
+import { beceBatch3 } from "../../examPractice/beceBatch3";
+import { beceBatch4 } from "../../examPractice/beceBatch4";
+import { beceBatch5 } from "../../examPractice/beceBatch5";
+import { beceBatch6 } from "../../examPractice/beceBatch6";
+import { beceBatch7 } from "../../examPractice/beceBatch7";
+import { beceBatch8 } from "../../examPractice/beceBatch8";
+import { beceBatch9 } from "../../examPractice/beceBatch9";
+import { beceBatch10 } from "../../examPractice/beceBatch10";
+import { beceBatch11 } from "../../examPractice/beceBatch11";
+import { beceBatch12 } from "../../examPractice/beceBatch12";
+import { beceBatch13Math } from "../../examPractice/beceBatch13Math";
+import { beceBatch13Science } from "../../examPractice/beceBatch13Science";
+import { beceBatch13English } from "../../examPractice/beceBatch13English";
+import { beceBatch13Social } from "../../examPractice/beceBatch13Social";
+import { beceBatch13Rme } from "../../examPractice/beceBatch13Rme";
+import { beceBatch13Computing } from "../../examPractice/beceBatch13Computing";
+import { beceBatch13Career } from "../../examPractice/beceBatch13Career";
+import { beceBatch13Creative } from "../../examPractice/beceBatch13Creative";
+import { beceBatch14Math } from "../../examPractice/beceBatch14Math";
+import { beceBatch14Science } from "../../examPractice/beceBatch14Science";
+import { beceBatch14English } from "../../examPractice/beceBatch14English";
+import { beceBatch14Social } from "../../examPractice/beceBatch14Social";
+import { beceBatch14Rme } from "../../examPractice/beceBatch14Rme";
+import { beceBatch14Computing } from "../../examPractice/beceBatch14Computing";
+import { beceBatch14Career } from "../../examPractice/beceBatch14Career";
+import { beceBatch14Creative } from "../../examPractice/beceBatch14Creative";
+import { beceBatch15 } from "../../examPractice/beceBatch15";
 import { wassceOriginalItems } from "../../examPractice/wassceOriginalItems";
 import { beceScienceReviewed } from "../../examPractice/beceScienceReviewed";
 import { normalizeExamQuestionStem, selectQualityExamQuestions } from "../../examPractice/examQuestionQuality";
@@ -56,7 +85,7 @@ const BANKS: Record<string, BankFile> = {
   [robotics.courseSlug]: robotics as BankFile,
   [otherDigital.courseSlug]: otherDigital as BankFile,
   [aiMl.courseSlug]: aiMl as BankFile,
-  [becePrep.courseSlug]: { ...(becePrep as BankFile), questions: [...(becePrep as BankFile).questions, ...beceScienceReviewed, ...expandedExamItems.filter((q) => q.courseSlug === becePrep.courseSlug)] },
+  [becePrep.courseSlug]: { ...(becePrep as BankFile), questions: [...(becePrep as BankFile).questions, ...beceScienceReviewed, ...expandedExamItems.filter((q) => q.courseSlug === becePrep.courseSlug), ...beceDecemberPractice, ...beceCoreBatch2, ...beceBatch3, ...beceBatch4, ...beceBatch5, ...beceBatch6, ...beceBatch7, ...beceBatch8, ...beceBatch9, ...beceBatch10, ...beceBatch11, ...beceBatch12, ...beceBatch13Math, ...beceBatch13Science, ...beceBatch13English, ...beceBatch13Social, ...beceBatch13Rme, ...beceBatch13Computing, ...beceBatch13Career, ...beceBatch13Creative, ...beceBatch14Math, ...beceBatch14Science, ...beceBatch14English, ...beceBatch14Social, ...beceBatch14Rme, ...beceBatch14Computing, ...beceBatch14Career, ...beceBatch14Creative, ...beceBatch15] },
   [teacherPromotion.courseSlug]: teacherPromotion as BankFile,
   [adIi.courseSlug]: adIi as BankFile,
   [adI.courseSlug]: adI as BankFile,
@@ -284,6 +313,7 @@ export function selectTechQuestionIds(args: {
   count: number;
   seed: number;
   revisionQuestionIds?: string[];
+  seenQuestionIds?: ReadonlySet<string>;
   /** When false, exclude premium-only items from the selection pool. */
   premiumAccess?: boolean;
   /** Optional question-format filter for type-specific practice. */
@@ -340,7 +370,11 @@ export function selectTechQuestionIds(args: {
 
   const ids = pool.map((q) => q.questionId);
   shuffleInPlace(ids, rand);
-  return ids.slice(0, Math.min(count, ids.length));
+  const unseen = args.seenQuestionIds
+    ? ids.filter((id) => !args.seenQuestionIds?.has(id))
+    : ids;
+  // Finish the unseen pool before starting a review set.
+  return (unseen.length > 0 ? unseen : ids).slice(0, count);
 }
 
 export function hasPracticeAnswerKey(question: TechBankQuestion): boolean {

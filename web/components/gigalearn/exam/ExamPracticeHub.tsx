@@ -5,6 +5,7 @@ import { getConvexClient } from "@/lib/convex";
 import { api } from "convex/_generated/api";
 import { BookOpen, GraduationCap, Users, Target, Timer, RotateCcw, Layers, Play } from "lucide-react";
 import { getExamBankMeta, examPracticeHref } from "@/lib/gigalearn/examPractice/examBankMeta";
+import { EXAM_PRACTICE_PREMIUM_QUESTION_COUNT } from "@/lib/gigalearn/examPractice/practiceLimits";
 
 import { BeceWrittenDrills, WasscePrivateResultsLinks } from "./ExamSourceGuidance";
 
@@ -38,6 +39,14 @@ export function ExamPracticeHub() {
   const [subject, setSubject] = useState("");
   const [mode, setMode] = useState<Mode>("practice_test");
   const [count, setCount] = useState("50");
+  const [format, setFormat] = useState<"mcq" | "structured">("mcq");
+  const [inventory, setInventory] = useState<Array<{ id: string; label: string; mcqCount: number; structuredCount: number; questionCount: number }> | null>(null);
+  useEffect(() => {
+    let active = true;
+    const client = getConvexClient();
+    if (client) void client.query(api.gigaLearnTechBanks.getBecePracticeInventory, {}).then((rows) => { if (active) setInventory(rows); }).catch(() => { if (active) setInventory(null); });
+    return () => { active = false; };
+  }, []);
   const [featuredResources, setFeaturedResources] = useState<FeaturedResource[] | null>();
 
   useEffect(() => {
@@ -58,31 +67,37 @@ export function ExamPracticeHub() {
 
   const bece = getExamBankMeta("exam-bece-prep");
   const subjects = useMemo(() => {
-    if (exam === "bece") return (bece?.topics ?? []).map((t) => ({ id: t.id, label: t.label, slug: "exam-bece-prep" }));
+    if (exam === "bece") return (inventory ?? bece?.topics ?? []).map((t) => ({ id: t.id, label: t.label, slug: "exam-bece-prep" }));
     if (exam === "wassce") return WASSCE;
     return RANKS;
-  }, [exam, bece]);
+  }, [exam, bece, inventory]);
 
   const selected = subjects.find((item) => item.id === subject) ?? subjects[0];
   const selectedId = selected?.id ?? "";
   const selectedSlug = selected?.slug ?? "";
   const selectedBank = getExamBankMeta(selectedSlug);
-  const subjectCount = exam === "bece"
-    ? bece?.topics.find((topic) => topic.id === selectedId)?.questionCount ?? 0
+  const catalogTopic = exam === "bece" ? bece?.topics.find((topic) => topic.id === selectedId) : selectedBank?.topics[0];
+  const liveTopic = exam === "bece" ? inventory?.find((topic) => topic.id === selectedId) : undefined;
+  const writtenCount = liveTopic?.structuredCount ?? catalogTopic?.structuredCount ?? 0;
+  const objectiveCount = liveTopic?.mcqCount ?? Math.max(0, (catalogTopic?.questionCount ?? 0) - writtenCount);
+  const subjectCount = exam !== "promotion"
+    ? (format === "structured" ? writtenCount : objectiveCount)
     : (selectedBank?.pendingQuestionCount ?? 0) + (selectedBank?.approvedQuestionCount ?? 0);
   const available = subjectCount > 0;
-  const freeCounts = [...new Set([5, 10, 20, 50, 100, 200, subjectCount].filter((n) => n > 0 && n <= subjectCount))];
+  const sessionCap = Math.min(subjectCount, EXAM_PRACTICE_PREMIUM_QUESTION_COUNT);
+  const freeCounts = [...new Set([5, 10, 20, 50, 100, 200, 300, 400, sessionCap].filter((n) => n > 0 && n <= sessionCap))];
   const freeCount = freeCounts.includes(Number(count)) ? Number(count) : Math.min(50, subjectCount);
   if (freeCount > 0 && !freeCounts.includes(freeCount)) freeCounts.push(freeCount);
   const href = exam === "promotion" && selectedSlug
     ? `/gigalearn/academy/tech/?course=${selectedSlug}&mode=${mode}&count=${count}`
     : selectedSlug
-      ? `${examPracticeHref(selectedSlug, { mode, ...(exam === "bece" ? { topic: selectedId } : {}) })}&count=${freeCount}`
+      ? `${examPracticeHref(selectedSlug, { mode, ...(exam === "bece" ? { topic: selectedId } : exam === "wassce" && catalogTopic ? { topic: catalogTopic.id } : {}) })}&count=${freeCount}${exam !== "promotion" ? `&qtype=${format}` : ""}`
       : "/gigalearn/exam/";
 
   function changeExam(value: Exam) {
     setExam(value);
     setSubject("");
+    setFormat("mcq");
     setCount("50");
   }
 
@@ -122,20 +137,27 @@ export function ExamPracticeHub() {
         <label className="flex min-h-14 items-center gap-3 rounded-2xl border-2 border-violet-100 bg-white px-4 shadow-sm">
           <BookOpen className="h-6 w-6 shrink-0 text-violet-700" />
           <span className="sr-only">{exam === "promotion" ? "Promotion rank" : "Subject"}</span>
-          <select aria-label={exam === "promotion" ? "Promotion rank" : "Subject"} value={selectedId} onChange={(e) => setSubject(e.target.value)} className="w-full appearance-none bg-transparent py-3 text-base font-bold text-slate-950 outline-none">
+          <select aria-label={exam === "promotion" ? "Promotion rank" : "Subject"} value={selectedId} onChange={(e) => { setSubject(e.target.value); setFormat("mcq"); setCount("50"); }} className="w-full appearance-none bg-transparent py-3 text-base font-bold text-slate-950 outline-none">
             {subjects.length === 0 ? <option value="">No subjects available</option> : subjects.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
           </select>
           <span aria-hidden="true" className="text-xl text-violet-900">⌄</span>
         </label>
       </section>
 
+      {exam !== "promotion" && <fieldset className="space-y-2">
+        <legend className="text-sm font-bold text-slate-950">Question type</legend>
+        <div className="grid grid-cols-2 gap-2">
+          {([{ id: "mcq", label: "Objective", total: objectiveCount }, { id: "structured", label: "Short / written answer", total: writtenCount }] as const).map((item) => <button key={item.id} type="button" aria-pressed={format === item.id} onClick={() => { setFormat(item.id); setCount("50"); if (item.id === "structured" && mode === "revision") setMode("practice_test"); }} disabled={item.total === 0} className={`min-h-16 rounded-xl border-2 p-2 text-left text-sm font-bold ${format === item.id ? "border-violet-600 bg-violet-50 text-violet-950" : "border-slate-200 bg-white text-slate-800"}`}><span className="block">{item.label}</span><span className="block text-xs font-normal text-slate-700">{item.total} {item.total === 1 ? "question" : "questions"}{item.total === 0 ? " · not available yet" : ""}</span></button>)}
+        </div>
+        {exam === "bece" && !inventory && <p className="text-xs text-slate-600">Showing last published catalogue counts; live availability may differ.</p>}
+      </fieldset>}
       <section className="space-y-3" aria-label="Practice mode">
         <div className="grid grid-cols-3 gap-2 sm:gap-3">
           {([
             { id: "practice_test" as const, label: "Practice", detail: "Learn & get feedback", Icon: Target },
             { id: "timed" as const, label: "Timed", detail: "Real exam feel", Icon: Timer },
             { id: "revision" as const, label: "Revision", detail: "Retry missed questions", Icon: RotateCcw },
-          ]).map(({ id, label, detail, Icon }) => (
+          ]).filter(({ id }) => !(exam !== "promotion" && format === "structured" && id === "revision")).map(({ id, label, detail, Icon }) => (
             <button key={id} type="button" onClick={() => setMode(id)} aria-pressed={mode === id}
               className={`flex min-h-[88px] flex-col items-center justify-center gap-1 rounded-2xl border-2 px-1 py-3 text-center transition ${mode === id ? "border-violet-600 bg-violet-50 text-violet-900 shadow-sm" : "border-slate-200 bg-white text-slate-900"}`}>
               <span className="flex items-center gap-1.5 font-extrabold"><Icon className="h-6 w-6 text-violet-700" />{label}</span>
@@ -145,14 +167,14 @@ export function ExamPracticeHub() {
         </div>
       </section>
 
-      <section className="flex items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-3">
+      <section className="grid gap-1 rounded-2xl border border-slate-200 bg-white p-3 sm:flex sm:items-center sm:justify-between">
         <label htmlFor="practice-count" className="flex min-h-12 items-center gap-2">
           <Layers className="h-6 w-6 shrink-0 text-violet-700" />
           <span className="text-sm font-bold text-slate-950">Number of Questions</span>
         </label>
-        {exam === "promotion" ? <select id="practice-count" aria-label="Number of questions" value={count} onChange={(e) => setCount(e.target.value)} className="min-h-11 min-w-0 max-w-[54%] rounded-xl bg-violet-50 px-1 text-sm font-bold text-slate-950 outline-none focus:border-violet-500">
+        {exam === "promotion" ? <select id="practice-count" aria-label="Number of questions" value={count} onChange={(e) => setCount(e.target.value)} className="min-h-11 w-full min-w-0 rounded-xl sm:w-auto sm:max-w-[54%] bg-violet-50 px-1 text-sm font-bold text-slate-950 outline-none focus:border-violet-500">
           <option value="50">50 (Free)</option><option value="100">100 (Premium)</option><option value="250">250 (Premium)</option><option value="500">500 (Premium)</option>
-        </select> : <select id="practice-count" aria-label="Number of questions" value={freeCount} onChange={(e) => setCount(e.target.value)} className="min-h-11 min-w-0 max-w-[54%] rounded-xl bg-violet-50 px-1 text-sm font-bold text-slate-950 outline-none focus:border-violet-500">{freeCounts.map((n) => <option key={n} value={n}>{n === subjectCount ? `All ${n} questions (Free)` : `${n} questions (Free)`}</option>)}</select>}
+        </select> : <select id="practice-count" aria-label="Number of questions" value={freeCount} onChange={(e) => setCount(e.target.value)} className="min-h-11 w-full min-w-0 rounded-xl sm:w-auto sm:max-w-[54%] bg-violet-50 px-1 text-sm font-bold text-slate-950 outline-none focus:border-violet-500">{freeCounts.map((n) => <option key={n} value={n}>{n === subjectCount ? `All ${n} questions (Free)` : `${n} questions (Free)`}</option>)}</select>}
       </section>
 
       <a href={available ? href : undefined} aria-disabled={!available} data-testid="start-practice-test"

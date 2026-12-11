@@ -122,7 +122,7 @@ describe("Free orientation bank + UI wiring for 50 / share / rewards", () => {
       resolve(ROOT, "web/components/gigalearn/exam/ExamPracticeCentre.tsx"),
       "utf8"
     );
-    expect(centre).toMatch(/Start [Ff]ree \{EXAM_PRACTICE_FREE_QUESTION_COUNT\} [Qq]uestions/);
+    expect(centre).toContain("Start a 10-question set");
     expect(centre).toContain("promotionRankSelect");
     expect(centre).toContain("Choose rank · Start Free Practice");
     expect(centre).toContain("ExamPracticeShareButton");

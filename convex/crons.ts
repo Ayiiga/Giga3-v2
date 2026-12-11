@@ -117,9 +117,10 @@ crons.daily(
   {}
 );
 
-crons.weekly(
+// Evaluate every day; per-user cooldown and event deduplication prevent daily spam.
+crons.daily(
   "personalised communication reminders",
-  { dayOfWeek: "wednesday", hourUTC: 13, minuteUTC: 0 },
+  { hourUTC: 13, minuteUTC: 0 },
   internal.notificationsInternal.createEngagementReminders,
   {}
 );

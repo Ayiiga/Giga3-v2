@@ -123,6 +123,15 @@ export const submitFeedback = mutation({
       updatedAt: now,
     });
 
+    await ctx.db.insert("platformNotifications", {
+      userId: email,
+      category: "system",
+      title: "Feedback received",
+      body: "Thank you for helping improve Giga3 AI. Your feedback has been submitted for review.",
+      read: false,
+      createdAt: now,
+      dedupeKey: `feedback-receipt-${id}`,
+    });
     return { id };
   },
 });
