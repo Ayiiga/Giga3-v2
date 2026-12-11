@@ -1,3 +1,7 @@
+import { wassceFinalEnglish } from "./wassceFinalEnglish";
+import { wassceFinalMathematics } from "./wassceFinalMathematics";
+import { wassceFinalScience } from "./wassceFinalScience";
+import { wassceFinalSocial } from "./wassceFinalSocial";
 import { wassceBatch7 } from "./wassceBatch7";
 import { wassceBatch6LanguageMath } from "./wassceBatch6LanguageMath";
 import { wassceBatch6ScienceSocial } from "./wassceBatch6ScienceSocial";
@@ -19551,3 +19555,6 @@ wassceOriginalItems.push(...wassceBatch6LanguageMath, ...wassceBatch6ScienceSoci
 
 // Batch 7: all four written practice targets reached.
 wassceOriginalItems.push(...wassceBatch7);
+
+// Issue #888: final objective inventory, original practice pending editorial verification.
+wassceOriginalItems.push(...wassceFinalEnglish, ...wassceFinalMathematics, ...wassceFinalScience, ...wassceFinalSocial);
