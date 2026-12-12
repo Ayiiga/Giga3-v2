@@ -52,6 +52,8 @@ import { GhanaDeliveryQuoteGuide } from "@/content/blog/how-to-write-delivery-qu
 import { WaecRevisionLesson } from "@/content/blog/waec-bece-examiner-reports-20-minute-revision-lesson";
 import { AffiliateTrustGuide } from "@/content/blog/affiliate-marketing-ghana-trust-first-guide";
 import { GhanaCyberIncidentGuide } from "@/content/blog/how-to-report-cyber-incident-ghana";
+import { FirstAffiliateCampaignGuide } from "@/content/blog/track-first-affiliate-campaign-seven-days";
+import { AcademyAiPracticalProject } from "@/content/blog/gigalearn-academy-beginner-ai-practical-project";
 import type { ComponentType } from "react";
 
 export type BlogArticleBodyProps = {
@@ -69,6 +71,8 @@ const BODY_BY_SLUG: Record<string, { Body: ComponentType<BlogArticleBodyProps>; 
     "waec-bece-examiner-reports-20-minute-revision-lesson": WaecRevisionLesson,
     "affiliate-marketing-ghana-trust-first-guide": AffiliateTrustGuide,
     "how-to-report-cyber-incident-ghana": GhanaCyberIncidentGuide,
+    "track-first-affiliate-campaign-seven-days": FirstAffiliateCampaignGuide,
+    "gigalearn-academy-beginner-ai-practical-project": AcademyAiPracticalProject,
     "dollar-to-cedi-usd-ghs-conversion-guide": DollarToCediGuide,
     "how-to-make-money-as-a-content-creator-in-ghana": GhanaCreatorEarningsGuide,
     "how-to-write-delivery-quote-physical-goods-ghana": GhanaDeliveryQuoteGuide,
