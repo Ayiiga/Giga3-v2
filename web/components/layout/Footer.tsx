@@ -136,6 +136,22 @@ export function Footer() {
           </a>
         </div>
 
+        <div className="mt-5 flex justify-center" aria-label="CofoundAlly startup listing">
+          <a
+            href="https://cofoundally.com/launch/giga3-ai-e193081120c9453e947bd5fd6fe5d1f4"
+            className="inline-flex max-w-full items-center justify-center rounded-md transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          >
+            <img
+              src="https://cofoundally.com/launch-badge.svg"
+              alt="Featured on CofoundAlly"
+              width={200}
+              height={48}
+              decoding="async"
+              className="h-auto max-w-full"
+            />
+          </a>
+        </div>
+
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 text-sm text-muted sm:flex-row">
           <p>© {year} {siteConfig.name}. All rights reserved.</p>
           <p>Built for Cloudflare Pages · PWA ready</p>
