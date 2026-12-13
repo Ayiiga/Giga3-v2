@@ -10,13 +10,15 @@ type AdminSessionPayload = {
 };
 
 function getAdminSigningSecret(): string {
-  const secret =
-    process.env.ADMIN_SESSION_SIGNING_SECRET?.trim() ||
-    process.env.SESSION_SIGNING_SECRET?.trim() ||
-    process.env.PLATFORM_STATS_ADMIN_KEY?.trim() ||
-    process.env.QUALITY_DASHBOARD_ADMIN_KEY?.trim();
-  if (!secret) {
-    throw new Error("Admin session signing is not configured");
+  const secret = process.env.ADMIN_SESSION_SIGNING_SECRET?.trim();
+  const otherSecrets = [
+    process.env.SESSION_SIGNING_SECRET,
+    process.env.SESSION_SIGNING_SECRET_PREVIOUS,
+    process.env.PLATFORM_STATS_ADMIN_KEY,
+    process.env.QUALITY_DASHBOARD_ADMIN_KEY,
+  ];
+  if (!secret || otherSecrets.some((value) => value?.trim() === secret)) {
+    throw new Error("Dedicated admin session signing is not configured");
   }
   return secret;
 }

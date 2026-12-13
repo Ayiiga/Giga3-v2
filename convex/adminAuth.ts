@@ -43,8 +43,8 @@ export const exchangeAdminKey = mutation({
 /** Issue an admin session when the signed-in user is a configured platform administrator. */
 export const exchangeUserSessionForAdmin = mutation({
   args: sessionArgs,
-  handler: async (_ctx, args) => {
-    const email = await requireSession(args.sessionToken);
+  handler: async (ctx, args) => {
+    const email = await requireSession(args.sessionToken, ctx);
     if (!isPlatformAdminEmail(email)) {
       throw new Error("Unauthorized");
     }
@@ -59,9 +59,9 @@ export const exchangeUserSessionForAdmin = mutation({
 
 export const isCurrentUserPlatformAdmin = query({
   args: sessionArgs,
-  handler: async (_ctx, args) => {
+  handler: async (ctx, args) => {
     try {
-      const email = await requireSession(args.sessionToken);
+      const email = await requireSession(args.sessionToken, ctx);
       return { isAdmin: isPlatformAdminEmail(email), email };
     } catch {
       return { isAdmin: false, email: null as string | null };
