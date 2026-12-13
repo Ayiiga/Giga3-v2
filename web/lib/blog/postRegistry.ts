@@ -3,6 +3,20 @@ import type { BlogPost } from "./types";
 /** Metadata-only registry — article bodies live in web/content/blog/*.tsx */
 export const BLOG_POST_REGISTRY: readonly BlogPost[] = [
   {
+    slug: "african-innovation-weekly-accra-experience-ai-industrial-skills",
+    title: "African Innovation Weekly: Accra’s AI Education Launch and Industrial Skills Week",
+    seoTitle: "African Innovation Weekly: AI Education and Skills in Accra",
+    description: "A 13 December digest on Ghana’s Experience AI launch and Industrial Skills Week Africa, with a short classroom activity on training data.",
+    excerpt: "Two Accra events put practical learning in focus. Here is what launched, what training leaders discussed, and one activity to try this week.",
+    category: "Technology",
+    tags: ["African Innovation Weekly", "Experience AI", "Industrial Skills Week Africa", "Accra"],
+    author: "Giga3 AI Editorial Team",
+    publishedAt: "2026-12-13",
+    featuredImage: "/images/blog/accra-ai-and-industrial-skills-week.jpg",
+    featuredImageAlt: "AI-generated scene of a teacher and two trainees working with a laptop and an electronics kit in a fictional Accra classroom",
+    keywords: ["Experience AI Ghana", "Industrial Skills Week Africa", "AI education Accra"],
+  },
+  {
     slug: "how-to-report-cyber-incident-ghana",
     title: "How to Report a Cyber Incident in Ghana: CSA Contacts, Online Scams and Account Safety",
     seoTitle: "How to Report Cybercrime in Ghana: Verified CSA Contacts",
