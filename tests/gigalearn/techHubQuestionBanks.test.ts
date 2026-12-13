@@ -192,20 +192,28 @@ describe("Technology Learning Hub question banks", () => {
     const teacherMeta = getExamBankMeta("exam-teacher-promotion");
     const ad2Meta = getExamBankMeta("exam-ad2-study-guide");
     expect(beceMeta?.approvedQuestionCount).toBe(232);
-    expect(beceMeta?.pendingQuestionCount).toBe(3605);
+    expect(beceMeta?.pendingQuestionCount).toBe(3933);
     expect(beceMeta?.topics.find((t) => t.id === "ghanaian-language-culture")?.label).toBe("Asante Twi");
     expect(teacherMeta?.approvedQuestionCount).toBe(238);
     expect(teacherMeta?.pendingQuestionCount).toBe(58);
     expect(ad2Meta?.approvedQuestionCount).toBe(0);
 
     const bece = getTechBankQuestions("exam-bece-prep");
-    expect(bece.length).toBe(3837);
+    expect(bece.length).toBe(4165);
     for (const topic of beceMeta?.topics ?? []) {
       const mcq = getTechBankQuestions("exam-bece-prep", { topicId: topic.id, questionType: "mcq", freeTierOnly: true });
       const written = getTechBankQuestions("exam-bece-prep", { topicId: topic.id, questionType: "structured", freeTierOnly: true });
       expect(mcq.length, topic.id).toBe(topic.questionCount - (topic.structuredCount ?? 0));
       expect(written.length, topic.id).toBe(topic.structuredCount ?? 0);
     }
+    const batch16 = bece.filter((q) => q.questionId.startsWith("exam-bece-batch16-"));
+    expect(batch16).toHaveLength(328);
+    for (const [topicId, count] of Object.entries({ rme: 24, computing: 8, "career-technology": 8, french: 160, "ghanaian-language-culture": 24 })) {
+      expect(batch16.filter((q) => q.topicId === topicId && q.questionType === "mcq")).toHaveLength(count);
+    }
+    expect(batch16.filter((q) => q.questionType === "structured" && q.topicId === "french")).toHaveLength(80);
+    expect(batch16.filter((q) => q.questionType === "structured" && q.topicId === "ghanaian-language-culture")).toHaveLength(24);
+    expect(batch16.every((q) => q.sourceType === "original_practice" && q.verificationStatus === "awaiting_verification" && q.explanation.trim())).toBe(true);
     const batch15 = bece.filter((q) => q.questionId.startsWith("exam-bece-batch15-"));
     expect(batch15).toHaveLength(525);
     const batch15Topics = ["english", "mathematics", "integrated-science", "social-studies", "rme", "computing", "career-technology", "creative-arts"];
@@ -296,11 +304,13 @@ describe("Technology Learning Hub question banks", () => {
       }
     }
     const asanteTwi = getTechBankQuestions("exam-bece-prep", { topicId: "ghanaian-language-culture" });
-    expect(asanteTwi).toHaveLength(306);
+    expect(asanteTwi).toHaveLength(354);
     expect(asanteTwi.every((q) => q.reviewStatus === "pending_review")).toBe(true);
     expect(asanteTwi.every((q) => q.sourceType === "original_practice" && q.verificationStatus === "awaiting_verification")).toBe(true);
     const structured = asanteTwi.filter((q) => q.questionType === "structured");
-    expect(structured).toHaveLength(70);
+    expect(structured).toHaveLength(94);
+    expect(structured.filter((q) => q.tags.includes("short_response"))).toHaveLength(24);
+    expect(structured.filter((q) => !q.tags.includes("short_response"))).toHaveLength(70);
     expect(structured.every((q) => q.options.length === 0 && q.maxMarks && q.maxMarks > 0 && q.markingGuide?.length)).toBe(true);
     const structuredPublic = toPublicTechQuestion(structured[0]!);
     expect(structuredPublic.questionType).toBe("structured");
@@ -315,8 +325,8 @@ describe("Technology Learning Hub question banks", () => {
     expect(written.results[0]?.requiresSelfAssessment).toBe(true);
     expect(written.results[0]?.writtenAnswer).toBe("Me din de Ama. Mefiri Kumasi.");
     expect(written.results[0]?.markingGuide?.length).toBeGreaterThan(0);
-    expect(getTechBankQuestions("exam-bece-prep", { approvedOnly: false, topicId: "ghanaian-language-culture" })).toHaveLength(306);
-    expect(asanteTwi.filter((q) => q.questionType !== "structured" && !q.tags.includes("application"))).toHaveLength(206);
+    expect(getTechBankQuestions("exam-bece-prep", { approvedOnly: false, topicId: "ghanaian-language-culture" })).toHaveLength(354);
+    expect(asanteTwi.filter((q) => q.questionType !== "structured" && !q.tags.includes("application"))).toHaveLength(230);
     expect(asanteTwi.filter((q) => q.tags.includes("application"))).toHaveLength(30);
     const structuredIds = selectTechQuestionIds({
       courseSlug: "exam-bece-prep",
@@ -326,7 +336,7 @@ describe("Technology Learning Hub question banks", () => {
       count: 50,
       seed: 144,
     });
-    // The selector honors the requested session size (50), while the bank retains all 70 structured items.
+    // The selector honors the requested session size (50), while the bank retains all 94 structured items (70 legacy and 24 short responses).
     expect(structuredIds).toHaveLength(50);
     expect(asanteTwi.filter((q) => structuredIds.includes(q.questionId)).every((q) => q.questionType === "structured")).toBe(true);
     expect(getTechCourseMeta("exam-bece-prep")?.awaitingMaterials).toBe(false);
