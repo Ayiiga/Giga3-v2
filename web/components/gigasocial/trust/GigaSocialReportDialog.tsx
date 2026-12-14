@@ -121,16 +121,12 @@ export const GigaSocialReportDialog = memo(function GigaSocialReportDialog({
     }
   }
 
-  return createPortal(
-    <div
-      className="fixed inset-0 z-[90] flex items-end justify-center bg-black/50 p-3 sm:items-center"
-      role="presentation"
-      onClick={onClose}
-    >
+  const isCommentReport = target.targetType === "comment";
+  const panel = (
       <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
+        role={isCommentReport ? undefined : "dialog"}
+        aria-modal={isCommentReport ? undefined : true}
+        aria-labelledby={isCommentReport ? undefined : titleId}
         className="max-h-[calc(100dvh-1.5rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-border bg-card p-4 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
@@ -232,7 +228,24 @@ export const GigaSocialReportDialog = memo(function GigaSocialReportDialog({
           </Button>
         </div>
       </div>
-    </div>,
+  );
+
+  return createPortal(
+    isCommentReport ? (
+      <dialog
+        ref={dialog => { if (dialog && !dialog.open) dialog.showModal(); }}
+        aria-labelledby={titleId}
+        className="m-auto w-[calc(100%-1.5rem)] max-w-md bg-transparent backdrop:bg-black/50"
+        onCancel={event => { event.preventDefault(); onClose(); }}
+      >
+        {panel}
+      </dialog>
+    ) : (
+      <div className="fixed inset-0 z-[90] flex items-end justify-center bg-black/50 p-3 sm:items-center"
+        role="presentation" onClick={onClose}>
+        {panel}
+      </div>
+    ),
     document.body
   );
 });
