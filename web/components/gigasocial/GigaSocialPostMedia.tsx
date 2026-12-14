@@ -102,6 +102,7 @@ export const GigaSocialPostMedia = memo(function GigaSocialPostMedia({
   const [forceFullVideo, setForceFullVideo] = useState(false);
   const videoStageRef = useRef<HTMLDivElement>(null);
   const [videoRatio, setVideoRatio] = useState<number>();
+  const [fitMode, setFitMode] = useState<"fit" | "fill">("fit");
   const [enhanced, setEnhanced] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -250,6 +251,16 @@ export const GigaSocialPostMedia = memo(function GigaSocialPostMedia({
     ) : null;
 
   useEffect(() => { setVideoRatio(undefined); }, [videoSrc]);
+
+  useEffect(() => {
+    const pauseWhenHidden = () => {
+      if (!document.hidden) return;
+      videoRef.current?.pause();
+      audioRef.current?.pause();
+    };
+    document.addEventListener("visibilitychange", pauseWhenHidden);
+    return () => document.removeEventListener("visibilitychange", pauseWhenHidden);
+  }, []);
 
   const notifyUserPaused = useCallback(() => {
     onUserPaused?.();
@@ -543,6 +554,7 @@ export const GigaSocialPostMedia = memo(function GigaSocialPostMedia({
       <>
       <div
         ref={videoStageRef}
+        data-media-fit={fitMode}
         className={cn(feedMediaWrapperClass, !featured && "gigasocial-adaptive-video")}
         style={videoRatio ? { "--social-video-ratio": videoRatio } as CSSProperties : undefined}
       >
@@ -608,8 +620,23 @@ export const GigaSocialPostMedia = memo(function GigaSocialPostMedia({
         ) : null}
         {allowFullView && !featured ? (
           <div className="gigasocial-video-toolbar" role="group" aria-label="Video display controls">
-            <button type="button" aria-pressed={enhanced} onClick={() => setEnhanced(value => !value)}>
+            <button type="button" className="gigasocial-enhance-toggle" aria-pressed={enhanced} onClick={() => setEnhanced(value => !value)}>
               <Sun aria-hidden size={17} /> Enhance
+            </button>
+            <select aria-label="Video framing" value={fitMode}
+              onChange={event => setFitMode(event.target.value as typeof fitMode)}>
+              <option value="fit">Fit</option>
+              <option value="fill">Fill</option>
+            </select>
+            <button type="button" aria-label={effectiveMuted ? "Unmute video" : "Mute video"}
+              onClick={() => {
+                const next = !effectiveMuted;
+                if (videoRef.current) videoRef.current.muted = next;
+                setMuted(next);
+                setBrowserMuted(false);
+                persistVideoMutedPreference(next);
+              }}>
+              {effectiveMuted ? <VolumeX size={17} aria-hidden /> : <Volume2 size={17} aria-hidden />}
             </button>
             <button type="button" onClick={() => void openVideoLightbox()}>
               {stageFullscreen ? <Minimize2 aria-hidden size={17} /> : <Maximize2 aria-hidden size={17} />}

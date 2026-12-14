@@ -326,6 +326,7 @@ function GigaSocialContent() {
                 communitySlug={communitySlug}
                 highlightPostId={highlightPostId}
                 onNavigate={openSection}
+                unread={unread}
                 autoOpenStories={params.get("stories") === "1"}
                 autoOpenStoriesRing={params.get("ring")?.trim() || undefined}
                 onOpenLive={features.enableGigaLive ? () => openSection("live") : undefined}

@@ -498,7 +498,7 @@ test("Social media stage loops photos and keeps manual controls on screen", asyn
     const now = Date.now();
     localStorage.setItem("gigasocial-feed-offline-snapshot-v1", JSON.stringify({
       savedAt: now, posts: [{
-        _id: "local-gallery", body: "Science field notes", mediaType: "gallery", postType: "image",
+        _id: "local-gallery", body: "Science field notes. " + "Our class observed how the river changes after rainfall. ".repeat(5), mediaType: "gallery", postType: "image",
         mediaUrls: ["/images/interface/course.webp", "/images/interface/jhs.webp"], createdAt: now,
         author: { displayName: "Science Club", handle: "scienceclub" }, likeCount: 2, commentCount: 0, shareCount: 0,
       }],
@@ -521,6 +521,15 @@ test("Social media stage loops photos and keeps manual controls on screen", asyn
     target.dispatchEvent(new TouchEvent("touchend", { bubbles: true, changedTouches: [touch(65)] }));
   });
   await expect(controls).toContainText("2 / 2");
+  await card.getByRole("button", { name: "See more" }).click();
+  await expect(card.getByRole("button", { name: "See less" })).toHaveAttribute("aria-expanded", "true");
+  await card.getByRole("button", { name: "See less" }).click();
+  await card.getByRole("button", { name: "Open comments" }).click();
+  const comments = page.getByRole("dialog", { name: "Post comments" });
+  await expect(comments).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(comments).toBeHidden();
+  await expect(card.getByRole("button", { name: "Open comments" })).toBeFocused();
   await expect(card.getByRole("button", { name: "Save post", exact: true })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Feed navigation" }).getByText("Create")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -585,13 +594,17 @@ test("Social media stage fits portrait and landscape videos and opens fullscreen
     const bounds = (await video.boundingBox())!;
     expect(bounds.width / bounds.height).toBeCloseTo(width / height, 1);
     if (index === 0) {
-      const enhance = post.getByRole("button", { name: "Enhance" });
-      await expect(enhance).toHaveAttribute("aria-pressed", "true");
-      await enhance.click();
-      await expect(enhance).toHaveAttribute("aria-pressed", "false");
-      await expect(video).toHaveCSS("filter", "none");
+      await expect(post.getByRole("button", { name: "Enhance", includeHidden: true })).toBeHidden();
+      await post.getByRole("combobox", { name: "Video framing" }).selectOption("fill");
+      await expect(video).toHaveCSS("object-fit", "cover");
+      await post.getByRole("combobox", { name: "Video framing" }).selectOption("fit");
+      await expect(video).toHaveCSS("object-fit", "contain");
     }
   }
+  const immersive = page.getByRole("button", { name: "Immersive view" });
+  await immersive.click();
+  await expect(page.getByRole("list", { name: "Feed posts" })).toHaveCSS("scroll-snap-type", "y mandatory");
+  await immersive.click();
   const widePost = page.locator("#gigasocial-post-160x90");
   await widePost.getByRole("button", { name: "Full screen", exact: true }).click();
   await expect(widePost.getByRole("button", { name: "Exit full screen" })).toBeVisible();

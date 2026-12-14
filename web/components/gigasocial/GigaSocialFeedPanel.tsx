@@ -107,6 +107,7 @@ export const GigaSocialFeedPanel = memo(function GigaSocialFeedPanel({
   highlightPostId,
   onOpenLive,
   onNavigate,
+  unread = 0,
   autoOpenStories = false,
   autoOpenStoriesRing,
 }: {
@@ -115,6 +116,7 @@ export const GigaSocialFeedPanel = memo(function GigaSocialFeedPanel({
   highlightPostId?: string;
   onOpenLive?: () => void;
   onNavigate: (tab: "discover" | "notifications" | "profile") => void;
+  unread?: number;
   autoOpenStories?: boolean;
   autoOpenStoriesRing?: string;
 }) {
@@ -136,6 +138,17 @@ export const GigaSocialFeedPanel = memo(function GigaSocialFeedPanel({
   const [typeFilter, setTypeFilter] = useState<"all" | SocialPostTypeId>("all");
   const [feedCategory, setFeedCategory] = useState<FeedCategoryId>("for-you");
   const [searchQuery, setSearchQuery] = useState("");
+  const [immersive, setImmersive] = useState(false);
+  const [hiddenPosts, setHiddenPosts] = useState<string[]>([]);
+  const [lastHiddenPost, setLastHiddenPost] = useState<string | null>(null);
+  const hidePost = useCallback((id: string) => {
+    setHiddenPosts(ids => ids.includes(id) ? ids : [...ids, id]);
+    setLastHiddenPost(id);
+  }, []);
+  useEffect(() => {
+    const tag = new URLSearchParams(window.location.search).get("hashtag");
+    if (tag && /^[\p{L}\p{N}_]{1,64}$/u.test(tag)) setSearchQuery("#" + tag);
+  }, []);
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [composeAction, setComposeAction] = useState<GigaCreateActionId | undefined>();
   const [composeInitialBody, setComposeInitialBody] = useState<string | undefined>();
@@ -860,11 +873,12 @@ export const GigaSocialFeedPanel = memo(function GigaSocialFeedPanel({
   }, [highlightPostId]);
 
   const showFeaturedAboveFeed = Boolean(
-    featuredPost && !featuredPost.promotion && !isSearching && !savedFeed && !hideFeaturedOnMobile
+    featuredPost && !hiddenPosts.includes(featuredPost._id) && !featuredPost.promotion && !isSearching && !savedFeed && !hideFeaturedOnMobile
   );
 
-  const visibleFeedPosts =
-    hideFeaturedOnMobile && featuredPost && !featuredPost.promotion ? [featuredPost, ...feedPosts] : feedPosts;
+  const visibleFeedPosts = (
+    (hideFeaturedOnMobile || immersive) && featuredPost && !featuredPost.promotion ? [featuredPost, ...feedPosts] : feedPosts
+  ).filter(post => !hiddenPosts.includes(post._id));
 
   const composerProps = {
     sessionToken: sessionToken!,
@@ -894,6 +908,13 @@ export const GigaSocialFeedPanel = memo(function GigaSocialFeedPanel({
   return (
     <FeedVideoPlaybackProvider enabled={autoPlay && !paused}>
     <div className="gigasocial-feed-panel-compact gigasocial-stable min-w-0 max-w-full space-y-1.5 pb-20 sm:space-y-2.5 sm:pb-24">
+      {lastHiddenPost ? <div className="flex items-center gap-3 px-3 text-sm" role="status">
+        Post hidden for this visit.
+        <button type="button" className="min-h-11 underline" onClick={() => {
+          setHiddenPosts(ids => ids.filter(id => id !== lastHiddenPost));
+          setLastHiddenPost(null);
+        }}>Undo</button>
+      </div> : null}
       {errorToast ? (
         <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs text-amber-900" role="status">
           {errorToast}
@@ -961,7 +982,7 @@ export const GigaSocialFeedPanel = memo(function GigaSocialFeedPanel({
         ))}
       </div>
 
-      {showFeaturedAboveFeed ? (
+      {showFeaturedAboveFeed && !immersive ? (
         hydrated ? (
           <GigaSocialFeaturedPlayer
             post={featuredPost!}
@@ -1028,7 +1049,14 @@ export const GigaSocialFeedPanel = memo(function GigaSocialFeedPanel({
           )}
         </div>
       ) : (
-        <ul id="gigasocial-feed-posts" className="space-y-3">
+        <div>
+        <div className="social-display-settings">
+          <button type="button" aria-pressed={immersive} onClick={() => setImmersive(value => !value)}>
+            Immersive view
+          </button>
+        </div>
+        <ul id="gigasocial-feed-posts" aria-label="Feed posts" tabIndex={immersive ? 0 : undefined}
+          className={immersive ? "social-immersive-feed" : "space-y-3"}>
           {visibleFeedPosts.map((post, index) => (
             <LazyFeedItem
               key={post._id}
@@ -1040,6 +1068,7 @@ export const GigaSocialFeedPanel = memo(function GigaSocialFeedPanel({
                 post={post}
                 sessionToken={sessionToken}
                 feedPresentation
+                onHide={hidePost}
                 feedAutoPlay={autoPlay}
                 feedPaused={paused}
                 offlinePlayback={!effectiveOnline}
@@ -1131,6 +1160,7 @@ export const GigaSocialFeedPanel = memo(function GigaSocialFeedPanel({
             </LazyFeedItem>
           ))}
         </ul>
+        </div>
       )}
 
       {feed?.nextCursor && !savedFeed && !debouncedSearch.trim() ? (
@@ -1145,7 +1175,10 @@ export const GigaSocialFeedPanel = memo(function GigaSocialFeedPanel({
         <button type="button" aria-current="page" onClick={() => document.getElementById("gigasocial-feed-posts")?.scrollIntoView({ block: "start" })}><House />Feed</button>
         <button type="button" onClick={() => onNavigate("discover")}><Compass />Discover</button>
         <button type="button" className="social-feed-create" onClick={() => sessionToken ? setHubSignal(n => n + 1) : requireAuth()}><Plus />Create</button>
-        <button type="button" onClick={() => onNavigate("notifications")}><Bell />Notifications</button>
+        <button type="button" className="relative" onClick={() => onNavigate("notifications")}
+          aria-label={unread > 0 ? `Notifications, ${unread} unread` : "Notifications"}>
+          <Bell />Notifications{unread > 0 ? <span aria-hidden className="social-dock-unread">{unread > 9 ? "9+" : unread}</span> : null}
+        </button>
         <button type="button" onClick={() => onNavigate("profile")}><UserRound />Profile</button>
       </nav>
       <GigaSocialPanelErrorBoundary panelName="Create">
