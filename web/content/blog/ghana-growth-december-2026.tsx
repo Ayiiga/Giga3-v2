@@ -1,5 +1,5 @@
 import { BlogArticleLayout } from "@/components/blog/BlogHeader";
-import { ArticleH2, ArticleLink, Prose } from "@/components/seo/SeoArticleParts";
+import { ArticleFigure, ArticleH2, ArticleLink, Prose } from "@/components/seo/SeoArticleParts";
 import type { BlogArticleBodyProps } from "@/lib/blog/posts";
 
 const sections0 = [
@@ -28,7 +28,9 @@ function Body0({ post }: BlogArticleBodyProps) {
   const toc = sections0.map(([label], index) => ({ id: `section-${index+1}`, label }));
   return <BlogArticleLayout post={post} toc={toc}>
     <Prose>A four-week revision plan for Ghanaian BECE and WASSCE candidates with worked examples, spaced practice and an error tracker.</Prose>
+    <ArticleFigure src="/images/blog/bece-wassce-ai.jpg" alt="Students revising exam topics together with notebooks" caption="Try a short diagnostic before setting your weekly priorities." />
     {sections0.map(([heading, body], index) => <section key={heading}><ArticleH2 id={`section-${index+1}`}>{heading}</ArticleH2><Prose>{body}</Prose></section>)}
+    <ArticleFigure src="/images/blog/support-teacher-planning.jpg" alt="Teacher preparing revision materials at a desk" caption="Use teacher feedback to decide which topics to practise again." />
     <Prose><ArticleLink href="/gigalearn/exam/">Start GigaLearn Exam Practice</ArticleLink> · <ArticleLink href="https://waecgh.org/">WAEC Ghana</ArticleLink>.</Prose>
   </BlogArticleLayout>;
 }
@@ -60,7 +62,9 @@ function Body1({ post }: BlogArticleBodyProps) {
   const toc = sections1.map(([label], index) => ({ id: `section-${index+1}`, label }));
   return <BlogArticleLayout post={post} toc={toc}>
     <Prose>Test a supervised AI workflow for customer enquiries, stock questions and quotes, with a simple seven-day performance tracker.</Prose>
+    <ArticleFigure src="/images/blog/ghana-delivery-quote.jpg" alt="Shopkeeper preparing a delivery quote beside packed parcels" caption="Check product prices and delivery fees before drafting a reply." />
     {sections1.map(([heading, body], index) => <section key={heading}><ArticleH2 id={`section-${index+1}`}>{heading}</ArticleH2><Prose>{body}</Prose></section>)}
+    <ArticleFigure src="/images/blog/support-small-business-phone.jpg" alt="Business owner reviewing customer enquiries on a smartphone" caption="Review each AI-assisted draft before sending it to a customer." />
     <Prose><ArticleLink href="/business/">Explore Giga3 AI Business Tools</ArticleLink>.</Prose>
   </BlogArticleLayout>;
 }
