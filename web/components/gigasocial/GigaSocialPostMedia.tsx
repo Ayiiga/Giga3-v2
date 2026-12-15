@@ -123,7 +123,6 @@ export const GigaSocialPostMedia = memo(function GigaSocialPostMedia({
     }
   }, []);
   const formatVideoTime = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
-  useEffect(() => { setVideoTime(0); setVideoDuration(0); setVideoPlaying(false); userPausedVideo.current = false; }, [post._id, videoSrc]);
   const audioRef = useRef<HTMLAudioElement>(null);
   const effectiveMuted = muted || browserMuted;
   const shouldPlay = autoPlay && !paused && !lightboxUrl;
@@ -137,6 +136,7 @@ export const GigaSocialPostMedia = memo(function GigaSocialPostMedia({
   // An explicit user request to load the video must bypass audio-only and
   // adaptive data-saver variants, including Android's ultra-saver mode.
   const videoSrc = forceFullVideo ? primaryMediaUrl : adaptive.url;
+  useEffect(() => { setVideoTime(0); setVideoDuration(0); setVideoPlaying(false); userPausedVideo.current = false; }, [post._id, videoSrc]);
   const audioOnlyPlayback =
     !forceFullVideo && (adaptive.audioOnly || (ultraSaver && mediaKind === "video"));
   const videoPreload = videoPreloadForQuality(
