@@ -51,6 +51,7 @@ export function FeedVideoPlaybackProvider({
   const observerRef = useRef<IntersectionObserver | null>(null);
 
   const pickActiveVideo = useCallback(() => {
+    if (document.hidden) return;
     let bestPriorityId: string | null = null;
     let bestPriorityRatio = PRIORITY_MIN_RATIO;
     for (const postId of priorityIdsRef.current) {
@@ -136,6 +137,22 @@ export function FeedVideoPlaybackProvider({
       if (video && !video.paused) video.pause();
     }
   }, [activePostId, enabled]);
+
+  useEffect(() => {
+    const onVisibilityChange = () => {
+      if (!document.hidden) {
+        if (enabled) pickActiveVideo();
+        return;
+      }
+      for (const element of entriesRef.current.values()) {
+        element.querySelectorAll<HTMLMediaElement>("video, audio").forEach(media => media.pause());
+      }
+      activePostIdRef.current = null;
+      setActivePostId(null);
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => document.removeEventListener("visibilitychange", onVisibilityChange);
+  }, [enabled, pickActiveVideo]);
 
   const observeVideo = useCallback(
     (postId: string, element: HTMLElement | null, options?: ObserveVideoOptions) => {

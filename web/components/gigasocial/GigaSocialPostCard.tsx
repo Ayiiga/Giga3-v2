@@ -57,6 +57,7 @@ interface GigaSocialPostCardProps {
   onLike: (postId: string, liked: boolean) => Promise<void>;
   onBookmark: (postId: string, bookmarked: boolean) => Promise<void>;
   onShare: (postId: string) => Promise<void>;
+  onHide?: (postId: string) => void;
   onDelete?: (postId: string) => Promise<void>;
   onPin?: (postId: string, pinned: boolean) => Promise<void>;
   onEdit?: (
@@ -77,6 +78,7 @@ interface GigaSocialPostCardProps {
   enablePostAIActions?: boolean;
   enablePostTips?: boolean;
   feedPresentation?: boolean;
+  immersive?: boolean;
   feedAutoPlay?: boolean;
   feedPaused?: boolean;
   /** Use IndexedDB-cached blobs when offline. */
@@ -89,6 +91,7 @@ export const GigaSocialPostCard = memo(function GigaSocialPostCard({
   onLike,
   onBookmark,
   onShare,
+  onHide,
   onDelete,
   onPin,
   onEdit,
@@ -103,6 +106,7 @@ export const GigaSocialPostCard = memo(function GigaSocialPostCard({
   /** Tips are open on all posts/photos/videos — not gated by monetisation acceptance. */
   enablePostTips = true,
   feedPresentation = false,
+  immersive = false,
   feedAutoPlay = false,
   feedPaused = false,
   offlinePlayback = false,
@@ -118,6 +122,12 @@ export const GigaSocialPostCard = memo(function GigaSocialPostCard({
   const [commentsOpen, setCommentsOpen] = useState(false);
   const [actionsOpen, setActionsOpen] = useState(false);
   const actionsId = useId();
+  const commentsRef = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = commentsRef.current;
+    if (commentsOpen && dialog && !dialog.open) dialog.showModal();
+    else if (!commentsOpen && dialog?.open) dialog.close();
+  }, [commentsOpen]);
   const optionsRef = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (actionsOpen) optionsRef.current?.showModal();
@@ -216,9 +226,9 @@ export const GigaSocialPostCard = memo(function GigaSocialPostCard({
       <h2 className={cn("gigasocial-post-title", isVisualPost ? "line-clamp-1" : "mt-4")}>
         {display.title}
       </h2>
-      {display.description ? (
+      {(display.description || post.hashtags?.length) ? (
         <GigaSocialPostCaption
-          className={isVisualPost ? "mt-1 [&_.gigasocial-post-description]:line-clamp-2" : "mt-2"}
+          className={isVisualPost ? "mt-1" : "mt-2"}
           description={display.description}
           hashtags={post.hashtags}
         />
@@ -389,6 +399,7 @@ export const GigaSocialPostCard = memo(function GigaSocialPostCard({
       ref={viewRef}
       className={cn(
         "gigasocial-post-card saas-card rounded-2xl border border-border",
+        immersive && "social-immersive-post",
         isVisualPost
           ? cn(
               "gigasocial-post-card--visual",
@@ -453,6 +464,7 @@ export const GigaSocialPostCard = memo(function GigaSocialPostCard({
             <GigaSocialPostMedia
               post={post}
               allowFullView
+              immersive={immersive}
               autoPlay={shouldAutoPlayMedia && isActiveVideo(post._id)}
               paused={feedPaused || actionsOpen || commentsOpen}
               offlinePlayback={offlinePlayback}
@@ -567,7 +579,7 @@ export const GigaSocialPostCard = memo(function GigaSocialPostCard({
           "gigasocial-post-card__actions flex min-w-0 items-center gap-1 border-t border-border",
           isVisualPost ? "px-3 sm:px-4" : "mt-3"
         )}>
-          <ActionButton
+          {!isVisualPost ? <ActionButton
             label={`Comments · ${post.commentCount}`}
             icon={MessageCircle}
             expanded={commentsOpen}
@@ -575,7 +587,7 @@ export const GigaSocialPostCard = memo(function GigaSocialPostCard({
               setActionsOpen(false);
               setCommentsOpen((open) => !open);
             }}
-          />
+          /> : null}
           <span className="ml-auto inline-flex items-center gap-1 text-xs text-muted" aria-label={`${viewCount} views`}>
             <Eye className="h-3.5 w-3.5" aria-hidden />
             {viewCount}
@@ -736,21 +748,34 @@ export const GigaSocialPostCard = memo(function GigaSocialPostCard({
                   </Button>
                 ) : null}
               </div>
+              {onHide ? <button type="button" className="px-2 text-sm underline"
+                onClick={() => { optionsRef.current?.close(); onHide(post._id); }}>Hide post</button> : null}
               {enablePostAIActions ? <GigaSocialPostAIActions post={post} compact={isVisualPost} /> : null}
             </div>
           ) : null}
         </dialog>
 
-        {commentsOpen ? (
-          <div className={cn("gigasocial-post-card__thread", isVisualPost ? "px-4 pb-3 pt-2" : undefined)}>
-            <GigaSocialCommentThread
-              postId={post._id}
-              sessionToken={sessionToken}
-              postAuthorUserId={post.author.userId}
-              onRequireAuth={onRequireAuth}
-            />
-          </div>
-        ) : null}
+        <dialog ref={commentsRef} className="social-options-sheet social-comments-sheet" aria-label="Post comments"
+          onClose={() => setCommentsOpen(false)} onClick={event => {
+            if (event.target === event.currentTarget) commentsRef.current?.close();
+          }}>
+          {commentsOpen ? (
+            <div className="px-3">
+              <header className="mb-2 flex items-center justify-between gap-2">
+                <h3 className="font-semibold">Comments</h3>
+                <button type="button" className="min-w-11" aria-label="Close comments" onClick={() => commentsRef.current?.close()}>
+                  <span aria-hidden>✕</span>
+                </button>
+              </header>
+              <GigaSocialCommentThread
+                postId={post._id}
+                sessionToken={sessionToken}
+                postAuthorUserId={post.author.userId}
+                onRequireAuth={onRequireAuth}
+              />
+            </div>
+          ) : null}
+        </dialog>
       </div>
 
       {editorOpen && onEdit ? (

@@ -498,7 +498,7 @@ test("Social media stage loops photos and keeps manual controls on screen", asyn
     const now = Date.now();
     localStorage.setItem("gigasocial-feed-offline-snapshot-v1", JSON.stringify({
       savedAt: now, posts: [{
-        _id: "local-gallery", body: "Science field notes", mediaType: "gallery", postType: "image",
+        _id: "local-gallery", body: "Science field notes. " + "Our class observed how the river changes after rainfall. ".repeat(5), mediaType: "gallery", postType: "image",
         mediaUrls: ["/images/interface/course.webp", "/images/interface/jhs.webp"], createdAt: now,
         author: { displayName: "Science Club", handle: "scienceclub" }, likeCount: 2, commentCount: 0, shareCount: 0,
       }],
@@ -508,6 +508,10 @@ test("Social media stage loops photos and keeps manual controls on screen", asyn
   const card = page.locator("#gigasocial-feed-posts article").first();
   await card.locator(".gigasocial-post-card__media-region").evaluate(el => el.scrollIntoView({ block: "start" }));
   const controls = card.getByRole("group", { name: "Photo controls" });
+  await expect(card.locator("img.gigasocial-feed-media-frame").first()).toHaveCSS("object-fit", "contain");
+  await expect(page.getByRole("list", { name: "Feed posts" })).toHaveCSS("scroll-snap-type", "y mandatory");
+  await expect(card.locator(".social-stage-caption")).toHaveCSS("position", "absolute");
+  await expect(card.locator(".gigasocial-post-card__media-actions")).toHaveCSS("position", "absolute");
   await expect(controls.getByRole("button", { name: "Pause slideshow" })).toBeVisible();
   await expect(controls).toContainText("2 / 2", { timeout: 8500 });
   await controls.getByRole("button", { name: "Pause slideshow" }).click();
@@ -520,9 +524,118 @@ test("Social media stage loops photos and keeps manual controls on screen", asyn
     target.dispatchEvent(new TouchEvent("touchend", { bubbles: true, changedTouches: [touch(65)] }));
   });
   await expect(controls).toContainText("2 / 2");
+  await card.getByRole("button", { name: "See more" }).click();
+  await expect(card.getByRole("button", { name: "See less" })).toHaveAttribute("aria-expanded", "true");
+  await card.getByRole("button", { name: "See less" }).click();
+  await card.getByRole("button", { name: "Open comments" }).click();
+  const comments = page.getByRole("dialog", { name: "Post comments" });
+  await expect(comments).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(comments).toBeHidden();
+  await expect(card.getByRole("button", { name: "Open comments" })).toBeFocused();
   await expect(card.getByRole("button", { name: "Save post", exact: true })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Feed navigation" }).getByText("Create")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("Social media stage fits portrait and landscape videos and opens fullscreen", async ({ page }) => {
+  const sizes = ["90x160", "160x90"];
+  for (const size of sizes) {
+    await page.route("**/adaptive-test/" + size + ".webm", route => route.fulfill({
+      path: "tests/fixtures/adaptive-media/" + size + ".webm",
+      contentType: "video/webm",
+    }));
+  }
+  await page.goto("/robots.txt");
+  await page.evaluate(async sizes => {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const request = indexedDB.open("giga3-gigasocial-stories-cache", 1);
+      request.onupgradeneeded = () => {
+        request.result.createObjectStore("meta", { keyPath: "postId" });
+        request.result.createObjectStore("blobs");
+      };
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => resolve(request.result);
+    });
+    const now = Date.now();
+    const sources = await Promise.all(sizes.map(async size => {
+      const url = "/adaptive-test/" + size + ".webm";
+      const blob = await (await fetch(url)).blob();
+      return { size, url, blob };
+    }));
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction(["meta", "blobs"], "readwrite");
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+      for (const { size, url, blob } of sources) {
+        tx.objectStore("meta").put({ postId: size, sourceMediaUrl: url, mediaBytes: blob.size, thumbnailBytes: 0, cachedAt: now, viewedAt: now, lastAccessedAt: now });
+        tx.objectStore("blobs").put(blob, size + ":media");
+      }
+    });
+    db.close();
+    localStorage.setItem("gigasocial-feed-offline-snapshot-v1", JSON.stringify({
+      savedAt: now,
+      posts: sources.map(({ size, url }) => ({
+        _id: size, body: size + " video sample", mediaType: "video", postType: "video",
+        mediaItems: [{ type: "video", url }], createdAt: now,
+        author: { displayName: "Science Club", handle: "scienceclub" },
+        likeCount: 0, commentCount: 0, shareCount: 0,
+      })),
+    }));
+  }, sizes);
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "onLine", { get: () => false });
+  });
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/gigasocial/");
+  for (const [index, size] of sizes.entries()) {
+    const post = page.locator("#gigasocial-post-" + size);
+    const video = post.locator("video");
+    const [width, height] = size.split("x").map(Number);
+    await expect.poll(() => video.evaluate(node => (node as HTMLVideoElement).videoWidth)).toBe(width);
+    await expect(video).toHaveCSS("object-fit", "contain");
+    const bounds = (await video.boundingBox())!;
+    expect(bounds.width).toBeGreaterThanOrEqual(350);
+    expect(bounds.height).toBeGreaterThanOrEqual(780);
+    expect(await video.evaluate(node => (node as HTMLVideoElement).videoHeight)).toBe(height);
+    if (index === 0) {
+      await expect(post.getByRole("button", { name: "Enhance", includeHidden: true })).toBeHidden();
+      await post.getByRole("combobox", { name: "Video framing" }).selectOption("fill");
+      await expect(video).toHaveCSS("object-fit", "cover");
+      await post.getByRole("combobox", { name: "Video framing" }).selectOption("fit");
+      await expect(video).toHaveCSS("object-fit", "contain");
+    }
+  }
+  const immersive = page.getByRole("button", { name: "Immersive view" });
+  await expect(immersive).toHaveAttribute("aria-pressed", "true");
+  const stageList = page.getByRole("list", { name: "Feed posts" });
+  await expect(stageList).toHaveCSS("scroll-snap-type", "y mandatory");
+  await expect(stageList).toHaveCSS("height", "800px");
+  await page.setViewportSize({ width: 800, height: 360 });
+  await expect(stageList).toHaveCSS("height", "360px");
+  const landscapeVideo = page.locator("#gigasocial-post-160x90 video");
+  await expect(landscapeVideo).toHaveCSS("object-fit", "contain");
+  expect((await landscapeVideo.boundingBox())!.width).toBeGreaterThanOrEqual(790);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await immersive.click();
+  const widePost = page.locator("#gigasocial-post-160x90");
+  await widePost.getByRole("button", { name: "Full screen", exact: true }).click();
+  await expect(widePost.getByRole("button", { name: "Exit full screen" })).toBeVisible();
+  await page.setViewportSize({ width: 800, height: 360 });
+  await expect(widePost.locator("video")).toHaveCSS("object-fit", "contain");
+  await widePost.getByRole("button", { name: "Exit full screen" }).click();
+  const fullscreen = widePost.getByRole("button", { name: "Full screen", exact: true });
+  await expect(fullscreen).toBeVisible();
+  await widePost.locator(".gigasocial-adaptive-video").evaluate(stage => {
+    stage.requestFullscreen = () => Promise.reject(new DOMException("Fullscreen unavailable", "NotAllowedError"));
+  });
+  await fullscreen.click();
+  const fallback = page.getByRole("dialog", { name: "Full screen video" });
+  await expect(fallback.locator("video")).toHaveCSS("object-fit", "contain");
+  await expect(fallback.getByRole("button", { name: "Close full screen" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(fallback).toBeHidden();
+  await expect(fullscreen).toBeFocused();
 });
 
 test("Learn exposes mobile curriculum aids with sourced images and readable labels", async ({ page }) => {

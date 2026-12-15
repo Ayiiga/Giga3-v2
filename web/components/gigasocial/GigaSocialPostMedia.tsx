@@ -10,8 +10,8 @@ import {
 import type { SocialPost } from "@/lib/gigasocial/types";
 import { cn } from "@/lib/utils";
 import { usePhotoSequence } from "@/hooks/usePhotoSequence";
-import { ChevronLeft, ChevronRight, Music2, Pause, Play, Volume2, VolumeX } from "lucide-react";
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Maximize2, Minimize2, Music2, Pause, Play, Sun, Volume2, VolumeX } from "lucide-react";
+import { type CSSProperties, memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { GigaSocialMediaLightbox } from "@/components/gigasocial/GigaSocialMediaLightbox";
 import {
@@ -42,6 +42,7 @@ interface GigaSocialPostMediaProps {
   paused?: boolean;
   featured?: boolean;
   allowFullView?: boolean;
+  immersive?: boolean;
   /** Stories viewer: resolve cached media for offline replay. */
   offlinePlayback?: boolean;
   className?: string;
@@ -57,6 +58,7 @@ export const GigaSocialPostMedia = memo(function GigaSocialPostMedia({
   paused = false,
   featured = false,
   allowFullView = false,
+  immersive = false,
   offlinePlayback = false,
   className,
   onUserPaused,
@@ -100,7 +102,27 @@ export const GigaSocialPostMedia = memo(function GigaSocialPostMedia({
   const [lightboxUrl, setLightboxUrl] = useState<string | null>(null);
   const [mediaUnlocked, setMediaUnlocked] = useState(false);
   const [forceFullVideo, setForceFullVideo] = useState(false);
+  const videoStageRef = useRef<HTMLDivElement>(null);
+  const [videoRatio, setVideoRatio] = useState<number>();
+  const [fitMode, setFitMode] = useState<"fit" | "fill">("fit");
+  const [enhanced, setEnhanced] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoPlaying, setVideoPlaying] = useState(false);
+  const [videoTime, setVideoTime] = useState(0);
+  const [videoDuration, setVideoDuration] = useState(0);
+  const userPausedVideo = useRef(false);
+  const toggleVideo = useCallback(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      userPausedVideo.current = false;
+      void video.play().catch(() => { video.muted = true; setBrowserMuted(true); void video.play().catch(() => undefined); });
+    } else {
+      userPausedVideo.current = true;
+      video.pause();
+    }
+  }, []);
+  const formatVideoTime = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
   const audioRef = useRef<HTMLAudioElement>(null);
   const effectiveMuted = muted || browserMuted;
   const shouldPlay = autoPlay && !paused && !lightboxUrl;
@@ -114,6 +136,7 @@ export const GigaSocialPostMedia = memo(function GigaSocialPostMedia({
   // An explicit user request to load the video must bypass audio-only and
   // adaptive data-saver variants, including Android's ultra-saver mode.
   const videoSrc = forceFullVideo ? primaryMediaUrl : adaptive.url;
+  useEffect(() => { setVideoTime(0); setVideoDuration(0); setVideoPlaying(false); userPausedVideo.current = false; }, [post._id, videoSrc]);
   const audioOnlyPlayback =
     !forceFullVideo && (adaptive.audioOnly || (ultraSaver && mediaKind === "video"));
   const videoPreload = videoPreloadForQuality(
@@ -123,7 +146,7 @@ export const GigaSocialPostMedia = memo(function GigaSocialPostMedia({
   const frameClass = featured
     ? mediaKind === "video"
       ? "w-full bg-black object-contain aspect-[9/16]"
-      : "w-full bg-black object-cover aspect-[4/5]"
+      : "w-full bg-black object-contain aspect-[4/5]"
     : "gigasocial-feed-media-frame w-full bg-black";
 
   const feedMediaWrapperClass = featured
@@ -146,38 +169,46 @@ export const GigaSocialPostMedia = memo(function GigaSocialPostMedia({
   );
 
   const [stageFullscreen, setStageFullscreen] = useState(false);
+  const fallbackVideoState = useRef<{ time: number; muted: boolean; playing: boolean } | undefined>(undefined);
+
   useEffect(() => {
     if (mediaKind !== "video") return;
     const sync = () => {
-      const stage = videoRef.current?.closest<HTMLElement>("[data-social-fullscreen]");
-      setStageFullscreen(Boolean(stage && document.fullscreenElement === document.documentElement));
-      if (stage && !document.fullscreenElement) delete stage.dataset.socialFullscreen;
+      const stage = videoStageRef.current;
+      setStageFullscreen(Boolean(stage && stage === document.fullscreenElement));
     };
     document.addEventListener("fullscreenchange", sync);
     return () => document.removeEventListener("fullscreenchange", sync);
   }, [mediaKind]);
 
   const openVideoLightbox = useCallback(async () => {
-    if (!allowFullView || featured || mediaKind !== "video") return;
-    const stage = videoRef.current?.closest<HTMLElement>("#gigasocial-feed-posts article");
-    if (stage && document.fullscreenElement === document.documentElement) {
+    const stage = videoStageRef.current;
+    const video = videoRef.current;
+    if (!allowFullView || featured || !stage || !video) return;
+    if (document.fullscreenElement === stage) {
       await document.exitFullscreen().catch(() => undefined);
       return;
     }
-    if (stage && document.documentElement.requestFullscreen) {
+    if (stage.requestFullscreen) {
       try {
-        stage.dataset.socialFullscreen = "true";
-        await document.documentElement.requestFullscreen();
-        stage.scrollIntoView({ block: "start", behavior: "instant" });
+        await stage.requestFullscreen();
         return;
-      } catch { delete stage.dataset.socialFullscreen; }
+      } catch { /* Native fullscreen may be unavailable in an embedded view. */ }
     }
-    const url = mediaUrls[0];
+    const safari = video as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+    if (safari.webkitEnterFullscreen) {
+      try {
+        safari.webkitEnterFullscreen();
+        return;
+      } catch { /* The video may not be ready for native fullscreen. */ }
+    }
+    const url = videoSrc ?? primaryMediaUrl;
     if (url) {
-      videoRef.current?.pause();
+      fallbackVideoState.current = { time: video.currentTime, muted: video.muted, playing: !video.paused };
+      video.pause();
       setLightboxUrl(url);
     }
-  }, [allowFullView, featured, mediaKind, mediaUrls]);
+  }, [allowFullView, featured, videoSrc, primaryMediaUrl]);
 
   const renderExpandableImage = (
     url: string,
@@ -189,8 +220,8 @@ export const GigaSocialPostMedia = memo(function GigaSocialPostMedia({
     <img
       src={url}
       alt={alt}
-      className={cn(imageClass, allowFullView && !featured && "cursor-zoom-in")}
-      style={imageFilterStyle}
+      className={cn("gigasocial-post-image", imageClass, allowFullView && !featured && "cursor-zoom-in")}
+      style={imageFilterStyle.filter && imageFilterStyle.filter !== "none" ? imageFilterStyle : undefined}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
       fetchPriority={eager || featured ? "high" : "auto"}
@@ -201,7 +232,7 @@ export const GigaSocialPostMedia = memo(function GigaSocialPostMedia({
   const lightboxItems = useMemo(() => {
     if (!lightboxUrl || !allowFullView || featured) return null;
     if (mediaKind === "video") {
-      return [{ url: lightboxUrl, kind: "video" as const, alt: "Full screen video" }];
+      return [{ url: lightboxUrl, kind: "video" as const, alt: "Full screen video", videoState: fallbackVideoState.current, enhanced }];
     }
     if (mediaKind === "gallery" || mediaKind === "photo-music") {
       return mediaUrls.map((url, i) => ({
@@ -211,7 +242,7 @@ export const GigaSocialPostMedia = memo(function GigaSocialPostMedia({
       }));
     }
     return [{ url: lightboxUrl, kind: "image" as const, alt: "Full size post photo" }];
-  }, [allowFullView, featured, lightboxUrl, mediaKind, mediaUrls]);
+  }, [allowFullView, enhanced, featured, lightboxUrl, mediaKind, mediaUrls]);
 
   const lightboxInitialIndex = useMemo(() => {
     if (!lightboxUrl || !lightboxItems) return 0;
@@ -219,15 +250,36 @@ export const GigaSocialPostMedia = memo(function GigaSocialPostMedia({
     return idx >= 0 ? idx : 0;
   }, [lightboxItems, lightboxUrl]);
 
+  const closeLightbox = useCallback((time?: number) => {
+    const video = videoRef.current;
+    if (video && time !== undefined && Number.isFinite(time) && video.readyState) {
+      video.currentTime = time;
+      if (fallbackVideoState.current?.playing && !paused) void video.play().catch(() => undefined);
+    }
+    setLightboxUrl(null);
+  }, [paused]);
+
   const lightbox =
     lightboxItems && lightboxUrl && allowFullView && !featured ? (
       <GigaSocialMediaLightbox
         items={lightboxItems}
         initialIndex={lightboxInitialIndex}
         alt="Full size post media"
-        onClose={() => setLightboxUrl(null)}
+        onClose={closeLightbox}
       />
     ) : null;
+
+  useEffect(() => { setVideoRatio(undefined); }, [videoSrc]);
+
+  useEffect(() => {
+    const pauseWhenHidden = () => {
+      if (!document.hidden) return;
+      videoRef.current?.pause();
+      audioRef.current?.pause();
+    };
+    document.addEventListener("visibilitychange", pauseWhenHidden);
+    return () => document.removeEventListener("visibilitychange", pauseWhenHidden);
+  }, []);
 
   const notifyUserPaused = useCallback(() => {
     onUserPaused?.();
@@ -298,11 +350,13 @@ export const GigaSocialPostMedia = memo(function GigaSocialPostMedia({
   useEffect(() => {
     const video = videoRef.current;
     if (!video || mediaKind !== "video") return;
+    if (document.fullscreenElement && document.fullscreenElement === videoStageRef.current) return;
 
     if (!shouldPlay) {
       video.pause();
       return;
     }
+    if (immersive && userPausedVideo.current) return;
 
     video.muted = effectiveMuted;
     void video.play().catch(() => {
@@ -314,7 +368,18 @@ export const GigaSocialPostMedia = memo(function GigaSocialPostMedia({
         });
       }
     });
-  }, [effectiveMuted, mediaKind, muted, shouldPlay, primaryMediaUrl, videoSrc]);
+  }, [effectiveMuted, mediaKind, muted, shouldPlay, primaryMediaUrl, videoSrc, immersive]);
+
+  useEffect(() => {
+    if (!immersive || mediaKind !== "video" || typeof IntersectionObserver === "undefined") return;
+    const stage = videoStageRef.current;
+    if (!stage) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry && entry.intersectionRatio < 0.5 && document.fullscreenElement !== stage) videoRef.current?.pause();
+    }, { threshold: [0, 0.5] });
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, [immersive, mediaKind, videoSrc, deferMedia, audioOnlyPlayback]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -517,54 +582,48 @@ export const GigaSocialPostMedia = memo(function GigaSocialPostMedia({
     }
 
     return (
+      <>
       <div
-        className={feedMediaWrapperClass}
-        onDoubleClick={
-          allowFullView && !featured
-            ? (event) => {
-                event.preventDefault();
-                event.stopPropagation();
-                openVideoLightbox();
-              }
-            : undefined
-        }
+        ref={videoStageRef}
+        data-media-fit={fitMode}
+        className={cn(feedMediaWrapperClass, !featured && "gigasocial-adaptive-video")}
+        style={videoRatio ? { "--social-video-ratio": videoRatio } as CSSProperties : undefined}
       >
         {offlineMedia.offlineAvailable ? (
           <div className="absolute left-3 top-3 z-10">
             <StoriesOfflineBadge />
           </div>
         ) : null}
-        {allowFullView && !featured ? (
-          <button
-            type="button"
-            className="absolute left-3 top-3 z-10 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white"
-            onClick={(event) => {
-              event.stopPropagation();
-              openVideoLightbox();
-            }}
-          >
-            {stageFullscreen ? "Exit full screen" : "Full screen"}
-          </button>
-        ) : null}
         <video
           ref={videoRef}
           src={videoSrc ?? primaryMediaUrl}
-          controls={!featured}
+          controls={!featured && !immersive}
+          onClick={immersive ? toggleVideo : undefined}
+          onPlay={() => setVideoPlaying(true)}
+          onTimeUpdate={({ currentTarget }) => setVideoTime(currentTarget.currentTime)}
+          onDurationChange={({ currentTarget }) => setVideoDuration(Number.isFinite(currentTarget.duration) ? currentTarget.duration : 0)}
+          controlsList={allowFullView ? "nofullscreen" : undefined}
+          onLoadedMetadata={({ currentTarget }) => {
+            const { videoWidth, videoHeight } = currentTarget;
+            if (videoWidth && videoHeight) setVideoRatio(videoWidth / videoHeight);
+          }}
           playsInline
           autoPlay={shouldPlay}
           preload={videoPreload}
           poster={videoPosterUrl}
           muted={effectiveMuted}
-          className={featured ? frameClass : "gigasocial-feed-media-frame"}
+          className={cn(featured ? frameClass : "gigasocial-feed-media-frame", enhanced && "gigasocial-media-enhanced")}
           aria-label="Post video"
           onPause={(event) => {
+            setVideoPlaying(false);
             if (!event.currentTarget.ended && shouldPlay) notifyUserPaused();
           }}
           onEnded={() => {
+            setVideoPlaying(false);
             if (shouldPlay) onVideoEnded?.();
           }}
         />
-        {shouldPlay ? (
+        {shouldPlay && featured ? (
           <button
             type="button"
             onClick={(event) => {
@@ -596,13 +655,40 @@ export const GigaSocialPostMedia = memo(function GigaSocialPostMedia({
             ) : null}
           </button>
         ) : null}
-        {post.videoDurationSec && !featured ? (
-          <p className="px-3 py-1.5 text-xs text-muted">
-            {Math.round(post.videoDurationSec)}s video
-            {videoQuality !== "auto" ? ` · ${videoQuality}` : ""}
-          </p>
+        {allowFullView && !featured ? (
+          <div className="gigasocial-video-toolbar" role="group" aria-label="Video display controls">
+            {immersive && <>
+              <button type="button" aria-label={videoPlaying ? "Pause video" : "Play video"} onClick={toggleVideo}>{videoPlaying ? <Pause size={18} aria-hidden /> : <Play size={18} aria-hidden />}</button>
+              <input type="range" className="social-video-progress" aria-label="Video progress" min={0} max={videoDuration || 1} step={0.1} value={Math.min(videoTime, videoDuration || 1)} disabled={!videoDuration} onChange={event => { const next = Number(event.target.value); if (videoRef.current) videoRef.current.currentTime = next; setVideoTime(next); }} />
+              <span className="social-video-time">{formatVideoTime(videoTime)} / {formatVideoTime(videoDuration)}</span>
+            </>}
+            <button type="button" className="gigasocial-enhance-toggle" aria-pressed={enhanced} onClick={() => setEnhanced(value => !value)}>
+              <Sun aria-hidden size={17} /> Enhance
+            </button>
+            <select aria-label="Video framing" value={fitMode}
+              onChange={event => setFitMode(event.target.value as typeof fitMode)}>
+              <option value="fit">Fit</option>
+              <option value="fill">Fill</option>
+            </select>
+            <button type="button" aria-label={effectiveMuted ? "Unmute video" : "Mute video"}
+              onClick={() => {
+                const next = !effectiveMuted;
+                if (videoRef.current) videoRef.current.muted = next;
+                setMuted(next);
+                setBrowserMuted(false);
+                persistVideoMutedPreference(next);
+              }}>
+              {effectiveMuted ? <VolumeX size={17} aria-hidden /> : <Volume2 size={17} aria-hidden />}
+            </button>
+            <button type="button" onClick={() => void openVideoLightbox()}>
+              {stageFullscreen ? <Minimize2 aria-hidden size={17} /> : <Maximize2 aria-hidden size={17} />}
+              <span className={immersive ? "sr-only" : undefined}>{stageFullscreen ? "Exit full screen" : "Full screen"}</span>
+            </button>
+          </div>
         ) : null}
       </div>
+      {lightbox}
+      </>
     );
   }
 
