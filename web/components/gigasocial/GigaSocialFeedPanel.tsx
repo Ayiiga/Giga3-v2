@@ -138,7 +138,7 @@ export const GigaSocialFeedPanel = memo(function GigaSocialFeedPanel({
   const [typeFilter, setTypeFilter] = useState<"all" | SocialPostTypeId>("all");
   const [feedCategory, setFeedCategory] = useState<FeedCategoryId>("for-you");
   const [searchQuery, setSearchQuery] = useState("");
-  const [immersive, setImmersive] = useState(false);
+  const [immersive, setImmersive] = useState(true);
   const [hiddenPosts, setHiddenPosts] = useState<string[]>([]);
   const [lastHiddenPost, setLastHiddenPost] = useState<string | null>(null);
   const hidePost = useCallback((id: string) => {
@@ -877,7 +877,7 @@ export const GigaSocialFeedPanel = memo(function GigaSocialFeedPanel({
   );
 
   const visibleFeedPosts = (
-    (hideFeaturedOnMobile || immersive) && featuredPost && !featuredPost.promotion ? [featuredPost, ...feedPosts] : feedPosts
+    immersive ? posts : hideFeaturedOnMobile && featuredPost && !featuredPost.promotion ? [featuredPost, ...feedPosts] : feedPosts
   ).filter(post => !hiddenPosts.includes(post._id));
 
   const composerProps = {
@@ -959,7 +959,7 @@ export const GigaSocialFeedPanel = memo(function GigaSocialFeedPanel({
       ) : null}
 
       {features.enableFeedCategories ? (
-        <div className="min-w-0 overflow-x-auto">
+        <div className="social-feed-category-overlay min-w-0 overflow-x-auto">
           <FeedCategoryBar value={feedCategory} onChange={setFeedCategory} />
         </div>
       ) : null}
@@ -1051,8 +1051,8 @@ export const GigaSocialFeedPanel = memo(function GigaSocialFeedPanel({
       ) : (
         <div>
         <div className="social-display-settings">
-          <button type="button" aria-pressed={immersive} onClick={() => setImmersive(value => !value)}>
-            Immersive view
+          <button type="button" aria-label="Immersive view" aria-pressed={immersive} onClick={() => setImmersive(value => !value)}>
+            {immersive ? "Card view" : "Full-screen feed"}
           </button>
         </div>
         <ul id="gigasocial-feed-posts" aria-label="Feed posts" tabIndex={immersive ? 0 : undefined}
@@ -1068,6 +1068,7 @@ export const GigaSocialFeedPanel = memo(function GigaSocialFeedPanel({
                 post={post}
                 sessionToken={sessionToken}
                 feedPresentation
+                immersive={immersive}
                 onHide={hidePost}
                 feedAutoPlay={autoPlay}
                 feedPaused={paused}
@@ -1159,11 +1160,14 @@ export const GigaSocialFeedPanel = memo(function GigaSocialFeedPanel({
               </div>
             </LazyFeedItem>
           ))}
+          {immersive && feed?.nextCursor && !savedFeed && !debouncedSearch.trim() ? (
+            <li className="social-immersive-more"><Button type="button" variant="outline" onClick={loadMore} className="min-h-11">Load more</Button></li>
+          ) : null}
         </ul>
         </div>
       )}
 
-      {feed?.nextCursor && !savedFeed && !debouncedSearch.trim() ? (
+      {(!immersive || visibleFeedPosts.length === 0) && feed?.nextCursor && !savedFeed && !debouncedSearch.trim() ? (
         <div className="flex justify-center">
           <Button type="button" variant="outline" onClick={loadMore} className="min-h-11">
             Load more
@@ -1172,7 +1176,7 @@ export const GigaSocialFeedPanel = memo(function GigaSocialFeedPanel({
       ) : null}
 
       <nav className="social-feed-dock" aria-label="Feed navigation">
-        <button type="button" aria-current="page" onClick={() => document.getElementById("gigasocial-feed-posts")?.scrollIntoView({ block: "start" })}><House />Feed</button>
+        <button type="button" aria-current="page" onClick={() => { const list = document.getElementById("gigasocial-feed-posts"); if (immersive) list?.scrollTo({ top: 0 }); else list?.scrollIntoView({ block: "start" }); }}><House />Feed</button>
         <button type="button" onClick={() => onNavigate("discover")}><Compass />Discover</button>
         <button type="button" className="social-feed-create" onClick={() => sessionToken ? setHubSignal(n => n + 1) : requireAuth()}><Plus />Create</button>
         <button type="button" className="relative" onClick={() => onNavigate("notifications")}

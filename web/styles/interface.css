@@ -1350,3 +1350,116 @@
   .gigasocial-feed-panel-compact {padding-bottom: calc(4.75rem + env(safe-area-inset-bottom))}
   body:has(.social-feed-dock) {scroll-padding-bottom: calc(4rem + env(safe-area-inset-bottom))}
 }
+
+
+/* GigaSocial immersive glass stage — the media owns the viewport; controls never consume layout height. */
+body:has(.social-watch-feed .social-immersive-feed) {overflow: hidden;}
+.social-watch-feed:has(.social-immersive-feed) {
+  --social-dock-height: calc(4rem + env(safe-area-inset-bottom, 0px));
+  --social-top-height: calc(6.4rem + env(safe-area-inset-top, 0px));
+  --social-glass: rgba(23, 15, 38, .32);
+  position: fixed; inset: 0; z-index: 55; isolation: isolate;
+  width: 100%; max-width: none !important; height: 100dvh; margin: 0 !important; padding: 0 !important;
+  background: #100b1b; color: white; overflow: hidden;
+}
+.social-watch-feed:has(.social-immersive-feed) > .gigasocial-shell-header {
+  position: absolute; inset: env(safe-area-inset-top, 0px) 0 auto; z-index: 40;
+  display: flex; flex-wrap: nowrap; align-items: center; min-height: 3.25rem; margin: 0; padding: .3rem .65rem;
+  background: linear-gradient(180deg, #100b1b99, transparent) !important; border: 0 !important;
+  pointer-events: none;
+}
+.social-watch-feed:has(.social-immersive-feed) > .gigasocial-shell-header :is(a,button) {pointer-events: auto; color: white !important; background: var(--social-glass) !important; border-color: #ffffff45;}
+.social-watch-feed:has(.social-immersive-feed) > .gigasocial-shell-header h1 {color: white !important; font-size: 1rem; text-shadow: 0 1px 4px #000;}
+.social-watch-feed:has(.social-immersive-feed) .social-tools-toggle {display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; border: 1px solid #ffffff45; border-radius: 2rem; padding: 0 .65rem; font-size: .75rem;}
+.social-watch-feed:has(.social-immersive-feed) :is(.gigasocial-section-nav,.gigasocial-context-nav) {display: none;}
+.social-watch-feed:has(.social-immersive-feed) .gigasocial-feed-shell,
+.social-watch-feed:has(.social-immersive-feed) .gigasocial-feed-panel-compact {margin: 0 !important; padding: 0 !important; border: 0; border-radius: 0; background: transparent;}
+.social-watch-feed:has(.social-immersive-feed) .social-feed-category-overlay {
+  position: absolute; z-index: 39; top: calc(3.2rem + env(safe-area-inset-top, 0px)); left: .65rem; right: .65rem; margin: 0; overflow: visible;
+  pointer-events: none;
+}
+.social-watch-feed:has(.social-immersive-feed) .social-feed-category-overlay :is(button,summary) {pointer-events: auto; color: white !important; border-color: #ffffff45; background: var(--social-glass) !important; text-shadow: 0 1px 3px #000; min-height: 44px;}
+.social-watch-feed:has(.social-immersive-feed) .social-feed-category-overlay [aria-selected="true"] {background: rgba(137, 43, 226, .65) !important; box-shadow: inset 0 0 0 1px #e2b1ff80;}
+.social-watch-feed:has(.social-immersive-feed) .social-more-categories {position: absolute; left: 0; top: 100%; pointer-events: auto; max-width: 100%;}
+.social-watch-feed:has(.social-immersive-feed) .social-more-categories summary {border-radius: 1.5rem; padding: .5rem .65rem; font-size: .7rem;}
+.social-watch-feed:has(.social-immersive-feed) .social-more-categories[open] {background: #1b1127ed; border-radius: .8rem; padding: .3rem;}
+.social-watch-feed:has(.social-immersive-feed) .social-feed-tools {display: none;}
+.social-watch-feed[data-feed-tools="true"]:has(.social-immersive-feed) .social-feed-tools {
+  display: block; position: absolute; top: calc(var(--social-top-height) + 2rem); left: .65rem; right: .65rem; z-index: 43;
+  max-height: calc(100dvh - var(--social-top-height) - var(--social-dock-height) - 2.5rem); overflow: auto;
+  background: #1b1127f5; color: white; padding: .65rem; border-radius: 1rem; border: 1px solid #ffffff45;
+}
+.social-watch-feed:has(.social-immersive-feed) .social-display-settings {position: absolute; top: var(--social-top-height); right: .65rem; z-index: 39; padding: 0; margin: 0;}
+.social-watch-feed:has(.social-immersive-feed) .social-display-settings button {background: var(--social-glass) !important; border: 1px solid #ffffff45; border-radius: 2rem; padding: 0 .7rem; font-size: .7rem;}
+.social-watch-feed:has(.social-immersive-feed) #gigasocial-feed-posts.social-immersive-feed {
+  --social-viewport: 100dvh; position: absolute; inset: 0; height: 100%; width: 100%; margin: 0 !important; padding: 0;
+  overscroll-behavior: contain; scroll-snap-type: y mandatory; scrollbar-width: none; z-index: 1;
+}
+#gigasocial-feed-posts.social-immersive-feed > .gigasocial-feed-item {height: var(--social-viewport); min-height: var(--social-viewport); max-height: var(--social-viewport); position: relative; scroll-snap-align: start; scroll-snap-stop: always; margin: 0; padding: 0;}
+#gigasocial-feed-posts.social-immersive-feed > .gigasocial-feed-item > div {height: 100%;}
+#gigasocial-feed-posts.social-immersive-feed .social-immersive-post {height: 100%; min-height: 0; margin: 0; border: 0; border-radius: 0; position: relative; background: #100b1b !important; color: white;}
+#gigasocial-feed-posts.social-immersive-feed .social-immersive-post:not(.gigasocial-post-card--visual) {overflow-y: auto; padding: calc(var(--social-top-height) + 3rem) 1rem calc(var(--social-dock-height) + 1rem);}
+#gigasocial-feed-posts.social-immersive-feed .gigasocial-post-card--visual :is(.gigasocial-post-card__content,.gigasocial-post-card__media-region) {height: 100%; max-height: none; min-height: 0; aspect-ratio: auto; margin: 0; border: 0; border-radius: 0;}
+#gigasocial-feed-posts.social-immersive-feed .gigasocial-post-card__media-region > :is(.mt-3.space-y-2,.space-y-2) {height: 100%; margin: 0;}
+#gigasocial-feed-posts.social-immersive-feed .gigasocial-post-card__media-region .gigasocial-feed-media {height: 100%; max-height: none; margin: 0; border: 0; border-radius: 0; position: relative;}
+#gigasocial-feed-posts.social-immersive-feed .gigasocial-feed-media :is(video,img).gigasocial-feed-media-frame {width: 100%; height: 100%; max-height: none; min-height: 0; aspect-ratio: auto; object-fit: contain; border-radius: 0;}
+#gigasocial-feed-posts.social-immersive-feed .gigasocial-feed-media[data-media-fit="fill"] video.gigasocial-feed-media-frame {object-fit: cover;}
+#gigasocial-feed-posts.social-immersive-feed .gigasocial-post-card__media-region [role="list"] {display: none;}
+#gigasocial-feed-posts.social-immersive-feed .social-stage-caption {
+  position: absolute; z-index: 12; left: max(.65rem, env(safe-area-inset-left)); right: 4.25rem;
+  bottom: calc(var(--social-dock-height) + 3.4rem); max-height: 34%; overflow-y: auto; overscroll-behavior: contain;
+  padding: .6rem; border-radius: 1rem; background: linear-gradient(0deg, #100b1b80, #100b1b30) !important;
+  text-shadow: 0 1px 3px #000; color: white !important; scrollbar-width: thin;
+}
+#gigasocial-feed-posts.social-immersive-feed .social-stage-caption :is(.gigasocial-post-description,.gigasocial-post-title) {font-size: .875rem; line-height: 1.35; color: #fff !important;}
+#gigasocial-feed-posts.social-immersive-feed .social-stage-caption .gigasocial-post-hashtags {color: #f8df92 !important;}
+#gigasocial-feed-posts.social-immersive-feed .social-stage-caption :is(button,.gigasocial-post-card__chrome) {background: transparent !important; color: #fff !important;}
+#gigasocial-feed-posts.social-immersive-feed .social-stage-caption .social-caption-toggle {min-height: 44px;}
+#gigasocial-feed-posts.social-immersive-feed .gigasocial-post-card__media-actions {
+  position: absolute; z-index: 15; right: max(.55rem, env(safe-area-inset-right)); bottom: calc(var(--social-dock-height) + 3.5rem);
+  flex-direction: column; flex-wrap: nowrap; align-items: center; gap: .35rem; padding: 0; background: transparent !important;
+}
+#gigasocial-feed-posts.social-immersive-feed .gigasocial-post-card__media-actions button {min-height: 44px; min-width: 44px; border-radius: 1rem; background: var(--social-glass) !important; border: 1px solid #ffffff40; text-shadow: 0 1px 3px #000;}
+#gigasocial-feed-posts.social-immersive-feed .gigasocial-post-card__media-actions button[aria-label="Unlike"] {background: #d32b7d88 !important;}
+#gigasocial-feed-posts.social-immersive-feed .gigasocial-post-card__footer--visual {position: absolute; top: calc(var(--social-top-height) + 2.65rem); right: .6rem; z-index: 18; border: 0; background: transparent !important;}
+#gigasocial-feed-posts.social-immersive-feed .gigasocial-post-card__footer--visual > .gigasocial-post-card__actions {border: 0; padding: 0; gap: .3rem; background: transparent !important;}
+#gigasocial-feed-posts.social-immersive-feed .gigasocial-post-card__footer--visual > .gigasocial-post-card__actions :is(span,button) {color: #fff !important; border-radius: 2rem; background: var(--social-glass) !important; padding: .35rem;}
+#gigasocial-feed-posts.social-immersive-feed .social-photo-controls {position: absolute; z-index: 16; top: calc(var(--social-top-height) + 2.8rem); left: .65rem; margin: 0; background: var(--social-glass); border-color: #ffffff45;}
+#gigasocial-feed-posts.social-immersive-feed .gigasocial-video-toolbar {
+  position: absolute; z-index: 20; bottom: var(--social-dock-height); left: 0; right: 0; margin: 0; padding: .1rem .45rem;
+  display: flex; flex-wrap: nowrap; align-items: center; gap: .25rem; background: linear-gradient(0deg,#100b1b88,transparent) !important;
+}
+#gigasocial-feed-posts.social-immersive-feed .gigasocial-video-toolbar :is(button,select) {min-width: 44px; min-height: 44px; padding: .25rem; justify-content: center; background: var(--social-glass) !important; color: white; border-radius: .8rem;}
+#gigasocial-feed-posts.social-immersive-feed .gigasocial-video-toolbar .gigasocial-enhance-toggle {display: none;}
+#gigasocial-feed-posts.social-immersive-feed .social-video-progress {flex: 1; min-width: 1.5rem; accent-color: #b03bff; height: 44px;}
+#gigasocial-feed-posts.social-immersive-feed .social-video-time {font-size: .65rem; white-space: nowrap; color: white; text-shadow: 0 1px 3px #000;}
+#gigasocial-feed-posts.social-immersive-feed .gigasocial-feed-media--photo-music audio {max-width: 100%;}
+#gigasocial-feed-posts.social-immersive-feed .gigasocial-feed-media--photo-music > div:has(> audio) {position: absolute; bottom: var(--social-dock-height); left: 0; right: 0; z-index: 20; background: var(--social-glass); padding: .15rem .5rem;}
+#gigasocial-feed-posts.social-immersive-feed .gigasocial-adaptive-video:fullscreen .gigasocial-video-toolbar {bottom: env(safe-area-inset-bottom, 0px);}
+.social-watch-feed:has(.social-immersive-feed) .social-feed-dock {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 45; display: grid; grid-template-columns: repeat(5,minmax(0,1fr));
+  min-height: var(--social-dock-height); margin: 0 !important; padding: .25rem .35rem max(.25rem,env(safe-area-inset-bottom));
+  border: 1px solid #c99cff50; border-radius: 1.2rem 1.2rem 0 0; background: #1d103c55 !important; color: white;
+}
+.social-watch-feed:has(.social-immersive-feed) .social-feed-dock button {min-height: 48px; display: grid; justify-items: center; align-content: center; gap: .1rem; font-size: clamp(9px,2.5vw,12px); color: white; border-radius: 1rem; text-shadow: 0 1px 3px #000;}
+.social-watch-feed:has(.social-immersive-feed) .social-feed-dock svg {width: 22px; height: 22px;}
+.social-watch-feed:has(.social-immersive-feed) .social-feed-dock [aria-current="page"] {background: #8e28d789;}
+.social-watch-feed:has(.social-immersive-feed) .social-feed-dock .social-feed-create svg {border-radius: 1rem; background: #982deac4; box-sizing: content-box; padding: .1rem .65rem;}
+.social-immersive-more {height: 100%; scroll-snap-align: start; display: grid; place-items: center;}
+@media (orientation: landscape) and (min-width: 640px) {
+  .social-watch-feed:has(.social-immersive-feed) {--social-top-height: calc(3.3rem + env(safe-area-inset-top,0px));}
+  .social-watch-feed:has(.social-immersive-feed) .social-feed-category-overlay {top: env(safe-area-inset-top,0px); left: 13.5rem; right: 9rem; padding-top: .3rem;}
+  #gigasocial-feed-posts.social-immersive-feed .social-stage-caption {right: auto; width: min(47%,34rem); max-height: 32%;}
+  #gigasocial-feed-posts.social-immersive-feed .gigasocial-post-card__media-actions {display: grid; grid-template-columns: repeat(2,44px);}
+  #gigasocial-feed-posts.social-immersive-feed .gigasocial-post-card__footer--visual {top: calc(var(--social-top-height) + 2.65rem);}
+}
+@media (orientation: landscape) and (max-height: 450px) {
+  .social-watch-feed:has(.social-immersive-feed) {--social-dock-height: calc(3rem + env(safe-area-inset-bottom,0px));}
+  .social-watch-feed:has(.social-immersive-feed) .social-feed-dock {padding-block: 0;}
+  .social-watch-feed:has(.social-immersive-feed) .social-feed-dock button {display: flex; justify-content: center; align-items: center; min-height: 44px; gap: .3rem;}
+  #gigasocial-feed-posts.social-immersive-feed .gigasocial-post-card__media-actions {grid-template-columns: repeat(3,44px); bottom: calc(var(--social-dock-height) + 3.1rem);}
+  #gigasocial-feed-posts.social-immersive-feed .social-stage-caption {max-height: 37%; bottom: calc(var(--social-dock-height) + 3.1rem); padding: .35rem;}
+}
+@media (prefers-reduced-motion: reduce) {
+  #gigasocial-feed-posts.social-immersive-feed {scroll-behavior: auto;}
+}

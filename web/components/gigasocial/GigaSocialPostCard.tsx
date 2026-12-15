@@ -78,6 +78,7 @@ interface GigaSocialPostCardProps {
   enablePostAIActions?: boolean;
   enablePostTips?: boolean;
   feedPresentation?: boolean;
+  immersive?: boolean;
   feedAutoPlay?: boolean;
   feedPaused?: boolean;
   /** Use IndexedDB-cached blobs when offline. */
@@ -105,6 +106,7 @@ export const GigaSocialPostCard = memo(function GigaSocialPostCard({
   /** Tips are open on all posts/photos/videos — not gated by monetisation acceptance. */
   enablePostTips = true,
   feedPresentation = false,
+  immersive = false,
   feedAutoPlay = false,
   feedPaused = false,
   offlinePlayback = false,
@@ -224,7 +226,7 @@ export const GigaSocialPostCard = memo(function GigaSocialPostCard({
       <h2 className={cn("gigasocial-post-title", isVisualPost ? "line-clamp-1" : "mt-4")}>
         {display.title}
       </h2>
-      {display.description ? (
+      {(display.description || post.hashtags?.length) ? (
         <GigaSocialPostCaption
           className={isVisualPost ? "mt-1" : "mt-2"}
           description={display.description}
@@ -397,6 +399,7 @@ export const GigaSocialPostCard = memo(function GigaSocialPostCard({
       ref={viewRef}
       className={cn(
         "gigasocial-post-card saas-card rounded-2xl border border-border",
+        immersive && "social-immersive-post",
         isVisualPost
           ? cn(
               "gigasocial-post-card--visual",
@@ -461,6 +464,7 @@ export const GigaSocialPostCard = memo(function GigaSocialPostCard({
             <GigaSocialPostMedia
               post={post}
               allowFullView
+              immersive={immersive}
               autoPlay={shouldAutoPlayMedia && isActiveVideo(post._id)}
               paused={feedPaused || actionsOpen || commentsOpen}
               offlinePlayback={offlinePlayback}

@@ -509,6 +509,9 @@ test("Social media stage loops photos and keeps manual controls on screen", asyn
   await card.locator(".gigasocial-post-card__media-region").evaluate(el => el.scrollIntoView({ block: "start" }));
   const controls = card.getByRole("group", { name: "Photo controls" });
   await expect(card.locator("img.gigasocial-feed-media-frame").first()).toHaveCSS("object-fit", "contain");
+  await expect(page.getByRole("list", { name: "Feed posts" })).toHaveCSS("scroll-snap-type", "y mandatory");
+  await expect(card.locator(".social-stage-caption")).toHaveCSS("position", "absolute");
+  await expect(card.locator(".gigasocial-post-card__media-actions")).toHaveCSS("position", "absolute");
   await expect(controls.getByRole("button", { name: "Pause slideshow" })).toBeVisible();
   await expect(controls).toContainText("2 / 2", { timeout: 8500 });
   await controls.getByRole("button", { name: "Pause slideshow" }).click();
@@ -592,7 +595,9 @@ test("Social media stage fits portrait and landscape videos and opens fullscreen
     await expect.poll(() => video.evaluate(node => (node as HTMLVideoElement).videoWidth)).toBe(width);
     await expect(video).toHaveCSS("object-fit", "contain");
     const bounds = (await video.boundingBox())!;
-    expect(bounds.width / bounds.height).toBeCloseTo(width / height, 1);
+    expect(bounds.width).toBeGreaterThanOrEqual(350);
+    expect(bounds.height).toBeGreaterThanOrEqual(780);
+    expect(await video.evaluate(node => (node as HTMLVideoElement).videoHeight)).toBe(height);
     if (index === 0) {
       await expect(post.getByRole("button", { name: "Enhance", includeHidden: true })).toBeHidden();
       await post.getByRole("combobox", { name: "Video framing" }).selectOption("fill");
@@ -602,8 +607,16 @@ test("Social media stage fits portrait and landscape videos and opens fullscreen
     }
   }
   const immersive = page.getByRole("button", { name: "Immersive view" });
-  await immersive.click();
-  await expect(page.getByRole("list", { name: "Feed posts" })).toHaveCSS("scroll-snap-type", "y mandatory");
+  await expect(immersive).toHaveAttribute("aria-pressed", "true");
+  const stageList = page.getByRole("list", { name: "Feed posts" });
+  await expect(stageList).toHaveCSS("scroll-snap-type", "y mandatory");
+  await expect(stageList).toHaveCSS("height", "800px");
+  await page.setViewportSize({ width: 800, height: 360 });
+  await expect(stageList).toHaveCSS("height", "360px");
+  const landscapeVideo = page.locator("#gigasocial-post-160x90 video");
+  await expect(landscapeVideo).toHaveCSS("object-fit", "contain");
+  expect((await landscapeVideo.boundingBox())!.width).toBeGreaterThanOrEqual(790);
+  await page.setViewportSize({ width: 360, height: 800 });
   await immersive.click();
   const widePost = page.locator("#gigasocial-post-160x90");
   await widePost.getByRole("button", { name: "Full screen", exact: true }).click();
