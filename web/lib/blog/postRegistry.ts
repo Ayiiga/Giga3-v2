@@ -3,6 +3,33 @@ import type { BlogPost } from "./types";
 /** Metadata-only registry — article bodies live in web/content/blog/*.tsx */
 export const BLOG_POST_REGISTRY: readonly BlogPost[] = [
   {
+    slug: "bece-wassce-2027-four-week-study-plan",
+    title: "BECE and WASSCE 2027: Build a Four-Week Study Plan With GigaLearn",
+    description: "A four-week revision plan for Ghanaian BECE and WASSCE candidates with worked examples, spaced practice and an error tracker.",
+    excerpt: "A four-week revision plan for Ghanaian BECE and WASSCE candidates with worked examples, spaced practice and an error tracker.",
+    category: "BECE & WASSCE",
+    tags: ["BECE 2027","WASSCE 2027","study plan","GigaLearn"],
+    author: "Giga3 AI Editorial Team",
+    publishedAt: "2026-12-15",
+    featuredImage: "/images/blog/support-students-group-study.jpg",
+    featuredImageAlt: "Students working together with notebooks during a study session",
+    keywords: ["BECE 2027 preparation","WASSCE 2027 revision","study timetable Ghana"],
+  },
+  {
+    slug: "ai-small-business-seven-day-workflow-test-ghana",
+    title: "AI Automation for Small Businesses in Ghana: A Seven-Day Workflow Test",
+    description: "Test a supervised AI workflow for customer enquiries, stock questions and quotes, with a simple seven-day performance tracker.",
+    excerpt: "Test a supervised AI workflow for customer enquiries, stock questions and quotes, with a simple seven-day performance tracker.",
+    category: "Business",
+    tags: ["AI automation","small business Ghana","customer service","Giga3 AI"],
+    author: "Giga3 AI Editorial Team",
+    publishedAt: "2026-12-15",
+    featuredImage: "/images/blog/support-small-business-phone.jpg",
+    featuredImageAlt: "Small business owner using a smartphone to manage customer enquiries and online sales",
+    keywords: ["AI automation for small business Ghana","AI customer service","business productivity Ghana"],
+  },
+
+  {
     slug: "how-to-report-cyber-incident-ghana",
     title: "How to Report a Cyber Incident in Ghana: CSA Contacts, Online Scams and Account Safety",
     seoTitle: "How to Report Cybercrime in Ghana: Verified CSA Contacts",
