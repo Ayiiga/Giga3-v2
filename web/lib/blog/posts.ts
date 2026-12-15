@@ -52,6 +52,7 @@ import { GhanaDeliveryQuoteGuide } from "@/content/blog/how-to-write-delivery-qu
 import { WaecRevisionLesson } from "@/content/blog/waec-bece-examiner-reports-20-minute-revision-lesson";
 import { AffiliateTrustGuide } from "@/content/blog/affiliate-marketing-ghana-trust-first-guide";
 import { GhanaCyberIncidentGuide } from "@/content/blog/how-to-report-cyber-incident-ghana";
+import { FourWeekStudyPlan, SmallBusinessWorkflowTest } from "@/content/blog/ghana-growth-december-2026";
 import type { ComponentType } from "react";
 
 export type BlogArticleBodyProps = {
@@ -66,6 +67,8 @@ type BlogEntry = {
 
 const BODY_BY_SLUG: Record<string, { Body: ComponentType<BlogArticleBodyProps>; plainText: string }> =
   {
+    "bece-wassce-2027-four-week-study-plan": FourWeekStudyPlan,
+    "ai-small-business-seven-day-workflow-test-ghana": SmallBusinessWorkflowTest,
     "waec-bece-examiner-reports-20-minute-revision-lesson": WaecRevisionLesson,
     "affiliate-marketing-ghana-trust-first-guide": AffiliateTrustGuide,
     "how-to-report-cyber-incident-ghana": GhanaCyberIncidentGuide,
