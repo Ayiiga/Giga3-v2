@@ -32,7 +32,7 @@ function Body0({ post }: BlogArticleBodyProps) {
     <Prose><ArticleLink href="/gigalearn/exam/">Start GigaLearn Exam Practice</ArticleLink> · <ArticleLink href="https://waecgh.org/">WAEC Ghana</ArticleLink>.</Prose>
   </BlogArticleLayout>;
 }
-export const FourWeekStudyPlan = { Body: Body0, plainText: sections0.map(([heading, body]) => heading + "\\n" + body).join("\\n\\n") };
+export const FourWeekStudyPlan = { Body: Body0, plainText: sections0.map(([heading, body]) => heading + "\n" + body).join("\n\n") };
 
 const sections1 = [
   [
@@ -64,4 +64,4 @@ function Body1({ post }: BlogArticleBodyProps) {
     <Prose><ArticleLink href="/business/">Explore Giga3 AI Business Tools</ArticleLink>.</Prose>
   </BlogArticleLayout>;
 }
-export const SmallBusinessWorkflowTest = { Body: Body1, plainText: sections1.map(([heading, body]) => heading + "\\n" + body).join("\\n\\n") };
+export const SmallBusinessWorkflowTest = { Body: Body1, plainText: sections1.map(([heading, body]) => heading + "\n" + body).join("\n\n") };
