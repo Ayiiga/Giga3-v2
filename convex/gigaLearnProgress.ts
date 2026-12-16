@@ -149,7 +149,10 @@ export const recordAssessmentInternal = internalMutation({
     ]);
     if (!assessTools.has(args.toolId)) return;
 
-    const score = args.score ?? 65;
+    // Generating material is not evidence of assessed learner performance.
+    // Missing or invalid scores must not overwrite a real assessment.
+    if (args.score === undefined || !Number.isFinite(args.score) || args.score < 0 || args.score > 100) return;
+    const score = Math.round(args.score);
     const topicKey = normalizeTopicKey(args);
     const now = Date.now();
     const existing = await ctx.db
