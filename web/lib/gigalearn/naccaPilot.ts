@@ -55,6 +55,13 @@ export const naccaPilotStandards = {
   b5Chance: {"level":"Basic 5","subject":"Mathematics","strand":"Data","subStrand":"Chance (Probability)","standard":"B5.4.2.1","indicator":"B5.4.2.1.1","objective":"Classify outcomes as impossible, possible or certain.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=133","edition":"2019"},
   b5DesignChance: {"level":"Basic 5","subject":"Mathematics","strand":"Data","subStrand":"Chance (Probability)","standard":"B5.4.2.1","indicator":"B5.4.2.1.2","objective":"Design simple experiments with outcomes of different likelihoods.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=133","edition":"2019"},
   b5ChanceTrials: {"level":"Basic 5","subject":"Mathematics","strand":"Data","subStrand":"Chance (Probability)","standard":"B5.4.2.1","indicator":"B5.4.2.1.3","objective":"Repeat probability experiments, record outcomes and explain results.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=133","edition":"2019"},
+  shs2Surds: {"level":"SHS 2","subject":"Mathematics","strand":"Numbers for Everyday Life","subStrand":"Real Number and Numeration System","standard":"2.1.1.CS.1","indicator":"2.1.1.LI.1","objective":"Simplify radical expressions and remove radicals from single-term denominators.","source":"https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=166","edition":"2023"},
+  shs2Indices: {"level":"SHS 2","subject":"Mathematics","strand":"Numbers for Everyday Life","subStrand":"Real Number and Numeration System","standard":"2.1.1.CS.1","indicator":"2.1.1.LI.2","objective":"Interpret exponents and logarithms as related mathematical operations.","source":"https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=167","edition":"2023"},
+  shs2LogLaws: {"level":"SHS 2","subject":"Mathematics","strand":"Numbers for Everyday Life","subStrand":"Real Number and Numeration System","standard":"2.1.1.CS.1","indicator":"2.1.1.LI.3","objective":"Use logarithm identities and exponential relationships to solve problems.","source":"https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=168","edition":"2023"},
+  shs2IndexApplications: {"level":"SHS 2","subject":"Mathematics","strand":"Numbers for Everyday Life","subStrand":"Real Number and Numeration System","standard":"2.1.1.CS.2","indicator":"2.1.1.LI.1","objective":"Apply exponential and logarithmic reasoning to practical problems.","source":"https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=171","edition":"2023"},
+  shs2ScienceLogs: {"level":"SHS 2","subject":"Mathematics","strand":"Numbers for Everyday Life","subStrand":"Real Number and Numeration System","standard":"2.1.1.CS.2","indicator":"2.1.1.LI.2","objective":"Connect radical and logarithmic calculations with scientific measurements.","source":"https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=171","edition":"2023"},
+  shs2Modulo: {"level":"SHS 2","subject":"Mathematics","strand":"Numbers for Everyday Life","subStrand":"Real Number and Numeration System","standard":"2.1.1.CS.3","indicator":"2.1.1.LI.1","objective":"Compute least nonnegative remainders and recognise congruent integers.","source":"https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=173","edition":"2023"},
+  shs2ModuloApplications: {"level":"SHS 2","subject":"Mathematics","strand":"Numbers for Everyday Life","subStrand":"Real Number and Numeration System","standard":"2.1.1.CS.3","indicator":"2.1.1.LI.2","objective":"Use modular arithmetic to model recurring real-world events.","source":"https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=173","edition":"2023"},
 } as const;
 
 export type PilotKey = keyof typeof naccaPilotStandards;
@@ -247,6 +254,27 @@ export const naccaPilotItems: readonly PilotItem[] = [
   item("b5-trials-1","b5ChanceTrials",1,"A coin is tossed four times: heads, tails, tails, heads. How many heads occurred?",["2","1","3"],0,"Heads occurred on the first and fourth tosses."),
   item("b5-trials-2","b5ChanceTrials",2,"A spinner produces red, red, blue, red, blue. Which tally records these results?",["Red 2, blue 3","Red 3, blue 2","Red 4, blue 1"],1,"Three of the five spins produced red."),
   item("b5-trials-3","b5ChanceTrials",3,"One group gets six heads in ten fair coin tosses. Another gets four heads in ten. Which conclusion is reasonable?",["The first group's coin must be unfair","The second group made a mistake","Repeated random experiments can give different results"],2,"Chance outcomes vary across short experiments."),
+  item("s2-surd-1","shs2Surds",1,"Simplify √72.",["6√2","8√2","12√2","3√2"],0,"72 = 36 × 2, so √72 = 6√2."),
+  item("s2-surd-2","shs2Surds",2,"Simplify 3√5 + 2√20.",["5√5","7√5","7√10","11√5"],1,"√20 = 2√5, so 3√5 + 4√5 = 7√5."),
+  item("s2-surd-3","shs2Surds",3,"Rationalise the denominator of 6/√3.",["6√3","3√2","2√3","√3/2"],2,"Multiply numerator and denominator by √3: 6√3/3 = 2√3."),
+  item("s2-index-1","shs2Indices",1,"Evaluate 3⁴.",["12","27","64","81"],3,"3 × 3 × 3 × 3 = 81."),
+  item("s2-index-2","shs2Indices",2,"Evaluate 2⁻³.",["1/8","−8","−1/8","8"],0,"A negative exponent gives the reciprocal: 1/2³."),
+  item("s2-index-3","shs2Indices",3,"Which equation is equivalent to log₂ 32 = 5?",["5² = 32","2⁵ = 32","32² = 5","2³² = 5"],1,"A logarithm gives the exponent needed to obtain the argument."),
+  item("s2-log-1","shs2LogLaws",1,"Evaluate log₁₀ 1000.",["1","2","3","10"],2,"10³ = 1000."),
+  item("s2-log-2","shs2LogLaws",2,"For x > 0, simplify log₂(8x) − log₂ x.",["x","8","2","3"],3,"The quotient identity gives log₂ 8 = 3."),
+  item("s2-log-3","shs2LogLaws",3,"Solve log₃ x + log₃ 2 = 4.",["81/2","27/2","12","162"],0,"log₃(2x) = 4, so 2x = 81."),
+  item("s2-app-1","shs2IndexApplications",1,"A population starts at 150 and doubles every hour. What is its size after 3 hours in this model?",["450","1200","900","600"],1,"150 × 2³ = 1200."),
+  item("s2-app-2","shs2IndexApplications",2,"A machine retains 80% of its value each year. Its initial value is GH₵10,000. What is its modelled value after 2 years?",["GH₵8,000","GH₵6,000","GH₵6,400","GH₵4,000"],2,"10,000 × 0.8² = 6,400."),
+  item("s2-app-3","shs2IndexApplications",3,"A quantity triples every period. After n periods it is 81 times its initial size. Find n.",["2","3","5","4"],3,"3⁴ = 81."),
+  item("s2-science-1","shs2ScienceLogs",1,"A square field has area 98 m². What is its exact side length?",["7√2 m","14 m","49 m","2√7 m"],0,"√98 = √(49 × 2) = 7√2."),
+  item("s2-science-2","shs2ScienceLogs",2,"Using pH = −log₁₀[H⁺], find pH when [H⁺] = 10⁻⁵ mol/L.",["−5","5","10","0.5"],1,"−log₁₀(10⁻⁵) = 5."),
+  item("s2-science-3","shs2ScienceLogs",3,"A sound-intensity ratio changes from 10² to 10⁵. In a model using 10log₁₀ of the ratio, by how many decibels does the level increase?",["3","10","30","70"],2,"10(5 − 2) = 30 decibels."),
+  item("s2-mod-1","shs2Modulo",1,"Find the least nonnegative remainder of 38 modulo 7.",["1","2","4","3"],3,"38 = 5 × 7 + 3."),
+  item("s2-mod-2","shs2Modulo",2,"Find the least nonnegative remainder of −14 modulo 5.",["1","−4","4","2"],0,"−14 = −3 × 5 + 1."),
+  item("s2-mod-3","shs2Modulo",3,"Which integer is congruent to 17 modulo 6?",["12","29","21","24"],1,"29 − 17 = 12, a multiple of 6."),
+  item("s2-clock-1","shs2ModuloApplications",1,"It is 9 o'clock on a 12-hour clock. What time does the clock show 5 hours later?",["1","3","2","5"],2,"9 + 5 = 14, corresponding to 2 on a 12-hour clock."),
+  item("s2-clock-2","shs2ModuloApplications",2,"A market opens every 4 days. If today is a market day, how many days after the most recent market day will day 11 be?",["0","1","2","3"],3,"Market days occur on days 4 and 8; day 11 is 3 days after day 8."),
+  item("s2-clock-3","shs2ModuloApplications",3,"A duty roster repeats every 7 days. Today is Tuesday. Which weekday falls 50 days later?",["Wednesday","Tuesday","Monday","Thursday"],0,"50 = 7 × 7 + 1, so move forward one weekday."),
 ];
 
 export const pilotItemsFor = (mapping: PilotKey) => naccaPilotItems.filter(q => q.mapping === mapping);
