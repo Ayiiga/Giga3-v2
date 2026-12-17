@@ -11,7 +11,7 @@ describe("NaCCA curriculum practice pilot", () => {
         expect(m.indicator).toMatch(/^\d+\.\d+\.\d+\.LI\.\d+$/);
         expect(m.standard.split(".").slice(0,3)).toEqual(m.indicator.split(".").slice(0,3));
       } else expect(m.indicator.startsWith(m.standard + ".")).toBe(true);
-      expect(m.source).toMatch(/^https:\/\/nacca\.gov\.gh\//);
+      expect(m.source).toMatch(/^https:\/\/(www\.)?nacca\.gov\.gh\//);
       expect(new Set(q.options).size).toBe(q.options.length);
       expect(q.options[q.answer]).toBeTruthy();
       expect(q.explanation.length).toBeGreaterThan(10);
@@ -47,7 +47,7 @@ describe("JHS curriculum expansion", () => {
       expect(nextPilotItem(key, [{ id: middle.id, correct: true }], true)?.difficulty).toBe(3);
       expect(nextPilotItem(key, [{ id: middle.id, correct: false }], true)?.difficulty).toBe(1);
     }
-    expect(naccaPilotItems).toHaveLength(183);
+    expect(naccaPilotItems).toHaveLength(204);
   });
   it("treats coincident indicator numbers in different subjects as separate mappings", () => {
     expect(naccaPilotStandards.grasshopper.subject).toBe("Science");
@@ -104,4 +104,12 @@ it("includes Basic 5 data and Basic 6 number indicators with graduated practice"
   for(const key of ["b5Chance","b5DesignChance","b5ChanceTrials"] as const){
     expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2,3]);
   }
+});
+
+it("distinguishes repeated SHS indicator identifiers by content standard",()=>{
+  const keys=["shs2Surds","shs2Indices","shs2LogLaws","shs2IndexApplications","shs2ScienceLogs","shs2Modulo","shs2ModuloApplications"] as const;
+  expect(new Set(keys.map(k=>naccaPilotStandards[k].standard+"/"+naccaPilotStandards[k].indicator)).size).toBe(7);
+  expect(naccaPilotStandards.shs2Surds.indicator).toBe(naccaPilotStandards.shs2Modulo.indicator);
+  expect(naccaPilotStandards.shs2Surds.standard).not.toBe(naccaPilotStandards.shs2Modulo.standard);
+  for(const key of keys)expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2,3]);
 });
