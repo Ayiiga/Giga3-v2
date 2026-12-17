@@ -47,7 +47,7 @@ describe("JHS curriculum expansion", () => {
       expect(nextPilotItem(key, [{ id: middle.id, correct: true }], true)?.difficulty).toBe(3);
       expect(nextPilotItem(key, [{ id: middle.id, correct: false }], true)?.difficulty).toBe(1);
     }
-    expect(naccaPilotItems).toHaveLength(599);
+    expect(naccaPilotItems).toHaveLength(619);
   });
   it("treats coincident indicator numbers in different subjects as separate mappings", () => {
     expect(naccaPilotStandards.grasshopper.subject).toBe("Science");
@@ -70,7 +70,7 @@ describe("additional JHS curriculum topics", () => {
 });
 
 it("includes all six Basic 1 phonics indicators under B1.2.2.1", () => {
-  const mappings = Object.values(naccaPilotStandards).filter(m=>m.standard==="B1.2.2.1");
+  const mappings = Object.values(naccaPilotStandards).filter(m=>m.subject==="English Language"&&m.standard==="B1.2.2.1");
   expect(mappings.map(m=>m.indicator).sort()).toEqual(Array.from({length:6},(_,i)=>"B1.2.2.1."+(i+1)));
   for (const key of ["oralBlend","oralSegment","soundChange","spellSound","blend","segment","decode","rhyme"] as const) {
     expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2,3]);
@@ -89,7 +89,7 @@ it("keeps KG, upper primary and secondary source mappings in their original curr
 
 it("covers each Basic 2 and Basic 3 phonics standard B2/B3.2.2.1 with graduated activities",()=>{
  for(const grade of [2,3]){
-   const mappings=Object.entries(naccaPilotStandards).filter(([,m])=>m.standard==="B"+grade+".2.2.1");
+   const mappings=Object.entries(naccaPilotStandards).filter(([,m])=>m.subject==="English Language"&&m.standard==="B"+grade+".2.2.1");
    expect(mappings.map(([,m])=>m.indicator).sort()).toEqual([1,2,3].map(i=>"B"+grade+".2.2.1."+i));
  }
  for(const key of ["b2Blend","b2Decode","b2Structure","b2Rhyme","b2Digraph","b3Spell","b3Decode","b3Structure","b3Rhyme","b3Digraph","b3Diphthong","b3Cluster"] as const){
@@ -172,8 +172,18 @@ it("covers 79 newly mapped lower-primary mathematics indicators with unique prac
  expect(keys).toHaveLength(79);
  expect(new Set(keys.map(k=>naccaPilotStandards[k].indicator)).size).toBe(79);
  expect(keys.every(k=>naccaPilotStandards[k].subject==="Mathematics"&&pilotItemsFor(k).length>=2)).toBe(true);
- expect(Object.keys(naccaPilotStandards)).toHaveLength(208);
+ expect(Object.keys(naccaPilotStandards)).toHaveLength(218);
  expect(new Set(naccaPilotItems.map(q=>q.stem)).size).toBe(naccaPilotItems.length);
 });
 
 it("maps the first eight Career Technology indicators",()=>{const keys=Object.keys(naccaPilotStandards).filter(k=>/^ct[789]/.test(k)) as (keyof typeof naccaPilotStandards)[];expect(keys).toHaveLength(8);for(const key of keys)expect(pilotItemsFor(key)).toHaveLength(2);});
+
+it("maps ten new KG indicators to the inspected 2019 curriculum and does not confuse oral practice with mastery",()=>{
+ const keys=["kgSelf","kgBodySong","kgExternal","kgCareSong","kgInside","kgOrganFunction","kgOrganWords","kgOrganPhonics","kgDrawBody","kgCareTalk"] as const;
+ for(const key of keys){
+  expect(naccaPilotStandards[key].subject).toBe("Integrated KG curriculum");
+  expect(naccaPilotStandards[key].source).toContain("/KINDERGARTEN.pdf#page=");
+  expect(pilotItemsFor(key)).toHaveLength(2);
+ }
+ expect(pilotItemsFor("kgOrganPhonics").every(q=>!!q.audio)).toBe(true);
+});
