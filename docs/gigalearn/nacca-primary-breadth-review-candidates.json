@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "status": "quarantined-awaiting-page-image-and-independent-review",
+  "note": "Basic 3 and 6 PE drafts promoted after visual inspection on 2026-12-17. Basic 5 and 6 Ghanaian Language pages visually inspected but oral performance plans remain quarantined pending fluent local-language review and task-only integration; Basic 4 still awaits page image. No Ghanaian Language rows imported into the learner bank.",
+  "entries": [
+    {
+      "grade": "B4",
+      "subject": "Ghanaian Language",
+      "strand": "Oral Language (Listening and Speaking)",
+      "subStrand": "Songs",
+      "standard": "B4.1.1.1",
+      "indicator": "B4.1.1.1.1",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2019/06/GHANAIAN-LANGUAGE-B4-B6.pdf#page=29",
+      "objective": "Perform an occupation-related traditional song and discuss its purpose in the Ghanaian language being studied.",
+      "questions": [],
+      "guidedTask": {
+        "title": "Occupational song study",
+        "instructions": [
+          "A fluent teacher selects a suitable local occupational song with permission where needed.",
+          "Learners practise the song in the target Ghanaian language and discuss its meaning and the work it accompanies.",
+          "In pairs, explain how the song supports cooperation or motivation."
+        ],
+        "observation": [
+          "Performs the song with appropriate rhythm and pronunciation.",
+          "Explains its purpose in the target language."
+        ]
+      },
+      "edition": "2019",
+      "sourceInspection": "source-text-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending"
+    },
+    {
+      "grade": "B5",
+      "subject": "Ghanaian Language",
+      "strand": "Oral Language (Listening and Speaking)",
+      "subStrand": "Songs",
+      "standard": "B5.1.1.1",
+      "indicator": "B5.1.1.1.1",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2019/06/GHANAIAN-LANGUAGE-B4-B6.pdf#page=58",
+      "objective": "Perform a lullaby and explain its purpose in the target language.",
+      "questions": [],
+      "guidedTask": {
+        "title": "Lullaby rhythm and meaning",
+        "instructions": [
+          "A fluent teacher chooses an appropriate traditional lullaby and models its rhythm.",
+          "Learners practise in the Ghanaian language being studied.",
+          "Discuss how soothing songs can help caregivers comfort children."
+        ],
+        "observation": [
+          "Performs the selected rhythm and words appropriately.",
+          "Explains the purpose of the song in the target language."
+        ]
+      },
+      "edition": "2019",
+      "sourceInspection": "page-image",
+      "hierarchySourceChecked": true,
+      "independentItemReview": "pending",
+      "localLanguageReview": "pending"
+    },
+    {
+      "grade": "B6",
+      "subject": "Ghanaian Language",
+      "strand": "Oral Language (Listening and Speaking)",
+      "subStrand": "Songs",
+      "standard": "B6.1.1.1",
+      "indicator": "B6.1.1.1.1",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2019/06/GHANAIAN-LANGUAGE-B4-B6.pdf#page=91",
+      "objective": "Perform a traditional dance song with an appropriate rhythm.",
+      "questions": [],
+      "guidedTask": {
+        "title": "Traditional song and movement",
+        "instructions": [
+          "A fluent teacher selects an appropriate traditional dance song and explains its setting.",
+          "Learners practise its words and rhythm in the target language.",
+          "Demonstrate an accessible movement or rhythmic accompaniment and explain the song's context."
+        ],
+        "observation": [
+          "Uses appropriate words and rhythm.",
+          "Recognises the cultural context and participates respectfully."
+        ]
+      },
+      "edition": "2019",
+      "sourceInspection": "page-image",
+      "hierarchySourceChecked": true,
+      "independentItemReview": "pending",
+      "localLanguageReview": "pending"
+    }
+  ]
+}

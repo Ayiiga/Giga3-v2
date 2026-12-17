@@ -7,6 +7,9 @@
  * never sent anywhere except as anonymized counts inside their own AI
  * prompts (performance summaries).
  */
+import { getSessionToken, getUserEmail } from "@/lib/auth";
+import { offlineProgressOwner } from "@/lib/gigalearn/offlineProgressOwner";
+
 export type LearningSignalType =
   | "practice"
   | "quiz"
@@ -39,13 +42,26 @@ export type NewLearningSignal = Omit<LearningSignal, "id" | "at"> & {
   at?: number;
 };
 
-const SIGNALS_KEY = "giga3_gigalearn_signals";
+// The legacy unscoped key is intentionally not migrated: its owner is unknown.
+const SIGNALS_KEY = "giga3_gigalearn_signals_v2";
 const MAX_SIGNALS = 500;
+
+function activeSignalsKey(): string | null {
+  const token = getSessionToken();
+  const email = getUserEmail();
+  if (!token && !email) return `${SIGNALS_KEY}:guest`;
+  const owner = offlineProgressOwner(token);
+  // During sign-in, sign-out or a mismatched session, fail closed.
+  if (!owner || (email && email !== owner)) return null;
+  return `${SIGNALS_KEY}:account:${encodeURIComponent(owner)}`;
+}
 
 function readSignals(): LearningSignal[] {
   if (typeof window === "undefined") return [];
   try {
-    const raw = localStorage.getItem(SIGNALS_KEY);
+    const key = activeSignalsKey();
+    if (!key) return [];
+    const raw = localStorage.getItem(key);
     if (!raw) return [];
     const list = JSON.parse(raw) as LearningSignal[];
     return Array.isArray(list) ? list : [];
@@ -56,7 +72,8 @@ function readSignals(): LearningSignal[] {
 
 function writeSignals(signals: LearningSignal[]): void {
   try {
-    localStorage.setItem(SIGNALS_KEY, JSON.stringify(signals.slice(0, MAX_SIGNALS)));
+    const key = activeSignalsKey();
+    if (key) localStorage.setItem(key, JSON.stringify(signals.slice(0, MAX_SIGNALS)));
   } catch {
     /* quota */
   }
@@ -78,7 +95,8 @@ export function getSignals(): LearningSignal[] {
 
 export function clearSignals(): void {
   try {
-    localStorage.removeItem(SIGNALS_KEY);
+    const key = activeSignalsKey();
+    if (key) localStorage.removeItem(key);
   } catch {
     /* ignore */
   }

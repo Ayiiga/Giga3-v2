@@ -8,7 +8,7 @@
  * question never decides), tracked at Subject → Strand → Sub-strand →
  * Topic → Indicator granularity using stable curriculum IDs.
  */
-import { filterSignals, getSignals, signalTopicKey, type LearningSignal } from "@/lib/gigalearn/signals";
+import { getSignals, type LearningSignal } from "@/lib/gigalearn/signals";
 import { masteredForDeck } from "@/lib/gigalearn/flashcards";
 
 export type MasteryState = "not-started" | "learning" | "developing" | "proficient" | "mastered";
@@ -79,13 +79,13 @@ export function computeMastery(
   }
 ): MasteryResult {
   const key = scopeKey(scope);
-  const signals = filterSignals(options?.signals ?? getSignals(), {
-    subjectId: scope.subjectId || undefined,
-    levelId: scope.levelId || undefined,
-    topic: scope.topic || scope.strand || undefined,
-  }).filter((s) => !key || signalTopicKey(s).startsWith(key.split("/").slice(0, 2).join("/")));
+  const normalize = (value: string) => value.trim().toLowerCase();
+  const fields = ["subjectId", "levelId", "strand", "subStrand", "topic", "indicator"] as const;
+  const signals = (options?.signals ?? getSignals()).filter((s) =>
+    fields.every((field) => !scope[field].trim() || normalize(s[field]) === normalize(scope[field]))
+  ).sort((a, b) => b.at - a.at);
 
-  const scored = signals.filter((s) => s.score != null);
+  const scored = signals.filter((s) => s.score != null && Number.isFinite(s.score) && s.score >= 0 && s.score <= 100);
   const attempts = scored.length;
   const correct = scored.filter((s) => (s.correct ?? (s.score ?? 0) >= 70)).length;
   const hintsUsed = signals.filter((s) => s.type === "hint-used").length;
@@ -100,20 +100,17 @@ export function computeMastery(
 
   // Authorized server history contributes when the topic key overlaps.
   let serverScore: number | null = null;
-  let serverPractice = 0;
   for (const row of options?.serverRows ?? []) {
     const rowKey = row.topicKey.toLowerCase();
-    const overlap =
-      rowKey.includes(scope.subjectId.toLowerCase()) ||
-      (scope.topic && rowKey.includes(scope.topic.toLowerCase())) ||
-      (scope.strand && rowKey.includes(scope.strand.toLowerCase()));
-    if (overlap) {
-      if (row.lastScore != null) serverScore = row.lastScore;
-      serverPractice += row.practiceCount ?? 0;
+    // A subject-only or substring match is not evidence of this topic.
+    if (key && rowKey === key && row.lastScore != null &&
+        Number.isFinite(row.lastScore) && row.lastScore >= 0 && row.lastScore <= 100) {
+      serverScore = row.lastScore;
     }
   }
 
-  const totalAttempts = attempts + serverPractice;
+  // Practice counts are activity, not independently graded attempts.
+  const totalAttempts = attempts;
   const scoreParts: number[] = [];
   if (scored.length) scoreParts.push((correct / scored.length) * 100);
   if (serverScore != null) scoreParts.push(serverScore);
@@ -130,7 +127,7 @@ export function computeMastery(
   const adjusted = Math.max(0, score - (totalAttempts >= 3 ? hintPenalty : 0));
 
   let state: MasteryState = "not-started";
-  if (totalAttempts > 0 || flashcardsTotal > 0) state = "learning";
+  if (totalAttempts > 0 || flashcardsTotal > 0 || serverScore != null) state = "learning";
   if (totalAttempts >= 2 && adjusted >= 50) state = "developing";
   if (totalAttempts >= MIN_ATTEMPTS_FOR_PROFICIENT && adjusted >= 70) state = "proficient";
   if (totalAttempts >= MIN_ATTEMPTS_FOR_MASTERED && adjusted >= 85 && hintsUsed <= totalAttempts / 2) {

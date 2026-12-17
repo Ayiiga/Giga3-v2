@@ -21,6 +21,14 @@ jobs:
         working-directory: web
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Node for curriculum preflight
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Block incomplete GigaLearn curriculum release
+        working-directory: .
+        run: node scripts/verify-nacca-release.mjs
+
 
       - name: Resolve Convex URL (health-checked)
         working-directory: .

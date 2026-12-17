@@ -1,0 +1,1404 @@
+{
+  "schemaVersion": 1,
+  "status": "candidate-not-complete",
+  "note": "Planning matrix from official catalogue listings and CCP learning areas. Subject availability by grade, alternative pathways, document revisions and additional official sources must be checked before establishing the denominator. No row is an assertion of complete curriculum coverage.",
+  "entries": [
+    {
+      "phase": "kg",
+      "grade": "KG1",
+      "subject": "Integrated KG curriculum",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "kg",
+      "grade": "KG2",
+      "subject": "Integrated KG curriculum",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B1",
+      "subject": "Mathematics",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B1",
+      "subject": "English Language",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B1",
+      "subject": "Science",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B1",
+      "subject": "Ghanaian Language",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B1",
+      "subject": "History",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B1",
+      "subject": "Physical Education",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B1",
+      "subject": "Our World Our People",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "integrated-content-crosswalk-required",
+      "applicabilityNote": "NaCCA states primary OWOP ceases to be a standalone module from 2024/2025; map its content into receiving subjects and retain KG coverage. Do not count as a separate mandatory subject without edition review.",
+      "applicabilitySource": "https://nacca.gov.gh/curriculum/"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B1",
+      "subject": "Creative Arts",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B1",
+      "subject": "Religious and Moral Education",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B2",
+      "subject": "Mathematics",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B2",
+      "subject": "English Language",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B2",
+      "subject": "Science",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B2",
+      "subject": "Ghanaian Language",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B2",
+      "subject": "History",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B2",
+      "subject": "Physical Education",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B2",
+      "subject": "Our World Our People",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "integrated-content-crosswalk-required",
+      "applicabilityNote": "NaCCA states primary OWOP ceases to be a standalone module from 2024/2025; map its content into receiving subjects and retain KG coverage. Do not count as a separate mandatory subject without edition review.",
+      "applicabilitySource": "https://nacca.gov.gh/curriculum/"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B2",
+      "subject": "Creative Arts",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B2",
+      "subject": "Religious and Moral Education",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B3",
+      "subject": "Mathematics",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B3",
+      "subject": "English Language",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B3",
+      "subject": "Science",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B3",
+      "subject": "Ghanaian Language",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B3",
+      "subject": "History",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B3",
+      "subject": "Physical Education",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B3",
+      "subject": "Our World Our People",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "integrated-content-crosswalk-required",
+      "applicabilityNote": "NaCCA states primary OWOP ceases to be a standalone module from 2024/2025; map its content into receiving subjects and retain KG coverage. Do not count as a separate mandatory subject without edition review.",
+      "applicabilitySource": "https://nacca.gov.gh/curriculum/"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B3",
+      "subject": "Creative Arts",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B3",
+      "subject": "Religious and Moral Education",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B4",
+      "subject": "Mathematics",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B4",
+      "subject": "English Language",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B4",
+      "subject": "Science",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B4",
+      "subject": "Ghanaian Language",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B4",
+      "subject": "History",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B4",
+      "subject": "Physical Education",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B4",
+      "subject": "Our World Our People",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "integrated-content-crosswalk-required",
+      "applicabilityNote": "NaCCA states primary OWOP ceases to be a standalone module from 2024/2025; map its content into receiving subjects and retain KG coverage. Do not count as a separate mandatory subject without edition review.",
+      "applicabilitySource": "https://nacca.gov.gh/curriculum/"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B4",
+      "subject": "Creative Arts",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B4",
+      "subject": "Religious and Moral Education",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B4",
+      "subject": "French",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B4",
+      "subject": "Computing",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B5",
+      "subject": "Mathematics",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B5",
+      "subject": "English Language",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B5",
+      "subject": "Science",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B5",
+      "subject": "Ghanaian Language",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B5",
+      "subject": "History",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B5",
+      "subject": "Physical Education",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B5",
+      "subject": "Our World Our People",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "integrated-content-crosswalk-required",
+      "applicabilityNote": "NaCCA states primary OWOP ceases to be a standalone module from 2024/2025; map its content into receiving subjects and retain KG coverage. Do not count as a separate mandatory subject without edition review.",
+      "applicabilitySource": "https://nacca.gov.gh/curriculum/"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B5",
+      "subject": "Creative Arts",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B5",
+      "subject": "Religious and Moral Education",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B5",
+      "subject": "French",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B5",
+      "subject": "Computing",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B6",
+      "subject": "Mathematics",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B6",
+      "subject": "English Language",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B6",
+      "subject": "Science",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B6",
+      "subject": "Ghanaian Language",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B6",
+      "subject": "History",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B6",
+      "subject": "Physical Education",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B6",
+      "subject": "Our World Our People",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "integrated-content-crosswalk-required",
+      "applicabilityNote": "NaCCA states primary OWOP ceases to be a standalone module from 2024/2025; map its content into receiving subjects and retain KG coverage. Do not count as a separate mandatory subject without edition review.",
+      "applicabilitySource": "https://nacca.gov.gh/curriculum/"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B6",
+      "subject": "Creative Arts",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B6",
+      "subject": "Religious and Moral Education",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B6",
+      "subject": "French",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "upper-primary",
+      "grade": "B6",
+      "subject": "Computing",
+      "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B7",
+      "subject": "Mathematics",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B7",
+      "subject": "Science",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B7",
+      "subject": "Computing",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B7",
+      "subject": "English Language",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B7",
+      "subject": "Ghanaian Language",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B7",
+      "subject": "French",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B7",
+      "subject": "Arabic",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B7",
+      "subject": "Career Technology",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B7",
+      "subject": "Social Studies",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "current-catalogue-pdf-access-blocked",
+      "currentCatalogueDownload": "https://nacca.gov.gh/wp-content/uploads/2026/09/Social-Studies.pdf",
+      "applicabilityNote": "Current catalogue points to this file; access failed on 2026-12-17. Verify edition and compare prior source before mapping."
+    },
+    {
+      "phase": "jhs",
+      "grade": "B7",
+      "subject": "Physical and Health Education",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B7",
+      "subject": "Creative Arts and Design",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B7",
+      "subject": "Religious and Moral Education",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B8",
+      "subject": "Mathematics",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B8",
+      "subject": "Science",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B8",
+      "subject": "Computing",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B8",
+      "subject": "English Language",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B8",
+      "subject": "Ghanaian Language",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B8",
+      "subject": "French",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B8",
+      "subject": "Arabic",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B8",
+      "subject": "Career Technology",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B8",
+      "subject": "Social Studies",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "current-catalogue-pdf-access-blocked",
+      "currentCatalogueDownload": "https://nacca.gov.gh/wp-content/uploads/2026/09/Social-Studies.pdf",
+      "applicabilityNote": "Current catalogue points to this file; access failed on 2026-12-17. Verify edition and compare prior source before mapping."
+    },
+    {
+      "phase": "jhs",
+      "grade": "B8",
+      "subject": "Physical and Health Education",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B8",
+      "subject": "Creative Arts and Design",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B8",
+      "subject": "Religious and Moral Education",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B9",
+      "subject": "Mathematics",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B9",
+      "subject": "Science",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B9",
+      "subject": "Computing",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B9",
+      "subject": "English Language",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B9",
+      "subject": "Ghanaian Language",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B9",
+      "subject": "French",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B9",
+      "subject": "Arabic",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B9",
+      "subject": "Career Technology",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B9",
+      "subject": "Social Studies",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "current-catalogue-pdf-access-blocked",
+      "currentCatalogueDownload": "https://nacca.gov.gh/wp-content/uploads/2026/09/Social-Studies.pdf",
+      "applicabilityNote": "Current catalogue points to this file; access failed on 2026-12-17. Verify edition and compare prior source before mapping."
+    },
+    {
+      "phase": "jhs",
+      "grade": "B9",
+      "subject": "Physical and Health Education",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B9",
+      "subject": "Creative Arts and Design",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B9",
+      "subject": "Religious and Moral Education",
+      "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Additional Mathematics",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Agricultural Science",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Agriculture",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Applied Technology",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Arabic",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Art and Design Foundation",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Art and Design Studio",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Aviation and Aerospace Engineering",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Biology",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Biomedical Science",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Chemistry",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Computing",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Design Communication Technology",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Economics",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Engineering",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "English Language",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "French",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "General Science",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Government",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "History",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "ICT",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Literature in English",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Manufacturing Engineering",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Mathematics",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Performing Arts",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Physical Education and Health (Core)",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Physical Education and Health (Elective)",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Physics",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Religious and Moral Education",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Robotics",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Social Studies",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Spanish",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS1",
+      "subject": "Geography",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Additional Mathematics",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Agricultural Science",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Agriculture",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Applied Technology",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Arabic",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Art and Design Foundation",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Art and Design Studio",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Aviation and Aerospace Engineering",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Biology",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Biomedical Science",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Chemistry",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Computing",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Design Communication Technology",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Economics",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Engineering",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "English Language",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "French",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "General Science",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Government",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "History",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "ICT",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Literature in English",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Manufacturing Engineering",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Mathematics",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Performing Arts",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Physical Education and Health (Core)",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Physical Education and Health (Elective)",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Physics",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Religious and Moral Education",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Robotics",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Social Studies",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Spanish",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS2",
+      "subject": "Geography",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Additional Mathematics",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Agricultural Science",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Agriculture",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Applied Technology",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Arabic",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Art and Design Foundation",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Art and Design Studio",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Aviation and Aerospace Engineering",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Biology",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Biomedical Science",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Chemistry",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Computing",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Design Communication Technology",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Economics",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Engineering",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "English Language",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "French",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "General Science",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Government",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "History",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "ICT",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Literature in English",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Manufacturing Engineering",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Mathematics",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Performing Arts",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Physical Education and Health (Core)",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Physical Education and Health (Elective)",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Physics",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Religious and Moral Education",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Robotics",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Social Studies",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Spanish",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "Geography",
+      "catalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+    }
+  ]
+}

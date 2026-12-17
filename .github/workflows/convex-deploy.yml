@@ -22,6 +22,14 @@ jobs:
     # Secrets: set CONVEX_DEPLOY_KEY on repo OR on environment CF_ACCOUNT_ID
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Node for curriculum preflight
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Block incomplete GigaLearn curriculum release
+        working-directory: .
+        run: node scripts/verify-nacca-release.mjs
+
 
       - name: Setup Node.js
         uses: actions/setup-node@v4

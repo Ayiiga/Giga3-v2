@@ -12,6 +12,15 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  nacca-release-evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify GigaLearn curriculum release evidence
+        run: node scripts/verify-nacca-release.mjs
   vitest:
     runs-on: ubuntu-latest
     timeout-minutes: 30

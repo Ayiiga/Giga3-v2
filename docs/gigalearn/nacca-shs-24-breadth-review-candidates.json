@@ -1,0 +1,1329 @@
+{
+  "schemaVersion": 1,
+  "status": "quarantined-awaiting-page-image-and-independent-review",
+  "note": "Exactly 24 uncovered grade-subject combinations; none active or counted toward recorded breadth. Official catalogue confirms subjects, not exact grade-level content. PDF page screenshot retrieval failed. Text-only references are provisional; all other topics require official indicator verification.",
+  "baseRecordedBreadth": 126,
+  "targetAfterApproval": 150,
+  "entries": [
+    {
+      "id": "draft-pa-1",
+      "grade": "SHS1",
+      "subject": "Performing Arts",
+      "topic": "Music elements",
+      "objective": "Distinguish tempo and dynamics",
+      "edition": "2023",
+      "strand": "Foundations in Artistic Knowledge and Processes",
+      "subStrand": "Rudiments in Performing Arts",
+      "standard": "1.1.1.CS.1",
+      "indicator": "1.1.1.LI.2",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2025/04/Performing-Arts-Curriculum.pdf#page=29",
+      "officialCatalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "sourceInspection": "source-text-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "promotionStatus": "blocked",
+      "sourceNote": "Partial official text reference; verify exact page and hierarchy visually before promotion.",
+      "questions": [
+        {
+          "id": "draft-pa-1-q1",
+          "stem": "What describes the speed of a musical performance?",
+          "options": [
+            "Tempo",
+            "Dynamics",
+            "Timbre"
+          ],
+          "answer": 0,
+          "explanation": "Tempo describes musical speed."
+        },
+        {
+          "id": "draft-pa-1-q2",
+          "stem": "A song becomes louder without changing speed. Which element has changed?",
+          "options": [
+            "Tempo",
+            "Dynamics",
+            "Pitch"
+          ],
+          "answer": 1,
+          "explanation": "Dynamics describe relative loudness."
+        }
+      ],
+      "guidedTask": {
+        "title": "Music elements investigation",
+        "instructions": [
+          "Clap an original rhythm at two speeds.",
+          "Repeat at one speed with contrasting loudness.",
+          "Describe the difference."
+        ],
+        "observation": [
+          "Demonstrates the stated objective using the provided materials.",
+          "Explains findings accurately with evidence."
+        ]
+      }
+    },
+    {
+      "id": "draft-pa-2",
+      "grade": "SHS2",
+      "subject": "Performing Arts",
+      "topic": "Arts enterprise",
+      "objective": "Analyse business opportunities and challenges",
+      "edition": "2023",
+      "strand": "Foundations in Artistic Knowledge and Processes",
+      "subStrand": "Business Cycle in the Performing Arts",
+      "standard": "2.1.4.CS.1",
+      "indicator": "2.1.4.LI.2",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2025/04/Performing-Arts-Curriculum.pdf#page=87",
+      "officialCatalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "sourceInspection": "source-text-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "promotionStatus": "blocked",
+      "sourceNote": "Partial official text reference; verify exact page and hierarchy visually before promotion.",
+      "questions": [
+        {
+          "id": "draft-pa-2-q1",
+          "stem": "In a SWOT analysis, a troupe's own reliable rehearsal space is classified as what?",
+          "options": [
+            "External threat",
+            "Strength",
+            "External opportunity"
+          ],
+          "answer": 1,
+          "explanation": "A controlled resource is an internal strength."
+        },
+        {
+          "id": "draft-pa-2-q2",
+          "stem": "A venue raises its rental fees. How might a troupe classify this external change?",
+          "options": [
+            "Internal strength",
+            "Musical technique",
+            "Threat"
+          ],
+          "answer": 2,
+          "explanation": "Rising external costs may threaten the enterprise."
+        }
+      ],
+      "guidedTask": {
+        "title": "Arts enterprise investigation",
+        "instructions": [
+          "Study a fictional troupe's budget.",
+          "Prepare a SWOT chart.",
+          "Recommend a response to one risk."
+        ],
+        "observation": [
+          "Demonstrates the stated objective using the provided materials.",
+          "Explains findings accurately with evidence."
+        ]
+      }
+    },
+    {
+      "id": "draft-pa-3",
+      "grade": "SHS3",
+      "subject": "Performing Arts",
+      "topic": "Interdisciplinary performance",
+      "objective": "Explain connections between art forms",
+      "edition": "2023",
+      "strand": "Foundations in Artistic Knowledge and Processes",
+      "subStrand": "Communications in the Performing Arts",
+      "standard": "3.1.3.CS.1",
+      "indicator": "3.1.3.LI.2",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2025/04/Performing-Arts-Curriculum.pdf#page=123",
+      "officialCatalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "sourceInspection": "source-text-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "promotionStatus": "blocked",
+      "sourceNote": "Partial official text reference; verify exact page and hierarchy visually before promotion.",
+      "questions": [
+        {
+          "id": "draft-pa-3-q1",
+          "stem": "How can painted scenery contribute to a drama?",
+          "options": [
+            "It replaces every actor.",
+            "It determines all dialogue.",
+            "It can communicate setting and mood."
+          ],
+          "answer": 2,
+          "explanation": "Visual design helps establish the dramatic setting."
+        },
+        {
+          "id": "draft-pa-3-q2",
+          "stem": "What demonstrates a connection between a poem and its dance adaptation?",
+          "options": [
+            "Movements expressing the poem's imagery",
+            "The cost of the theatre seats",
+            "The colour of the ticket printer"
+          ],
+          "answer": 0,
+          "explanation": "Dance can interpret imagery through movement."
+        }
+      ],
+      "guidedTask": {
+        "title": "Interdisciplinary performance investigation",
+        "instructions": [
+          "Choose a teacher-approved poem.",
+          "Plan a short visual or movement interpretation.",
+          "Explain the connection between the forms."
+        ],
+        "observation": [
+          "Demonstrates the stated objective using the provided materials.",
+          "Explains findings accurately with evidence."
+        ]
+      }
+    },
+    {
+      "id": "draft-bms-1",
+      "grade": "SHS1",
+      "subject": "Biomedical Science",
+      "topic": "Scientific inquiry",
+      "objective": "Form testable hypotheses",
+      "edition": "2023",
+      "strand": "Biomedical Science In Society",
+      "subStrand": "Biomedical Science Practice",
+      "standard": "1.1.1.CS.1",
+      "indicator": "1.1.1.LI.3",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2025/04/BIOMEDICAL-SCIENCE-Curriculum.pdf#page=27",
+      "officialCatalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "sourceInspection": "source-text-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "promotionStatus": "blocked",
+      "sourceNote": "Partial official text reference; verify exact page and hierarchy visually before promotion.",
+      "questions": [
+        {
+          "id": "draft-bms-1-q1",
+          "stem": "Which feature makes a hypothesis scientifically testable?",
+          "options": [
+            "It predicts an outcome that evidence can assess.",
+            "It cannot be contradicted.",
+            "It relies only on popularity."
+          ],
+          "answer": 0,
+          "explanation": "Testable predictions can be compared with evidence."
+        },
+        {
+          "id": "draft-bms-1-q2",
+          "stem": "Why document an investigation's method?",
+          "options": [
+            "To guarantee the hypothesis is true.",
+            "To allow critical evaluation and possible replication.",
+            "To prevent results being checked."
+          ],
+          "answer": 1,
+          "explanation": "Clear methods support evaluation and reproducibility."
+        }
+      ],
+      "guidedTask": {
+        "title": "Scientific inquiry investigation",
+        "instructions": [
+          "Use a fictional health research scenario.",
+          "Identify a question, prediction and variables.",
+          "Propose a non-sensitive data source."
+        ],
+        "observation": [
+          "Demonstrates the stated objective using the provided materials.",
+          "Explains findings accurately with evidence."
+        ]
+      }
+    },
+    {
+      "id": "draft-bms-2",
+      "grade": "SHS2",
+      "subject": "Biomedical Science",
+      "topic": "Biomedical careers",
+      "objective": "Distinguish roles in healthcare",
+      "edition": "2023",
+      "strand": "Biomedical Science In Society",
+      "subStrand": "Biomedical Science Practice",
+      "standard": "2.1.1.CS.1",
+      "indicator": "2.1.1.LI.1",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2025/04/BIOMEDICAL-SCIENCE-Curriculum.pdf",
+      "officialCatalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "sourceInspection": "source-text-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "promotionStatus": "blocked",
+      "sourceNote": "Partial official text reference; verify exact page and hierarchy visually before promotion.",
+      "questions": [
+        {
+          "id": "draft-bms-2-q1",
+          "stem": "Which professional commonly analyses clinical specimens to support diagnosis?",
+          "options": [
+            "Architect",
+            "Medical laboratory scientist",
+            "Court clerk"
+          ],
+          "answer": 1,
+          "explanation": "Laboratory scientists analyse specimens to support healthcare decisions."
+        },
+        {
+          "id": "draft-bms-2-q2",
+          "stem": "Who may contribute to designing and maintaining medical equipment?",
+          "options": [
+            "Literary editor",
+            "Land surveyor",
+            "Biomedical engineer"
+          ],
+          "answer": 2,
+          "explanation": "Biomedical engineers apply engineering to medical technology."
+        }
+      ],
+      "guidedTask": {
+        "title": "Biomedical careers investigation",
+        "instructions": [
+          "Compare three teacher-approved career profiles.",
+          "Record training and responsibilities.",
+          "Explain how these professionals cooperate."
+        ],
+        "observation": [
+          "Demonstrates the stated objective using the provided materials.",
+          "Explains findings accurately with evidence."
+        ]
+      }
+    },
+    {
+      "id": "draft-bms-3",
+      "grade": "SHS3",
+      "subject": "Biomedical Science",
+      "topic": "Data interpretation",
+      "objective": "Calculate and interpret descriptive statistics",
+      "edition": "2023",
+      "strand": "Biomedical Innovations",
+      "subStrand": "Research and Design In Biomedical Science",
+      "standard": "3.4.1.CS.1",
+      "indicator": "3.4.1.LI.1",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2025/04/BIOMEDICAL-SCIENCE-Curriculum.pdf#page=103",
+      "officialCatalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "sourceInspection": "source-text-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "promotionStatus": "blocked",
+      "sourceNote": "Partial official text reference; verify exact page and hierarchy visually before promotion.",
+      "questions": [
+        {
+          "id": "draft-bms-3-q1",
+          "stem": "What is the median of 4, 7, 8, 10 and 16?",
+          "options": [
+            "9",
+            "10",
+            "8"
+          ],
+          "answer": 2,
+          "explanation": "The third of five ordered values is 8."
+        },
+        {
+          "id": "draft-bms-3-q2",
+          "stem": "Find the range of 12, 15, 19 and 21.",
+          "options": [
+            "9",
+            "33",
+            "6"
+          ],
+          "answer": 0,
+          "explanation": "Range is maximum minus minimum."
+        }
+      ],
+      "guidedTask": {
+        "title": "Data interpretation investigation",
+        "instructions": [
+          "Use fictional measurements rather than personal health data.",
+          "Calculate mean, median and range.",
+          "Compare graphs with different axis scales."
+        ],
+        "observation": [
+          "Demonstrates the stated objective using the provided materials.",
+          "Explains findings accurately with evidence."
+        ]
+      }
+    },
+    {
+      "id": "draft-apt-1",
+      "grade": "SHS1",
+      "subject": "Applied Technology",
+      "topic": "Workshop safety",
+      "objective": "Identify safe conduct",
+      "edition": null,
+      "strand": null,
+      "subStrand": null,
+      "standard": null,
+      "indicator": null,
+      "source": null,
+      "officialCatalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "sourceInspection": "catalogue-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "promotionStatus": "blocked",
+      "sourceNote": "Original subject-relevant draft; year-specific indicator fit not yet established.",
+      "questions": [
+        {
+          "id": "draft-apt-1-q1",
+          "stem": "Why report a damaged tool before use?",
+          "options": [
+            "It may injure the user or others.",
+            "Damage improves performance.",
+            "Reporting replaces supervision."
+          ],
+          "answer": 0,
+          "explanation": "Damaged tools may create hazards."
+        },
+        {
+          "id": "draft-apt-1-q2",
+          "stem": "What should precede use of unfamiliar workshop equipment?",
+          "options": [
+            "Removing the guards",
+            "Instruction and teacher approval",
+            "Operating it alone immediately"
+          ],
+          "answer": 1,
+          "explanation": "Training and approval support safe operation."
+        }
+      ],
+      "guidedTask": {
+        "title": "Workshop safety investigation",
+        "instructions": [
+          "Review teacher-provided workshop images.",
+          "Identify hazards and controls.",
+          "Create a safety checklist without operating machinery."
+        ],
+        "observation": [
+          "Demonstrates the stated objective using the provided materials.",
+          "Explains findings accurately with evidence."
+        ]
+      }
+    },
+    {
+      "id": "draft-apt-2",
+      "grade": "SHS2",
+      "subject": "Applied Technology",
+      "topic": "Suspension systems",
+      "objective": "Compare spring and damper functions",
+      "edition": "2023",
+      "strand": null,
+      "subStrand": null,
+      "standard": "2.1.2.CS.1",
+      "indicator": "2.1.2.LI.4",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2025/04/Applied-Technology-Curriculum.pdf#page=77",
+      "officialCatalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "sourceInspection": "source-text-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "promotionStatus": "blocked",
+      "sourceNote": "Partial official text reference; verify exact page and hierarchy visually before promotion.",
+      "questions": [
+        {
+          "id": "draft-apt-2-q1",
+          "stem": "What is one principal function of a vehicle suspension spring?",
+          "options": [
+            "Supply fuel.",
+            "Support load while allowing controlled movement.",
+            "Generate headlights."
+          ],
+          "answer": 1,
+          "explanation": "Springs support the load and accommodate road irregularities."
+        },
+        {
+          "id": "draft-apt-2-q2",
+          "stem": "Why use dampers with suspension springs?",
+          "options": [
+            "To replace steering.",
+            "To make tyres permanently rigid.",
+            "To reduce repeated oscillation."
+          ],
+          "answer": 2,
+          "explanation": "Dampers dissipate energy and reduce bouncing."
+        }
+      ],
+      "guidedTask": {
+        "title": "Suspension systems investigation",
+        "instructions": [
+          "Study a suspension diagram.",
+          "Label springs and dampers.",
+          "Compare designs using diagrams only."
+        ],
+        "observation": [
+          "Demonstrates the stated objective using the provided materials.",
+          "Explains findings accurately with evidence."
+        ]
+      }
+    },
+    {
+      "id": "draft-apt-3",
+      "grade": "SHS3",
+      "subject": "Applied Technology",
+      "topic": "Exhaust components",
+      "objective": "Identify components and their roles",
+      "edition": "2023",
+      "strand": null,
+      "subStrand": null,
+      "standard": null,
+      "indicator": "3.1.1.LI.5",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2025/04/Applied-Technology-Curriculum.pdf",
+      "officialCatalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "sourceInspection": "source-text-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "promotionStatus": "blocked",
+      "sourceNote": "Partial official text reference; verify exact page and hierarchy visually before promotion.",
+      "questions": [
+        {
+          "id": "draft-apt-3-q1",
+          "stem": "Which exhaust component reduces engine exhaust noise?",
+          "options": [
+            "Radiator",
+            "Steering rack",
+            "Muffler"
+          ],
+          "answer": 2,
+          "explanation": "A muffler attenuates sound."
+        },
+        {
+          "id": "draft-apt-3-q2",
+          "stem": "Which exhaust component reduces certain harmful emissions through chemical reactions?",
+          "options": [
+            "Catalytic converter",
+            "Clutch pedal",
+            "Windscreen wiper"
+          ],
+          "answer": 0,
+          "explanation": "A catalytic converter promotes reactions that reduce certain pollutants."
+        }
+      ],
+      "guidedTask": {
+        "title": "Exhaust components investigation",
+        "instructions": [
+          "Use a labelled exhaust diagram.",
+          "Trace the gas path and label components.",
+          "Explain their roles without operating a vehicle."
+        ],
+        "observation": [
+          "Demonstrates the stated objective using the provided materials.",
+          "Explains findings accurately with evidence."
+        ]
+      }
+    },
+    {
+      "id": "draft-chem-1",
+      "grade": "SHS1",
+      "subject": "Chemistry",
+      "topic": "Atomic structure",
+      "objective": "Distinguish atomic and mass numbers",
+      "edition": null,
+      "strand": null,
+      "subStrand": null,
+      "standard": null,
+      "indicator": null,
+      "source": null,
+      "officialCatalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "sourceInspection": "catalogue-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "promotionStatus": "blocked",
+      "sourceNote": "Original subject-relevant draft; year-specific indicator fit not yet established.",
+      "questions": [
+        {
+          "id": "draft-chem-1-q1",
+          "stem": "An atom has 8 protons and 10 neutrons. What is its mass number?",
+          "options": [
+            "18",
+            "8",
+            "10"
+          ],
+          "answer": 0,
+          "explanation": "Mass number equals protons plus neutrons."
+        },
+        {
+          "id": "draft-chem-1-q2",
+          "stem": "Two atoms have six protons but different neutron numbers. They are what?",
+          "options": [
+            "Different elements",
+            "Isotopes of carbon",
+            "Identical nuclei"
+          ],
+          "answer": 1,
+          "explanation": "Isotopes have the same proton number but different neutron numbers."
+        }
+      ],
+      "guidedTask": {
+        "title": "Atomic structure investigation",
+        "instructions": [
+          "Use paper tokens for subatomic particles.",
+          "Construct two carbon isotope models.",
+          "Compare atomic and mass numbers."
+        ],
+        "observation": [
+          "Demonstrates the stated objective using the provided materials.",
+          "Explains findings accurately with evidence."
+        ]
+      }
+    },
+    {
+      "id": "draft-chem-2",
+      "grade": "SHS2",
+      "subject": "Chemistry",
+      "topic": "Chemical quantities",
+      "objective": "Apply the mole relationship",
+      "edition": null,
+      "strand": null,
+      "subStrand": null,
+      "standard": null,
+      "indicator": null,
+      "source": null,
+      "officialCatalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "sourceInspection": "catalogue-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "promotionStatus": "blocked",
+      "sourceNote": "Original subject-relevant draft; year-specific indicator fit not yet established.",
+      "questions": [
+        {
+          "id": "draft-chem-2-q1",
+          "stem": "How many moles are in 36 g of water if its molar mass is 18 g/mol?",
+          "options": [
+            "0.5 mol",
+            "2 mol",
+            "648 mol"
+          ],
+          "answer": 1,
+          "explanation": "Amount is mass divided by molar mass."
+        },
+        {
+          "id": "draft-chem-2-q2",
+          "stem": "Find the mass of 0.25 mol NaCl at 58.5 g/mol.",
+          "options": [
+            "234 g",
+            "58.75 g",
+            "14.625 g"
+          ],
+          "answer": 2,
+          "explanation": "Mass is amount multiplied by molar mass."
+        }
+      ],
+      "guidedTask": {
+        "title": "Chemical quantities investigation",
+        "instructions": [
+          "Use a teacher-provided molar mass table.",
+          "Solve mass-to-mole and mole-to-mass examples.",
+          "Check units and explain each step."
+        ],
+        "observation": [
+          "Demonstrates the stated objective using the provided materials.",
+          "Explains findings accurately with evidence."
+        ]
+      }
+    },
+    {
+      "id": "draft-chem-3",
+      "grade": "SHS3",
+      "subject": "Chemistry",
+      "topic": "Dynamic equilibrium",
+      "objective": "Explain opposing rates and concentration changes",
+      "edition": null,
+      "strand": null,
+      "subStrand": null,
+      "standard": null,
+      "indicator": null,
+      "source": null,
+      "officialCatalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "sourceInspection": "catalogue-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "promotionStatus": "blocked",
+      "sourceNote": "Original subject-relevant draft; year-specific indicator fit not yet established.",
+      "questions": [
+        {
+          "id": "draft-chem-3-q1",
+          "stem": "At dynamic equilibrium in a closed system, how do the forward and reverse rates compare?",
+          "options": [
+            "Both must be zero.",
+            "The forward rate is always greater.",
+            "They are equal."
+          ],
+          "answer": 2,
+          "explanation": "Equal opposing rates maintain equilibrium."
+        },
+        {
+          "id": "draft-chem-3-q2",
+          "stem": "For A + B ⇌ C, adding A at constant temperature initially favours which change?",
+          "options": [
+            "Formation of more C",
+            "Formation of only A",
+            "No possible response"
+          ],
+          "answer": 0,
+          "explanation": "Adding a reactant generally favours the forward reaction until equilibrium is restored."
+        }
+      ],
+      "guidedTask": {
+        "title": "Dynamic equilibrium investigation",
+        "instructions": [
+          "Model reversible transfers with counters.",
+          "Compare equal opposing transfers.",
+          "Model a concentration disturbance and explain limitations."
+        ],
+        "observation": [
+          "Demonstrates the stated objective using the provided materials.",
+          "Explains findings accurately with evidence."
+        ]
+      }
+    },
+    {
+      "id": "draft-geo-1",
+      "grade": "SHS1",
+      "subject": "Geography",
+      "topic": "Map skills",
+      "objective": "Interpret scale and contours",
+      "edition": null,
+      "strand": null,
+      "subStrand": null,
+      "standard": null,
+      "indicator": null,
+      "source": null,
+      "officialCatalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "sourceInspection": "catalogue-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "promotionStatus": "blocked",
+      "sourceNote": "Original subject-relevant draft; year-specific indicator fit not yet established.",
+      "questions": [
+        {
+          "id": "draft-geo-1-q1",
+          "stem": "On a 1:50,000 map, what ground distance does 2 cm represent?",
+          "options": [
+            "1 km",
+            "100 km",
+            "100 m"
+          ],
+          "answer": 0,
+          "explanation": "2 × 50,000 cm is 1 km."
+        },
+        {
+          "id": "draft-geo-1-q2",
+          "stem": "What do contour lines connect?",
+          "options": [
+            "Places of equal population",
+            "Points of equal elevation",
+            "Roads of equal length"
+          ],
+          "answer": 1,
+          "explanation": "Contours join points at equal height above a datum."
+        }
+      ],
+      "guidedTask": {
+        "title": "Map skills investigation",
+        "instructions": [
+          "Use a teacher-supplied map.",
+          "Measure two routes and convert to ground distances.",
+          "Compare route and straight-line distances."
+        ],
+        "observation": [
+          "Demonstrates the stated objective using the provided materials.",
+          "Explains findings accurately with evidence."
+        ]
+      }
+    },
+    {
+      "id": "draft-geo-2",
+      "grade": "SHS2",
+      "subject": "Geography",
+      "topic": "Weather and climate",
+      "objective": "Distinguish daily conditions from longer-term patterns",
+      "edition": null,
+      "strand": null,
+      "subStrand": null,
+      "standard": null,
+      "indicator": null,
+      "source": null,
+      "officialCatalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "sourceInspection": "catalogue-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "promotionStatus": "blocked",
+      "sourceNote": "Original subject-relevant draft; year-specific indicator fit not yet established.",
+      "questions": [
+        {
+          "id": "draft-geo-2-q1",
+          "stem": "Which example describes weather?",
+          "options": [
+            "A region usually has a wet season.",
+            "Rain fell in Kumasi this afternoon.",
+            "A location has a long-term annual temperature average."
+          ],
+          "answer": 1,
+          "explanation": "Weather refers to conditions at a specific time."
+        },
+        {
+          "id": "draft-geo-2-q2",
+          "stem": "Which evidence supports comparison of long-term rainfall patterns?",
+          "options": [
+            "One rainy-day photograph",
+            "One afternoon temperature",
+            "Comparable multi-year monthly records"
+          ],
+          "answer": 2,
+          "explanation": "Long-term records reveal typical patterns and variability."
+        }
+      ],
+      "guidedTask": {
+        "title": "Weather and climate investigation",
+        "instructions": [
+          "Plot supplied rainfall data for two locations.",
+          "Use matching axes.",
+          "Explain differences and limitations."
+        ],
+        "observation": [
+          "Demonstrates the stated objective using the provided materials.",
+          "Explains findings accurately with evidence."
+        ]
+      }
+    },
+    {
+      "id": "draft-geo-3",
+      "grade": "SHS3",
+      "subject": "Geography",
+      "topic": "Population and settlement",
+      "objective": "Interpret population density",
+      "edition": null,
+      "strand": null,
+      "subStrand": null,
+      "standard": null,
+      "indicator": null,
+      "source": null,
+      "officialCatalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "sourceInspection": "catalogue-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "promotionStatus": "blocked",
+      "sourceNote": "Original subject-relevant draft; year-specific indicator fit not yet established.",
+      "questions": [
+        {
+          "id": "draft-geo-3-q1",
+          "stem": "A district of 200 km² has 30,000 inhabitants. Find its average density.",
+          "options": [
+            "6,000,000 people/km²",
+            "0.0067 people/km²",
+            "150 people/km²"
+          ],
+          "answer": 2,
+          "explanation": "Population divided by area gives 150 people per square kilometre."
+        },
+        {
+          "id": "draft-geo-3-q2",
+          "stem": "Why can an average density hide local differences?",
+          "options": [
+            "People can cluster in settlements.",
+            "Everyone must be evenly distributed.",
+            "Land area cannot be measured."
+          ],
+          "answer": 0,
+          "explanation": "The average does not describe spatial variation."
+        }
+      ],
+      "guidedTask": {
+        "title": "Population and settlement investigation",
+        "instructions": [
+          "Use fictional district data.",
+          "Calculate three population densities.",
+          "Explain a limitation for service planning."
+        ],
+        "observation": [
+          "Demonstrates the stated objective using the provided materials.",
+          "Explains findings accurately with evidence."
+        ]
+      }
+    },
+    {
+      "id": "draft-rob-1",
+      "grade": "SHS1",
+      "subject": "Robotics",
+      "topic": "Robot systems",
+      "objective": "Distinguish sensors and actuators",
+      "edition": null,
+      "strand": null,
+      "subStrand": null,
+      "standard": null,
+      "indicator": null,
+      "source": null,
+      "officialCatalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "sourceInspection": "catalogue-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "promotionStatus": "blocked",
+      "sourceNote": "Original subject-relevant draft; year-specific indicator fit not yet established.",
+      "questions": [
+        {
+          "id": "draft-rob-1-q1",
+          "stem": "Which component measures distance from an obstacle?",
+          "options": [
+            "Distance sensor",
+            "Drive motor",
+            "Battery holder"
+          ],
+          "answer": 0,
+          "explanation": "A distance sensor supplies information about nearby objects."
+        },
+        {
+          "id": "draft-rob-1-q2",
+          "stem": "Which component turns a control signal into physical movement?",
+          "options": [
+            "Data label",
+            "Actuator",
+            "Mounting screw"
+          ],
+          "answer": 1,
+          "explanation": "Actuators produce physical action."
+        }
+      ],
+      "guidedTask": {
+        "title": "Robot systems investigation",
+        "instructions": [
+          "Draw a simulated robot block diagram.",
+          "Label sensor, controller and actuator.",
+          "Trace information through the system."
+        ],
+        "observation": [
+          "Demonstrates the stated objective using the provided materials.",
+          "Explains findings accurately with evidence."
+        ]
+      }
+    },
+    {
+      "id": "draft-rob-2",
+      "grade": "SHS2",
+      "subject": "Robotics",
+      "topic": "Conditional control",
+      "objective": "Apply conditional rules",
+      "edition": null,
+      "strand": null,
+      "subStrand": null,
+      "standard": null,
+      "indicator": null,
+      "source": null,
+      "officialCatalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "sourceInspection": "catalogue-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "promotionStatus": "blocked",
+      "sourceNote": "Original subject-relevant draft; year-specific indicator fit not yet established.",
+      "questions": [
+        {
+          "id": "draft-rob-2-q1",
+          "stem": "A simulated robot stops if it detects an obstacle. Which programming construct represents this decision?",
+          "options": [
+            "Comment only",
+            "Conditional statement",
+            "Unassigned variable name"
+          ],
+          "answer": 1,
+          "explanation": "A conditional chooses behaviour based on a condition."
+        },
+        {
+          "id": "draft-rob-2-q2",
+          "stem": "Why test values exactly at a robot's decision threshold?",
+          "options": [
+            "Thresholds never affect behaviour.",
+            "Testing eliminates safety design.",
+            "They can expose comparison errors."
+          ],
+          "answer": 2,
+          "explanation": "Boundary tests check where behaviour changes."
+        }
+      ],
+      "guidedTask": {
+        "title": "Conditional control investigation",
+        "instructions": [
+          "Write pseudocode for a simulated stopping rule.",
+          "Test below, at and above the threshold.",
+          "Compare expected and simulated outputs."
+        ],
+        "observation": [
+          "Demonstrates the stated objective using the provided materials.",
+          "Explains findings accurately with evidence."
+        ]
+      }
+    },
+    {
+      "id": "draft-rob-3",
+      "grade": "SHS3",
+      "subject": "Robotics",
+      "topic": "Feedback",
+      "objective": "Evaluate control reliability",
+      "edition": null,
+      "strand": null,
+      "subStrand": null,
+      "standard": null,
+      "indicator": null,
+      "source": null,
+      "officialCatalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "sourceInspection": "catalogue-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "promotionStatus": "blocked",
+      "sourceNote": "Original subject-relevant draft; year-specific indicator fit not yet established.",
+      "questions": [
+        {
+          "id": "draft-rob-3-q1",
+          "stem": "A line-following robot adjusts steering after sensing a deviation. What is this?",
+          "options": [
+            "Permanent open-loop control",
+            "Random file storage",
+            "Feedback control"
+          ],
+          "answer": 2,
+          "explanation": "Feedback uses measurements to adjust control."
+        },
+        {
+          "id": "draft-rob-3-q2",
+          "stem": "How can reliability be assessed in a simulation?",
+          "options": [
+            "Repeat defined tests under varied conditions and record failures.",
+            "Delete failed tests.",
+            "Test once in ideal conditions."
+          ],
+          "answer": 0,
+          "explanation": "Varied repeated tests reveal limitations."
+        }
+      ],
+      "guidedTask": {
+        "title": "Feedback investigation",
+        "instructions": [
+          "Use a paper model or simulation.",
+          "Define three test conditions.",
+          "Propose and retest one improvement."
+        ],
+        "observation": [
+          "Demonstrates the stated objective using the provided materials.",
+          "Explains findings accurately with evidence."
+        ]
+      }
+    },
+    {
+      "id": "draft-eng-1",
+      "grade": "SHS1",
+      "subject": "Engineering",
+      "topic": "Requirements and constraints",
+      "objective": "Define measurable design criteria",
+      "edition": null,
+      "strand": null,
+      "subStrand": null,
+      "standard": null,
+      "indicator": null,
+      "source": null,
+      "officialCatalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "sourceInspection": "catalogue-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "promotionStatus": "blocked",
+      "sourceNote": "Original subject-relevant draft; year-specific indicator fit not yet established.",
+      "questions": [
+        {
+          "id": "draft-eng-1-q1",
+          "stem": "Which is a measurable requirement for a model bridge?",
+          "options": [
+            "Support a specified test load within a stated deflection limit.",
+            "Look attractive to everyone.",
+            "Be perfect always."
+          ],
+          "answer": 0,
+          "explanation": "A measurable criterion supports objective assessment."
+        },
+        {
+          "id": "draft-eng-1-q2",
+          "stem": "A model must cost at most GH₵20. What is this?",
+          "options": [
+            "Strength measurement",
+            "Cost constraint",
+            "Material type"
+          ],
+          "answer": 1,
+          "explanation": "A budget constrains choices."
+        }
+      ],
+      "guidedTask": {
+        "title": "Requirements and constraints investigation",
+        "instructions": [
+          "Specify requirements for a paper bridge.",
+          "List constraints.",
+          "Compare two sketches against the criteria."
+        ],
+        "observation": [
+          "Demonstrates the stated objective using the provided materials.",
+          "Explains findings accurately with evidence."
+        ]
+      }
+    },
+    {
+      "id": "draft-eng-2",
+      "grade": "SHS2",
+      "subject": "Engineering",
+      "topic": "Mechanisms",
+      "objective": "Apply the moment relationship",
+      "edition": null,
+      "strand": null,
+      "subStrand": null,
+      "standard": null,
+      "indicator": null,
+      "source": null,
+      "officialCatalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "sourceInspection": "catalogue-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "promotionStatus": "blocked",
+      "sourceNote": "Original subject-relevant draft; year-specific indicator fit not yet established.",
+      "questions": [
+        {
+          "id": "draft-eng-2-q1",
+          "stem": "A perpendicular 10 N force acts 0.3 m from a pivot. Find its moment.",
+          "options": [
+            "30 N m",
+            "3 N m",
+            "0.03 N m"
+          ],
+          "answer": 1,
+          "explanation": "Moment is force times perpendicular distance."
+        },
+        {
+          "id": "draft-eng-2-q2",
+          "stem": "Why may a longer lever arm reduce the force required for the same moment?",
+          "options": [
+            "The load loses mass.",
+            "Energy conservation ceases.",
+            "A smaller force can act at a greater distance."
+          ],
+          "answer": 2,
+          "explanation": "Force is inversely related to arm length for fixed moment."
+        }
+      ],
+      "guidedTask": {
+        "title": "Mechanisms investigation",
+        "instructions": [
+          "Use a labelled lever diagram.",
+          "Calculate moments for two distances.",
+          "Explain the force-distance trade-off."
+        ],
+        "observation": [
+          "Demonstrates the stated objective using the provided materials.",
+          "Explains findings accurately with evidence."
+        ]
+      }
+    },
+    {
+      "id": "draft-eng-3",
+      "grade": "SHS3",
+      "subject": "Engineering",
+      "topic": "Prototype evaluation",
+      "objective": "Evaluate and revise design using evidence",
+      "edition": null,
+      "strand": null,
+      "subStrand": null,
+      "standard": null,
+      "indicator": null,
+      "source": null,
+      "officialCatalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "sourceInspection": "catalogue-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "promotionStatus": "blocked",
+      "sourceNote": "Original subject-relevant draft; year-specific indicator fit not yet established.",
+      "questions": [
+        {
+          "id": "draft-eng-3-q1",
+          "stem": "Two prototypes meet a load target but one uses less material. What else should be checked?",
+          "options": [
+            "Whether its name is longer.",
+            "Whether testing can stop immediately.",
+            "Whether it meets other safety and performance requirements."
+          ],
+          "answer": 2,
+          "explanation": "Selection must consider all relevant requirements."
+        },
+        {
+          "id": "draft-eng-3-q2",
+          "stem": "Why retain a record of a failed prototype test?",
+          "options": [
+            "It provides evidence for improving the design.",
+            "It proves no design can succeed.",
+            "It must be hidden."
+          ],
+          "answer": 0,
+          "explanation": "Failures reveal limitations that can guide iteration."
+        }
+      ],
+      "guidedTask": {
+        "title": "Prototype evaluation investigation",
+        "instructions": [
+          "Review fictional prototype results.",
+          "Rank against agreed criteria.",
+          "Recommend a revision and define its test."
+        ],
+        "observation": [
+          "Demonstrates the stated objective using the provided materials.",
+          "Explains findings accurately with evidence."
+        ]
+      }
+    },
+    {
+      "id": "draft-dct-1",
+      "grade": "SHS1",
+      "subject": "Design Communication Technology",
+      "topic": "Technical drawing",
+      "objective": "Interpret orthographic views and dimensions",
+      "edition": null,
+      "strand": null,
+      "subStrand": null,
+      "standard": null,
+      "indicator": null,
+      "source": null,
+      "officialCatalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "sourceInspection": "catalogue-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "promotionStatus": "blocked",
+      "sourceNote": "Original subject-relevant draft; year-specific indicator fit not yet established.",
+      "questions": [
+        {
+          "id": "draft-dct-1-q1",
+          "stem": "Which orthographic view shows an object directly from above?",
+          "options": [
+            "Top view",
+            "Front view",
+            "Side view"
+          ],
+          "answer": 0,
+          "explanation": "The top view represents the object from above."
+        },
+        {
+          "id": "draft-dct-1-q2",
+          "stem": "Why add dimensions to a technical drawing?",
+          "options": [
+            "To decorate the border.",
+            "To communicate measurable sizes.",
+            "To replace all units."
+          ],
+          "answer": 1,
+          "explanation": "Dimensions support interpretation and manufacture."
+        }
+      ],
+      "guidedTask": {
+        "title": "Technical drawing investigation",
+        "instructions": [
+          "Sketch front, top and side views of a block.",
+          "Annotate dimensions in millimetres.",
+          "Ask a partner to interpret them."
+        ],
+        "observation": [
+          "Demonstrates the stated objective using the provided materials.",
+          "Explains findings accurately with evidence."
+        ]
+      }
+    },
+    {
+      "id": "draft-dct-2",
+      "grade": "SHS2",
+      "subject": "Design Communication Technology",
+      "topic": "Scale and representation",
+      "objective": "Apply scale and compare representations",
+      "edition": null,
+      "strand": null,
+      "subStrand": null,
+      "standard": null,
+      "indicator": null,
+      "source": null,
+      "officialCatalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "sourceInspection": "catalogue-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "promotionStatus": "blocked",
+      "sourceNote": "Original subject-relevant draft; year-specific indicator fit not yet established.",
+      "questions": [
+        {
+          "id": "draft-dct-2-q1",
+          "stem": "A 120 mm object is drawn at 1:2. How long is its drawing?",
+          "options": [
+            "240 mm",
+            "60 mm",
+            "120 mm"
+          ],
+          "answer": 1,
+          "explanation": "The drawing length is half the actual length."
+        },
+        {
+          "id": "draft-dct-2-q2",
+          "stem": "Which drawing represents three dimensions in a single view?",
+          "options": [
+            "Blank title block",
+            "Unrelated number list",
+            "Isometric drawing"
+          ],
+          "answer": 2,
+          "explanation": "An isometric drawing shows three dimensions in one representation."
+        }
+      ],
+      "guidedTask": {
+        "title": "Scale and representation investigation",
+        "instructions": [
+          "Draw a container at a stated scale.",
+          "Produce orthographic and isometric views.",
+          "Check dimensions and explain each view's purpose."
+        ],
+        "observation": [
+          "Demonstrates the stated objective using the provided materials.",
+          "Explains findings accurately with evidence."
+        ]
+      }
+    },
+    {
+      "id": "draft-dct-3",
+      "grade": "SHS3",
+      "subject": "Design Communication Technology",
+      "topic": "Design revision",
+      "objective": "Communicate changes using annotations",
+      "edition": null,
+      "strand": null,
+      "subStrand": null,
+      "standard": null,
+      "indicator": null,
+      "source": null,
+      "officialCatalogue": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "sourceInspection": "catalogue-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "promotionStatus": "blocked",
+      "sourceNote": "Original subject-relevant draft; year-specific indicator fit not yet established.",
+      "questions": [
+        {
+          "id": "draft-dct-3-q1",
+          "stem": "Why include a revision identifier on an updated drawing?",
+          "options": [
+            "To make old drawings automatically correct.",
+            "To replace dimensions.",
+            "To distinguish it from previous versions."
+          ],
+          "answer": 2,
+          "explanation": "Revision identifiers support version control."
+        },
+        {
+          "id": "draft-dct-3-q2",
+          "stem": "Which note clearly communicates a design change?",
+          "options": [
+            "Increase opening width from 40 mm to 50 mm.",
+            "Make it different somehow.",
+            "Use a nicer shape."
+          ],
+          "answer": 0,
+          "explanation": "Specific measurements make a change interpretable."
+        }
+      ],
+      "guidedTask": {
+        "title": "Design revision investigation",
+        "instructions": [
+          "Review a fictional design change.",
+          "Create an annotated revision.",
+          "Have a partner identify what changed."
+        ],
+        "observation": [
+          "Demonstrates the stated objective using the provided materials.",
+          "Explains findings accurately with evidence."
+        ]
+      }
+    }
+  ]
+}

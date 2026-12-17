@@ -51,6 +51,29 @@ export async function getEngagementReminders(
       : Promise.resolve([]),
   ]);
 
+  // Use existing consent, cooldown and deduplication in the reminder dispatcher.
+  // Never send proactive school-practice reminders to minors or unverified ages.
+  if (isAdult) {
+    const due = await ctx.db.query("gigaLearnProgress")
+      .withIndex("by_user_topic", q => q.eq("userId", user.email)
+        .gte("topicKey", "nacca-item-v1/").lt("topicKey", "nacca-item-v10"))
+      .filter(q => q.and(q.neq(q.field("lastAssessedAt"), undefined),
+        q.lte(q.field("lastAssessedAt"), now - THREE_DAYS_MS)))
+      .first();
+    if (due) {
+      reminders.push({
+        key: "curriculum-revision-" + due._id + "-" + due.lastAssessedAt,
+        category: "learning",
+        title: "Your GigaLearn revision is ready",
+        lead: "You have a curriculum practice activity ready to revisit. Review at your own pace.",
+        ctaLabel: "Open GigaLearn",
+        ctaPath: "/gigalearn/",
+        bullets: ["Use My path to revisit your curriculum practice and explanations."],
+        subjectLine: "A gentle reminder to revise with GigaLearn",
+      });
+    }
+  }
+
   if (activeCourse) {
     reminders.push({
       key: `course-${activeCourse._id}-${activeCourse.updatedAt}`,
