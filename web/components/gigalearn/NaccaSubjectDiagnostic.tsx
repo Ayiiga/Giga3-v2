@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useMutation } from "convex/react";
 import { api } from "convex/_generated/api";
 import { getSessionToken } from "@/lib/auth";
@@ -17,8 +17,9 @@ export function NaccaSubjectDiagnostic({level,subject,onReview}:{level:string;su
   const [selected,setSelected]=useState<number|null>(null);
   const [owner,setOwner]=useState<string|null>(null);
   const [sync,setSync]=useState<"local"|"pending"|"synced">("local");
-  const saving=useRef(false);
-  const [busy,setBusy]=useState(false);
+  const submitted=useRef(new Set<string>());
+  const running=useRef(false);
+  const retryRequested=useRef(false);
   const narration=useFoundationNarration();
   const submit=useMutation(api.gigaLearnProgress.syncCurriculumAnswers);
   useEffect(()=>{
@@ -26,34 +27,50 @@ export function NaccaSubjectDiagnostic({level,subject,onReview}:{level:string;su
     refresh();window.addEventListener("storage",refresh);window.addEventListener("focus",refresh);
     return()=>{window.removeEventListener("storage",refresh);window.removeEventListener("focus",refresh);};
   },[]);
-  useEffect(()=>{setIndex(0);setAnswers({});setSelected(null);setSync("local");},[owner]);
+  useEffect(()=>{submitted.current.clear();setIndex(0);setAnswers({});setSelected(null);setSync("local");},[owner]);
   const item=items[index];
   const activeOwner=owner!==null&&owner===curriculumHistoryKey();
   const results=subjectDiagnosticSummary(items,answers);
   const answered=results.filter(r=>r.answered).length;
   const correct=results.filter(r=>r.correct).length;
-  const save=async()=>{
-    if(!item||selected===null||!activeOwner||saving.current)return;
-    saving.current=true;setBusy(true);
+  const flush=useCallback(async()=>{
+    retryRequested.current=true;
+    if(running.current)return;
+    running.current=true;
+    try{
+      while(retryRequested.current){
+        retryRequested.current=false;
+        const key=curriculumHistoryKey();
+        const sessionToken=getSessionToken();
+        if(!key||!sessionToken)continue;
+        setSync("pending");
+        if(!navigator.onLine)continue;
+        try{
+          const local=readCurriculumAnswers(key);
+          for(let i=0;i<local.length;i+=50){
+            if(key!==curriculumHistoryKey()||sessionToken!==getSessionToken())break;
+            await submit({sessionToken,answers:local.slice(i,i+50).map(a=>({itemId:a.itemId,selected:a.selected,at:a.at}))});
+          }
+          if(key===curriculumHistoryKey()&&sessionToken===getSessionToken()&&!retryRequested.current)setSync("synced");
+        }catch{/* Retry when a connection returns or another answer is saved. */}
+      }
+    }finally{running.current=false;}
+  },[submit]);
+  useEffect(()=>{if(owner)void flush();},[owner,answers,flush]);
+  useEffect(()=>{
+    const retry=()=>void flush();
+    window.addEventListener("online",retry);window.addEventListener("focus",retry);
+    return()=>{window.removeEventListener("online",retry);window.removeEventListener("focus",retry);};
+  },[flush]);
+  const save=()=>{
+    if(!item||selected===null||!activeOwner||submitted.current.has(item.id))return;
+    submitted.current.add(item.id);
     narration.stop();
     const event={mapping:item.mapping,itemId:item.id,selected,at:Date.now()};
     recordCurriculumAnswer(owner,event);
     setAnswers(old=>({...old,[item.id]:selected}));
     setSelected(null);setIndex(i=>i+1);
-    const sessionToken=getSessionToken();
-    if(sessionToken&&owner===curriculumHistoryKey()){
-      setSync("pending");
-      try{
-        if(!navigator.onLine)return;
-        const local=readCurriculumAnswers(owner);
-        for(let i=0;i<local.length;i+=50){
-          if(owner!==curriculumHistoryKey()||sessionToken!==getSessionToken())return;
-          await submit({sessionToken,answers:local.slice(i,i+50).map(a=>({itemId:a.itemId,selected:a.selected,at:a.at}))});
-        }
-        if(owner===curriculumHistoryKey())setSync("synced");
-      }catch{/* retained for the existing curriculum retry flow */}
-      finally{saving.current=false;setBusy(false);}
-    }else {saving.current=false;setBusy(false);}
+    if(getSessionToken())setSync("pending");
   };
   return <section className="space-y-3 rounded-2xl border border-border p-4" aria-label="Subject diagnostic">
     <h4 className="text-lg font-bold">{level} · {subject}</h4>
@@ -65,7 +82,7 @@ export function NaccaSubjectDiagnostic({level,subject,onReview}:{level:string;su
       {item.audio&&<button type="button" className={control} onClick={()=>void narration.toggle(item.audio!)}>{narration.playing?"Stop audio":"Hear the word"}</button>}
       {narration.audioError&&<p className="text-xs">Ask a teacher or caregiver to read aloud.</p>}
       <div className="grid gap-2 sm:grid-cols-2">{item.options.map((option,i)=><button type="button" key={i} className={control} aria-pressed={selected===i} disabled={!activeOwner} onClick={()=>setSelected(i)}>{option}</button>)}</div>
-      <button type="button" className={control+" gigalearn-control--primary"} disabled={selected===null||!activeOwner||busy} onClick={()=>void save()}>Save answer and continue</button>
+      <button type="button" className={control+" gigalearn-control--primary"} disabled={selected===null||!activeOwner} onClick={save}>Save answer and continue</button>
     </>: <div className="space-y-3">
       <h5 className="font-semibold">Screening result: {correct}/{answered}</h5>
       <p className="text-xs">{sync==="synced"?"Account progress synced":sync==="pending"?"Saved locally; account sync pending":"Local progress"}</p>
@@ -75,7 +92,7 @@ export function NaccaSubjectDiagnostic({level,subject,onReview}:{level:string;su
         <p>{r.item.explanation}</p>
         <button type="button" className={control} onClick={()=>onReview(r.item.mapping)}>Practise this indicator</button>
       </li>)}</ul>
-      <button type="button" className={control} onClick={()=>{setIndex(0);setAnswers({});setSelected(null);}}>Restart screening</button>
+      <button type="button" className={control} onClick={()=>{submitted.current.clear();setIndex(0);setAnswers({});setSelected(null);}}>Restart screening</button>
     </div>}
   </section>;
 }
