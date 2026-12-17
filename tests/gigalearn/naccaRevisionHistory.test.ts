@@ -30,3 +30,11 @@ describe("curriculum revision history",()=>{
     expect(readCurriculumAnswers()).toHaveLength(1);
   });
 });
+
+it("merges newer cross-device evidence and keeps the newest local answer", () => {
+  const remote = [{itemId:"housefly-1",correct:true,at:now-1000}];
+  expect(curriculumRevision("housefly",[],now,remote)[0]).toMatchObject({correct:true,due:false});
+  const local=[{mapping:"housefly" as const,itemId:"housefly-1",selected:0,at:now}];
+  expect(curriculumRevision("housefly",local,now,remote)[0]).toMatchObject({correct:false,due:true});
+  expect(curriculumRevision("housefly",local,now,[{...remote[0]!,at:now}])[0]).toMatchObject({correct:true,due:false});
+});
