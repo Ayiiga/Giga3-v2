@@ -43,7 +43,7 @@ describe("JHS curriculum expansion", () => {
       expect(nextPilotItem(key, [{ id: middle.id, correct: true }], true)?.difficulty).toBe(3);
       expect(nextPilotItem(key, [{ id: middle.id, correct: false }], true)?.difficulty).toBe(1);
     }
-    expect(naccaPilotItems).toHaveLength(48);
+    expect(naccaPilotItems).toHaveLength(72);
   });
   it("treats coincident indicator numbers in different subjects as separate mappings", () => {
     expect(naccaPilotStandards.grasshopper.subject).toBe("Science");
@@ -63,4 +63,12 @@ describe("additional JHS curriculum topics", () => {
       expect(nextPilotItem(key,[{id:mid.id,correct:false}],true)?.difficulty).toBe(1);
     }
   });
+});
+
+it("includes all six Basic 1 phonics indicators under B1.2.2.1", () => {
+  const mappings = Object.values(naccaPilotStandards).filter(m=>m.standard==="B1.2.2.1");
+  expect(mappings.map(m=>m.indicator).sort()).toEqual(Array.from({length:6},(_,i)=>"B1.2.2.1."+(i+1)));
+  for (const key of ["oralBlend","oralSegment","soundChange","spellSound","blend","segment","decode","rhyme"] as const) {
+    expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2,3]);
+  }
 });
