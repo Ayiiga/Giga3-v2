@@ -19,7 +19,7 @@ describe("subject-wide curriculum diagnostic",()=>{
     expect(summary.map(row=>[row.answered,row.correct])).toEqual([[true,true],[false,false]]);
   });
   it("keeps teacher-observed activities linked to known indicators",()=>{
-    expect(guidedCurriculumTasks).toHaveLength(243);
+    expect(guidedCurriculumTasks).toHaveLength(261);
     for(const task of guidedCurriculumTasks){
       expect(naccaPilotStandards[task.mapping].source).toContain("#page=");
       expect(task.instructions.length).toBeGreaterThan(1);
@@ -38,7 +38,7 @@ it("screens all seventeen currently available Basic 7 Computing indicators",()=>
 
 it("screens available Basic 8 and 9 Computing indicators separately",()=>{
  expect(subjectDiagnosticItems("Basic 8","Computing")).toHaveLength(7);
- expect(subjectDiagnosticItems("Basic 9","Computing")).toHaveLength(4);
+ expect(subjectDiagnosticItems("Basic 9","Computing")).toHaveLength(10);
 });
 
 it("screens the five available Basic 7 RME indicators",()=>{
@@ -63,3 +63,5 @@ it("screens thirty-five available Basic 8 Science indicators",()=>{expect(subjec
 it("screens twenty-two available Basic 9 Science indicators",()=>{expect(subjectDiagnosticItems("Basic 9","Science")).toHaveLength(22);});
 
 it("screens the newly mapped primary grade-subject groups",()=>{expect(subjectDiagnosticItems("Basic 1","Science")).toHaveLength(8);expect(subjectDiagnosticItems("Basic 2","Science")).toHaveLength(4);expect(subjectDiagnosticItems("Basic 3","Science")).toHaveLength(5);expect(subjectDiagnosticItems("Basic 4","Mathematics")).toHaveLength(9);});
+
+it("screens the new subject coverage",()=>{expect(subjectDiagnosticItems("Basic 7","Social Studies")).toHaveLength(1);expect(subjectDiagnosticItems("Basic 8","Social Studies")).toHaveLength(1);expect(subjectDiagnosticItems("Basic 9","Social Studies")).toHaveLength(1);expect(subjectDiagnosticItems("Basic 8","Mathematics")).toHaveLength(3);expect(subjectDiagnosticItems("Basic 8","Religious and Moral Education")).toHaveLength(3);expect(subjectDiagnosticItems("SHS 1","English Language")).toHaveLength(3);});

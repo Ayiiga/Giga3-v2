@@ -47,7 +47,7 @@ describe("JHS curriculum expansion", () => {
       expect(nextPilotItem(key, [{ id: middle.id, correct: true }], true)?.difficulty).toBe(3);
       expect(nextPilotItem(key, [{ id: middle.id, correct: false }], true)?.difficulty).toBe(1);
     }
-    expect(naccaPilotItems).toHaveLength(1000);
+    expect(naccaPilotItems).toHaveLength(1036);
   });
   it("treats coincident indicator numbers in different subjects as separate mappings", () => {
     expect(naccaPilotStandards.grasshopper.subject).toBe("Science");
@@ -145,7 +145,7 @@ it("includes Basic 7 Computing practice for seventeen distinct indicators",()=>{
 
 it("maps eleven Basic 8 and 9 Computing indicators to graduated questions",()=>{
  const keys=Object.keys(naccaPilotStandards).filter(k=>/^c[89]/.test(k)) as (keyof typeof naccaPilotStandards)[];
- expect(keys).toHaveLength(11);
+ expect(keys).toHaveLength(17);
  for(const key of keys){
    expect(naccaPilotStandards[key].subject).toBe("Computing");
    expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2,3]);
@@ -172,7 +172,7 @@ it("covers 79 newly mapped lower-primary mathematics indicators with unique prac
  expect(keys).toHaveLength(79);
  expect(new Set(keys.map(k=>naccaPilotStandards[k].indicator)).size).toBe(79);
  expect(keys.every(k=>naccaPilotStandards[k].subject==="Mathematics"&&pilotItemsFor(k).length>=2)).toBe(true);
- expect(Object.keys(naccaPilotStandards)).toHaveLength(389);
+ expect(Object.keys(naccaPilotStandards)).toHaveLength(407);
  expect(new Set(naccaPilotItems.map(q=>q.stem)).size).toBe(naccaPilotItems.length);
 });
 
@@ -203,3 +203,5 @@ it("covers eighteen further Basic 8 Science indicators with two distinct questio
 it("covers twenty-one additional Basic 9 Science indicators with graduated original questions",()=>{const keys=Object.keys(naccaPilotStandards).filter(k=>k.startsWith("sc9")) as (keyof typeof naccaPilotStandards)[];expect(keys).toHaveLength(21);for(const key of keys){expect(naccaPilotStandards[key].subject).toBe("Science");expect(naccaPilotStandards[key].level).toBe("Basic 9");expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2,3]);}});
 
 it("covers initial lower-primary science and Basic 4 mathematics gaps",()=>{for(const [prefix,count,level,subject] of [["sc1",8,"Basic 1","Science"],["sc2",4,"Basic 2","Science"],["sc3",5,"Basic 3","Science"],["m4",9,"Basic 4","Mathematics"]] as const){const keys=Object.keys(naccaPilotStandards).filter(k=>k.startsWith(prefix)) as (keyof typeof naccaPilotStandards)[];expect(keys).toHaveLength(count);for(const key of keys){expect(naccaPilotStandards[key].level).toBe(level);expect(naccaPilotStandards[key].subject).toBe(subject);expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2]);}}});
+
+it("maps eighteen additional priority indicators with distinct graded practice",()=>{for(const key of ["ss7Sanitation","ss8Water","ss9Air","r8Creation","r8Values","r8Naming","c9WordImages","c9SmartArt","c9WordMedia","c9SlideImages","c9SlideMotion","c9SlideData","j8PlaceLarge","j8SkipLarge","j8CompareLarge","shs1ShortVowels","shs1LongVowels","shs1Consonants"] as const){expect(naccaPilotStandards[key].source).toContain("#page=");expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2]);}});
