@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {linearSearchStep,searchRounds} from "../../web/lib/gigalearn/naccaComputingGames";
+import {linearSearchStep,searchRounds,binaryCardValue,binaryTargets} from "../../web/lib/gigalearn/naccaComputingGames";
 describe("linear search laboratory",()=>{
  it("stops at the first matching value",()=>{
    expect(linearSearchStep([8,3,12,5],12,2)).toEqual({status:"searching",index:-1,comparisons:2});
@@ -15,4 +15,12 @@ describe("linear search laboratory",()=>{
    expect(searchRounds.some(r=>linearSearchStep(r.values,r.target,r.values.length).status==="not-found")).toBe(true);
    expect(searchRounds.some(r=>linearSearchStep(r.values,r.target,r.values.length).status==="found")).toBe(true);
  });
+});
+
+it("converts every four-bit representation correctly",()=>{
+ for(let value=0;value<16;value++){
+   const bits=[8,4,2,1].map(weight=>(value&weight)!==0);
+   expect(binaryCardValue(bits)).toBe(value);
+ }
+ expect(binaryTargets.every(n=>n>=0&&n<16)).toBe(true);
 });
