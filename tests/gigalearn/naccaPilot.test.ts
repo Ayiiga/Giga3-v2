@@ -47,7 +47,7 @@ describe("JHS curriculum expansion", () => {
       expect(nextPilotItem(key, [{ id: middle.id, correct: true }], true)?.difficulty).toBe(3);
       expect(nextPilotItem(key, [{ id: middle.id, correct: false }], true)?.difficulty).toBe(1);
     }
-    expect(naccaPilotItems).toHaveLength(204);
+    expect(naccaPilotItems).toHaveLength(237);
   });
   it("treats coincident indicator numbers in different subjects as separate mappings", () => {
     expect(naccaPilotStandards.grasshopper.subject).toBe("Science");
@@ -112,4 +112,15 @@ it("distinguishes repeated SHS indicator identifiers by content standard",()=>{
   expect(naccaPilotStandards.shs2Surds.indicator).toBe(naccaPilotStandards.shs2Modulo.indicator);
   expect(naccaPilotStandards.shs2Surds.standard).not.toBe(naccaPilotStandards.shs2Modulo.standard);
   for(const key of keys)expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2,3]);
+});
+
+it("preserves SHS3 General Science mappings and separates repeated indicator numbers",()=>{
+  const keys=["s3Air","s3CarbonDioxide","s3Oxygen","s3CNS","s3PNS","s3Autonomic","s3Impulse","s3Skeleton","s3Muscle","s3Light","s3Optics"] as const;
+  for(const key of keys){
+    expect(naccaPilotStandards[key].level).toBe("SHS 3");
+    expect(naccaPilotStandards[key].subject).toBe("General Science");
+    expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2,3]);
+  }
+  expect(naccaPilotStandards.s3CNS.indicator).toBe(naccaPilotStandards.s3Skeleton.indicator);
+  expect(naccaPilotStandards.s3CNS.standard).not.toBe(naccaPilotStandards.s3Skeleton.standard);
 });
