@@ -43,7 +43,7 @@ describe("JHS curriculum expansion", () => {
       expect(nextPilotItem(key, [{ id: middle.id, correct: true }], true)?.difficulty).toBe(3);
       expect(nextPilotItem(key, [{ id: middle.id, correct: false }], true)?.difficulty).toBe(1);
     }
-    expect(naccaPilotItems).toHaveLength(30);
+    expect(naccaPilotItems).toHaveLength(48);
   });
   it("treats coincident indicator numbers in different subjects as separate mappings", () => {
     expect(naccaPilotStandards.grasshopper.subject).toBe("Science");
@@ -51,5 +51,16 @@ describe("JHS curriculum expansion", () => {
     expect(pilotResult("water", [{id:"sum7-1",correct:true}]).total).toBe(0);
     expect(naccaPilotStandards.water.source).toContain("SCIENCE.pdf#page=44");
     expect(naccaPilotStandards.summary8.source).toContain("ENGLISH-LANGUAGE.pdf#page=85");
+  });
+});
+
+describe("additional JHS curriculum topics", () => {
+  it("covers six new indicators with three graduated original questions each", () => {
+    for (const key of ["waterImportance","housefly","flyPrevention","textEvidence","nouns","pronouns"] as const) {
+      expect(pilotItemsFor(key).map(q => q.difficulty)).toEqual([1,2,3]);
+      const mid = pilotItemsFor(key)[1]!;
+      expect(nextPilotItem(key,[{id:mid.id,correct:true}],true)?.difficulty).toBe(3);
+      expect(nextPilotItem(key,[{id:mid.id,correct:false}],true)?.difficulty).toBe(1);
+    }
   });
 });
