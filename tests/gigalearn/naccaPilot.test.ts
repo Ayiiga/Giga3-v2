@@ -47,7 +47,7 @@ describe("JHS curriculum expansion", () => {
       expect(nextPilotItem(key, [{ id: middle.id, correct: true }], true)?.difficulty).toBe(3);
       expect(nextPilotItem(key, [{ id: middle.id, correct: false }], true)?.difficulty).toBe(1);
     }
-    expect(naccaPilotItems).toHaveLength(132);
+    expect(naccaPilotItems).toHaveLength(183);
   });
   it("treats coincident indicator numbers in different subjects as separate mappings", () => {
     expect(naccaPilotStandards.grasshopper.subject).toBe("Science");
@@ -95,4 +95,13 @@ it("covers each Basic 2 and Basic 3 phonics standard B2/B3.2.2.1 with graduated 
  for(const key of ["b2Blend","b2Decode","b2Structure","b2Rhyme","b2Digraph","b3Spell","b3Decode","b3Structure","b3Rhyme","b3Digraph","b3Diphthong","b3Cluster"] as const){
    expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2,3]);
  }
+});
+
+it("includes Basic 5 data and Basic 6 number indicators with graduated practice",()=>{
+  for(const key of ["b5DataOrigins","b5MediaData","b5DoubleBars","b6Model","b6Words","b6NumberChart","b6Compare"] as const){
+    expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,1,2,2,3,3]);
+  }
+  for(const key of ["b5Chance","b5DesignChance","b5ChanceTrials"] as const){
+    expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2,3]);
+  }
 });
