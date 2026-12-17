@@ -21,10 +21,10 @@ export function dailyLearningSummary(signals: readonly LearningSignal[], now = D
   const dates = new Set(activities.map(s => ghanaDay(s.at)));
   const current = activities.filter(s => ghanaDay(s.at) === today);
   const answered = current.filter(s => s.type === "quiz" || s.type === "practice" || s.type === "marking").length;
-  const reviewed = current.filter(s => s.type === "flashcard-review").length;
+  const strong = current.some(s => (s.type === "quiz" || s.type === "practice" || s.type === "marking") && (s.score ?? 0) >= 70);
   const missions = [
     { id: "practice", label: "Complete 3 scored practice activities", count: Math.min(3, answered), target: 3, destination: "learn" as const },
-    { id: "review", label: "Review a flashcard", count: Math.min(1, reviewed), target: 1, destination: "learn" as const },
+    { id: "strong", label: "Score 70% or more in a practice activity", count: strong ? 1 : 0, target: 1, destination: "learn" as const },
   ];
   let streak = 0;
   // A streak from yesterday stays active until the current day ends.
