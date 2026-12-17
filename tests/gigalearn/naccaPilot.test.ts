@@ -47,7 +47,7 @@ describe("JHS curriculum expansion", () => {
       expect(nextPilotItem(key, [{ id: middle.id, correct: true }], true)?.difficulty).toBe(3);
       expect(nextPilotItem(key, [{ id: middle.id, correct: false }], true)?.difficulty).toBe(1);
     }
-    expect(naccaPilotItems).toHaveLength(583);
+    expect(naccaPilotItems).toHaveLength(599);
   });
   it("treats coincident indicator numbers in different subjects as separate mappings", () => {
     expect(naccaPilotStandards.grasshopper.subject).toBe("Science");
@@ -172,6 +172,8 @@ it("covers 79 newly mapped lower-primary mathematics indicators with unique prac
  expect(keys).toHaveLength(79);
  expect(new Set(keys.map(k=>naccaPilotStandards[k].indicator)).size).toBe(79);
  expect(keys.every(k=>naccaPilotStandards[k].subject==="Mathematics"&&pilotItemsFor(k).length>=2)).toBe(true);
- expect(Object.keys(naccaPilotStandards)).toHaveLength(200);
+ expect(Object.keys(naccaPilotStandards)).toHaveLength(208);
  expect(new Set(naccaPilotItems.map(q=>q.stem)).size).toBe(naccaPilotItems.length);
 });
+
+it("maps the first eight Career Technology indicators",()=>{const keys=Object.keys(naccaPilotStandards).filter(k=>/^ct[789]/.test(k)) as (keyof typeof naccaPilotStandards)[];expect(keys).toHaveLength(8);for(const key of keys)expect(pilotItemsFor(key)).toHaveLength(2);});
