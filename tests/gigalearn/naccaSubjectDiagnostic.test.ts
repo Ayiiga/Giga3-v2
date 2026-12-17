@@ -19,7 +19,7 @@ describe("subject-wide curriculum diagnostic",()=>{
     expect(summary.map(row=>[row.answered,row.correct])).toEqual([[true,true],[false,false]]);
   });
   it("keeps teacher-observed activities linked to known indicators",()=>{
-    expect(guidedCurriculumTasks).toHaveLength(181);
+    expect(guidedCurriculumTasks).toHaveLength(208);
     for(const task of guidedCurriculumTasks){
       expect(naccaPilotStandards[task.mapping].source).toContain("#page=");
       expect(task.instructions.length).toBeGreaterThan(1);
@@ -55,3 +55,5 @@ it("screens twenty-one available Basic 4 Science indicators",()=>{expect(subject
 it("screens the twenty-one mapped Basic 5 Science indicators",()=>{expect(subjectDiagnosticItems("Basic 5","Science")).toHaveLength(21);});
 
 it("screens the twenty-four mapped Basic 6 Science indicators",()=>{expect(subjectDiagnosticItems("Basic 6","Science")).toHaveLength(24);});
+
+it("screens 31 currently mapped Basic 7 Science indicators",()=>{expect(subjectDiagnosticItems("Basic 7","Science")).toHaveLength(31);});
