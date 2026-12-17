@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { setAuthSession } from "../../web/lib/auth";
 import { curriculumHistoryKey, curriculumRevision, readCurriculumAnswers, recordCurriculumAnswer } from "../../web/lib/gigalearn/naccaRevisionHistory";
 const token=(email:string)=>`giga3.v1.${Buffer.from(JSON.stringify({email})).toString("base64url")}.signature`;
-const now=Date.parse("2026-12-17T12:00:00Z");
+const now=Date.now()-1000;
 beforeEach(()=>localStorage.clear());
 describe("curriculum revision history",()=>{
   it("schedules wrong answers now and correct answers after three days",()=>{
