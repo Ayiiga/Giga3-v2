@@ -7,7 +7,7 @@ import { getSessionToken } from "@/lib/auth";
 import { curriculumHistoryKey, readCurriculumAnswers, recordCurriculumAnswer, curriculumRevision, type CurriculumAnswer } from "@/lib/gigalearn/naccaRevisionHistory";
 import { NaccaSequenceGamePanel } from "./NaccaSequenceGamePanel";
 import { useFoundationNarration } from "./useFoundationNarration";
-import { naccaPilotStandards, nextPilotItem, pilotResult, pilotItemsFor, type PilotAttempt, type PilotKey } from "@/lib/gigalearn/naccaPilot";
+import { naccaPilotStandards, phonicsMappings, nextPilotItem, pilotResult, pilotItemsFor, type PilotAttempt, type PilotKey } from "@/lib/gigalearn/naccaPilot";
 
 const modes = [
   { id: "diagnostic", label: "Diagnostic assessment", adaptive: false },
@@ -16,7 +16,7 @@ const modes = [
   { id: "game", label: "Educational games", adaptive: false },
 ] as const;
 type Mode = typeof modes[number] & { mapping: PilotKey };
-const academicMappings = (Object.keys(naccaPilotStandards) as PilotKey[]).filter(k => k !== "sound" && k !== "alphabet");
+const academicMappings = (Object.keys(naccaPilotStandards) as PilotKey[]).filter(k => !phonicsMappings.includes(k) && k !== "alphabet");
 const button = "gigalearn-control min-h-12 px-3 py-2";
 const primary = button + " gigalearn-control--primary";
 
@@ -77,7 +77,7 @@ function Activity({ mode }: { mode: Mode }) {
       <fieldset className="space-y-3">
         <legend className="font-semibold">{q.stem}</legend>
         {q.audio && <><button type="button" className={primary} onClick={() => void narration.toggle(q.audio!)}>{narration.playing ? "Stop audio" : "Hear the word"}</button>
-          <p className="text-xs text-muted">Say the word with a teacher or caregiver. Listening and matching do not assess spoken pronunciation.</p></>}
+          <p className="text-xs text-muted">Say the word with a teacher or caregiver. Ask a teacher or caregiver to observe spoken sounds. This screen checks selected answers, not pronunciation.</p></>}
         <div className="grid gap-2 sm:grid-cols-2">
           {q.options.map((option,i) => <button key={option} type="button" className={button + " text-left"} aria-pressed={choice === i} disabled={choice !== null} onClick={() => setChoice(i)}>{option}</button>)}
         </div>
@@ -109,10 +109,11 @@ function Activity({ mode }: { mode: Mode }) {
 }
 
 export function NaccaLearningPilot({ initialMapping }: { initialMapping?: PilotKey }) {
-  const [modeId, setModeId] = useState<Mode["id"]>(() => initialMapping === "sound" ? "phonics" : initialMapping === "alphabet" ? "game" : "diagnostic");
+  const [modeId, setModeId] = useState<Mode["id"]>(() => initialMapping && phonicsMappings.includes(initialMapping) ? "phonics" : initialMapping === "alphabet" ? "game" : "diagnostic");
   const [academic, setAcademic] = useState<PilotKey>(() => initialMapping && academicMappings.includes(initialMapping) ? initialMapping : "number");
+  const [phonics,setPhonics] = useState<PilotKey>(() => initialMapping && phonicsMappings.includes(initialMapping) ? initialMapping : "sound");
   const selected = modes.find(m => m.id === modeId) ?? modes[0];
-  const mapping = modeId === "phonics" ? "sound" : modeId === "game" ? "alphabet" : academic;
+  const mapping = modeId === "phonics" ? phonics : modeId === "game" ? "alphabet" : academic;
   const mode: Mode = { ...selected, mapping };
   return <section className="space-y-3 rounded-3xl border border-accent/25 p-4" aria-labelledby="nacca-practice-heading">
     <h3 id="nacca-practice-heading" className="text-lg font-bold">Curriculum practice</h3>
@@ -123,6 +124,11 @@ export function NaccaLearningPilot({ initialMapping }: { initialMapping?: PilotK
     {(modeId === "diagnostic" || modeId === "adaptive") && <label className="block space-y-1 text-sm font-medium">Choose class and topic
       <select className="block min-h-12 w-full rounded-xl border border-border bg-card px-3 py-2" value={academic} onChange={e => setAcademic(e.target.value as PilotKey)}>
         {academicMappings.map(key => { const m = naccaPilotStandards[key]; return <option key={key} value={key}>{m.level} · {m.subject} · {m.objective}</option>; })}
+      </select>
+    </label>}
+    {modeId === "phonics" && <label className="block space-y-1 text-sm font-medium">Choose reading skill
+      <select className="block min-h-12 w-full rounded-xl border border-border bg-card px-3 py-2" value={phonics} onChange={e=>setPhonics(e.target.value as PilotKey)}>
+        {phonicsMappings.map(key => <option key={key} value={key}>{naccaPilotStandards[key].objective}</option>)}
       </select>
     </label>}
     {modeId === "game" ? <NaccaSequenceGamePanel /> : <Activity key={mode.id + ":" + mapping} mode={mode} />}
