@@ -17,9 +17,18 @@ export const naccaPilotStandards = {
   textEvidence: {"level":"Basic 7","subject":"English Language","strand":"Reading","subStrand":"Summarising","standard":"B7.2.2.2","indicator":"B7.2.2.2.1","objective":"Identify central claims and supporting textual evidence.","source":"https://nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=47","edition":"2020 (copyright 2021)"},
   nouns: {"level":"Basic 7","subject":"English Language","strand":"Grammar Usage","subStrand":"Grammar","standard":"B7.3.1.1","indicator":"B7.3.1.1.1","objective":"Classify nouns and use appropriate singular and plural forms.","source":"https://nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=48","edition":"2020 (copyright 2021)"},
   pronouns: {"level":"Basic 7","subject":"English Language","strand":"Grammar Usage","subStrand":"Grammar","standard":"B7.3.1.1","indicator":"B7.3.1.1.2","objective":"Choose pronouns that refer accurately to people and things.","source":"https://nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=48","edition":"2020 (copyright 2021)"},
+  oralBlend: {"level":"Basic 1","subject":"English Language","strand":"Reading","subStrand":"Pre-Reading Activities","standard":"B1.2.1.2","indicator":"B1.2.1.2.1","objective":"Combine two or three spoken sounds into one short word.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf#page=39","edition":"2019"},
+  oralSegment: {"level":"Basic 1","subject":"English Language","strand":"Reading","subStrand":"Pre-Reading Activities","standard":"B1.2.1.2","indicator":"B1.2.1.2.2","objective":"Separate a spoken word into its individual sounds.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf#page=40","edition":"2019"},
+  soundChange: {"level":"Basic 1","subject":"English Language","strand":"Reading","subStrand":"Pre-Reading Activities","standard":"B1.2.1.2","indicator":"B1.2.1.2.3","objective":"Change a sound in a word to make a new word.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf#page=40","edition":"2019"},
+  spellSound: {"level":"Basic 1","subject":"English Language","strand":"Reading","subStrand":"Phonics","standard":"B1.2.2.1","indicator":"B1.2.2.1.3","objective":"Connect simple spellings to spoken sounds.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf#page=42","edition":"2019"},
+  blend: {"level":"Basic 1","subject":"English Language","strand":"Reading","subStrand":"Phonics","standard":"B1.2.2.1","indicator":"B1.2.2.1.4","objective":"Combine sounds or syllables into words.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf#page=42","edition":"2019"},
+  segment: {"level":"Basic 1","subject":"English Language","strand":"Reading","subStrand":"Phonics","standard":"B1.2.2.1","indicator":"B1.2.2.1.5","objective":"Break familiar words into sound units and syllables.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf#page=43","edition":"2019"},
+  decode: {"level":"Basic 1","subject":"English Language","strand":"Reading","subStrand":"Phonics","standard":"B1.2.2.1","indicator":"B1.2.2.1.6","objective":"Read familiar words using letter-sound knowledge.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf#page=44","edition":"2019"},
+  rhyme: {"level":"Basic 1","subject":"English Language","strand":"Reading","subStrand":"Word Families, Rhyming Endings and Common Digraphs","standard":"B1.2.3.1","indicator":"B1.2.3.1.1","objective":"Use familiar word endings to read related words.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf#page=44","edition":"2019"},
 } as const;
 
 export type PilotKey = keyof typeof naccaPilotStandards;
+export const phonicsMappings: readonly PilotKey[] = ["sound","oralBlend","oralSegment","soundChange","spellSound","blend","segment","decode","rhyme"];
 export type PilotItem = { id: string; mapping: PilotKey; difficulty: 1 | 2 | 3; stem: string; options: readonly string[]; answer: number; explanation: string; audio?: string };
 const item = (id: string, mapping: PilotKey, difficulty: 1|2|3, stem: string, options: string[], answer: number, explanation: string, audio?: string): PilotItem =>
   ({ id, mapping, difficulty, stem, options, answer, explanation, ...(audio ? { audio } : {}) });
@@ -73,6 +82,30 @@ export const naccaPilotItems: readonly PilotItem[] = [
   item("pronouns-1","pronouns",1,"Ama and Esi are ready. Which pronoun can replace their names?",["She","They","It","He"],1,"They is a plural personal pronoun."),
   item("pronouns-2","pronouns",2,"Complete: The book belongs to me. It is ___.",["my","me","myself","mine"],3,"Mine is a possessive pronoun that stands independently."),
   item("pronouns-3","pronouns",3,"Choose the relative pronoun: The learner ___ explained the answer received praise.",["who","herself","them","whose"],0,"Who introduces the relative clause describing the learner."),
+  item("oral-blend-1","oralBlend",1,"Ask your partner to say the sounds for m and a and n separately. Blend them aloud. Which word did you make?",["man","mat","map"],0,"The three sounds join to make man."),
+  item("oral-blend-2","oralBlend",2,"Ask your partner to say the sounds for s, u and n. Join them aloud.",["sit","sun","sap"],1,"Blend the three sounds to say sun."),
+  item("oral-blend-3","oralBlend",3,"Ask your partner to say the sounds for f, i and sh. Join them into one word.",["fin","fit","fish"],2,"The letters sh represent one sound in fish."),
+  item("oral-segment-1","oralSegment",1,"Listen to 'map'. Say its sounds separately. How many sounds are there?",["2","3","4"],1,"Map has three sounds: m, a, p.","map"),
+  item("oral-segment-2","oralSegment",2,"Listen to 'shop'. Say each sound. Which sound comes first?",["s","p","sh"],2,"Shop starts with the sound represented by sh.","shop"),
+  item("oral-segment-3","oralSegment",3,"Listen to 'fish'. Say each sound. How many sounds do you hear?",["3","4","2"],0,"Fish contains f, i and sh: three sounds.","fish"),
+  item("sound-change-1","soundChange",1,"Say 'mat'. Change its first sound to s. Say the new word.",["map","sat","sit"],1,"Changing m to s makes sat.","mat"),
+  item("sound-change-2","soundChange",2,"Say 'pin'. Change the last sound to t. Say the new word.",["pan","pen","pit"],2,"Changing the final n sound to t makes pit.","pin"),
+  item("sound-change-3","soundChange",3,"Say 'at'. Add the m sound at the beginning. Say the new word.",["mat","tam","am"],0,"Adding m at the beginning makes mat.","at"),
+  item("spell-sound-1","spellSound",1,"Listen to the word 'tap'. Which spelling matches the sounds?",["top","tap","tip"],1,"The short a sound in tap matches the letter a.","tap"),
+  item("spell-sound-2","spellSound",2,"Listen to 'red'. Which letters match the word?",["r-a-d","r-i-d","r-e-d"],2,"Red is spelled r-e-d.","red"),
+  item("spell-sound-3","spellSound",3,"Listen to 'ship'. Which spelling begins with the correct sound?",["ship","sip","tip"],0,"The two letters sh represent the first sound in ship.","ship"),
+  item("blend-1","blend",1,"Read these letters with your partner: p - a - n. Blend their sounds.",["pin","pan","pen"],1,"Joining these sounds gives pan."),
+  item("blend-2","blend",2,"Read the two parts: rain + bow. Put them together.",["raincoat","bowrain","rainbow"],2,"Rain and bow form rainbow."),
+  item("blend-3","blend",3,"Read the two syllables: bas + ket. Put them together.",["basket","blanket","bucket"],0,"The two parts make basket."),
+  item("segment-1","segment",1,"Say 'cup' slowly. How many separate sounds do you hear?",["2","3","4"],1,"Cup has three sounds.","cup"),
+  item("segment-2","segment",2,"Say 'rabbit'. Clap its syllables. How many claps?",["3","1","2"],2,"Rabbit has two syllables: rab-bit.","rabbit"),
+  item("segment-3","segment",3,"Say 'sunset'. Which two parts make the word?",["sun + set","su + nset","suns + et"],0,"Sunset can be broken into sun and set.","sunset"),
+  item("decode-1","decode",1,"Sound out the word 'hen'. Which sentence uses that word?",["A hen lays eggs.","A pen writes.","A hat covers my head."],0,"Hen is the animal that can lay eggs."),
+  item("decode-2","decode",2,"Read: 'I see a red bus.' Which word names the vehicle?",["red","bus","see"],1,"Bus names the vehicle."),
+  item("decode-3","decode",3,"Read: 'The frog sits on a rock.' Which word names the animal?",["rock","sits","frog"],2,"Frog is the animal named in the sentence."),
+  item("rhyme-1","rhyme",1,"Say 'pin'. Which word has the same ending sound?",["fin","fan","fun"],0,"Pin and fin share the ending sound.","pin"),
+  item("rhyme-2","rhyme",2,"Say 'log'. Which word rhymes?",["leg","dog","dig"],1,"Log and dog share the ending sound.","log"),
+  item("rhyme-3","rhyme",3,"Which word belongs in the same rhyming family as 'cake'?",["cat","cap","lake"],2,"Cake and lake share the ending sound.","cake"),
 ];
 
 export const pilotItemsFor = (mapping: PilotKey) => naccaPilotItems.filter(q => q.mapping === mapping);
