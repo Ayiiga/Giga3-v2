@@ -19,7 +19,7 @@ describe("subject-wide curriculum diagnostic",()=>{
     expect(summary.map(row=>[row.answered,row.correct])).toEqual([[true,true],[false,false]]);
   });
   it("keeps teacher-observed activities linked to known indicators",()=>{
-    expect(guidedCurriculumTasks).toHaveLength(261);
+    expect(guidedCurriculumTasks).toHaveLength(270);
     for(const task of guidedCurriculumTasks){
       expect(naccaPilotStandards[task.mapping].source).toContain("#page=");
       expect(task.instructions.length).toBeGreaterThan(1);
@@ -71,3 +71,5 @@ it("includes new grade-subject diagnostic groups",()=>{expect(subjectDiagnosticI
 it("screens new French and SHS elective groups",()=>{expect(subjectDiagnosticItems("Basic 4","French")).toHaveLength(1);expect(subjectDiagnosticItems("Basic 5","French")).toHaveLength(1);expect(subjectDiagnosticItems("Basic 6","French")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 1","Government")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 2","Government")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 3","Government")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 1","Biology")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 2","Biology")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 3","Biology")).toHaveLength(1);});
 
 it("screens all newly mapped Physics grade groups and Basic 9 Mathematics",()=>{expect(subjectDiagnosticItems("SHS 1","Physics")).toHaveLength(4);expect(subjectDiagnosticItems("SHS 2","Physics")).toHaveLength(3);expect(subjectDiagnosticItems("SHS 3","Physics")).toHaveLength(3);expect(subjectDiagnosticItems("Basic 9","Mathematics")).toHaveLength(1);});
+
+it("screens nine newly mapped grade-subject groups",()=>{expect(subjectDiagnosticItems("Basic 7","Creative Arts and Design")).toHaveLength(1);expect(subjectDiagnosticItems("Basic 8","Creative Arts and Design")).toHaveLength(1);expect(subjectDiagnosticItems("Basic 9","Creative Arts and Design")).toHaveLength(1);expect(subjectDiagnosticItems("Basic 7","French")).toHaveLength(1);expect(subjectDiagnosticItems("Basic 8","French")).toHaveLength(1);expect(subjectDiagnosticItems("Basic 9","French")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 1","History")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 2","History")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 3","History")).toHaveLength(1);});
