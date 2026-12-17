@@ -60,16 +60,23 @@ function Activity({ mode }: { mode: Mode }) {
   const [attempts, setAttempts] = useState<PilotAttempt[]>([]);
   const [choice, setChoice] = useState<number | null>(null);
   const [retryMistakes, setRetryMistakes] = useState(false);
-  useEffect(() => {setAttempts([]);setChoice(null);setRetryMistakes(false);},[historyKey]);
-  const q = nextPilotItem(mode.mapping, attempts, mode.adaptive);
+  const [reviewIds,setReviewIds] = useState<string[] | null>(null);
+  useEffect(() => {setAttempts([]);setChoice(null);setRetryMistakes(false);setReviewIds(null);},[historyKey]);
+  const pool = pilotItemsFor(mode.mapping);
+  const q = reviewIds ? reviewIds.flatMap(id=>pool.filter(item=>item.id===id)).find(item=>!attempts.some(a=>a.id===item.id)) : nextPilotItem(mode.mapping, attempts, mode.adaptive);
   const mapping = naccaPilotStandards[mode.mapping];
   const result = pilotResult(mode.mapping, attempts);
-  const target = pilotItemsFor(mode.mapping).length;
+  const target = reviewIds ? reviewIds.length : pool.length;
   const ownsHistory = historyKey !== null && historyKey === curriculumHistoryKey();
   const revision = curriculumRevision(mode.mapping,ownsHistory ? history : [],Date.now(),ownsHistory && token === getSessionToken() ? remote ?? [] : []);
   const due = revision.filter(r => r.due);
   const guidedTask = guidedCurriculumTasks.find(task => task.mapping === mode.mapping);
-  function reset() { narration.stop(); setAttempts([]); setChoice(null); setRetryMistakes(false); }
+  function reset() { narration.stop(); setAttempts([]); setChoice(null); setRetryMistakes(false); setReviewIds(null); }
+  function startReview() {
+    if (!ownsHistory || !due.length) return;
+    narration.stop(); setAttempts([]); setChoice(null); setRetryMistakes(false);
+    setReviewIds(due.map(r=>r.item.id));
+  }
   return <section className="space-y-3 rounded-2xl border border-border p-4" aria-label={mode.label}>
     <p className="text-sm font-semibold">{mapping.level} · {mapping.subject}</p>
     <p className="text-xs text-muted">{mapping.strand} / {mapping.subStrand}</p>
@@ -77,7 +84,7 @@ function Activity({ mode }: { mode: Mode }) {
     <p className="text-sm">{mapping.objective}</p>
     <a className="text-sm underline" href={mapping.source} target="_blank" rel="noreferrer">NaCCA curriculum source ({mapping.edition})</a>
     <p className="text-xs text-muted" role="status">{syncStatus === "synced" ? "Progress synced to your account" : syncStatus === "syncing" ? "Syncing progress…" : syncStatus === "pending" ? "Saved locally — sync pending" : "Progress saved on this device"}</p>
-    {revision.length > 0 && <details className="rounded-xl border border-border p-3 text-sm"><summary className="cursor-pointer font-semibold">Your revision queue · {due.length} due</summary><p className="mt-2 text-xs text-muted">Incorrect answers are due now. Correct answers are scheduled for review after three days. Revision uses the latest recorded answer, including account-synced results. Not an official mastery score.</p><ul className="mt-2 space-y-2">{revision.map(r => <li key={r.item.id}><p>{r.item.stem}</p><p className="text-xs">{r.due ? "Review now" : "Next review: " + new Date(r.dueAt).toLocaleDateString("en-GB",{timeZone:"Africa/Accra"})}</p></li>)}</ul></details>}
+    {revision.length > 0 && <details className="rounded-xl border border-border p-3 text-sm"><summary className="cursor-pointer font-semibold">Your revision queue · {due.length} due</summary><p className="mt-2 text-xs text-muted">Incorrect answers are due now. Correct answers are scheduled for review after three days. Revision uses the latest recorded answer, including account-synced results. Not an official mastery score.</p>{due.length>0 && <button type="button" className={primary+" mt-2"} disabled={!ownsHistory || choice!==null || (attempts.length>0 && attempts.length<target)} onClick={startReview}>Practise due questions ({due.length})</button>}<ul className="mt-2 space-y-2">{revision.map(r => <li key={r.item.id}><p>{r.item.stem}</p><p className="text-xs">{r.due ? "Review now" : "Next review: " + new Date(r.dueAt).toLocaleDateString("en-GB",{timeZone:"Africa/Accra"})}</p></li>)}</ul></details>}
     {guidedTask && <details className="rounded-xl border border-border p-3 text-sm">
       <summary className="cursor-pointer font-semibold">Practical or oral activity: {guidedTask.title}</summary>
       <ol className="mt-2 list-decimal space-y-1 pl-5">{guidedTask.instructions.map(step=><li key={step}>{step}</li>)}</ol>
@@ -85,9 +92,10 @@ function Activity({ mode }: { mode: Mode }) {
       <ul className="mt-1 list-disc space-y-1 pl-5">{guidedTask.observation.map(step=><li key={step}>{step}</li>)}</ul>
       <p className="mt-2 text-xs text-muted">Discuss the learner's performance. This activity does not automatically award mastery or an official grade.</p>
     </details>}
+    {reviewIds && <p className="text-sm font-semibold">Focused revision · {reviewIds.length} scheduled questions</p>}
     <progress className="h-2 w-full accent-violet-600" aria-label="Activity progress" value={attempts.length} max={target} />
     {q ? <>
-      <p className="text-xs text-muted">Question {attempts.length + 1} of {target}{mode.adaptive ? " · Difficulty " + q.difficulty + "/3" : ""}</p>
+      <p className="text-xs text-muted">Question {attempts.length + 1} of {target}{mode.adaptive && !reviewIds ? " · Difficulty " + q.difficulty + "/3" : ""}</p>
       <fieldset className="space-y-3">
         <legend className="font-semibold">{q.stem}</legend>
         {q.audio && <><button type="button" className={primary} onClick={() => void narration.toggle(q.audio!)}>{narration.playing ? "Stop audio" : "Hear the word"}</button>
@@ -108,7 +116,7 @@ function Activity({ mode }: { mode: Mode }) {
           if (nextAttempts.length === target && attempts.length < target && historyKey && historyKey === curriculumHistoryKey()) {
             const completed = pilotResult(mode.mapping,nextAttempts);
             // Record formative engagement only; do not infer full indicator mastery.
-            if (completed.percent !== null) logSignal({type:"practice",subjectId:"",levelId:"",gradeId:"",strand:"",subStrand:"",topic:"",indicator:"",score:completed.percent,correct:null,detail:"curriculum-practice-completed"});
+            if (completed.percent !== null) logSignal({type:"practice",subjectId:"",levelId:"",gradeId:"",strand:"",subStrand:"",topic:"",indicator:"",score:completed.percent,correct:null,detail:reviewIds ? "curriculum-revision-completed" : "curriculum-practice-completed"});
           }
           setAttempts(nextAttempts);
           setChoice(null);
@@ -116,7 +124,7 @@ function Activity({ mode }: { mode: Mode }) {
       </>}
       {narration.audioError && <p role="status" className="text-sm">Audio is unavailable. Ask an adult to read the word.</p>}
     </> : <div className="space-y-3" aria-live="polite">
-      <h4 className="text-lg font-bold">{mode.id === "game" ? "Alphabet trail complete!" : "Activity complete!"}</h4>
+      <h4 className="text-lg font-bold">{reviewIds ? "Focused revision complete!" : "Activity complete!"}</h4>
       <p>{result.correct} of {result.total} correct · {result.percent}%</p>
       <p className="text-sm">{result.percent === 100 ? "Well done! Keep practising with different examples." : "Review the explanations and try again with your teacher."}</p>
       <p className="text-xs text-muted">This short activity provides formative feedback, not an official grade or proof of full indicator mastery.</p>
@@ -124,7 +132,7 @@ function Activity({ mode }: { mode: Mode }) {
         <button type="button" className={button} aria-expanded={retryMistakes} onClick={() => setRetryMistakes(v => !v)}>{retryMistakes ? "Hide mistake review" : "Review mistakes"}</button>
         {retryMistakes && <ul className="space-y-2">{pilotItemsFor(mode.mapping).filter(item => attempts.some(a => a.id === item.id && !a.correct)).map(item => <li key={item.id} className="rounded-xl border border-border p-3 text-sm"><p className="font-semibold">{item.stem}</p><p>Correct answer: {item.options[item.answer]}</p><p>{item.explanation}</p></li>)}</ul>}
       </>}
-      <button type="button" className={primary} onClick={reset}>Try again</button>
+      <button type="button" className={primary} onClick={reset}>{reviewIds?"Return to full practice":"Try again"}</button>
     </div>}
   </section>;
 }
