@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import { useMutation, useQuery } from "convex/react";
 import { api } from "convex/_generated/api";
 import { getSessionToken } from "@/lib/auth";
+import { logSignal } from "@/lib/gigalearn/signals";
 import { curriculumHistoryKey, readCurriculumAnswers, recordCurriculumAnswer, curriculumRevision, type CurriculumAnswer } from "@/lib/gigalearn/naccaRevisionHistory";
 import { NaccaSequenceGamePanel } from "./NaccaSequenceGamePanel";
 import { useFoundationNarration } from "./useFoundationNarration";
@@ -55,6 +56,7 @@ function Activity({ mode }: { mode: Mode }) {
   const [attempts, setAttempts] = useState<PilotAttempt[]>([]);
   const [choice, setChoice] = useState<number | null>(null);
   const [retryMistakes, setRetryMistakes] = useState(false);
+  useEffect(() => {setAttempts([]);setChoice(null);setRetryMistakes(false);},[historyKey]);
   const q = nextPilotItem(mode.mapping, attempts, mode.adaptive);
   const mapping = naccaPilotStandards[mode.mapping];
   const result = pilotResult(mode.mapping, attempts);
@@ -89,7 +91,13 @@ function Activity({ mode }: { mode: Mode }) {
           recordCurriculumAnswer(historyKey,{mapping:mode.mapping,itemId:q.id,selected:choice,at:Date.now()});
           setHistory(readCurriculumAnswers(historyKey));
           void flush();
-          setAttempts(old => old.some(a => a.id === q.id) ? old : [...old, { id: q.id, correct: choice === q.answer }]);
+          const nextAttempts = attempts.some(a => a.id === q.id) ? attempts : [...attempts, {id:q.id,correct:choice===q.answer}];
+          if (nextAttempts.length === target && attempts.length < target && historyKey && historyKey === curriculumHistoryKey()) {
+            const completed = pilotResult(mode.mapping,nextAttempts);
+            // Record formative engagement only; do not infer full indicator mastery.
+            if (completed.percent !== null) logSignal({type:"practice",subjectId:"",levelId:"",gradeId:"",strand:"",subStrand:"",topic:"",indicator:"",score:completed.percent,correct:null,detail:"curriculum-practice-completed"});
+          }
+          setAttempts(nextAttempts);
           setChoice(null);
         }}>{attempts.length + 1 === target ? "See results" : "Next question"}</button>
       </>}
