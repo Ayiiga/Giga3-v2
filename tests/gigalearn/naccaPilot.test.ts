@@ -47,7 +47,7 @@ describe("JHS curriculum expansion", () => {
       expect(nextPilotItem(key, [{ id: middle.id, correct: true }], true)?.difficulty).toBe(3);
       expect(nextPilotItem(key, [{ id: middle.id, correct: false }], true)?.difficulty).toBe(1);
     }
-    expect(naccaPilotItems).toHaveLength(357);
+    expect(naccaPilotItems).toHaveLength(372);
   });
   it("treats coincident indicator numbers in different subjects as separate mappings", () => {
     expect(naccaPilotStandards.grasshopper.subject).toBe("Science");
@@ -150,4 +150,12 @@ it("maps eleven Basic 8 and 9 Computing indicators to graduated questions",()=>{
    expect(naccaPilotStandards[key].subject).toBe("Computing");
    expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2,3]);
  }
+});
+
+it("provides graduated RME questions across five distinct religious practices indicators",()=>{
+  const keys=["r7WorshipTypes","r7WorshipModes","r7WorshipValues","r7Prayer","r7Songs"] as const;
+  for(const key of keys){
+    expect(naccaPilotStandards[key].subject).toBe("Religious and Moral Education");
+    expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2,3]);
+  }
 });
