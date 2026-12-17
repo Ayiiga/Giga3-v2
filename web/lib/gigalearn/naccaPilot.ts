@@ -52,6 +52,9 @@ export const naccaPilotStandards = {
   b6Words: {"level":"Basic 6","subject":"Mathematics","strand":"Number","subStrand":"Counting, Representation, Cardinality & Ordinality","standard":"B6.1.1.1","indicator":"B6.1.1.1.2","objective":"Read and write whole numbers up to one billion in figures and words.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=136","edition":"2019"},
   b6NumberChart: {"level":"Basic 6","subject":"Mathematics","strand":"Number","subStrand":"Counting, Representation, Cardinality & Ordinality","standard":"B6.1.1.1","indicator":"B6.1.1.1.3","objective":"Find neighbouring entries in a number chart using its patterns.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=137","edition":"2019"},
   b6Compare: {"level":"Basic 6","subject":"Mathematics","strand":"Number","subStrand":"Counting, Representation, Cardinality & Ordinality","standard":"B6.1.1.1","indicator":"B6.1.1.1.4","objective":"Compare and order whole numbers up to 100,000.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=138","edition":"2019"},
+  b5Chance: {"level":"Basic 5","subject":"Mathematics","strand":"Data","subStrand":"Chance (Probability)","standard":"B5.4.2.1","indicator":"B5.4.2.1.1","objective":"Classify outcomes as impossible, possible or certain.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=133","edition":"2019"},
+  b5DesignChance: {"level":"Basic 5","subject":"Mathematics","strand":"Data","subStrand":"Chance (Probability)","standard":"B5.4.2.1","indicator":"B5.4.2.1.2","objective":"Design simple experiments with outcomes of different likelihoods.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=133","edition":"2019"},
+  b5ChanceTrials: {"level":"Basic 5","subject":"Mathematics","strand":"Data","subStrand":"Chance (Probability)","standard":"B5.4.2.1","indicator":"B5.4.2.1.3","objective":"Repeat probability experiments, record outcomes and explain results.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=133","edition":"2019"},
 } as const;
 
 export type PilotKey = keyof typeof naccaPilotStandards;
@@ -235,6 +238,15 @@ export const naccaPilotItems: readonly PilotItem[] = [
   item("b6-compare-4","b6Compare",2,"Choose the correct comparison symbol: 65,042 ___ 65,402.",["<",">","="],0,"65,042 is smaller than 65,402."),
   item("b6-compare-5","b6Compare",3,"Choose the correct comparison symbol: 99,999 ___ 99,990.",["<",">","="],1,"99,999 is greater than 99,990."),
   item("b6-compare-6","b6Compare",3,"Choose the correct comparison symbol: 70,100 ___ 71,000.",["<",">","="],0,"70,100 is smaller than 71,000."),
+  item("b5-chance-1","b5Chance",1,"A bag contains only green counters. What is the chance of drawing a red counter?",["Impossible","Possible but not certain","Certain"],0,"There are no red counters in the bag."),
+  item("b5-chance-2","b5Chance",2,"A spinner has four equal sections, two blue and two yellow. What is the chance of landing on blue?",["Impossible","Possible but not certain","Certain"],1,"Some, but not all, sections are blue."),
+  item("b5-chance-3","b5Chance",3,"A box contains red and white counters only. What is the chance of drawing either red or white?",["Impossible","Possible but not certain","Certain"],2,"Every counter belongs to one of those two colours."),
+  item("b5-design-1","b5DesignChance",1,"Which bag makes drawing yellow certain?",["Four yellow counters only","One yellow and three green counters","Four green counters only"],0,"All available outcomes are yellow."),
+  item("b5-design-2","b5DesignChance",2,"Which bag makes red more likely than green, with both colours still possible?",["Two red and two green","Five red and one green","Six green and no red"],1,"Five of the six counters are red, but green is still possible."),
+  item("b5-design-3","b5DesignChance",3,"How can you change a bag with two green counters and two blue counters so that blue becomes impossible?",["Add two blue counters","Remove the green counters","Remove every blue counter"],2,"With no blue counters, blue cannot be drawn."),
+  item("b5-trials-1","b5ChanceTrials",1,"A coin is tossed four times: heads, tails, tails, heads. How many heads occurred?",["2","1","3"],0,"Heads occurred on the first and fourth tosses."),
+  item("b5-trials-2","b5ChanceTrials",2,"A spinner produces red, red, blue, red, blue. Which tally records these results?",["Red 2, blue 3","Red 3, blue 2","Red 4, blue 1"],1,"Three of the five spins produced red."),
+  item("b5-trials-3","b5ChanceTrials",3,"One group gets six heads in ten fair coin tosses. Another gets four heads in ten. Which conclusion is reasonable?",["The first group's coin must be unfair","The second group made a mistake","Repeated random experiments can give different results"],2,"Chance outcomes vary across short experiments."),
 ];
 
 export const pilotItemsFor = (mapping: PilotKey) => naccaPilotItems.filter(q => q.mapping === mapping);
