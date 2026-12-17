@@ -1,7 +1,17 @@
 import type { GigaLearnQuestion } from "@/lib/gigalearn/questions";
 import type { PracticeModeId } from "@/lib/gigalearn/practiceModes";
 
-const SESSION_KEY = "giga3_gigalearn_practice_session";
+import { getSessionToken, getUserEmail } from "@/lib/auth";
+import { offlineProgressOwner } from "@/lib/gigalearn/offlineProgressOwner";
+
+const SESSION_KEY = "giga3_gigalearn_practice_session_v2";
+function currentKey(): string | null {
+  const token = getSessionToken();
+  const email = getUserEmail();
+  if (!token && !email) return SESSION_KEY + ":guest";
+  const owner = offlineProgressOwner(token);
+  return owner && (!email || email === owner) ? SESSION_KEY + ":account:" + encodeURIComponent(owner) : null;
+}
 
 export type PracticeSessionSnapshot = {
   toolId: string;
@@ -22,7 +32,9 @@ export type PracticeSessionSnapshot = {
 export function loadPracticeSession(): PracticeSessionSnapshot | null {
   if (typeof window === "undefined") return null;
   try {
-    const raw = localStorage.getItem(SESSION_KEY);
+    const key = currentKey();
+    if (!key) return null;
+    const raw = localStorage.getItem(key);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as PracticeSessionSnapshot;
     if (!parsed.questions?.length) return null;
@@ -35,7 +47,8 @@ export function loadPracticeSession(): PracticeSessionSnapshot | null {
 export function savePracticeSession(snapshot: PracticeSessionSnapshot): void {
   if (typeof window === "undefined") return;
   try {
-    localStorage.setItem(SESSION_KEY, JSON.stringify({ ...snapshot, updatedAt: Date.now() }));
+    const key = currentKey();
+    if (key) localStorage.setItem(key, JSON.stringify({ ...snapshot, updatedAt: Date.now() }));
   } catch {
     /* quota */
   }
@@ -44,7 +57,8 @@ export function savePracticeSession(snapshot: PracticeSessionSnapshot): void {
 export function clearPracticeSession(): void {
   if (typeof window === "undefined") return;
   try {
-    localStorage.removeItem(SESSION_KEY);
+    const key = currentKey();
+    if (key) localStorage.removeItem(key);
   } catch {
     /* ignore */
   }
