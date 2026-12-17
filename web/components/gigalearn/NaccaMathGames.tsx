@@ -62,7 +62,7 @@ function ChanceLab(){
   const redCount=outcomes.filter(x=>x==="red").length;
   const blueCount=outcomes.length-redCount;
   const expected=red===blue?"equal":red>blue?"red":"blue";
-  const draw=()=>{if(prediction&&total>0)setOutcomes(old=>old.length>=20?old:[...old,Math.random()*total<red?"red":"blue"]);};
+  const draw=()=>{if(prediction&&total>0){const outcome: "red"|"blue"=Math.random()*total<red?"red":"blue";setOutcomes(old=>old.length>=20?old:[...old,outcome]);}};
   function reset(){setOutcomes([]);setPrediction(null);}
   return <div className="space-y-3">
     <p className="text-xs text-muted">{mapping.level} · {mapping.subject} · {mapping.strand} / {mapping.subStrand}</p>
