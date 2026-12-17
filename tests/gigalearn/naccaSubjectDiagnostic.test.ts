@@ -19,7 +19,7 @@ describe("subject-wide curriculum diagnostic",()=>{
     expect(summary.map(row=>[row.answered,row.correct])).toEqual([[true,true],[false,false]]);
   });
   it("keeps teacher-observed activities linked to known indicators",()=>{
-    expect(guidedCurriculumTasks).toHaveLength(43);
+    expect(guidedCurriculumTasks).toHaveLength(60);
     for(const task of guidedCurriculumTasks){
       expect(naccaPilotStandards[task.mapping].source).toContain("#page=");
       expect(task.instructions.length).toBeGreaterThan(1);
@@ -30,4 +30,8 @@ describe("subject-wide curriculum diagnostic",()=>{
 
 it("screens all eleven available SHS3 General Science mappings",()=>{
   expect(subjectDiagnosticItems("SHS 3","General Science")).toHaveLength(11);
+});
+
+it("screens all seventeen currently available Basic 7 Computing indicators",()=>{
+ expect(subjectDiagnosticItems("Basic 7","Computing")).toHaveLength(17);
 });
