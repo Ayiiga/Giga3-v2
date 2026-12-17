@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { curriculumHistoryKey, readCurriculumAnswers, recordCurriculumAnswer, curriculumRevision, type CurriculumAnswer } from "@/lib/gigalearn/naccaRevisionHistory";
 import { NaccaSequenceGamePanel } from "./NaccaSequenceGamePanel";
 import { useFoundationNarration } from "./useFoundationNarration";
 import { naccaPilotStandards, nextPilotItem, pilotResult, pilotItemsFor, type PilotAttempt, type PilotKey } from "@/lib/gigalearn/naccaPilot";
@@ -18,6 +19,13 @@ const primary = button + " gigalearn-control--primary";
 
 function Activity({ mode }: { mode: Mode }) {
   const narration = useFoundationNarration();
+  const [historyKey,setHistoryKey] = useState<string | null>(null);
+  const [history,setHistory] = useState<CurriculumAnswer[]>([]);
+  useEffect(() => {
+    const refresh = () => { const key = curriculumHistoryKey(); setHistoryKey(key); setHistory(readCurriculumAnswers(key)); };
+    refresh(); window.addEventListener("focus",refresh); window.addEventListener("storage",refresh);
+    return () => { window.removeEventListener("focus",refresh); window.removeEventListener("storage",refresh); };
+  }, []);
   const [attempts, setAttempts] = useState<PilotAttempt[]>([]);
   const [choice, setChoice] = useState<number | null>(null);
   const [retryMistakes, setRetryMistakes] = useState(false);
@@ -25,6 +33,8 @@ function Activity({ mode }: { mode: Mode }) {
   const mapping = naccaPilotStandards[mode.mapping];
   const result = pilotResult(mode.mapping, attempts);
   const target = pilotItemsFor(mode.mapping).length;
+  const revision = curriculumRevision(mode.mapping,history);
+  const due = revision.filter(r => r.due);
   function reset() { narration.stop(); setAttempts([]); setChoice(null); setRetryMistakes(false); }
   return <section className="space-y-3 rounded-2xl border border-border p-4" aria-label={mode.label}>
     <p className="text-sm font-semibold">{mapping.level} · {mapping.subject}</p>
@@ -32,6 +42,7 @@ function Activity({ mode }: { mode: Mode }) {
     <p className="text-xs">Content standard: {mapping.standard} · Indicator: {mapping.indicator}</p>
     <p className="text-sm">{mapping.objective}</p>
     <a className="text-sm underline" href={mapping.source} target="_blank" rel="noreferrer">NaCCA curriculum source ({mapping.edition})</a>
+    {revision.length > 0 && <details className="rounded-xl border border-border p-3 text-sm"><summary className="cursor-pointer font-semibold">Your revision queue · {due.length} due</summary><p className="mt-2 text-xs text-muted">Incorrect answers are due now. Correct answers are scheduled for review after three days. Saved on this device, not an official mastery score.</p><ul className="mt-2 space-y-2">{revision.map(r => <li key={r.item.id}><p>{r.item.stem}</p><p className="text-xs">{r.due ? "Review now" : "Next review: " + new Date(r.dueAt).toLocaleDateString("en-GB",{timeZone:"Africa/Accra"})}</p></li>)}</ul></details>}
     <progress className="h-2 w-full accent-violet-600" aria-label="Activity progress" value={attempts.length} max={target} />
     {q ? <>
       <p className="text-xs text-muted">Question {attempts.length + 1} of {target}{mode.adaptive ? " · Difficulty " + q.difficulty + "/3" : ""}</p>
@@ -47,6 +58,8 @@ function Activity({ mode }: { mode: Mode }) {
         <p role="status" className="rounded-xl border border-border p-3 text-sm"><strong>{choice === q.answer ? "Excellent! " : "Good effort. "}</strong>{q.explanation}</p>
         <button type="button" className={primary} onClick={() => {
           narration.stop();
+          recordCurriculumAnswer(historyKey,{mapping:mode.mapping,itemId:q.id,selected:choice,at:Date.now()});
+          setHistory(readCurriculumAnswers(historyKey));
           setAttempts(old => old.some(a => a.id === q.id) ? old : [...old, { id: q.id, correct: choice === q.answer }]);
           setChoice(null);
         }}>{attempts.length + 1 === target ? "See results" : "Next question"}</button>
