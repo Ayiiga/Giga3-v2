@@ -31,3 +31,25 @@ describe("NaCCA curriculum practice pilot", () => {
     expect(naccaPilotStandards.alphabet.indicator).toBe("B1.2.2.1.1");
   });
 });
+
+describe("JHS curriculum expansion", () => {
+  it("includes three original questions for each of the six new grade-subject mappings", () => {
+    const keys = ["water", "mixtures", "grasshopper", "summary7", "summary8", "reading9"] as const;
+    for (const key of keys) {
+      expect(pilotItemsFor(key)).toHaveLength(3);
+      expect(pilotItemsFor(key).map(q => q.difficulty)).toEqual([1,2,3]);
+      expect(nextPilotItem(key, [], true)?.difficulty).toBe(2);
+      const middle = pilotItemsFor(key)[1]!;
+      expect(nextPilotItem(key, [{ id: middle.id, correct: true }], true)?.difficulty).toBe(3);
+      expect(nextPilotItem(key, [{ id: middle.id, correct: false }], true)?.difficulty).toBe(1);
+    }
+    expect(naccaPilotItems).toHaveLength(30);
+  });
+  it("treats coincident indicator numbers in different subjects as separate mappings", () => {
+    expect(naccaPilotStandards.grasshopper.subject).toBe("Science");
+    expect(naccaPilotStandards.summary7.subject).toBe("English Language");
+    expect(pilotResult("water", [{id:"sum7-1",correct:true}]).total).toBe(0);
+    expect(naccaPilotStandards.water.source).toContain("SCIENCE.pdf#page=44");
+    expect(naccaPilotStandards.summary8.source).toContain("ENGLISH-LANGUAGE.pdf#page=85");
+  });
+});
