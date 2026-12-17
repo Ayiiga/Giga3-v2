@@ -3,9 +3,9 @@ import {matchGames,isCorrectPair,rightCardOrder} from "../../web/lib/gigalearn/n
 import {naccaPilotStandards} from "../../web/lib/gigalearn/naccaPilot";
 import {sequenceGames} from "../../web/lib/gigalearn/naccaSequenceGames";
 describe("curriculum matching games",()=>{
- it("has nineteen distinct challenges with one-to-one matches and valid curriculum mappings",()=>{
-  expect(matchGames).toHaveLength(19);
-  expect(new Set(matchGames.map(g=>g.id)).size).toBe(19);
+ it("has twenty-one distinct challenges with one-to-one matches and valid curriculum mappings",()=>{
+  expect(matchGames).toHaveLength(21);
+  expect(new Set(matchGames.map(g=>g.id)).size).toBe(21);
   for(const game of matchGames){
    expect(naccaPilotStandards[game.mapping]).toBeDefined();
    expect(game.pairs).toHaveLength(4);
@@ -23,7 +23,7 @@ describe("curriculum matching games",()=>{
   expect([...b].sort()).toEqual([0,1,2,3]);
   expect(rightCardOrder(0)).toEqual([]);
  });
- it("counts 46 sequence and matching activities with separate math and computing labs",()=>{
-  expect(new Set([...sequenceGames,...matchGames].map(g=>g.id)).size).toBe(46);
+ it("counts 48 sequence and matching activities with separate math and computing labs",()=>{
+  expect(new Set([...sequenceGames,...matchGames].map(g=>g.id)).size).toBe(48);
  });
 });
