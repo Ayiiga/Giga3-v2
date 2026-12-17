@@ -19,11 +19,15 @@ describe("subject-wide curriculum diagnostic",()=>{
     expect(summary.map(row=>[row.answered,row.correct])).toEqual([[true,true],[false,false]]);
   });
   it("keeps teacher-observed activities linked to known indicators",()=>{
-    expect(guidedCurriculumTasks).toHaveLength(20);
+    expect(guidedCurriculumTasks).toHaveLength(31);
     for(const task of guidedCurriculumTasks){
       expect(naccaPilotStandards[task.mapping].source).toContain("#page=");
       expect(task.instructions.length).toBeGreaterThan(1);
       expect(task.observation.length).toBeGreaterThan(1);
     }
   });
+});
+
+it("screens all eleven available SHS3 General Science mappings",()=>{
+  expect(subjectDiagnosticItems("SHS 3","General Science")).toHaveLength(11);
 });
