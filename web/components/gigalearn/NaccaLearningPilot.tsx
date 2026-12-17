@@ -6,6 +6,7 @@ import { api } from "convex/_generated/api";
 import { getSessionToken } from "@/lib/auth";
 import { logSignal } from "@/lib/gigalearn/signals";
 import { curriculumHistoryKey, readCurriculumAnswers, recordCurriculumAnswer, curriculumRevision, type CurriculumAnswer } from "@/lib/gigalearn/naccaRevisionHistory";
+import { guidedCurriculumTasks } from "@/lib/gigalearn/naccaGuidedTasks";
 import { NaccaSequenceGamePanel } from "./NaccaSequenceGamePanel";
 import { useFoundationNarration } from "./useFoundationNarration";
 import { naccaPilotStandards, phonicsMappings, nextPilotItem, pilotResult, pilotItemsFor, type PilotAttempt, type PilotKey } from "@/lib/gigalearn/naccaPilot";
@@ -64,6 +65,7 @@ function Activity({ mode }: { mode: Mode }) {
   const ownsHistory = historyKey !== null && historyKey === curriculumHistoryKey();
   const revision = curriculumRevision(mode.mapping,ownsHistory ? history : [],Date.now(),ownsHistory && token === getSessionToken() ? remote ?? [] : []);
   const due = revision.filter(r => r.due);
+  const guidedTask = guidedCurriculumTasks.find(task => task.mapping === mode.mapping);
   function reset() { narration.stop(); setAttempts([]); setChoice(null); setRetryMistakes(false); }
   return <section className="space-y-3 rounded-2xl border border-border p-4" aria-label={mode.label}>
     <p className="text-sm font-semibold">{mapping.level} · {mapping.subject}</p>
@@ -73,6 +75,13 @@ function Activity({ mode }: { mode: Mode }) {
     <a className="text-sm underline" href={mapping.source} target="_blank" rel="noreferrer">NaCCA curriculum source ({mapping.edition})</a>
     <p className="text-xs text-muted" role="status">{syncStatus === "synced" ? "Progress synced to your account" : syncStatus === "syncing" ? "Syncing progress…" : syncStatus === "pending" ? "Saved locally — sync pending" : "Progress saved on this device"}</p>
     {revision.length > 0 && <details className="rounded-xl border border-border p-3 text-sm"><summary className="cursor-pointer font-semibold">Your revision queue · {due.length} due</summary><p className="mt-2 text-xs text-muted">Incorrect answers are due now. Correct answers are scheduled for review after three days. Revision uses the latest recorded answer, including account-synced results. Not an official mastery score.</p><ul className="mt-2 space-y-2">{revision.map(r => <li key={r.item.id}><p>{r.item.stem}</p><p className="text-xs">{r.due ? "Review now" : "Next review: " + new Date(r.dueAt).toLocaleDateString("en-GB",{timeZone:"Africa/Accra"})}</p></li>)}</ul></details>}
+    {guidedTask && <details className="rounded-xl border border-border p-3 text-sm">
+      <summary className="cursor-pointer font-semibold">Practical or oral activity: {guidedTask.title}</summary>
+      <ol className="mt-2 list-decimal space-y-1 pl-5">{guidedTask.instructions.map(step=><li key={step}>{step}</li>)}</ol>
+      <p className="mt-3 font-semibold">Teacher or caregiver observation</p>
+      <ul className="mt-1 list-disc space-y-1 pl-5">{guidedTask.observation.map(step=><li key={step}>{step}</li>)}</ul>
+      <p className="mt-2 text-xs text-muted">Discuss the learner's performance. This activity does not automatically award mastery or an official grade.</p>
+    </details>}
     <progress className="h-2 w-full accent-violet-600" aria-label="Activity progress" value={attempts.length} max={target} />
     {q ? <>
       <p className="text-xs text-muted">Question {attempts.length + 1} of {target}{mode.adaptive ? " · Difficulty " + q.difficulty + "/3" : ""}</p>
@@ -157,7 +166,7 @@ export function NaccaLearningPilot({ initialMapping }: { initialMapping?: PilotK
     </div>}
     {modeId === "phonics" && <label className="block space-y-1 text-sm font-medium">Choose reading skill
       <select className="block min-h-12 w-full rounded-xl border border-border bg-card px-3 py-2" value={phonics} onChange={e=>setPhonics(e.target.value as PilotKey)}>
-        {phonicsMappings.map(key => <option key={key} value={key}>{naccaPilotStandards[key].objective}</option>)}
+        {phonicsMappings.map(key => <option key={key} value={key}>{naccaPilotStandards[key].level} · {naccaPilotStandards[key].objective}</option>)}
       </select>
     </label>}
     {modeId === "game" ? <NaccaSequenceGamePanel /> : <Activity key={mode.id + ":" + mapping} mode={mode} />}
