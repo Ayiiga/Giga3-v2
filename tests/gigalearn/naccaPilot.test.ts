@@ -47,7 +47,7 @@ describe("JHS curriculum expansion", () => {
       expect(nextPilotItem(key, [{ id: middle.id, correct: true }], true)?.difficulty).toBe(3);
       expect(nextPilotItem(key, [{ id: middle.id, correct: false }], true)?.difficulty).toBe(1);
     }
-    expect(naccaPilotItems).toHaveLength(96);
+    expect(naccaPilotItems).toHaveLength(132);
   });
   it("treats coincident indicator numbers in different subjects as separate mappings", () => {
     expect(naccaPilotStandards.grasshopper.subject).toBe("Science");
@@ -85,4 +85,14 @@ it("keeps KG, upper primary and secondary source mappings in their original curr
   expect(naccaPilotStandards.realClosure.standard).toBe("1.1.1.CS.1");
   expect(naccaPilotStandards.realClosure.indicator).toBe("1.1.1.LI.1");
   expect(naccaPilotStandards.kgSounds.indicator).toBe("K2.1.1.1.5");
+});
+
+it("covers each Basic 2 and Basic 3 phonics standard B2/B3.2.2.1 with graduated activities",()=>{
+ for(const grade of [2,3]){
+   const mappings=Object.entries(naccaPilotStandards).filter(([,m])=>m.standard==="B"+grade+".2.2.1");
+   expect(mappings.map(([,m])=>m.indicator).sort()).toEqual([1,2,3].map(i=>"B"+grade+".2.2.1."+i));
+ }
+ for(const key of ["b2Blend","b2Decode","b2Structure","b2Rhyme","b2Digraph","b3Spell","b3Decode","b3Structure","b3Rhyme","b3Digraph","b3Diphthong","b3Cluster"] as const){
+   expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2,3]);
+ }
 });
