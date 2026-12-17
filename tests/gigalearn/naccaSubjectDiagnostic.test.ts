@@ -19,7 +19,7 @@ describe("subject-wide curriculum diagnostic",()=>{
     expect(summary.map(row=>[row.answered,row.correct])).toEqual([[true,true],[false,false]]);
   });
   it("keeps teacher-observed activities linked to known indicators",()=>{
-    expect(guidedCurriculumTasks).toHaveLength(282);
+    expect(guidedCurriculumTasks).toHaveLength(285);
     for(const task of guidedCurriculumTasks){
       expect(naccaPilotStandards[task.mapping].source).toContain("#page=");
       expect(task.instructions.length).toBeGreaterThan(1);
@@ -77,3 +77,5 @@ it("screens nine newly mapped grade-subject groups",()=>{expect(subjectDiagnosti
 it("screens seven new grade-subject groups",()=>{expect(subjectDiagnosticItems("Basic 1","Physical Education")).toHaveLength(1);expect(subjectDiagnosticItems("Basic 2","Physical Education")).toHaveLength(1);expect(subjectDiagnosticItems("Basic 4","Physical Education")).toHaveLength(1);expect(subjectDiagnosticItems("Basic 5","Physical Education")).toHaveLength(1);expect(subjectDiagnosticItems("Basic 7","Physical and Health Education")).toHaveLength(1);expect(subjectDiagnosticItems("Basic 8","Physical and Health Education")).toHaveLength(1);expect(subjectDiagnosticItems("Basic 2","Religious and Moral Education")).toHaveLength(1);});
 
 it("screens five additional primary grade-subject groups",()=>{expect(subjectDiagnosticItems("Basic 3","Physical Education")).toHaveLength(1);expect(subjectDiagnosticItems("Basic 6","Physical Education")).toHaveLength(1);expect(subjectDiagnosticItems("Basic 5","History")).toHaveLength(1);expect(subjectDiagnosticItems("Basic 6","History")).toHaveLength(1);expect(subjectDiagnosticItems("Basic 3","Religious and Moral Education")).toHaveLength(1);});
+
+it("screens new senior English grade groups",()=>{expect(subjectDiagnosticItems("SHS 2","English Language")).toHaveLength(2);expect(subjectDiagnosticItems("SHS 3","English Language")).toHaveLength(1);});
