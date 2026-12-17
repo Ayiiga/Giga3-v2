@@ -136,6 +136,15 @@ export const StudentDashboard = memo(function StudentDashboard({ onNavigate, onS
         )}
         <p className="mt-2 text-xs text-muted">Based on recorded activity on this device. Resets at midnight Ghana time. Rest days are fine.</p>
       </section>
+      {daily.achievements.length > 0 && (
+        <section className="saas-card rounded-2xl border border-border p-4" aria-label="Learning milestones">
+          <h3 className="text-sm font-semibold text-foreground">Your achievements</h3>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {daily.achievements.map(badge => <li key={badge.id} className="rounded-full border border-accent/30 px-3 py-1 text-xs">{badge.label}</li>)}
+          </ul>
+          <p className="mt-2 text-xs text-muted">Milestones from recent activity recorded on this device.</p>
+        </section>
+      )}
       {topics.length === 0 ? (
         <div className="saas-card rounded-2xl border border-dashed border-border p-8 text-center">
           <GraduationCap className="mx-auto h-8 w-8 text-accent" aria-hidden />
