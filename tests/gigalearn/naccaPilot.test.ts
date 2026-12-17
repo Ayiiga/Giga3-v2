@@ -47,7 +47,7 @@ describe("JHS curriculum expansion", () => {
       expect(nextPilotItem(key, [{ id: middle.id, correct: true }], true)?.difficulty).toBe(3);
       expect(nextPilotItem(key, [{ id: middle.id, correct: false }], true)?.difficulty).toBe(1);
     }
-    expect(naccaPilotItems).toHaveLength(324);
+    expect(naccaPilotItems).toHaveLength(357);
   });
   it("treats coincident indicator numbers in different subjects as separate mappings", () => {
     expect(naccaPilotStandards.grasshopper.subject).toBe("Science");
@@ -141,4 +141,13 @@ it("includes Basic 7 Computing practice for seventeen distinct indicators",()=>{
     expect(naccaPilotStandards[key].subject).toBe("Computing");
     expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2,3]);
   }
+});
+
+it("maps eleven Basic 8 and 9 Computing indicators to graduated questions",()=>{
+ const keys=Object.keys(naccaPilotStandards).filter(k=>/^c[89]/.test(k)) as (keyof typeof naccaPilotStandards)[];
+ expect(keys).toHaveLength(11);
+ for(const key of keys){
+   expect(naccaPilotStandards[key].subject).toBe("Computing");
+   expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2,3]);
+ }
 });
