@@ -1,0 +1,29 @@
+import { describe, expect, it } from "vitest";
+import { naccaPilotStandards, type PilotKey } from "../../web/lib/gigalearn/naccaPilot";
+import { subjectDiagnosticItems, subjectDiagnosticSummary } from "../../web/lib/gigalearn/naccaSubjectDiagnostic";
+import { guidedCurriculumTasks } from "../../web/lib/gigalearn/naccaGuidedTasks";
+
+describe("subject-wide curriculum diagnostic",()=>{
+  it("samples every available indicator for the selected grade and subject exactly once",()=>{
+    const all=Object.keys(naccaPilotStandards) as PilotKey[];
+    const expected=all.filter(key=>naccaPilotStandards[key].level==="Basic 7"&&naccaPilotStandards[key].subject==="Science");
+    const items=subjectDiagnosticItems("Basic 7","Science");
+    expect(items.map(item=>item.mapping)).toEqual(expected);
+    expect(new Set(items.map(item=>item.id)).size).toBe(items.length);
+    expect(subjectDiagnosticItems("Basic 7","Unknown subject")).toEqual([]);
+  });
+  it("does not grade unanswered or invalid selections",()=>{
+    const items=subjectDiagnosticItems("SHS 1","Mathematics");
+    expect(items).toHaveLength(2);
+    const summary=subjectDiagnosticSummary(items,{[items[0]!.id]:items[0]!.answer,[items[1]!.id]:99});
+    expect(summary.map(row=>[row.answered,row.correct])).toEqual([[true,true],[false,false]]);
+  });
+  it("keeps teacher-observed activities linked to known indicators",()=>{
+    expect(guidedCurriculumTasks).toHaveLength(10);
+    for(const task of guidedCurriculumTasks){
+      expect(naccaPilotStandards[task.mapping].source).toContain("#page=");
+      expect(task.instructions.length).toBeGreaterThan(1);
+      expect(task.observation.length).toBeGreaterThan(1);
+    }
+  });
+});
