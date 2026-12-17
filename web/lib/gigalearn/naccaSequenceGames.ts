@@ -18,6 +18,10 @@ export const sequenceGames: readonly SequenceGame[] = [
   {id:"sound-train", mapping:"blend", title:"Sound train", prompt:"Build the word 'pan' by arranging the letters, then say the sounds together.", steps:["p","a","n"], shuffled:["n","p","a"], explanation:"Blend the sounds represented by p, a and n to read pan."},
   {id:"syllable-train", mapping:"segment", title:"Syllable train", prompt:"Say rabbit and clap its two syllables. Arrange the written parts in order.", steps:["rab","bit"], shuffled:["bit","rab"], explanation:"Rabbit has two syllables, rab and bit. Say both parts aloud."},
   {id:"rhyme-builder", mapping:"rhyme", title:"Rhyming word builder", prompt:"Build the word 'lake' using the initial letter and the ending shared with cake.", steps:["l","ake"], shuffled:["ake","l"], explanation:"Cake and lake share the ending sound. Change the first sound and read the new word aloud."},
+  {id:"b2-syllable-builder", mapping:"b2Blend", title:"Syllable builder", prompt:"Arrange the two syllables to make picnic, then say the word.", steps:["pic","nic"], shuffled:["nic","pic"], explanation:"Join pic and nic to read picnic."},
+  {id:"b2-compound-builder", mapping:"b2Structure", title:"Compound word builder", prompt:"Build the word football using its two smaller words.", steps:["foot","ball"], shuffled:["ball","foot"], explanation:"Foot and ball combine to form football."},
+  {id:"b3-cluster-builder", mapping:"b3Cluster", title:"Consonant cluster builder", prompt:"Build the word string, starting with its three consonant sounds.", steps:["s","t","r","ing"], shuffled:["ing","r","s","t"], explanation:"The opening consonant cluster is s, t and r."},
+  {id:"b3-diphthong-builder", mapping:"b3Diphthong", title:"Vowel glide builder", prompt:"Build the word cloud by arranging its three written parts.", steps:["cl","ou","d"], shuffled:["d","cl","ou"], explanation:"Cloud contains the vowel glide represented by ou."},
 ];
 
 export function checkSequence(game: SequenceGame, selection: readonly string[]) {
