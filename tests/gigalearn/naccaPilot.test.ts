@@ -47,7 +47,7 @@ describe("JHS curriculum expansion", () => {
       expect(nextPilotItem(key, [{ id: middle.id, correct: true }], true)?.difficulty).toBe(3);
       expect(nextPilotItem(key, [{ id: middle.id, correct: false }], true)?.difficulty).toBe(1);
     }
-    expect(naccaPilotItems).toHaveLength(745);
+    expect(naccaPilotItems).toHaveLength(801);
   });
   it("treats coincident indicator numbers in different subjects as separate mappings", () => {
     expect(naccaPilotStandards.grasshopper.subject).toBe("Science");
@@ -172,7 +172,7 @@ it("covers 79 newly mapped lower-primary mathematics indicators with unique prac
  expect(keys).toHaveLength(79);
  expect(new Set(keys.map(k=>naccaPilotStandards[k].indicator)).size).toBe(79);
  expect(keys.every(k=>naccaPilotStandards[k].subject==="Mathematics"&&pilotItemsFor(k).length>=2)).toBe(true);
- expect(Object.keys(naccaPilotStandards)).toHaveLength(281);
+ expect(Object.keys(naccaPilotStandards)).toHaveLength(308);
  expect(new Set(naccaPilotItems.map(q=>q.stem)).size).toBe(naccaPilotItems.length);
 });
 
@@ -193,3 +193,5 @@ it("maps eighteen new Basic 4 Science indicators with two distinct questions per
 it("covers twenty-one visually inspected Basic 5 Science indicators",()=>{const keys=Object.keys(naccaPilotStandards).filter(k=>k.startsWith("sc5")) as (keyof typeof naccaPilotStandards)[];expect(keys).toHaveLength(21);for(const key of keys){expect(naccaPilotStandards[key].level).toBe("Basic 5");expect(naccaPilotStandards[key].subject).toBe("Science");expect(pilotItemsFor(key)).toHaveLength(2);}});
 
 it("maps twenty-four inspected Basic 6 Science indicators",()=>{const keys=Object.keys(naccaPilotStandards).filter(k=>k.startsWith("sc6")) as (keyof typeof naccaPilotStandards)[];expect(keys).toHaveLength(24);for(const key of keys){expect(naccaPilotStandards[key].subject).toBe("Science");expect(naccaPilotStandards[key].level).toBe("Basic 6");expect(pilotItemsFor(key)).toHaveLength(2);}});
+
+it("adds 27 visually sourced Basic 7 Science mappings with 56 original practice items",()=>{const keys=Object.keys(naccaPilotStandards).filter(k=>k.startsWith("sc7")) as (keyof typeof naccaPilotStandards)[];expect(keys).toHaveLength(27);expect(keys.reduce((n,k)=>n+pilotItemsFor(k).length,0)).toBe(56);for(const key of keys){expect(naccaPilotStandards[key].subject).toBe("Science");expect(naccaPilotStandards[key].level).toBe("Basic 7");expect(pilotItemsFor(key).length).toBeGreaterThanOrEqual(2);}});
