@@ -19,7 +19,7 @@ describe("subject-wide curriculum diagnostic",()=>{
     expect(summary.map(row=>[row.answered,row.correct])).toEqual([[true,true],[false,false]]);
   });
   it("keeps teacher-observed activities linked to known indicators",()=>{
-    expect(guidedCurriculumTasks).toHaveLength(118);
+    expect(guidedCurriculumTasks).toHaveLength(136);
     for(const task of guidedCurriculumTasks){
       expect(naccaPilotStandards[task.mapping].source).toContain("#page=");
       expect(task.instructions.length).toBeGreaterThan(1);
@@ -49,3 +49,5 @@ it("keeps teacher-observed oral and creative KG activities within the matching g
  expect(subjectDiagnosticItems("KG 1","Integrated KG curriculum")).toHaveLength(5);
  expect(subjectDiagnosticItems("KG 2","Integrated KG curriculum")).toHaveLength(8);
 });
+
+it("screens twenty-one available Basic 4 Science indicators",()=>{expect(subjectDiagnosticItems("Basic 4","Science")).toHaveLength(21);});
