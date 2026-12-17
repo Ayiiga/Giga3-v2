@@ -8665,6 +8665,25 @@
       "strandNumber": 1,
       "subStrandNumber": 1,
       "sourceNote": "Inspected official physical PDF page 181 and contents page 8 on 2026-12-17. Questions assess selected knowledge; teacher-observed task complements them."
+    },
+    {
+      "phase": "shs",
+      "grade": "SHS3",
+      "subject": "ICT",
+      "strand": "ICTs in the Society",
+      "subStrand": "Organising, Managing and Presenting Information Using Essential Productivity Tools",
+      "standard": "3.1.1.CS.1",
+      "indicator": "3.1.1.LI.1",
+      "edition": "2023",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2025/04/ICT-Curriculum.pdf#page=71",
+      "coverage": "partial",
+      "sourceInspection": "page-image",
+      "hierarchySourceChecked": true,
+      "independentItemReview": "pending",
+      "strandNumber": 1,
+      "subStrandNumber": 1,
+      "sourceNote": "Official indicator and standard visually inspected on physical PDF page 71; hierarchy checked on physical page 69.",
+      "sourceCodeAsPrinted": "3.1.1.CS1 / 3.1.1.LI.1"
     }
   ],
   "independentReview": null,

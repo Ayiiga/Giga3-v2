@@ -47,7 +47,7 @@ describe("JHS curriculum expansion", () => {
       expect(nextPilotItem(key, [{ id: middle.id, correct: true }], true)?.difficulty).toBe(3);
       expect(nextPilotItem(key, [{ id: middle.id, correct: false }], true)?.difficulty).toBe(1);
     }
-    expect(naccaPilotItems).toHaveLength(1206);
+    expect(naccaPilotItems).toHaveLength(1208);
   });
   it("treats coincident indicator numbers in different subjects as separate mappings", () => {
     expect(naccaPilotStandards.grasshopper.subject).toBe("Science");
@@ -172,7 +172,7 @@ it("covers 79 newly mapped lower-primary mathematics indicators with unique prac
  expect(keys).toHaveLength(79);
  expect(new Set(keys.map(k=>naccaPilotStandards[k].indicator)).size).toBe(79);
  expect(keys.every(k=>naccaPilotStandards[k].subject==="Mathematics"&&pilotItemsFor(k).length>=2)).toBe(true);
- expect(Object.keys(naccaPilotStandards)).toHaveLength(492);
+ expect(Object.keys(naccaPilotStandards)).toHaveLength(493);
  expect(new Set(naccaPilotItems.map(q=>q.stem)).size).toBe(naccaPilotItems.length);
 });
 
@@ -229,3 +229,5 @@ it("maps new lower-primary arts and Basic 9 nutrition indicators",()=>{for(const
 it("maps Additional Mathematics across three senior grades",()=>{for(const key of ["am1Surds","am2Recurrence","am3LineTransform"] as const){expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2]);expect(naccaPilotStandards[key].source).toContain("#page=");}});
 
 it("covers distinct Agriculture and Agricultural Science grade groups",()=>{for(const key of ["ags1Misconceptions","ags2StartCrops","ags3Orchard","agr1Careers","agr2Institutions","agr3Sustainability"] as const){expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2]);expect(naccaPilotStandards[key].source).toContain("#page=");}});
+
+it("maps SHS3 ICT presentation features",()=>{expect(pilotItemsFor("shICT3Slides").map(q=>q.difficulty)).toEqual([1,2]);expect(naccaPilotStandards.shICT3Slides.source).toContain("#page=71");});
