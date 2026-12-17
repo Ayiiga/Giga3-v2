@@ -45,7 +45,7 @@ export function collectKnownTopics(signals: LearningSignal[]): KnownTopic[] {
   const map = new Map<string, KnownTopic>();
   for (const s of signals) {
     if (!s.subjectId) continue;
-    const key = [s.subjectId, s.levelId, s.strand, s.topic || s.indicator].join("/").toLowerCase();
+    const key = JSON.stringify([s.subjectId, s.levelId, s.strand, s.subStrand, s.topic, s.indicator].map((value) => value.trim().toLowerCase()));
     if (!map.has(key)) {
       map.set(key, {
         label: s.topic || s.strand || s.subjectId,
@@ -81,11 +81,20 @@ export function groupRevisionTopics(
         d.topicKey.toLowerCase().includes(t.topic.toLowerCase() || t.strand.toLowerCase())
       ),
     });
-    const recentScores = signals
+    const normalize = (value: string) => value.trim().toLowerCase();
+    const topicSignals = signals.filter((s) =>
+      normalize(s.subjectId) === normalize(t.subjectId) &&
+      normalize(s.levelId) === normalize(t.levelId) &&
+      normalize(s.strand) === normalize(t.strand) &&
+      normalize(s.subStrand) === normalize(t.subStrand) &&
+      normalize(s.topic || s.indicator) === normalize(t.topic || t.indicator) &&
+      normalize(s.indicator) === normalize(t.indicator)
+    ).sort((a, b) => b.at - a.at);
+    const recentScores = topicSignals
       .filter((s) => s.score != null)
       .slice(0, 5)
       .map((s) => s.score as number);
-    const missedRecently = signals
+    const missedRecently = topicSignals
       .slice(0, 8)
       .some((s) => s.correct === false || (s.score != null && s.score < 50));
     void now;
@@ -98,7 +107,7 @@ export function groupRevisionTopics(
   const practiceAgain = enriched
     .filter((t) => t.missedRecently && !reviewNow.includes(t))
     .slice(0, MAX_PER_GROUP);
-  const mastered = enriched.filter((t) => t.mastery.state === "mastered" || t.mastery.state === "proficient").slice(0, MAX_PER_GROUP);
+  const mastered = enriched.filter((t) => !t.missedRecently && (t.mastery.state === "mastered" || t.mastery.state === "proficient")).slice(0, MAX_PER_GROUP);
   const continuelearning = enriched
     .filter((t) => !reviewNow.includes(t) && !mastered.includes(t) && !practiceAgain.includes(t))
     .slice(0, MAX_PER_GROUP);
