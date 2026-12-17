@@ -1,9 +1,16 @@
 import { getSessionToken, getUserEmail } from "@/lib/auth";
 import { offlineProgressOwner } from "./offlineProgressOwner";
-import { pilotItemsFor, type PilotKey } from "./naccaPilot";
+import { naccaPilotItems, pilotItemsFor, type PilotKey } from "./naccaPilot";
 
 export type CurriculumAnswer = { mapping: PilotKey; itemId: string; selected: number; at: number };
 const DAY = 86400000;
+const byId = new Map(naccaPilotItems.map(item=>[item.id,item]));
+function validAnswer(value: unknown, now = Date.now()): value is CurriculumAnswer {
+  if (!value || typeof value !== "object") return false;
+  const a = value as Partial<CurriculumAnswer>;
+  const item = typeof a.itemId === "string" ? byId.get(a.itemId) : undefined;
+  return !!item && item.mapping === a.mapping && typeof a.selected === "number" && Number.isInteger(a.selected) && a.selected >= 0 && a.selected < item.options.length && typeof a.at === "number" && Number.isFinite(a.at) && a.at > 0 && a.at <= now + 60000;
+}
 
 export function curriculumHistoryKey(): string | null {
   try {
@@ -19,20 +26,25 @@ export function readCurriculumAnswers(key = curriculumHistoryKey()): CurriculumA
   if (!key || key !== curriculumHistoryKey()) return [];
   try {
     const rows = JSON.parse(localStorage.getItem(key) ?? "[]");
-    return Array.isArray(rows) ? rows : [];
+    if (!Array.isArray(rows)) return [];
+    const latest = new Map<string,CurriculumAnswer>();
+    for (const row of rows) if (validAnswer(row)) {
+      const previous = latest.get(row.itemId);
+      if (!previous || previous.at < row.at) latest.set(row.itemId,row);
+    }
+    return [...latest.values()].sort((a,b)=>b.at-a.at);
   } catch { return []; }
 }
 
 export function recordCurriculumAnswer(key: string | null, answer: CurriculumAnswer) {
   if (!key || key !== curriculumHistoryKey()) return;
-  const item = pilotItemsFor(answer.mapping).find(q => q.id === answer.itemId);
-  if (!item || !Number.isInteger(answer.selected) || answer.selected < 0 || answer.selected >= item.options.length || !Number.isFinite(answer.at)) return;
+  if (!validAnswer(answer)) return;
   try {
     const previous = readCurriculumAnswers(key);
     const existing = previous.find(row => row.mapping === answer.mapping && row.itemId === answer.itemId);
     if (existing && existing.at >= answer.at) return;
     const rest = previous.filter(row => row.mapping !== answer.mapping || row.itemId !== answer.itemId);
-    localStorage.setItem(key, JSON.stringify([answer,...rest].slice(0,1000)));
+    localStorage.setItem(key, JSON.stringify([answer,...rest]));
   } catch { /* storage unavailable; session practice still works */ }
 }
 
