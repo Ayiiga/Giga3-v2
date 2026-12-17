@@ -38,3 +38,9 @@ it("merges newer cross-device evidence and keeps the newest local answer", () =>
   expect(curriculumRevision("housefly",local,now,remote)[0]).toMatchObject({correct:false,due:true});
   expect(curriculumRevision("housefly",local,now,[{...remote[0]!,at:now}])[0]).toMatchObject({correct:true,due:false});
 });
+
+it("ignores malformed or unknown saved rows and keeps newest valid answers",()=>{
+ const key=curriculumHistoryKey()!;
+ localStorage.setItem(key,JSON.stringify([null,{itemId:"unknown",mapping:"housefly",selected:0,at:now},{itemId:"housefly-1",mapping:"housefly",selected:99,at:now},{itemId:"housefly-1",mapping:"housefly",selected:2,at:now-1},{itemId:"housefly-1",mapping:"housefly",selected:0,at:now-2}]));
+ expect(readCurriculumAnswers()).toEqual([{itemId:"housefly-1",mapping:"housefly",selected:2,at:now-1}]);
+});
