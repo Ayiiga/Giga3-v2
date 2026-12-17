@@ -19,7 +19,7 @@ describe("subject-wide curriculum diagnostic",()=>{
     expect(summary.map(row=>[row.answered,row.correct])).toEqual([[true,true],[false,false]]);
   });
   it("keeps teacher-observed activities linked to known indicators",()=>{
-    expect(guidedCurriculumTasks).toHaveLength(293);
+    expect(guidedCurriculumTasks).toHaveLength(299);
     for(const task of guidedCurriculumTasks){
       expect(naccaPilotStandards[task.mapping].source).toContain("#page=");
       expect(task.instructions.length).toBeGreaterThan(1);
@@ -81,3 +81,5 @@ it("screens five additional primary grade-subject groups",()=>{expect(subjectDia
 it("screens new senior English grade groups",()=>{expect(subjectDiagnosticItems("SHS 2","English Language")).toHaveLength(2);expect(subjectDiagnosticItems("SHS 3","English Language")).toHaveLength(1);});
 
 it("screens eight newly mapped senior subject groups",()=>{expect(subjectDiagnosticItems("SHS 1","Social Studies")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 2","Social Studies")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 3","Social Studies")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 1","Computing")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 2","Computing")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 3","Computing")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 1","ICT")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 2","ICT")).toHaveLength(1);});
+
+it("screens six new grade-subject groups",()=>{expect(subjectDiagnosticItems("Basic 4","Creative Arts")).toHaveLength(1);expect(subjectDiagnosticItems("Basic 5","Creative Arts")).toHaveLength(1);expect(subjectDiagnosticItems("Basic 6","Creative Arts")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 1","Economics")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 2","Economics")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 3","Economics")).toHaveLength(1);});

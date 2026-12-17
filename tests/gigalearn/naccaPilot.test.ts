@@ -47,7 +47,7 @@ describe("JHS curriculum expansion", () => {
       expect(nextPilotItem(key, [{ id: middle.id, correct: true }], true)?.difficulty).toBe(3);
       expect(nextPilotItem(key, [{ id: middle.id, correct: false }], true)?.difficulty).toBe(1);
     }
-    expect(naccaPilotItems).toHaveLength(1166);
+    expect(naccaPilotItems).toHaveLength(1178);
   });
   it("treats coincident indicator numbers in different subjects as separate mappings", () => {
     expect(naccaPilotStandards.grasshopper.subject).toBe("Science");
@@ -172,7 +172,7 @@ it("covers 79 newly mapped lower-primary mathematics indicators with unique prac
  expect(keys).toHaveLength(79);
  expect(new Set(keys.map(k=>naccaPilotStandards[k].indicator)).size).toBe(79);
  expect(keys.every(k=>naccaPilotStandards[k].subject==="Mathematics"&&pilotItemsFor(k).length>=2)).toBe(true);
- expect(Object.keys(naccaPilotStandards)).toHaveLength(472);
+ expect(Object.keys(naccaPilotStandards)).toHaveLength(478);
  expect(new Set(naccaPilotItems.map(q=>q.stem)).size).toBe(naccaPilotItems.length);
 });
 
@@ -221,3 +221,5 @@ it("maps recovered primary PE and History and Basic 3 RME pages",()=>{for(const 
 it("maps SHS2 clause forms and SHS3 phrasal verbs from visually inspected pages",()=>{for(const key of ["shs2ClauseForms","shs2NounClauses","shs3PhrasalContext"] as const){expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2]);expect(naccaPilotStandards[key].source).toContain("#page=");}});
 
 it("maps eight new SHS grade-subject groups with original practice",()=>{for(const key of ["shSS1Geography","shSS2Cohesion","shSS3Enforcement","shComp1Bits","shComp2Logic","shComp3Logic","shICT1Documents","shICT2Formula"] as const){expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2]);expect(naccaPilotStandards[key].source).toContain("#page=");}});
+
+it("maps new Creative Arts and Economics practice",()=>{for(const key of ["ca4ArtIdeas","ca5EnvironmentIdeas","ca6WorldIdeas","econ1Choice","econ2Algebra","econ3Elasticity"] as const){expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2]);expect(naccaPilotStandards[key].source).toContain("#page=");}});
