@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "scope": "GigaLearn comprehensive Ghana pre-tertiary curriculum upgrade",
   "releaseStatus": "blocked",
   "phaseAudits": [
@@ -90,7 +90,13 @@
       "standard": "B1.2.2.1",
       "indicator": "B1.2.2.1.1",
       "source": "https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf#page=41",
-      "coverage": "partial"
+      "coverage": "partial",
+      "strand": "Reading",
+      "subStrand": "Phonics",
+      "strandNumber": 2,
+      "subStrandNumber": 2,
+      "hierarchySourceChecked": true,
+      "independentItemReview": "pending"
     },
     {
       "phase": "lower-primary",
@@ -100,7 +106,13 @@
       "standard": "B1.2.2.1",
       "indicator": "B1.2.2.1.2",
       "source": "https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf#page=41",
-      "coverage": "partial"
+      "coverage": "partial",
+      "strand": "Reading",
+      "subStrand": "Phonics",
+      "strandNumber": 2,
+      "subStrandNumber": 2,
+      "hierarchySourceChecked": true,
+      "independentItemReview": "pending"
     },
     {
       "phase": "jhs",
@@ -110,7 +122,13 @@
       "standard": "B7.1.1.1",
       "indicator": "B7.1.1.1.1",
       "source": "https://nacca.gov.gh/wp-content/uploads/2022/10/MATHEMATICS-CCP-B7-B9.pdf#page=32",
-      "coverage": "partial"
+      "coverage": "partial",
+      "strand": "Number",
+      "subStrand": "Number and Numeration Systems",
+      "strandNumber": 1,
+      "subStrandNumber": 1,
+      "hierarchySourceChecked": true,
+      "independentItemReview": "pending"
     },
     {
       "phase": "jhs",
@@ -120,7 +138,13 @@
       "standard": "B7.2.1.1",
       "indicator": "B7.2.1.1.1",
       "source": "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=44",
-      "coverage": "partial"
+      "coverage": "partial",
+      "strand": "Cycles",
+      "subStrand": "Earth Science",
+      "strandNumber": 2,
+      "subStrandNumber": 1,
+      "hierarchySourceChecked": true,
+      "independentItemReview": "pending"
     },
     {
       "phase": "jhs",
@@ -130,7 +154,13 @@
       "standard": "B8.1.1.1",
       "indicator": "B8.1.1.1.1",
       "source": "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=89",
-      "coverage": "partial"
+      "coverage": "partial",
+      "strand": "Diversity of Matter",
+      "subStrand": "Materials",
+      "strandNumber": 1,
+      "subStrandNumber": 1,
+      "hierarchySourceChecked": true,
+      "independentItemReview": "pending"
     },
     {
       "phase": "jhs",
@@ -140,7 +170,13 @@
       "standard": "B9.2.2.1",
       "indicator": "B9.2.2.1.1",
       "source": "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=131",
-      "coverage": "partial"
+      "coverage": "partial",
+      "strand": "Cycles",
+      "subStrand": "Life Cycle of Organisms",
+      "strandNumber": 2,
+      "subStrandNumber": 2,
+      "hierarchySourceChecked": true,
+      "independentItemReview": "pending"
     },
     {
       "phase": "jhs",
@@ -150,7 +186,13 @@
       "standard": "B7.2.2.1",
       "indicator": "B7.2.2.1.1",
       "source": "https://nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=47",
-      "coverage": "partial"
+      "coverage": "partial",
+      "strand": "Reading",
+      "subStrand": "Summarising",
+      "strandNumber": 2,
+      "subStrandNumber": 2,
+      "hierarchySourceChecked": true,
+      "independentItemReview": "pending"
     },
     {
       "phase": "jhs",
@@ -160,7 +202,13 @@
       "standard": "B8.2.2.1",
       "indicator": "B8.2.2.1.1",
       "source": "https://nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=85",
-      "coverage": "partial"
+      "coverage": "partial",
+      "strand": "Reading",
+      "subStrand": "Summarising",
+      "strandNumber": 2,
+      "subStrandNumber": 2,
+      "hierarchySourceChecked": true,
+      "independentItemReview": "pending"
     },
     {
       "phase": "jhs",
@@ -170,9 +218,26 @@
       "standard": "B9.2.1.2",
       "indicator": "B9.2.1.2.5",
       "source": "https://nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=114",
-      "coverage": "partial"
+      "coverage": "partial",
+      "strand": "Reading",
+      "subStrand": "Comprehension",
+      "strandNumber": 2,
+      "subStrandNumber": 1,
+      "hierarchySourceChecked": true,
+      "independentItemReview": "pending"
     }
   ],
   "independentReview": null,
-  "ownerReleaseApproval": null
+  "ownerReleaseApproval": null,
+  "curriculumInventoryPath": null,
+  "activityInventoryPath": null,
+  "requiredHierarchy": [
+    "edition",
+    "grade",
+    "subject",
+    "strand",
+    "subStrand",
+    "standard",
+    "indicator"
+  ]
 }
