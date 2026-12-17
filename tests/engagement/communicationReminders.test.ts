@@ -173,3 +173,22 @@ describe("communication reminders", () => {
     }
   });
 });
+
+it("offers due school revision only to eligible adult email recipients", async () => {
+  const t = convexTest(schema, modules);
+  for (const [email, prefs] of [
+    ["revision-adult@example.com", {emailEngagementOptIn:true}],
+    ["revision-optout@example.com", {emailEngagementOptIn:false}],
+    ["revision-minor@example.com", {emailEngagementOptIn:true,birthYear:new Date().getUTCFullYear()-15}],
+  ] as const) {
+    await seedLearner(t,email,prefs);
+    await t.run(ctx=>ctx.db.insert("gigaLearnProgress",{
+      userId:email,topicKey:"nacca-item-v1/housefly-1",subject:"Science",
+      lastScore:0,lastAssessedAt:Date.now()-fourDays,practiceCount:0,needsReassess:true,updatedAt:Date.now()-fourDays,
+    }));
+  }
+  const prepare=(email:string)=>t.mutation(internal.engagementEmail.prepareDigestRecipientInternal,{email});
+  expect((await prepare("revision-adult@example.com"))?.reminder?.key).toMatch(/^curriculum-revision-/);
+  expect(await prepare("revision-optout@example.com")).toBeNull();
+  expect(await prepare("revision-minor@example.com")).toBeNull();
+});
