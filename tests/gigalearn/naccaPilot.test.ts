@@ -47,7 +47,7 @@ describe("JHS curriculum expansion", () => {
       expect(nextPilotItem(key, [{ id: middle.id, correct: true }], true)?.difficulty).toBe(3);
       expect(nextPilotItem(key, [{ id: middle.id, correct: false }], true)?.difficulty).toBe(1);
     }
-    expect(naccaPilotItems).toHaveLength(1062);
+    expect(naccaPilotItems).toHaveLength(1080);
   });
   it("treats coincident indicator numbers in different subjects as separate mappings", () => {
     expect(naccaPilotStandards.grasshopper.subject).toBe("Science");
@@ -172,7 +172,7 @@ it("covers 79 newly mapped lower-primary mathematics indicators with unique prac
  expect(keys).toHaveLength(79);
  expect(new Set(keys.map(k=>naccaPilotStandards[k].indicator)).size).toBe(79);
  expect(keys.every(k=>naccaPilotStandards[k].subject==="Mathematics"&&pilotItemsFor(k).length>=2)).toBe(true);
- expect(Object.keys(naccaPilotStandards)).toHaveLength(420);
+ expect(Object.keys(naccaPilotStandards)).toHaveLength(429);
  expect(new Set(naccaPilotItems.map(q=>q.stem)).size).toBe(naccaPilotItems.length);
 });
 
@@ -207,3 +207,5 @@ it("covers initial lower-primary science and Basic 4 mathematics gaps",()=>{for(
 it("maps eighteen additional priority indicators with distinct graded practice",()=>{for(const key of ["ss7Sanitation","ss8Water","ss9Air","r8Creation","r8Values","r8Naming","c9WordImages","c9SmartArt","c9WordMedia","c9SlideImages","c9SlideMotion","c9SlideData","j8PlaceLarge","j8SkipLarge","j8CompareLarge","shs1ShortVowels","shs1LongVowels","shs1Consonants"] as const){expect(naccaPilotStandards[key].source).toContain("#page=");expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2]);}});
 
 it("covers new grade-subject combinations with source-page references",()=>{for(const key of ["pc4Parts","pc5Output","pc6Components","pr1Creation","pr4Creator","pr5Unique","pr6Attributes","ph1Past","ph2Sites","ph3Trade","ph4Evidence","jr9Steward","sg1Solids"] as const){expect(naccaPilotStandards[key].source).toContain("#page=");expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2]);}});
+
+it("maps new French, Government and Biology grade groups",()=>{for(const key of ["fr4Greeting","fr5Greeting","fr6Greeting","gov1Meaning","gov2Global","gov3Systems","bio1Microscope","bio2Organisms","bio3Fermentation"] as const){expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2]);expect(naccaPilotStandards[key].source).toContain("#page=");}});
