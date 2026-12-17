@@ -373,18 +373,21 @@ export const pilotItemsFor = (mapping: PilotKey) => naccaPilotItems.filter(q => 
 export type PilotAttempt = { id: string; correct: boolean };
 export function nextPilotItem(mapping: PilotKey, attempts: readonly PilotAttempt[], adaptive: boolean) {
   const pool = pilotItemsFor(mapping);
-  const seen = new Set(attempts.map(a => a.id));
+  const seen = new Set(attempts.filter(a=>typeof a.correct === "boolean").map(a => a.id));
   const remaining = pool.filter(q => !seen.has(q.id));
   if (!adaptive) return remaining[0];
-  const last = attempts[attempts.length - 1];
-  const previous = pool.find(q => q.id === last?.id);
-  const target = previous ? Math.max(1, Math.min(3, previous.difficulty + (last.correct ? 1 : -1))) : 2;
+  const validIds = new Set(pool.map(item=>item.id));
+  const unique = new Map<string,PilotAttempt>();
+  for (const attempt of attempts) if (validIds.has(attempt.id) && typeof attempt.correct === "boolean" && !unique.has(attempt.id)) unique.set(attempt.id,attempt);
+  const last = [...unique.values()].pop();
+  const previous = last && pool.find(q => q.id === last.id);
+  const target = previous && last ? Math.max(1, Math.min(3, previous.difficulty + (last.correct ? 1 : -1))) : 2;
   return remaining.sort((a,b) => Math.abs(a.difficulty-target)-Math.abs(b.difficulty-target))[0];
 }
 export function pilotResult(mapping: PilotKey, attempts: readonly PilotAttempt[]) {
   const valid = new Map<string, boolean>();
   const ids = new Set(pilotItemsFor(mapping).map(q => q.id));
-  for (const a of attempts) if (ids.has(a.id) && !valid.has(a.id)) valid.set(a.id,a.correct);
+  for (const a of attempts) if (ids.has(a.id) && typeof a.correct === "boolean" && !valid.has(a.id)) valid.set(a.id,a.correct);
   const correct = [...valid.values()].filter(Boolean).length;
   return { correct, total: valid.size, percent: valid.size ? Math.round(correct / valid.size * 100) : null };
 }
