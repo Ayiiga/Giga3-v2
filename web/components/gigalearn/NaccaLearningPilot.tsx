@@ -5,12 +5,13 @@ import { useFoundationNarration } from "./useFoundationNarration";
 import { naccaPilotStandards, nextPilotItem, pilotResult, pilotItemsFor, type PilotAttempt, type PilotKey } from "@/lib/gigalearn/naccaPilot";
 
 const modes = [
-  { id: "diagnostic", label: "Diagnostic assessment", mapping: "number", adaptive: false },
-  { id: "adaptive", label: "Adaptive exam practice", mapping: "number", adaptive: true },
-  { id: "phonics", label: "Listen and match", mapping: "sound", adaptive: false },
-  { id: "game", label: "Alphabet trail game", mapping: "alphabet", adaptive: false },
+  { id: "diagnostic", label: "Diagnostic assessment", adaptive: false },
+  { id: "adaptive", label: "Adaptive exam practice", adaptive: true },
+  { id: "phonics", label: "Listen and match", adaptive: false },
+  { id: "game", label: "Alphabet trail game", adaptive: false },
 ] as const;
-type Mode = typeof modes[number];
+type Mode = typeof modes[number] & { mapping: PilotKey };
+const academicMappings = (Object.keys(naccaPilotStandards) as PilotKey[]).filter(k => k !== "sound" && k !== "alphabet");
 const button = "gigalearn-control min-h-12 px-3 py-2";
 const primary = button + " gigalearn-control--primary";
 
@@ -18,11 +19,12 @@ function Activity({ mode }: { mode: Mode }) {
   const narration = useFoundationNarration();
   const [attempts, setAttempts] = useState<PilotAttempt[]>([]);
   const [choice, setChoice] = useState<number | null>(null);
+  const [retryMistakes, setRetryMistakes] = useState(false);
   const q = nextPilotItem(mode.mapping, attempts, mode.adaptive);
   const mapping = naccaPilotStandards[mode.mapping];
   const result = pilotResult(mode.mapping, attempts);
   const target = pilotItemsFor(mode.mapping).length;
-  function reset() { narration.stop(); setAttempts([]); setChoice(null); }
+  function reset() { narration.stop(); setAttempts([]); setChoice(null); setRetryMistakes(false); }
   return <section className="space-y-3 rounded-2xl border border-border p-4" aria-label={mode.label}>
     <p className="text-sm font-semibold">{mapping.level} · {mapping.subject}</p>
     <p className="text-xs text-muted">{mapping.strand} / {mapping.subStrand}</p>
@@ -54,19 +56,32 @@ function Activity({ mode }: { mode: Mode }) {
       <p>{result.correct} of {result.total} correct · {result.percent}%</p>
       <p className="text-sm">{result.percent === 100 ? "Well done! Keep practising with different examples." : "Review the explanations and try again with your teacher."}</p>
       <p className="text-xs text-muted">This short activity provides formative feedback, not an official grade or proof of full indicator mastery.</p>
+      {attempts.some(a => !a.correct) && <>
+        <button type="button" className={button} aria-expanded={retryMistakes} onClick={() => setRetryMistakes(v => !v)}>{retryMistakes ? "Hide mistake review" : "Review mistakes"}</button>
+        {retryMistakes && <ul className="space-y-2">{pilotItemsFor(mode.mapping).filter(item => attempts.some(a => a.id === item.id && !a.correct)).map(item => <li key={item.id} className="rounded-xl border border-border p-3 text-sm"><p className="font-semibold">{item.stem}</p><p>Correct answer: {item.options[item.answer]}</p><p>{item.explanation}</p></li>)}</ul>}
+      </>}
       <button type="button" className={primary} onClick={reset}>Try again</button>
     </div>}
   </section>;
 }
 
 export function NaccaLearningPilot({ initialMapping }: { initialMapping?: PilotKey }) {
-  const [mode, setMode] = useState<Mode>(() => modes.find(m => m.mapping === initialMapping) ?? modes[0]);
+  const [modeId, setModeId] = useState<Mode["id"]>(() => initialMapping === "sound" ? "phonics" : initialMapping === "alphabet" ? "game" : "diagnostic");
+  const [academic, setAcademic] = useState<PilotKey>(() => initialMapping && academicMappings.includes(initialMapping) ? initialMapping : "number");
+  const selected = modes.find(m => m.id === modeId) ?? modes[0];
+  const mapping = modeId === "phonics" ? "sound" : modeId === "game" ? "alphabet" : academic;
+  const mode: Mode = { ...selected, mapping };
   return <section className="space-y-3 rounded-3xl border border-accent/25 p-4" aria-labelledby="nacca-practice-heading">
     <h3 id="nacca-practice-heading" className="text-lg font-bold">Curriculum practice</h3>
-    <p className="text-sm text-muted">Pilot activities mapped to selected NaCCA indicators. Original practice content; not an official examination or NaCCA approval.</p>
+    <p className="text-sm text-muted">Selected NaCCA indicators with original practice content. Coverage is partial, not an official examination or NaCCA approval.</p>
     <div role="group" aria-label="Choose activity" className="grid grid-cols-2 gap-2">
-      {modes.map(m => <button type="button" className={button} aria-pressed={m.id === mode.id} key={m.id} onClick={() => setMode(m)}>{m.label}</button>)}
+      {modes.map(m => <button type="button" className={button} aria-pressed={m.id === modeId} key={m.id} onClick={() => setModeId(m.id)}>{m.label}</button>)}
     </div>
-    <Activity key={mode.id} mode={mode} />
+    {(modeId === "diagnostic" || modeId === "adaptive") && <label className="block space-y-1 text-sm font-medium">Choose class and topic
+      <select className="block min-h-12 w-full rounded-xl border border-border bg-card px-3 py-2" value={academic} onChange={e => setAcademic(e.target.value as PilotKey)}>
+        {academicMappings.map(key => { const m = naccaPilotStandards[key]; return <option key={key} value={key}>{m.level} · {m.subject} · {m.objective}</option>; })}
+      </select>
+    </label>}
+    <Activity key={mode.id + ":" + mapping} mode={mode} />
   </section>;
 }
