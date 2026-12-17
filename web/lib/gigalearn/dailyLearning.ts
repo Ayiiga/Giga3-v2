@@ -36,5 +36,13 @@ export function dailyLearningSummary(signals: readonly LearningSignal[], now = D
   const activeDays = Array.from({ length: 7 }, (_, i) => ghanaDay(now - i * DAY_MS))
     .filter(day => dates.has(day)).length;
   const completed = missions.filter(m => m.count >= m.target).length;
-  return { today, missions, streak, activeDays, completed, studiedToday: dates.has(today) };
+  const achievements = [
+    { id: "first-activity", label: "First learning activity", earned: activities.length >= 1 },
+    { id: "five-activities", label: "Five learning activities", earned: activities.length >= 5 },
+    { id: "three-day-streak", label: "Three consecutive learning days", earned: [...dates].some(day => {
+      const at = Date.parse(day + "T00:00:00Z");
+      return dates.has(ghanaDay(at - DAY_MS)) && dates.has(ghanaDay(at - 2 * DAY_MS));
+    }) },
+  ].filter(badge => badge.earned);
+  return { today, missions, streak, activeDays, completed, achievements, studiedToday: dates.has(today) };
 }
