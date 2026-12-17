@@ -18,6 +18,7 @@ export function NaccaSubjectDiagnostic({level,subject,onReview}:{level:string;su
   const [owner,setOwner]=useState<string|null>(null);
   const [sync,setSync]=useState<"local"|"pending"|"synced">("local");
   const saving=useRef(false);
+  const [busy,setBusy]=useState(false);
   const narration=useFoundationNarration();
   const submit=useMutation(api.gigaLearnProgress.syncCurriculumAnswers);
   useEffect(()=>{
@@ -33,7 +34,7 @@ export function NaccaSubjectDiagnostic({level,subject,onReview}:{level:string;su
   const correct=results.filter(r=>r.correct).length;
   const save=async()=>{
     if(!item||selected===null||!activeOwner||saving.current)return;
-    saving.current=true;
+    saving.current=true;setBusy(true);
     narration.stop();
     const event={mapping:item.mapping,itemId:item.id,selected,at:Date.now()};
     recordCurriculumAnswer(owner,event);
@@ -51,8 +52,8 @@ export function NaccaSubjectDiagnostic({level,subject,onReview}:{level:string;su
         }
         if(owner===curriculumHistoryKey())setSync("synced");
       }catch{/* retained for the existing curriculum retry flow */}
-      finally{saving.current=false;}
-    }else saving.current=false;
+      finally{saving.current=false;setBusy(false);}
+    }else {saving.current=false;setBusy(false);}
   };
   return <section className="space-y-3 rounded-2xl border border-border p-4" aria-label="Subject diagnostic">
     <h4 className="text-lg font-bold">{level} · {subject}</h4>
@@ -64,7 +65,7 @@ export function NaccaSubjectDiagnostic({level,subject,onReview}:{level:string;su
       {item.audio&&<button type="button" className={control} onClick={()=>void narration.toggle(item.audio!)}>{narration.playing?"Stop audio":"Hear the word"}</button>}
       {narration.audioError&&<p className="text-xs">Ask a teacher or caregiver to read aloud.</p>}
       <div className="grid gap-2 sm:grid-cols-2">{item.options.map((option,i)=><button type="button" key={i} className={control} aria-pressed={selected===i} disabled={!activeOwner} onClick={()=>setSelected(i)}>{option}</button>)}</div>
-      <button type="button" className={control+" gigalearn-control--primary"} disabled={selected===null||!activeOwner||saving.current} onClick={()=>void save()}>Save answer and continue</button>
+      <button type="button" className={control+" gigalearn-control--primary"} disabled={selected===null||!activeOwner||busy} onClick={()=>void save()}>Save answer and continue</button>
     </>: <div className="space-y-3">
       <h5 className="font-semibold">Screening result: {correct}/{answered}</h5>
       <p className="text-xs">{sync==="synced"?"Account progress synced":sync==="pending"?"Saved locally; account sync pending":"Local progress"}</p>
