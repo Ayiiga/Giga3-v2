@@ -47,7 +47,7 @@ describe("JHS curriculum expansion", () => {
       expect(nextPilotItem(key, [{ id: middle.id, correct: true }], true)?.difficulty).toBe(3);
       expect(nextPilotItem(key, [{ id: middle.id, correct: false }], true)?.difficulty).toBe(1);
     }
-    expect(naccaPilotItems).toHaveLength(1120);
+    expect(naccaPilotItems).toHaveLength(1134);
   });
   it("treats coincident indicator numbers in different subjects as separate mappings", () => {
     expect(naccaPilotStandards.grasshopper.subject).toBe("Science");
@@ -172,7 +172,7 @@ it("covers 79 newly mapped lower-primary mathematics indicators with unique prac
  expect(keys).toHaveLength(79);
  expect(new Set(keys.map(k=>naccaPilotStandards[k].indicator)).size).toBe(79);
  expect(keys.every(k=>naccaPilotStandards[k].subject==="Mathematics"&&pilotItemsFor(k).length>=2)).toBe(true);
- expect(Object.keys(naccaPilotStandards)).toHaveLength(449);
+ expect(Object.keys(naccaPilotStandards)).toHaveLength(456);
  expect(new Set(naccaPilotItems.map(q=>q.stem)).size).toBe(naccaPilotItems.length);
 });
 
@@ -213,3 +213,5 @@ it("maps new French, Government and Biology grade groups",()=>{for(const key of 
 it("adds source-inspected SHS physics and B9 rational set practice",()=>{for(const key of ["phy1Units","phy1Dimensions","phy1Notation","phy1Vectors","phy2Density","phy2Buoyancy","phy2Flotation","phy3Moments","phy3Balance","phy3Equilibrium","j9RationalSets"] as const){expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2]);expect(naccaPilotStandards[key].source).toContain("#page=");}});
 
 it("maps JHS French and design and SHS History",()=>{for(const key of ["cad7Elements","cad8Texture","cad9Form","jfr7Read","jfr8Future","jfr9Past","shHist1Relevance","shHist2Sources","shHist3Corroboration"] as const){expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2]);expect(naccaPilotStandards[key].source).toContain("#page=");}});
+
+it("maps new PE, PHE and primary RME groups",()=>{for(const key of ["pe1Space","pe2Path","pe4Speed","pe5Balance","phe7Nutrients","phe8Active","pr2Environment"] as const){expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2]);expect(naccaPilotStandards[key].source).toContain("#page=");}});
