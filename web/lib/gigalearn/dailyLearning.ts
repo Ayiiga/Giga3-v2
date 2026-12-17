@@ -24,7 +24,7 @@ export function dailyLearningSummary(signals: readonly LearningSignal[], now = D
   const reviewed = current.filter(s => s.type === "flashcard-review").length;
   const missions = [
     { id: "practice", label: "Complete 3 scored practice activities", count: Math.min(3, answered), target: 3, destination: "learn" as const },
-    { id: "review", label: "Review a flashcard", count: Math.min(1, reviewed), target: 1, destination: "revision" as const },
+    { id: "review", label: "Review a flashcard", count: Math.min(1, reviewed), target: 1, destination: "learn" as const },
   ];
   let streak = 0;
   // A streak from yesterday stays active until the current day ends.
