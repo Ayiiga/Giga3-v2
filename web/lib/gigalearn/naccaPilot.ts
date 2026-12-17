@@ -33,10 +33,22 @@ export const naccaPilotStandards = {
   plantWater: {"level":"Basic 4","subject":"Science","strand":"Cycles","subStrand":"Earth Science","standard":"B4.2.1.3","indicator":"B4.2.1.3.1","objective":"Explore water loss from plants and surfaces using safe observations.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=27","edition":"2019"},
   realClosure: {"level":"SHS 1","subject":"Mathematics","strand":"Numbers for Everyday Life","subStrand":"Real Number System","standard":"1.1.1.CS.1","indicator":"1.1.1.LI.1","objective":"Investigate closure of number sets under arithmetic operations.","source":"https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=31","edition":"2023"},
   realRational: {"level":"SHS 1","subject":"Mathematics","strand":"Numbers for Everyday Life","subStrand":"Real Number System","standard":"1.1.1.CS.1","indicator":"1.1.1.LI.2","objective":"Distinguish rational and irrational numbers using decimal representations.","source":"https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=31","edition":"2023"},
+  b2Blend: {"level":"Basic 2","subject":"English Language","strand":"Reading","subStrand":"Phonics","standard":"B2.2.2.1","indicator":"B2.2.2.1.1","objective":"Join syllables into whole words.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf#page=71","edition":"2019"},
+  b2Decode: {"level":"Basic 2","subject":"English Language","strand":"Reading","subStrand":"Phonics","standard":"B2.2.2.1","indicator":"B2.2.2.1.2","objective":"Read unfamiliar words using letter patterns.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf#page=71","edition":"2019"},
+  b2Structure: {"level":"Basic 2","subject":"English Language","strand":"Reading","subStrand":"Phonics","standard":"B2.2.2.1","indicator":"B2.2.2.1.3","objective":"Recognise word roots, affixes and compounds.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf#page=72","edition":"2019"},
+  b2Rhyme: {"level":"Basic 2","subject":"English Language","strand":"Reading","subStrand":"Word Families-Rhyming Endings and Common Digraphs","standard":"B2.2.3.1","indicator":"B2.2.3.1.1","objective":"Read words by recognising shared endings.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf#page=73","edition":"2019"},
+  b2Digraph: {"level":"Basic 2","subject":"English Language","strand":"Reading","subStrand":"Word Families-Rhyming Endings and Common Digraphs","standard":"B2.2.3.1","indicator":"B2.2.3.1.2","objective":"Choose and use digraph words in sentences.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf#page=73","edition":"2019"},
+  b3Spell: {"level":"Basic 3","subject":"English Language","strand":"Reading","subStrand":"Phonics","standard":"B3.2.2.1","indicator":"B3.2.2.1.1","objective":"Match spoken words to their spellings.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf#page=103","edition":"2019"},
+  b3Decode: {"level":"Basic 3","subject":"English Language","strand":"Reading","subStrand":"Phonics","standard":"B3.2.2.1","indicator":"B3.2.2.1.2","objective":"Decode consonant and vowel letter patterns.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf#page=103","edition":"2019"},
+  b3Structure: {"level":"Basic 3","subject":"English Language","strand":"Reading","subStrand":"Phonics","standard":"B3.2.2.1","indicator":"B3.2.2.1.3","objective":"Use word structure to interpret new words.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf#page=104","edition":"2019"},
+  b3Rhyme: {"level":"Basic 3","subject":"English Language","strand":"Reading","subStrand":"Word Families-Rhyming Endings and Common Digraphs","standard":"B3.2.3.1","indicator":"B3.2.3.1.1","objective":"Read words with familiar rhyming endings.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf#page=104","edition":"2019"},
+  b3Digraph: {"level":"Basic 3","subject":"English Language","strand":"Reading","subStrand":"Word Families-Rhyming Endings and Common Digraphs","standard":"B3.2.3.1","indicator":"B3.2.3.1.2","objective":"Apply digraph words in meaningful sentences.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf#page=104","edition":"2019"},
+  b3Diphthong: {"level":"Basic 3","subject":"English Language","strand":"Reading","subStrand":"Diphthongs","standard":"B3.2.4.1","indicator":"B3.2.4.1.1","objective":"Build words with gliding vowel sounds.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf#page=105","edition":"2019"},
+  b3Cluster: {"level":"Basic 3","subject":"English Language","strand":"Reading","subStrand":"Blends and Consonant Clusters","standard":"B3.2.5.1","indicator":"B3.2.5.1.1","objective":"Build words with consonant clusters.","source":"https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf#page=105","edition":"2019"},
 } as const;
 
 export type PilotKey = keyof typeof naccaPilotStandards;
-export const phonicsMappings: readonly PilotKey[] = ["sound","oralBlend","oralSegment","soundChange","spellSound","blend","segment","decode","rhyme","kgSounds"];
+export const phonicsMappings: readonly PilotKey[] = ["sound","oralBlend","oralSegment","soundChange","spellSound","blend","segment","decode","rhyme","kgSounds","b2Blend","b2Decode","b2Structure","b2Rhyme","b2Digraph","b3Spell","b3Decode","b3Structure","b3Rhyme","b3Digraph","b3Diphthong","b3Cluster"];
 export type PilotItem = { id: string; mapping: PilotKey; difficulty: 1 | 2 | 3; stem: string; options: readonly string[]; answer: number; explanation: string; audio?: string };
 const item = (id: string, mapping: PilotKey, difficulty: 1|2|3, stem: string, options: string[], answer: number, explanation: string, audio?: string): PilotItem =>
   ({ id, mapping, difficulty, stem, options, answer, explanation, ...(audio ? { audio } : {}) });
@@ -138,6 +150,42 @@ export const naccaPilotItems: readonly PilotItem[] = [
   item("rational-1","realRational",1,"Which number is rational?",["√2","π","0.125","√3"],2,"0.125 = 1/8."),
   item("rational-2","realRational",2,"Which fraction has a recurring decimal expansion?",["1/4","1/5","3/8","2/3"],3,"2/3 = 0.666… with the digit 6 repeating."),
   item("rational-3","realRational",3,"A decimal is nonterminating and never repeats a fixed block. Which classification is correct?",["Irrational","Integer","Rational","Natural number"],0,"A real number with a nonterminating, nonrecurring decimal expansion is irrational."),
+  item("b2-blend-a","b2Blend",1,"Join sun + ny. Which word do you make?",["sunny","sun","Sunday"],0,"Sun and ny form sunny."),
+  item("b2-blend-b","b2Blend",2,"Say pic + nic together.",["pencil","picnic","picture"],1,"Pic and nic join to form picnic."),
+  item("b2-blend-c","b2Blend",3,"Join to + ma + to.",["tomorrow","potato","tomato"],2,"The three syllables form tomato."),
+  item("b2-decode-a","b2Decode",1,"Sound out the word with sh at the beginning.",["sip","ship","tip"],1,"The sh spelling represents the first sound in ship."),
+  item("b2-decode-b","b2Decode",2,"Read each word. Which starts with the two sounds in frog?",["from","fog","dog"],0,"Frog and from begin with f and r."),
+  item("b2-decode-c","b2Decode",3,"Which word contains the vowel sound heard in seed?",["said","sad","feed"],2,"Feed and seed share the long ee sound."),
+  item("b2-structure-a","b2Structure",1,"Read 'unfair'. What is the base word?",["un","fair","air"],1,"Fair is the base; un changes its meaning."),
+  item("b2-structure-b","b2Structure",2,"Read 'careful'. Which ending was added to care?",["-ful","-less","-ing"],0,"Adding -ful forms careful."),
+  item("b2-structure-c","b2Structure",3,"Which word joins two smaller words?",["slowly","unkind","football"],2,"Football combines foot and ball."),
+  item("b2-rhyme-a","b2Rhyme",1,"Which word rhymes with hen?",["pen","pin","pan"],0,"Hen and pen share the same ending sound.","hen"),
+  item("b2-rhyme-b","b2Rhyme",2,"Change the first sound in 'bell' to t. Which word results?",["tail","tell","tall"],1,"Bell and tell have the same ending.","bell"),
+  item("b2-rhyme-c","b2Rhyme",3,"Which pair belongs to one rhyming family?",["coat and cut","seat and set","light and night"],2,"Light and night share their ending sound."),
+  item("b2-digraph-a","b2Digraph",1,"Complete: I eat my soup with a ___.",["shop","spoon","shoe"],1,"Spoon fits the sentence and contains oo."),
+  item("b2-digraph-b","b2Digraph",2,"Choose the sentence with a meaningful ch word.",["The chair is beside the table.","I chair my milk.","The chalk swims in a river."],0,"Chair names something beside a table."),
+  item("b2-digraph-c","b2Digraph",3,"Complete: The farmer keeps a ___ in the pen.",["sheet","ship","sheep"],2,"Sheep fits the meaning and begins with sh."),
+  item("b3-spell-a","b3Spell",1,"Listen to 'brush'. Choose its spelling.",["brush","brash","brus"],0,"Brush uses the consonant blend br and final sh.","brush"),
+  item("b3-spell-b","b3Spell",2,"Listen to 'beach'. Choose its spelling.",["batch","beach","bench"],1,"Beach has the ea vowel spelling and ch ending.","beach"),
+  item("b3-spell-c","b3Spell",3,"Listen to 'float'. Choose its spelling.",["flat","flout","float"],2,"Float uses oa for its vowel sound.","float"),
+  item("b3-decode-a","b3Decode",1,"Read each word. Which contains the same ending sound as 'duck'?",["deck","truck","drum"],1,"Duck and truck share their rime."),
+  item("b3-decode-b","b3Decode",2,"Which word has the same vowel sound as 'rain'?",["train","ran","tin"],0,"Rain and train share the ai vowel sound."),
+  item("b3-decode-c","b3Decode",3,"Sound out the words. Which names something used to sweep?",["room","boom","broom"],2,"Broom starts with br and contains oo."),
+  item("b3-structure-a","b3Structure",1,"What does the prefix re- mean in 'replay'?",["again","before","not"],0,"Replay means play again."),
+  item("b3-structure-b","b3Structure",2,"What is the base word in 'helpful'?",["ful","help","held"],1,"Helpful is formed from help and -ful."),
+  item("b3-structure-c","b3Structure",3,"Break 'raincoat' into its two words.",["ra + incoat","rainc + oat","rain + coat"],2,"A raincoat is a coat worn in rain."),
+  item("b3-rhyme-a","b3Rhyme",1,"Which word rhymes with 'deep'?",["dip","sleep","step"],1,"Deep and sleep share an ending sound.","deep"),
+  item("b3-rhyme-b","b3Rhyme",2,"Change the start of 'bright' to l. Read the result.",["light","late","let"],0,"Light and bright share the same ending.","bright"),
+  item("b3-rhyme-c","b3Rhyme",3,"Which word completes this rhyme: 'I see the moon, I eat with a ___'?",["fork","plate","spoon"],2,"Moon and spoon rhyme."),
+  item("b3-digraph-a","b3Digraph",1,"Complete: I washed my hands with ___.",["soap","ship","shop"],0,"Soap fits the sentence and has oa."),
+  item("b3-digraph-b","b3Digraph",2,"Complete: The ___ rang when someone called.",["photo","phone","phase"],1,"Phone contains ph and fits the meaning."),
+  item("b3-digraph-c","b3Digraph",3,"Which sentence uses a word beginning with ch meaningfully?",["The cheese wrote a letter.","The child drank a chair.","The child read a book."],2,"Child begins with ch and the sentence makes sense."),
+  item("b3-diphthong-a","b3Diphthong",1,"Join c + oi + n.",["can","coin","cone"],1,"The spelling oi represents a gliding vowel in coin."),
+  item("b3-diphthong-b","b3Diphthong",2,"Join cl + ou + d.",["cloud","cold","clad"],0,"Cloud contains the gliding vowel spelled ou."),
+  item("b3-diphthong-c","b3Diphthong",3,"Which word can be made with b + oy?",["bay","buy","boy"],2,"Boy uses oy for the same vowel sound heard in toy."),
+  item("b3-cluster-a","b3Cluster",1,"Join br + ick.",["brick","bick","rick"],0,"Brick begins with the two sounds b and r."),
+  item("b3-cluster-b","b3Cluster",2,"Join st + ar.",["tar","star","sar"],1,"Star begins with the cluster st."),
+  item("b3-cluster-c","b3Cluster",3,"Which word begins with three separate consonant sounds?",["ship","chair","string"],2,"String begins with s, t and r."),
 ];
 
 export const pilotItemsFor = (mapping: PilotKey) => naccaPilotItems.filter(q => q.mapping === mapping);
