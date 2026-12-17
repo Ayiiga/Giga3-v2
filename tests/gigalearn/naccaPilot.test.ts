@@ -47,7 +47,7 @@ describe("JHS curriculum expansion", () => {
       expect(nextPilotItem(key, [{ id: middle.id, correct: true }], true)?.difficulty).toBe(3);
       expect(nextPilotItem(key, [{ id: middle.id, correct: false }], true)?.difficulty).toBe(1);
     }
-    expect(naccaPilotItems).toHaveLength(237);
+    expect(naccaPilotItems).toHaveLength(273);
   });
   it("treats coincident indicator numbers in different subjects as separate mappings", () => {
     expect(naccaPilotStandards.grasshopper.subject).toBe("Science");
@@ -123,4 +123,13 @@ it("preserves SHS3 General Science mappings and separates repeated indicator num
   }
   expect(naccaPilotStandards.s3CNS.indicator).toBe(naccaPilotStandards.s3Skeleton.indicator);
   expect(naccaPilotStandards.s3CNS.standard).not.toBe(naccaPilotStandards.s3Skeleton.standard);
+});
+
+it("includes upper-primary reading and phonics across twelve new mappings",()=>{
+ for(const key of ["b4SoundPatterns","b4ReadDigraph","b4UseDigraph","b4Prefix","b5HardSoft","b6Endings","b6ComplexWords","b5Meaning","b5Sequence","b5Scan","b5CloseRead","b5Judgment"] as const)expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2,3]);
+});
+it("does not change adaptive difficulty using unrelated or duplicate attempts",()=>{
+ const first=pilotItemsFor("b5Meaning")[1]!;
+ expect(nextPilotItem("b5Meaning",[{id:first.id,correct:true},{id:"num-1",correct:false}],true)?.difficulty).toBe(3);
+ expect(nextPilotItem("b5Meaning",[{id:first.id,correct:true},{id:first.id,correct:false}],true)?.difficulty).toBe(3);
 });
