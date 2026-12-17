@@ -2,18 +2,17 @@
 
 import { Button } from "@/components/ui/Button";
 import { getSessionToken } from "@/lib/auth";
-import { getAdaptiveAchievements, getStreakInfo, syncAdaptiveAchievements } from "@/lib/gigalearn/achievements";
+import { dailyLearningSummary } from "@/lib/gigalearn/dailyLearning";
 import { getSubject } from "@/lib/gigalearn/curriculumEngine";
 import { computeMastery } from "@/lib/gigalearn/mastery";
-import { getProgressSnapshot } from "@/lib/gigalearn/workspace";
 import { buildLearningPath, nextActivity, type RecommendationInput } from "@/lib/gigalearn/recommendations";
 import { collectKnownTopics, groupRevisionTopics } from "@/lib/gigalearn/revision";
 import { filterSignals, getSignals } from "@/lib/gigalearn/signals";
 import type { StudioContext } from "@/lib/gigalearn/studioContext";
 import { api } from "convex/_generated/api";
 import { useQuery } from "convex/react";
-import { Award, Flame, GraduationCap, ListChecks, Sparkles, Star } from "lucide-react";
-import { memo, useMemo } from "react";
+import { Flame, GraduationCap, ListChecks, Sparkles, Star } from "lucide-react";
+import { memo, useEffect, useMemo, useState } from "react";
 
 interface StudentDashboardProps {
   onNavigate: (tab: "learn" | "tutor" | "revision" | "library") => void;
@@ -27,10 +26,20 @@ export const StudentDashboard = memo(function StudentDashboard({ onNavigate, onS
     sessionToken ? { sessionToken, limit: 30 } : "skip"
   );
 
-  const signals = useMemo(() => getSignals(), []);
-  const progress = useMemo(() => getProgressSnapshot(), []);
-  const achievements = useMemo(() => [...progress.achievements, ...syncAdaptiveAchievements()], [progress]);
-  const streak = useMemo(() => getStreakInfo(), []);
+  const [refresh, setRefresh] = useState(0);
+  useEffect(() => {
+    const update = () => setRefresh(n => n + 1);
+    const timer = window.setInterval(update, 30_000);
+    window.addEventListener("focus", update);
+    window.addEventListener("storage", update);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("focus", update);
+      window.removeEventListener("storage", update);
+    };
+  }, []);
+  const signals = useMemo(() => getSignals(), [sessionToken, refresh]);
+  const daily = dailyLearningSummary(signals);
 
   const topics = useMemo(() => collectKnownTopics(signals), [signals]);
   const groups = useMemo(
@@ -102,6 +111,31 @@ export const StudentDashboard = memo(function StudentDashboard({ onNavigate, onS
 
   return (
     <div className="space-y-4">
+      <section className="saas-card rounded-2xl border border-accent/25 bg-accent/5 p-4" aria-label="Daily learning missions">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
+            <ListChecks className="h-4 w-4 text-accent" aria-hidden /> Today's missions
+          </h3>
+          <span className="text-xs text-muted">{daily.completed}/{daily.missions.length} complete</span>
+        </div>
+        <p className="mt-2 text-xs text-muted">{daily.streak} day learning streak · {daily.activeDays}/7 active days</p>
+        <ul className="mt-3 space-y-3">
+          {daily.missions.map(mission => (
+            <li key={mission.id} className="space-y-1">
+              <div className="flex flex-wrap justify-between gap-1 text-sm">
+                <span>{mission.label}</span><span>{mission.count}/{mission.target}</span>
+              </div>
+              <progress className="h-2 w-full accent-violet-600" value={mission.count} max={mission.target} aria-label={mission.label} />
+            </li>
+          ))}
+        </ul>
+        {daily.completed === daily.missions.length ? (
+          <p className="mt-3 text-sm font-medium text-foreground">Excellent work! Today's missions are complete.</p>
+        ) : (
+          <Button type="button" size="sm" className="mt-3 min-h-11" onClick={() => onNavigate("learn")}>Start practice</Button>
+        )}
+        <p className="mt-2 text-xs text-muted">Based on recorded activity on this device. Resets at midnight Ghana time. Rest days are fine.</p>
+      </section>
       {topics.length === 0 ? (
         <div className="saas-card rounded-2xl border border-dashed border-border p-8 text-center">
           <GraduationCap className="mx-auto h-8 w-8 text-accent" aria-hidden />
@@ -246,27 +280,7 @@ export const StudentDashboard = memo(function StudentDashboard({ onNavigate, onS
             )}
           </section>
 
-          <section className="saas-card rounded-2xl border border-border p-4" aria-label="Streak">
-            <h3 className="text-sm font-semibold text-foreground">Your rhythm</h3>
-            <p className="mt-1 text-xs text-muted">{streak.message}</p>
-          </section>
 
-          {achievements.length > 0 && (
-            <section aria-label="Achievements">
-              <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-foreground">
-                <Award className="h-4 w-4 text-accent" aria-hidden />
-                Recent achievements
-              </h3>
-              <ul className="grid gap-2 sm:grid-cols-2">
-                {achievements.slice(-4).map((a) => (
-                  <li key={a.id} className="saas-card rounded-xl border border-border px-3 py-2.5 text-sm">
-                    <p className="font-medium text-foreground">{a.label}</p>
-                    <p className="text-xs text-muted">{a.description}</p>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
         </>
       )}
     </div>
