@@ -6,14 +6,14 @@
     {
       "phase": "kg",
       "grade": "KG1",
-      "subject": "Integrated Kindergarten",
+      "subject": "Integrated KG curriculum",
       "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
       "scopeStatus": "candidate-awaiting-applicability-and-source-review"
     },
     {
       "phase": "kg",
       "grade": "KG2",
-      "subject": "Integrated Kindergarten",
+      "subject": "Integrated KG curriculum",
       "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
       "scopeStatus": "candidate-awaiting-applicability-and-source-review"
     },
@@ -64,7 +64,9 @@
       "grade": "B1",
       "subject": "Our World Our People",
       "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
-      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+      "scopeStatus": "integrated-content-crosswalk-required",
+      "applicabilityNote": "NaCCA states primary OWOP ceases to be a standalone module from 2024/2025; map its content into receiving subjects and retain KG coverage. Do not count as a separate mandatory subject without edition review.",
+      "applicabilitySource": "https://nacca.gov.gh/curriculum/"
     },
     {
       "phase": "lower-primary",
@@ -127,7 +129,9 @@
       "grade": "B2",
       "subject": "Our World Our People",
       "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
-      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+      "scopeStatus": "integrated-content-crosswalk-required",
+      "applicabilityNote": "NaCCA states primary OWOP ceases to be a standalone module from 2024/2025; map its content into receiving subjects and retain KG coverage. Do not count as a separate mandatory subject without edition review.",
+      "applicabilitySource": "https://nacca.gov.gh/curriculum/"
     },
     {
       "phase": "lower-primary",
@@ -190,7 +194,9 @@
       "grade": "B3",
       "subject": "Our World Our People",
       "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
-      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+      "scopeStatus": "integrated-content-crosswalk-required",
+      "applicabilityNote": "NaCCA states primary OWOP ceases to be a standalone module from 2024/2025; map its content into receiving subjects and retain KG coverage. Do not count as a separate mandatory subject without edition review.",
+      "applicabilitySource": "https://nacca.gov.gh/curriculum/"
     },
     {
       "phase": "lower-primary",
@@ -253,7 +259,9 @@
       "grade": "B4",
       "subject": "Our World Our People",
       "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
-      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+      "scopeStatus": "integrated-content-crosswalk-required",
+      "applicabilityNote": "NaCCA states primary OWOP ceases to be a standalone module from 2024/2025; map its content into receiving subjects and retain KG coverage. Do not count as a separate mandatory subject without edition review.",
+      "applicabilitySource": "https://nacca.gov.gh/curriculum/"
     },
     {
       "phase": "upper-primary",
@@ -330,7 +338,9 @@
       "grade": "B5",
       "subject": "Our World Our People",
       "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
-      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+      "scopeStatus": "integrated-content-crosswalk-required",
+      "applicabilityNote": "NaCCA states primary OWOP ceases to be a standalone module from 2024/2025; map its content into receiving subjects and retain KG coverage. Do not count as a separate mandatory subject without edition review.",
+      "applicabilitySource": "https://nacca.gov.gh/curriculum/"
     },
     {
       "phase": "upper-primary",
@@ -407,7 +417,9 @@
       "grade": "B6",
       "subject": "Our World Our People",
       "catalogue": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
-      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+      "scopeStatus": "integrated-content-crosswalk-required",
+      "applicabilityNote": "NaCCA states primary OWOP ceases to be a standalone module from 2024/2025; map its content into receiving subjects and retain KG coverage. Do not count as a separate mandatory subject without edition review.",
+      "applicabilitySource": "https://nacca.gov.gh/curriculum/"
     },
     {
       "phase": "upper-primary",
@@ -498,7 +510,9 @@
       "grade": "B7",
       "subject": "Social Studies",
       "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
-      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+      "scopeStatus": "current-catalogue-pdf-access-blocked",
+      "currentCatalogueDownload": "https://nacca.gov.gh/wp-content/uploads/2026/09/Social-Studies.pdf",
+      "applicabilityNote": "Current catalogue points to this file; access failed on 2026-12-17. Verify edition and compare prior source before mapping."
     },
     {
       "phase": "jhs",
@@ -582,7 +596,9 @@
       "grade": "B8",
       "subject": "Social Studies",
       "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
-      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+      "scopeStatus": "current-catalogue-pdf-access-blocked",
+      "currentCatalogueDownload": "https://nacca.gov.gh/wp-content/uploads/2026/09/Social-Studies.pdf",
+      "applicabilityNote": "Current catalogue points to this file; access failed on 2026-12-17. Verify edition and compare prior source before mapping."
     },
     {
       "phase": "jhs",
@@ -666,7 +682,9 @@
       "grade": "B9",
       "subject": "Social Studies",
       "catalogue": "https://nacca.gov.gh/common-core-programme-ccp/",
-      "scopeStatus": "candidate-awaiting-applicability-and-source-review"
+      "scopeStatus": "current-catalogue-pdf-access-blocked",
+      "currentCatalogueDownload": "https://nacca.gov.gh/wp-content/uploads/2026/09/Social-Studies.pdf",
+      "applicabilityNote": "Current catalogue points to this file; access failed on 2026-12-17. Verify edition and compare prior source before mapping."
     },
     {
       "phase": "jhs",
