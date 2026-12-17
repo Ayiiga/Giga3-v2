@@ -2,9 +2,15 @@ import { internalMutation, mutation, query } from "./_generated/server";
 import { v } from "convex/values";
 import { requireSession, tryRequireSession } from "./auth";
 import { sessionArgs } from "./validators";
+import { naccaPilotItems, naccaPilotStandards } from "../web/lib/gigalearn/naccaPilot";
 import { isOfflineAssessmentStale } from "../web/lib/gigalearn/offlineProgressMerge";
 
 const WEAKNESS_SCORE_THRESHOLD = 70;
+const CURRICULUM_PREFIX = "nacca-item-v1/";
+const curriculumTopic = (id: string) => CURRICULUM_PREFIX + id;
+function rejectReservedTopic(topicKey: string) {
+  if (topicKey.startsWith(CURRICULUM_PREFIX)) throw new Error("Use curriculum answer submission for this topic.");
+}
 
 function normalizeTopicKey(args: {
   topicKey?: string;
@@ -62,6 +68,7 @@ export const recordAssessment = mutation({
   handler: async (ctx, args) => {
     const email = await requireSession(args.sessionToken, ctx);
     const topicKey = normalizeTopicKey(args);
+    rejectReservedTopic(topicKey);
     const now = Date.now();
     const score = Math.max(0, Math.min(100, Math.round(args.score)));
 
@@ -116,6 +123,7 @@ export const recordPractice = mutation({
   handler: async (ctx, args) => {
     const email = await requireSession(args.sessionToken, ctx);
     const topicKey = args.topicKey.trim().slice(0, 120).toLowerCase();
+    rejectReservedTopic(topicKey);
     const row = await ctx.db
       .query("gigaLearnProgress")
       .withIndex("by_user_topic", (q) => q.eq("userId", email).eq("topicKey", topicKey))
@@ -154,6 +162,7 @@ export const recordAssessmentInternal = internalMutation({
     if (args.score === undefined || !Number.isFinite(args.score) || args.score < 0 || args.score > 100) return;
     const score = Math.round(args.score);
     const topicKey = normalizeTopicKey(args);
+    rejectReservedTopic(topicKey);
     const now = Date.now();
     const existing = await ctx.db
       .query("gigaLearnProgress")
@@ -186,5 +195,60 @@ export const recordAssessmentInternal = internalMutation({
       topicKey,
       ...patch,
     });
+  },
+});
+
+// Objective formative practice: server checks the selected answer against
+// the committed bank. This is not a secure high-stakes exam or official grade.
+export const syncCurriculumAnswers = mutation({
+  args: {
+    sessionToken: v.string(),
+    answers: v.array(v.object({ itemId: v.string(), selected: v.number(), at: v.number() })),
+  },
+  handler: async (ctx, args) => {
+    const email = await requireSession(args.sessionToken, ctx);
+    if (args.answers.length > 50) throw new Error("Too many answers in one request");
+    const now = Date.now();
+    let saved = 0;
+    for (const answer of args.answers) {
+      const item = naccaPilotItems.find(q => q.id === answer.itemId);
+      if (!item || !Number.isInteger(answer.selected) || answer.selected < 0 ||
+          answer.selected >= item.options.length || !Number.isFinite(answer.at) ||
+          answer.at <= 0 || answer.at > now + 60000) continue;
+      const at = Math.min(answer.at, now);
+      const topicKey = curriculumTopic(item.id);
+      const row = await ctx.db.query("gigaLearnProgress")
+        .withIndex("by_user_topic", q => q.eq("userId", email).eq("topicKey", topicKey)).first();
+      // Duplicate or stale offline events must not overwrite a newer answer.
+      if (row && (row.lastAssessedAt ?? 0) >= at) continue;
+      const correct = item.answer === answer.selected;
+      const mapping = naccaPilotStandards[item.mapping];
+      const patch = {
+        subject: mapping.subject, curriculum: "NaCCA " + mapping.edition,
+        lastScore: correct ? 100 : 0, lastAssessedAt: at,
+        needsReassess: !correct, weakness: correct ? undefined : mapping.objective,
+        practiceCount: row?.practiceCount ?? 0, updatedAt: now,
+      };
+      if (row) await ctx.db.patch(row._id, patch);
+      else await ctx.db.insert("gigaLearnProgress", { userId: email, topicKey, ...patch });
+      saved++;
+    }
+    return { saved };
+  },
+});
+
+export const listCurriculumAnswers = query({
+  args: { sessionToken: v.string(), mapping: v.string() },
+  handler: async (ctx, args) => {
+    const email = await tryRequireSession(args.sessionToken, ctx);
+    if (!email) return [];
+    const items = naccaPilotItems.filter(q => q.mapping === args.mapping).slice(0, 100);
+    const rows = await Promise.all(items.map(async item => {
+      const row = await ctx.db.query("gigaLearnProgress")
+        .withIndex("by_user_topic", q => q.eq("userId", email).eq("topicKey", curriculumTopic(item.id))).first();
+      if (!row || row.lastAssessedAt == null || (row.lastScore !== 0 && row.lastScore !== 100)) return null;
+      return { itemId: item.id, correct: row.lastScore === 100, at: row.lastAssessedAt };
+    }));
+    return rows.filter((row): row is NonNullable<typeof row> => row !== null);
   },
 });
