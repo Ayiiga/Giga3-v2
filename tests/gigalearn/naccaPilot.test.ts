@@ -47,7 +47,7 @@ describe("JHS curriculum expansion", () => {
       expect(nextPilotItem(key, [{ id: middle.id, correct: true }], true)?.difficulty).toBe(3);
       expect(nextPilotItem(key, [{ id: middle.id, correct: false }], true)?.difficulty).toBe(1);
     }
-    expect(naccaPilotItems).toHaveLength(930);
+    expect(naccaPilotItems).toHaveLength(948);
   });
   it("treats coincident indicator numbers in different subjects as separate mappings", () => {
     expect(naccaPilotStandards.grasshopper.subject).toBe("Science");
@@ -172,7 +172,7 @@ it("covers 79 newly mapped lower-primary mathematics indicators with unique prac
  expect(keys).toHaveLength(79);
  expect(new Set(keys.map(k=>naccaPilotStandards[k].indicator)).size).toBe(79);
  expect(keys.every(k=>naccaPilotStandards[k].subject==="Mathematics"&&pilotItemsFor(k).length>=2)).toBe(true);
- expect(Object.keys(naccaPilotStandards)).toHaveLength(357);
+ expect(Object.keys(naccaPilotStandards)).toHaveLength(363);
  expect(new Set(naccaPilotItems.map(q=>q.stem)).size).toBe(naccaPilotItems.length);
 });
 
@@ -200,4 +200,4 @@ it("covers sixteen visually sourced Basic 8 Science indicators with graduated or
 
 it("covers eighteen further Basic 8 Science indicators with two distinct questions each",()=>{const keys=["sc8DentalCare","sc8OuterPlanets","sc8FoodWeb","sc8FarmCombinations","sc8FarmLinks","sc8Conversion","sc8EnergyUse","sc8Renewable","sc8Sustainable","sc8HeatTemperature","sc8Transmission","sc8Capacitor","sc8Magnets","sc8NewtonSecond","sc8ComplexMachines","sc8Communicable","sc8DiseaseRisk","sc8Bacterial"] as const;for(const key of keys){expect(naccaPilotStandards[key].subject).toBe("Science");expect(naccaPilotStandards[key].level).toBe("Basic 8");expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2]);}});
 
-it("covers fifteen additional Basic 9 Science indicators with graduated original questions",()=>{const keys=Object.keys(naccaPilotStandards).filter(k=>k.startsWith("sc9")) as (keyof typeof naccaPilotStandards)[];expect(keys).toHaveLength(15);for(const key of keys){expect(naccaPilotStandards[key].subject).toBe("Science");expect(naccaPilotStandards[key].level).toBe("Basic 9");expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2,3]);}});
+it("covers twenty-one additional Basic 9 Science indicators with graduated original questions",()=>{const keys=Object.keys(naccaPilotStandards).filter(k=>k.startsWith("sc9")) as (keyof typeof naccaPilotStandards)[];expect(keys).toHaveLength(21);for(const key of keys){expect(naccaPilotStandards[key].subject).toBe("Science");expect(naccaPilotStandards[key].level).toBe("Basic 9");expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2,3]);}});

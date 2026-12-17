@@ -23,7 +23,7 @@ describe("curriculum matching games",()=>{
   expect([...b].sort()).toEqual([0,1,2,3]);
   expect(rightCardOrder(0)).toEqual([]);
  });
- it("counts 96 sequence and matching activities with separate math and computing labs",()=>{
-  expect(new Set([...sequenceGames,...matchGames].map(g=>g.id)).size).toBe(96);
+ it("counts 100 sequence and matching activities with separate math and computing labs",()=>{
+  expect(new Set([...sequenceGames,...matchGames].map(g=>g.id)).size).toBe(100);
  });
 });
