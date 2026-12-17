@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "scope": "GigaLearn comprehensive Ghana pre-tertiary curriculum upgrade",
+  "releaseStatus": "blocked",
+  "phaseAudits": [
+    {
+      "id": "kg",
+      "grades": "KG1–KG2",
+      "source": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "status": "pending",
+      "inventoryEvidence": null
+    },
+    {
+      "id": "lower-primary",
+      "grades": "B1–B3",
+      "source": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "status": "partial",
+      "inventoryEvidence": null
+    },
+    {
+      "id": "upper-primary",
+      "grades": "B4–B6",
+      "source": "https://nacca.gov.gh/learning-areas-subjects/new-standards-based-curriculum-2019/",
+      "status": "pending",
+      "inventoryEvidence": null
+    },
+    {
+      "id": "jhs",
+      "grades": "B7–B9",
+      "source": "https://nacca.gov.gh/common-core-programme-ccp/",
+      "status": "partial",
+      "inventoryEvidence": null
+    },
+    {
+      "id": "shs",
+      "grades": "SHS1–SHS3",
+      "source": "https://nacca.gov.gh/secondary-education-curriculum/",
+      "status": "pending",
+      "inventoryEvidence": null
+    }
+  ],
+  "featureAudits": [
+    {
+      "id": "diagnostics",
+      "status": "pending",
+      "inventoryEvidence": null
+    },
+    {
+      "id": "adaptive-exams",
+      "status": "pending",
+      "inventoryEvidence": null
+    },
+    {
+      "id": "phonics",
+      "status": "pending",
+      "inventoryEvidence": null
+    },
+    {
+      "id": "educational-games",
+      "status": "pending",
+      "inventoryEvidence": null
+    },
+    {
+      "id": "learning-aids",
+      "status": "pending",
+      "inventoryEvidence": null
+    },
+    {
+      "id": "lessons-and-teacher-tools",
+      "status": "pending",
+      "inventoryEvidence": null
+    },
+    {
+      "id": "revision-and-mastery",
+      "status": "pending",
+      "inventoryEvidence": null
+    },
+    {
+      "id": "existing-question-banks",
+      "status": "pending",
+      "inventoryEvidence": null
+    }
+  ],
+  "reviewedSourcePages": [
+    {
+      "phase": "lower-primary",
+      "grade": "B1",
+      "subject": "English Language",
+      "edition": "2019",
+      "standard": "B1.2.2.1",
+      "indicator": "B1.2.2.1.1",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf#page=41",
+      "coverage": "partial"
+    },
+    {
+      "phase": "lower-primary",
+      "grade": "B1",
+      "subject": "English Language",
+      "edition": "2019",
+      "standard": "B1.2.2.1",
+      "indicator": "B1.2.2.1.2",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf#page=41",
+      "coverage": "partial"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B7",
+      "subject": "Mathematics",
+      "edition": "2020",
+      "standard": "B7.1.1.1",
+      "indicator": "B7.1.1.1.1",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2022/10/MATHEMATICS-CCP-B7-B9.pdf#page=32",
+      "coverage": "partial"
+    }
+  ],
+  "independentReview": null,
+  "ownerReleaseApproval": null
+}
