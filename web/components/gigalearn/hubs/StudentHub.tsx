@@ -1,5 +1,6 @@
 "use client";
 
+import { NaccaLearningPilot } from "@/components/gigalearn/NaccaLearningPilot";
 import { DiscoverHub } from "@/components/gigalearn/discover/DiscoverHub";
 import { GigaLearnHomeworkPanel } from "@/components/gigalearn/GigaLearnHomeworkPanel";
 import { GigaLearnToolPanel } from "@/components/gigalearn/GigaLearnToolPanel";
@@ -91,6 +92,7 @@ export const StudentHub = memo(function StudentHub({
             }}
             onStudyTopic={onStudyTopic}
           />
+          <NaccaLearningPilot initialMapping={ctx.levelId === "basic-1" ? "sound" : "number"} />
           <GigaLearnToolPanel tools={STUDENT_TOOLS} credits={credits} />
         </>
       )}
