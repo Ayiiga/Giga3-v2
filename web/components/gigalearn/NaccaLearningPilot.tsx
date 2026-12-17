@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { NaccaSequenceGamePanel } from "./NaccaSequenceGamePanel";
 import { useFoundationNarration } from "./useFoundationNarration";
 import { naccaPilotStandards, nextPilotItem, pilotResult, pilotItemsFor, type PilotAttempt, type PilotKey } from "@/lib/gigalearn/naccaPilot";
 
@@ -8,7 +9,7 @@ const modes = [
   { id: "diagnostic", label: "Diagnostic assessment", adaptive: false },
   { id: "adaptive", label: "Adaptive exam practice", adaptive: true },
   { id: "phonics", label: "Listen and match", adaptive: false },
-  { id: "game", label: "Alphabet trail game", adaptive: false },
+  { id: "game", label: "Educational games", adaptive: false },
 ] as const;
 type Mode = typeof modes[number] & { mapping: PilotKey };
 const academicMappings = (Object.keys(naccaPilotStandards) as PilotKey[]).filter(k => k !== "sound" && k !== "alphabet");
@@ -82,6 +83,6 @@ export function NaccaLearningPilot({ initialMapping }: { initialMapping?: PilotK
         {academicMappings.map(key => { const m = naccaPilotStandards[key]; return <option key={key} value={key}>{m.level} · {m.subject} · {m.objective}</option>; })}
       </select>
     </label>}
-    <Activity key={mode.id + ":" + mapping} mode={mode} />
+    {modeId === "game" ? <NaccaSequenceGamePanel /> : <Activity key={mode.id + ":" + mapping} mode={mode} />}
   </section>;
 }
