@@ -47,7 +47,7 @@ describe("JHS curriculum expansion", () => {
       expect(nextPilotItem(key, [{ id: middle.id, correct: true }], true)?.difficulty).toBe(3);
       expect(nextPilotItem(key, [{ id: middle.id, correct: false }], true)?.difficulty).toBe(1);
     }
-    expect(naccaPilotItems).toHaveLength(273);
+    expect(naccaPilotItems).toHaveLength(324);
   });
   it("treats coincident indicator numbers in different subjects as separate mappings", () => {
     expect(naccaPilotStandards.grasshopper.subject).toBe("Science");
@@ -132,4 +132,13 @@ it("does not change adaptive difficulty using unrelated or duplicate attempts",(
  const first=pilotItemsFor("b5Meaning")[1]!;
  expect(nextPilotItem("b5Meaning",[{id:first.id,correct:true},{id:"num-1",correct:false}],true)?.difficulty).toBe(3);
  expect(nextPilotItem("b5Meaning",[{id:first.id,correct:true},{id:first.id,correct:false}],true)?.difficulty).toBe(3);
+});
+
+it("includes Basic 7 Computing practice for seventeen distinct indicators",()=>{
+  const keys=Object.keys(naccaPilotStandards).filter(k=>k.startsWith("c7")) as (keyof typeof naccaPilotStandards)[];
+  expect(keys).toHaveLength(17);
+  for(const key of keys){
+    expect(naccaPilotStandards[key].subject).toBe("Computing");
+    expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2,3]);
+  }
 });
