@@ -7,12 +7,14 @@ import { getSessionToken } from "@/lib/auth";
 import { logSignal } from "@/lib/gigalearn/signals";
 import { curriculumHistoryKey, readCurriculumAnswers, recordCurriculumAnswer, curriculumRevision, type CurriculumAnswer } from "@/lib/gigalearn/naccaRevisionHistory";
 import { guidedCurriculumTasks } from "@/lib/gigalearn/naccaGuidedTasks";
+import { NaccaSubjectDiagnostic } from "./NaccaSubjectDiagnostic";
 import { NaccaSequenceGamePanel } from "./NaccaSequenceGamePanel";
 import { useFoundationNarration } from "./useFoundationNarration";
 import { naccaPilotStandards, phonicsMappings, nextPilotItem, pilotResult, pilotItemsFor, type PilotAttempt, type PilotKey } from "@/lib/gigalearn/naccaPilot";
 
 const modes = [
   { id: "diagnostic", label: "Diagnostic assessment", adaptive: false },
+  { id: "subject-diagnostic", label: "Whole-subject screening", adaptive: false },
   { id: "adaptive", label: "Adaptive exam practice", adaptive: true },
   { id: "phonics", label: "Listen and match", adaptive: false },
   { id: "game", label: "Educational games", adaptive: false },
@@ -155,7 +157,7 @@ export function NaccaLearningPilot({ initialMapping }: { initialMapping?: PilotK
     <div role="group" aria-label="Choose activity" className="grid grid-cols-2 gap-2">
       {modes.map(m => <button type="button" className={button} aria-pressed={m.id === modeId} key={m.id} onClick={() => setModeId(m.id)}>{m.label}</button>)}
     </div>
-    {(modeId === "diagnostic" || modeId === "adaptive") && <div className="grid gap-2 sm:grid-cols-2" aria-label="Curriculum hierarchy">
+    {(modeId === "diagnostic" || modeId === "adaptive" || modeId === "subject-diagnostic") && <div className="grid gap-2 sm:grid-cols-2" aria-label="Curriculum hierarchy">
       <label className="text-sm">Class<select className={selectorClass} value={academicSource.level} onChange={e=>choose(academicMappings,k=>naccaPilotStandards[k].level===e.target.value)}>{levels.map(v=><option key={v}>{v}</option>)}</select></label>
       <label className="text-sm">Subject<select className={selectorClass} value={academicSource.subject} onChange={e=>choose(atLevel,k=>naccaPilotStandards[k].subject===e.target.value)}>{subjects.map(v=><option key={v}>{v}</option>)}</select></label>
       <label className="text-sm">Strand<select className={selectorClass} value={academicSource.strand} onChange={e=>choose(atSubject,k=>naccaPilotStandards[k].strand===e.target.value)}>{strands.map(v=><option key={v}>{v}</option>)}</select></label>
@@ -169,6 +171,6 @@ export function NaccaLearningPilot({ initialMapping }: { initialMapping?: PilotK
         {phonicsMappings.map(key => <option key={key} value={key}>{naccaPilotStandards[key].level} · {naccaPilotStandards[key].objective}</option>)}
       </select>
     </label>}
-    {modeId === "game" ? <NaccaSequenceGamePanel /> : <Activity key={mode.id + ":" + mapping} mode={mode} />}
+    {modeId === "game" ? <NaccaSequenceGamePanel /> : modeId === "subject-diagnostic" ? <NaccaSubjectDiagnostic key={academicSource.level+":"+academicSource.subject} level={academicSource.level} subject={academicSource.subject} onReview={key=>{setAcademic(key);setModeId("adaptive");}} /> : <Activity key={mode.id + ":" + mapping} mode={mode} />}
   </section>;
 }
