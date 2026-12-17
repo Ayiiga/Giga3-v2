@@ -1,108 +1,8 @@
 {
   "schemaVersion": 1,
   "status": "quarantined-awaiting-page-image-and-independent-review",
-  "note": "Official curriculum text inspected 2026-12-17. Screenshot retrieval failed; not imported by learner UI, not counted in manifest. Ghanaian-language activities are teacher-facing plans requiring fluent local-language review and delivery; no English MCQs are substituted for language competence.",
+  "note": "Basic 3 and 6 PE drafts promoted after visual inspection on 2026-12-17. Basic 5 and 6 Ghanaian Language pages visually inspected but oral performance plans remain quarantined pending fluent local-language review and task-only integration; Basic 4 still awaits page image. No Ghanaian Language rows imported into the learner bank.",
   "entries": [
-    {
-      "grade": "B3",
-      "subject": "Physical Education",
-      "strand": "Motor Skill and Movement Patterns",
-      "subStrand": "Locomotor, Manipulative and Rhythmic Skills",
-      "standard": "B3.1.1.1",
-      "indicator": "B3.1.1.1.1",
-      "source": "https://nacca.gov.gh/wp-content/uploads/2019/04/PHYSICAL-EDUCATION-B1-B6.pdf#page=51",
-      "objective": "Change movement direction under control.",
-      "questions": [
-        {
-          "id": "draft-pe3-dir-1",
-          "stem": "The teacher signals left while you are walking forward. What should you do?",
-          "options": [
-            "Change direction towards the left with control.",
-            "Continue straight without looking.",
-            "Push a nearby learner."
-          ],
-          "answer": 0,
-          "explanation": "Changing direction requires controlled movement and awareness of others."
-        },
-        {
-          "id": "draft-pe3-dir-2",
-          "stem": "Before changing from forward to backward movement, what should a pupil check?",
-          "options": [
-            "Whether the route is clear and the movement is controlled.",
-            "Whether every pupil is running.",
-            "Whether the floor is slippery enough."
-          ],
-          "answer": 0,
-          "explanation": "A clear route and controlled pace help prevent collisions."
-        }
-      ],
-      "guidedTask": {
-        "title": "Direction trail",
-        "instructions": [
-          "Teacher marks a clear flat area with direction arrows.",
-          "After warming up, learners follow forward, backward, left and right cues at a safe pace.",
-          "Adapt the movement to the learner's needs and cool down."
-        ],
-        "observation": [
-          "Responds correctly to direction cues.",
-          "Maintains safe spacing and control."
-        ]
-      },
-      "edition": "2019",
-      "sourceInspection": "source-text-only",
-      "hierarchySourceChecked": false,
-      "independentItemReview": "pending"
-    },
-    {
-      "grade": "B6",
-      "subject": "Physical Education",
-      "strand": "Motor Skill and Movement Patterns",
-      "subStrand": "Locomotor, Manipulative and Rhythmic Skills",
-      "standard": "B6.1.1.1",
-      "indicator": "B6.1.1.1.1",
-      "source": "https://nacca.gov.gh/wp-content/uploads/2019/04/PHYSICAL-EDUCATION-B1-B6.pdf#page=90",
-      "objective": "Develop and teach a cooperative movement game involving object control and teamwork.",
-      "questions": [
-        {
-          "id": "draft-pe6-team-1",
-          "stem": "In a passing game, which strategy helps a team retain the ball?",
-          "options": [
-            "Move into open space and communicate with teammates.",
-            "Stand together in one crowded spot.",
-            "Keep the ball away from all teammates."
-          ],
-          "answer": 0,
-          "explanation": "Movement into open space and communication create passing options."
-        },
-        {
-          "id": "draft-pe6-team-2",
-          "stem": "What should a group do before teaching its new movement game to another group?",
-          "options": [
-            "Agree on clear rules, safe boundaries and ways for everyone to participate.",
-            "Remove every safety rule.",
-            "Choose rules that exclude beginners."
-          ],
-          "answer": 0,
-          "explanation": "Clear rules, safe boundaries and inclusion support a cooperative game."
-        }
-      ],
-      "guidedTask": {
-        "title": "Invent a cooperative passing game",
-        "instructions": [
-          "With teacher supervision, design a non-contact game using a soft ball and a clear area.",
-          "Agree on passing rules, a scoring method and an inclusive strategy.",
-          "Teach the game to a second group, observe play and revise the rules."
-        ],
-        "observation": [
-          "Uses purposeful movement and object control.",
-          "Explains a team strategy and teaches rules clearly."
-        ]
-      },
-      "edition": "2019",
-      "sourceInspection": "source-text-only",
-      "hierarchySourceChecked": false,
-      "independentItemReview": "pending"
-    },
     {
       "grade": "B4",
       "subject": "Ghanaian Language",
@@ -153,9 +53,10 @@
         ]
       },
       "edition": "2019",
-      "sourceInspection": "source-text-only",
-      "hierarchySourceChecked": false,
-      "independentItemReview": "pending"
+      "sourceInspection": "page-image",
+      "hierarchySourceChecked": true,
+      "independentItemReview": "pending",
+      "localLanguageReview": "pending"
     },
     {
       "grade": "B6",
@@ -180,9 +81,10 @@
         ]
       },
       "edition": "2019",
-      "sourceInspection": "source-text-only",
-      "hierarchySourceChecked": false,
-      "independentItemReview": "pending"
+      "sourceInspection": "page-image",
+      "hierarchySourceChecked": true,
+      "independentItemReview": "pending",
+      "localLanguageReview": "pending"
     }
   ]
 }
