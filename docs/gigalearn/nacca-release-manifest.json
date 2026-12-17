@@ -111,6 +111,66 @@
       "indicator": "B7.1.1.1.1",
       "source": "https://nacca.gov.gh/wp-content/uploads/2022/10/MATHEMATICS-CCP-B7-B9.pdf#page=32",
       "coverage": "partial"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B7",
+      "subject": "Science",
+      "edition": "2020 (copyright 2021)",
+      "standard": "B7.2.1.1",
+      "indicator": "B7.2.1.1.1",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=44",
+      "coverage": "partial"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B8",
+      "subject": "Science",
+      "edition": "2020 (copyright 2021)",
+      "standard": "B8.1.1.1",
+      "indicator": "B8.1.1.1.1",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=89",
+      "coverage": "partial"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B9",
+      "subject": "Science",
+      "edition": "2020 (copyright 2021)",
+      "standard": "B9.2.2.1",
+      "indicator": "B9.2.2.1.1",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=131",
+      "coverage": "partial"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B7",
+      "subject": "English Language",
+      "edition": "2020 (copyright 2021)",
+      "standard": "B7.2.2.1",
+      "indicator": "B7.2.2.1.1",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=47",
+      "coverage": "partial"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B8",
+      "subject": "English Language",
+      "edition": "2020 (copyright 2021)",
+      "standard": "B8.2.2.1",
+      "indicator": "B8.2.2.1.1",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=85",
+      "coverage": "partial"
+    },
+    {
+      "phase": "jhs",
+      "grade": "B9",
+      "subject": "English Language",
+      "edition": "2020 (copyright 2021)",
+      "standard": "B9.2.1.2",
+      "indicator": "B9.2.1.2.5",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=114",
+      "coverage": "partial"
     }
   ],
   "independentReview": null,
