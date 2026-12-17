@@ -21,6 +21,8 @@ export const matchGames: readonly MatchGame[] = [
   {"id":"match-sharing","mapping":"m3Share","title":"Fair share match","prompt":"Match each sharing problem to the number received by each pupil.","pairs":[["8 among 4","2"],["12 among 4","3"],["20 among 4","5"],["24 among 4","6"]]},
   {"id":"match-fraction","mapping":"m3UnitFraction","title":"Fraction notation match","prompt":"Match the selected equal parts to fraction notation.","pairs":[["2 of 5 equal parts","2/5"],["3 of 4 equal parts","3/4"],["1 of 8 equal parts","1/8"],["4 of 7 equal parts","4/7"]]},
   {"id":"match-units","mapping":"m3MassCapacity","title":"Mass and capacity match","prompt":"Match each quantity to an equivalent quantity in smaller units.","pairs":[["1 kg","1000 g"],["3 kg","3000 g"],["2 L","2000 mL"],["4 L","4000 mL"]]},
+  {"id":"kg-body-functions","mapping":"kgExternal","title":"Body part discovery","prompt":"With an adult, read each body-part name and match it to what it helps us do.","pairs":[["Eyes","See"],["Ears","Hear"],["Nose","Smell"],["Hands","Hold objects"]]},
+  {"id":"kg-inside-functions","mapping":"kgOrganFunction","title":"Inside my body","prompt":"Match each part inside the body to one of its jobs. Ask a teacher to read the cards aloud.","pairs":[["Heart","Moves blood"],["Lungs","Help us breathe"],["Brain","Helps us think"],["Stomach","Helps digest food"]]},
 ];
 export function isCorrectPair(game:MatchGame,left:number,right:number):boolean{
  return Number.isInteger(left)&&Number.isInteger(right)&&left>=0&&left<game.pairs.length&&right===left;
