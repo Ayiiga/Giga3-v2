@@ -26,3 +26,13 @@ describe("authenticated curriculum progress",()=>{
     await expect(t.mutation(api.gigaLearnProgress.recordAssessment,{sessionToken:alice,topicKey:"nacca-item-v1/housefly-1",score:100})).rejects.toThrow();
   });
 });
+
+it("does not let item-level evidence displace general topic progress",async()=>{
+  const t=convexTest(schema,modules);
+  const sessionToken=await createSessionToken("curriculum-dashboard@example.com");
+  await t.mutation(api.gigaLearnProgress.recordAssessment,{sessionToken,topicKey:"science/water",score:80});
+  await t.mutation(api.gigaLearnProgress.syncCurriculumAnswers,{sessionToken,answers:[{itemId:"housefly-1",selected:2,at:Date.now()}]});
+  const topics=await t.query(api.gigaLearnProgress.listProgress,{sessionToken,limit:1});
+  expect(topics.map(x=>[x.topicKey,x.lastScore])).toEqual([["science/water",80]]);
+  expect(await t.query(api.gigaLearnProgress.listCurriculumAnswers,{sessionToken,mapping:"housefly"})).toHaveLength(1);
+});
