@@ -47,7 +47,7 @@ describe("JHS curriculum expansion", () => {
       expect(nextPilotItem(key, [{ id: middle.id, correct: true }], true)?.difficulty).toBe(3);
       expect(nextPilotItem(key, [{ id: middle.id, correct: false }], true)?.difficulty).toBe(1);
     }
-    expect(naccaPilotItems).toHaveLength(387);
+    expect(naccaPilotItems).toHaveLength(583);
   });
   it("treats coincident indicator numbers in different subjects as separate mappings", () => {
     expect(naccaPilotStandards.grasshopper.subject).toBe("Science");
@@ -165,4 +165,13 @@ it("maps the five new B8–B9 English indicators to graduated practice",()=>{
    expect(naccaPilotStandards[key].subject).toBe("English Language");
    expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2,3]);
  }
+});
+
+it("covers 79 newly mapped lower-primary mathematics indicators with unique practice items",()=>{
+ const keys=Object.keys(naccaPilotStandards).filter(k=>/^m[123]/.test(k)) as (keyof typeof naccaPilotStandards)[];
+ expect(keys).toHaveLength(79);
+ expect(new Set(keys.map(k=>naccaPilotStandards[k].indicator)).size).toBe(79);
+ expect(keys.every(k=>naccaPilotStandards[k].subject==="Mathematics"&&pilotItemsFor(k).length>=2)).toBe(true);
+ expect(Object.keys(naccaPilotStandards)).toHaveLength(200);
+ expect(new Set(naccaPilotItems.map(q=>q.stem)).size).toBe(naccaPilotItems.length);
 });
