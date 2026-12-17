@@ -38,6 +38,8 @@ import {
   queueOfflineAssessmentEvent,
 } from "@/lib/gigalearn/offlineProgressQueue";
 import { recordPracticeCompletion } from "@/lib/gigalearn/workspace";
+import { logSignal } from "@/lib/gigalearn/signals";
+import { getSessionToken } from "@/lib/auth";
 import { offlineProgressOwner } from "@/lib/gigalearn/offlineProgressOwner";
 import { useEffectiveOnline } from "@/hooks/useEffectiveOnline";
 import {
@@ -151,7 +153,9 @@ export function PracticeSession({
       snap &&
       snap.toolId === toolId &&
       snap.level === level &&
-      snap.questions.length === questions.length
+      snap.subject === subject &&
+      snap.questions.length === questions.length &&
+      snap.questions.every((question, i) => question.id === questions[i]?.id && question.stem === questions[i]?.stem)
     ) {
       setIndex(snap.index);
       setMode(snap.mode);
@@ -166,7 +170,7 @@ export function PracticeSession({
       setResults(restored);
     }
     setSessionRestored(true);
-  }, [toolId, level, questions.length]);
+  }, [toolId, level, subject, questions.length]);
 
   useEffect(() => {
     if (!sessionRestored || finished) return;
@@ -258,6 +262,17 @@ export function PracticeSession({
     updatePersonalBest(subject, score);
     updateBestAnswerStreak(answerStreak);
     recordPracticeCompletion({ subject, score });
+    const currentOwner = offlineProgressOwner(getSessionToken());
+    if (currentOwner && currentOwner === offlineProgressOwner(sessionToken) &&
+        activeQuestions.length > 0 && activeQuestions.every(q => results.some(r => r.questionId === q.id))) {
+      // A completed local practice session contributes to daily engagement,
+      // not curriculum mastery: these props use display labels, not stable IDs.
+      logSignal({
+        type: "practice", subjectId: "", levelId: "", gradeId: "",
+        strand: "", subStrand: "", topic: "", indicator: "",
+        score, correct: null, detail: "completed-practice-session",
+      });
+    }
 
     const assessmentPayload = {
       sessionToken,
@@ -300,6 +315,7 @@ export function PracticeSession({
     onComplete,
     results,
     answerStreak,
+    activeQuestions,
     effectiveOnline,
   ]);
 
