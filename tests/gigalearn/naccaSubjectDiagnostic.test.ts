@@ -60,4 +60,6 @@ it("screens 31 currently mapped Basic 7 Science indicators",()=>{expect(subjectD
 
 it("screens thirty-five available Basic 8 Science indicators",()=>{expect(subjectDiagnosticItems("Basic 8","Science")).toHaveLength(35);});
 
-it("screens sixteen available Basic 9 Science indicators",()=>{expect(subjectDiagnosticItems("Basic 9","Science")).toHaveLength(16);});
+it("screens twenty-two available Basic 9 Science indicators",()=>{expect(subjectDiagnosticItems("Basic 9","Science")).toHaveLength(22);});
+
+it("screens the newly mapped primary grade-subject groups",()=>{expect(subjectDiagnosticItems("Basic 1","Science")).toHaveLength(8);expect(subjectDiagnosticItems("Basic 2","Science")).toHaveLength(4);expect(subjectDiagnosticItems("Basic 3","Science")).toHaveLength(5);expect(subjectDiagnosticItems("Basic 4","Mathematics")).toHaveLength(9);});
