@@ -6,7 +6,11 @@ describe("NaCCA curriculum practice pilot", () => {
     expect(new Set(naccaPilotItems.map(q => q.id)).size).toBe(naccaPilotItems.length);
     for (const q of naccaPilotItems) {
       const m = naccaPilotStandards[q.mapping];
-      expect(m.indicator.startsWith(m.standard + ".")).toBe(true);
+      if (m.level.startsWith("SHS")) {
+        expect(m.standard).toMatch(/^\d+\.\d+\.\d+\.CS\.\d+$/);
+        expect(m.indicator).toMatch(/^\d+\.\d+\.\d+\.LI\.\d+$/);
+        expect(m.standard.split(".").slice(0,3)).toEqual(m.indicator.split(".").slice(0,3));
+      } else expect(m.indicator.startsWith(m.standard + ".")).toBe(true);
       expect(m.source).toMatch(/^https:\/\/nacca\.gov\.gh\//);
       expect(new Set(q.options).size).toBe(q.options.length);
       expect(q.options[q.answer]).toBeTruthy();
@@ -43,7 +47,7 @@ describe("JHS curriculum expansion", () => {
       expect(nextPilotItem(key, [{ id: middle.id, correct: true }], true)?.difficulty).toBe(3);
       expect(nextPilotItem(key, [{ id: middle.id, correct: false }], true)?.difficulty).toBe(1);
     }
-    expect(naccaPilotItems).toHaveLength(72);
+    expect(naccaPilotItems).toHaveLength(96);
   });
   it("treats coincident indicator numbers in different subjects as separate mappings", () => {
     expect(naccaPilotStandards.grasshopper.subject).toBe("Science");
@@ -71,4 +75,14 @@ it("includes all six Basic 1 phonics indicators under B1.2.2.1", () => {
   for (const key of ["oralBlend","oralSegment","soundChange","spellSound","blend","segment","decode","rhyme"] as const) {
     expect(pilotItemsFor(key).map(q=>q.difficulty)).toEqual([1,2,3]);
   }
+});
+
+it("keeps KG, upper primary and secondary source mappings in their original curriculum formats", () => {
+  for (const key of ["kgCount1","kgCount2","kgSounds","cyclicMovement","dayNight","plantWater","realClosure","realRational"] as const) {
+    expect(pilotItemsFor(key)).toHaveLength(3);
+    expect(naccaPilotStandards[key].source).toMatch(/#page=\d+$/);
+  }
+  expect(naccaPilotStandards.realClosure.standard).toBe("1.1.1.CS.1");
+  expect(naccaPilotStandards.realClosure.indicator).toBe("1.1.1.LI.1");
+  expect(naccaPilotStandards.kgSounds.indicator).toBe("K2.1.1.1.5");
 });
