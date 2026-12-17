@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "status": "quarantined-awaiting-page-image-and-independent-review",
+  "note": "Official source text inspected 2026-12-17; page-image retrieval failed. Not imported by learner UI or counted in release manifest.",
+  "entries": [
+    {
+      "grade": "B7",
+      "subject": "Social Studies",
+      "edition": "2020 (copyright 2021)",
+      "strand": "Sense of Purpose",
+      "subStrand": "Self-Identity",
+      "standard": "B7.3.1.1",
+      "indicator": "B7.3.1.1.1",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2026/09/Social-Studies.pdf#page=52",
+      "sourceInspection": "source-text-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "objective": "Recognise strengths and identify ways to develop skills",
+      "questions": [
+        {
+          "id": "draft-ss-b7-3-1-1-1-1",
+          "stem": "Ama finds reading difficult but enjoys explaining ideas aloud. What is a constructive response?",
+          "options": [
+            "Practise reading with support while developing her speaking strength",
+            "Avoid reading forever",
+            "Compare herself negatively with everyone"
+          ],
+          "answer": 0,
+          "explanation": "Recognising strengths and areas for improvement supports personal development."
+        },
+        {
+          "id": "draft-ss-b7-3-1-1-1-2",
+          "stem": "Which personal learning goal is specific and achievable?",
+          "options": [
+            "Become perfect at every subject tomorrow",
+            "Practise reading for ten minutes each school day and check progress weekly",
+            "Let others choose every goal"
+          ],
+          "answer": 1,
+          "explanation": "Specific achievable goals allow progress to be monitored."
+        }
+      ]
+    },
+    {
+      "grade": "B8",
+      "subject": "Social Studies",
+      "edition": "2020 (copyright 2021)",
+      "strand": "Law and Order",
+      "subStrand": "Conflict Prevention and Management",
+      "standard": "B8.4.2.1",
+      "indicator": "B8.4.2.1.1",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2026/09/Social-Studies.pdf#page=95",
+      "sourceInspection": "source-text-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "objective": "Select peaceful ways to prevent and manage disagreements",
+      "questions": [
+        {
+          "id": "draft-ss-b8-4-2-1-1-1",
+          "stem": "Two school clubs want the same meeting space. What is a peaceful first step?",
+          "options": [
+            "Damage the room",
+            "Invite representatives to discuss their needs and agree a schedule",
+            "Exclude one club without discussion"
+          ],
+          "answer": 1,
+          "explanation": "Dialogue can identify interests and support a fair arrangement."
+        },
+        {
+          "id": "draft-ss-b8-4-2-1-1-2",
+          "stem": "What distinguishes mediation from imposing a decision?",
+          "options": [
+            "One party is declared guilty without hearing it",
+            "The mediator must threaten the parties",
+            "A neutral facilitator helps parties seek their own agreement"
+          ],
+          "answer": 2,
+          "explanation": "Mediation helps parties communicate towards a mutually acceptable solution."
+        }
+      ]
+    },
+    {
+      "grade": "B9",
+      "subject": "Social Studies",
+      "edition": "2020 (copyright 2021)",
+      "strand": "Law and Order",
+      "subStrand": "The 1992 Constitution",
+      "standard": "B9.4.3.1",
+      "indicator": "B9.4.3.1.1",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2026/09/Social-Studies.pdf#page=123",
+      "sourceInspection": "source-text-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "objective": "Explain the purpose of a constitution and branches of government",
+      "questions": [
+        {
+          "id": "draft-ss-b9-4-3-1-1-1",
+          "stem": "Which branch of government interprets laws in court?",
+          "options": [
+            "Legislature",
+            "Executive",
+            "Judiciary"
+          ],
+          "answer": 2,
+          "explanation": "Courts in the judiciary interpret and apply the law."
+        },
+        {
+          "id": "draft-ss-b9-4-3-1-1-2",
+          "stem": "Why is a constitution important to democratic government?",
+          "options": [
+            "It sets out governing institutions and limits public power",
+            "It allows officials to ignore all rules",
+            "It replaces all institutions with one person"
+          ],
+          "answer": 0,
+          "explanation": "A constitution establishes institutions and constrains the exercise of power."
+        }
+      ]
+    },
+    {
+      "grade": "B7",
+      "subject": "Social Studies",
+      "edition": "2020 (copyright 2021)",
+      "strand": "Socio-Economic Development",
+      "subStrand": "Human Resource Development",
+      "standard": "B7.5.1.1",
+      "indicator": "B7.5.1.1.1",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2026/09/Social-Studies.pdf#page=56",
+      "sourceInspection": "source-text-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "objective": "Identify ways to develop people's capabilities",
+      "questions": [
+        {
+          "id": "draft-ss-b7-5-1-1-1-1",
+          "stem": "Which project develops human resources?",
+          "options": [
+            "A supervised apprenticeship teaching practical skills",
+            "Destroying a library",
+            "Preventing young people from attending training"
+          ],
+          "answer": 0,
+          "explanation": "Education and training build people's capabilities."
+        },
+        {
+          "id": "draft-ss-b7-5-1-1-1-2",
+          "stem": "A community has a shortage of trained technicians. Which response addresses the skills gap?",
+          "options": [
+            "Stop equipment maintenance",
+            "Provide technical training and mentorship",
+            "Buy equipment without training anyone"
+          ],
+          "answer": 1,
+          "explanation": "Training develops skills needed to use and maintain equipment."
+        }
+      ]
+    },
+    {
+      "grade": "B7",
+      "subject": "Social Studies",
+      "edition": "2020 (copyright 2021)",
+      "strand": "Socio-Economic Development",
+      "subStrand": "Tourism",
+      "standard": "B7.5.3.1",
+      "indicator": "B7.5.3.1.1",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2026/09/Social-Studies.pdf#page=60",
+      "sourceInspection": "source-text-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "objective": "Explain how responsible tourism supports local livelihoods",
+      "questions": [
+        {
+          "id": "draft-ss-b7-5-3-1-1-1",
+          "stem": "How can a community benefit economically from responsible tourism?",
+          "options": [
+            "All historic places must be demolished",
+            "Local guides and craft workers can earn income",
+            "Visitors must be prevented from buying local goods"
+          ],
+          "answer": 1,
+          "explanation": "Tourism can support local employment and enterprise."
+        },
+        {
+          "id": "draft-ss-b7-5-3-1-1-2",
+          "stem": "Which approach helps tourism support a community over time?",
+          "options": [
+            "Allow damage to historic structures",
+            "Leave visitor waste at the site",
+            "Protect cultural sites and involve residents in planning"
+          ],
+          "answer": 2,
+          "explanation": "Conservation and local participation sustain tourism benefits."
+        }
+      ]
+    },
+    {
+      "grade": "B9",
+      "subject": "Social Studies",
+      "edition": "2020 (copyright 2021)",
+      "strand": "Environment",
+      "subStrand": "Our Natural and Human Resources",
+      "standard": "B9.1.4.1",
+      "indicator": "B9.1.4.1.1",
+      "source": "https://nacca.gov.gh/wp-content/uploads/2026/09/Social-Studies.pdf#page=111",
+      "sourceInspection": "source-text-only",
+      "hierarchySourceChecked": false,
+      "independentItemReview": "pending",
+      "objective": "Explain natural resources and stewardship",
+      "questions": [
+        {
+          "id": "draft-ss-b9-1-4-1-1-1",
+          "stem": "Which example is a natural resource?",
+          "options": [
+            "A manufactured desk",
+            "A school timetable",
+            "A river"
+          ],
+          "answer": 2,
+          "explanation": "A river occurs in nature and supports human activity."
+        },
+        {
+          "id": "draft-ss-b9-1-4-1-1-2",
+          "stem": "Why protect vegetation around a water source?",
+          "options": [
+            "It can reduce erosion and help protect water quality",
+            "It guarantees every pollutant disappears",
+            "It makes water management unnecessary"
+          ],
+          "answer": 0,
+          "explanation": "Vegetation can reduce erosion and runoff, though other measures are needed."
+        }
+      ]
+    }
+  ]
+}
