@@ -11,3 +11,9 @@ export function linearSearchStep(values: readonly number[], target: number, comp
   if(index>=0) return {status:"found" as const,index,comparisons:index+1};
   return {status:inspected===values.length?"not-found" as const:"searching" as const,index:-1,comparisons:inspected};
 }
+
+export const binaryWeights = [8,4,2,1] as const;
+export const binaryTargets = [6,11,9,15,4,13,0,10] as const;
+export function binaryCardValue(bits: readonly boolean[]) {
+  return binaryWeights.reduce((sum,weight,index)=>sum+(bits[index]===true?weight:0),0);
+}
