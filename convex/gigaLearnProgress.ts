@@ -7,6 +7,8 @@ import { isOfflineAssessmentStale } from "../web/lib/gigalearn/offlineProgressMe
 
 const WEAKNESS_SCORE_THRESHOLD = 70;
 const CURRICULUM_PREFIX = "nacca-item-v1/";
+// Lexicographic exclusive bound for the reserved item namespace.
+const CURRICULUM_PREFIX_END = "nacca-item-v10";
 const curriculumTopic = (id: string) => CURRICULUM_PREFIX + id;
 function rejectReservedTopic(topicKey: string) {
   if (topicKey.startsWith(CURRICULUM_PREFIX)) throw new Error("Use curriculum answer submission for this topic.");
@@ -36,6 +38,9 @@ export const listProgress = query({
       .query("gigaLearnProgress")
       .withIndex("by_user_updated", (q) => q.eq("userId", email))
       .order("desc")
+      // Individual formative answers are not topic mastery scores. Filter before
+      // applying the limit so a large curriculum bank cannot hide topic records.
+      .filter(q => q.or(q.lt(q.field("topicKey"), CURRICULUM_PREFIX), q.gte(q.field("topicKey"), CURRICULUM_PREFIX_END)))
       .take(cap);
 
     return rows.map((row) => ({
