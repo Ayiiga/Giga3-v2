@@ -19,7 +19,7 @@ describe("subject-wide curriculum diagnostic",()=>{
     expect(summary.map(row=>[row.answered,row.correct])).toEqual([[true,true],[false,false]]);
   });
   it("keeps teacher-observed activities linked to known indicators",()=>{
-    expect(guidedCurriculumTasks).toHaveLength(314);
+    expect(guidedCurriculumTasks).toHaveLength(320);
     for(const task of guidedCurriculumTasks){
       expect(naccaPilotStandards[task.mapping].source).toContain("#page=");
       expect(task.instructions.length).toBeGreaterThan(1);
@@ -91,3 +91,5 @@ it("screens Additional Mathematics separately from Mathematics",()=>{expect(subj
 it("screens six separate agricultural grade-subject groups",()=>{expect(subjectDiagnosticItems("SHS 1","Agricultural Science")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 2","Agricultural Science")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 3","Agricultural Science")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 1","Agriculture")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 2","Agriculture")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 3","Agriculture")).toHaveLength(1);});
 
 it("screens SHS3 ICT",()=>{expect(subjectDiagnosticItems("SHS 3","ICT")).toHaveLength(1);});
+
+it("screens senior literature and RME across all three grades",()=>{expect(subjectDiagnosticItems("SHS 1","Literature in English")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 2","Literature in English")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 3","Literature in English")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 1","Religious and Moral Education")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 2","Religious and Moral Education")).toHaveLength(1);expect(subjectDiagnosticItems("SHS 3","Religious and Moral Education")).toHaveLength(1);});
