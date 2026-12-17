@@ -4,7 +4,7 @@ import { naccaPilotStandards } from "../../web/lib/gigalearn/naccaPilot";
 
 describe("curriculum sequence games", () => {
   it("provides a unique rearrangeable set of tiles for every game", () => {
-    expect(sequenceGames).toHaveLength(4);
+    expect(sequenceGames).toHaveLength(7);
     for (const game of sequenceGames) {
       expect(new Set(game.steps).size).toBe(game.steps.length);
       expect([...game.shuffled].sort()).toEqual([...game.steps].sort());
