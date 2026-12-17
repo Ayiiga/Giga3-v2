@@ -8,6 +8,7 @@ import { logSignal } from "@/lib/gigalearn/signals";
 import { curriculumHistoryKey, readCurriculumAnswers, recordCurriculumAnswer, curriculumRevision, type CurriculumAnswer } from "@/lib/gigalearn/naccaRevisionHistory";
 import { guidedCurriculumTasks } from "@/lib/gigalearn/naccaGuidedTasks";
 import { NaccaSubjectDiagnostic } from "./NaccaSubjectDiagnostic";
+import { NaccaMatchGamePanel } from "./NaccaMatchGamePanel";
 import { NaccaComputingGames } from "./NaccaComputingGames";
 import { NaccaMathGames } from "./NaccaMathGames";
 import { NaccaSequenceGamePanel } from "./NaccaSequenceGamePanel";
@@ -181,6 +182,6 @@ export function NaccaLearningPilot({ initialMapping }: { initialMapping?: PilotK
         {phonicsMappings.map(key => <option key={key} value={key}>{naccaPilotStandards[key].level} · {naccaPilotStandards[key].objective}</option>)}
       </select>
     </label>}
-    {modeId === "game" ? <><NaccaSequenceGamePanel /><NaccaMathGames /><NaccaComputingGames /></> : modeId === "subject-diagnostic" ? <NaccaSubjectDiagnostic key={academicSource.level+":"+academicSource.subject} level={academicSource.level} subject={academicSource.subject} onReview={key=>{setAcademic(key);setModeId("adaptive");}} /> : <Activity key={mode.id + ":" + mapping} mode={mode} />}
+    {modeId === "game" ? <><NaccaSequenceGamePanel /><NaccaMathGames /><NaccaComputingGames /><NaccaMatchGamePanel /></> : modeId === "subject-diagnostic" ? <NaccaSubjectDiagnostic key={academicSource.level+":"+academicSource.subject} level={academicSource.level} subject={academicSource.subject} onReview={key=>{setAcademic(key);setModeId("adaptive");}} /> : <Activity key={mode.id + ":" + mapping} mode={mode} />}
   </section>;
 }
