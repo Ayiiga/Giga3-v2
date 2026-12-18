@@ -3,6 +3,20 @@ import type { BlogPost } from "./types";
 /** Metadata-only registry — article bodies live in web/content/blog/*.tsx */
 export const BLOG_POST_REGISTRY: readonly BlogPost[] = [
   {
+    slug: "document-studio-pdf-export-five-checks",
+    title: "Before You Share That PDF: Five Checks in Giga3 AI Document Studio",
+    seoTitle: "Giga3 AI Document Studio PDF Export Checklist",
+    description: "Learn five quick checks for a Document Studio export: file format, page breaks, phone readability, links and a clear filename.",
+    excerpt: "Check page breaks, phone readability, links and filenames before sending a PDF or Word file from Giga3 AI Document Studio.",
+    category: "AI Tools",
+    tags: ["Document Studio", "PDF export", "Word export", "Teaching resources", "Digital productivity"],
+    author: "Giga3 AI Editorial Team",
+    publishedAt: "2026-12-18",
+    featuredImage: "/images/blog/document-studio-export-check.jpg",
+    featuredImageAlt: "AI illustration of a person comparing a document on a phone, a laptop and a printed handout.",
+    keywords: ["Giga3 AI Document Studio", "PDF export checklist", "Word export"],
+  },
+  {
     slug: "how-to-report-cyber-incident-ghana",
     title: "How to Report a Cyber Incident in Ghana: CSA Contacts, Online Scams and Account Safety",
     seoTitle: "How to Report Cybercrime in Ghana: Verified CSA Contacts",
