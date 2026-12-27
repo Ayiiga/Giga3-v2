@@ -1,3 +1,4 @@
+import { GhanaOnePhone } from "@/content/blog/digital-learning-ghana-poor-internet";
 import { BLOG_POST_REGISTRY } from "@/lib/blog/postRegistry";
 import { estimateReadingTime } from "@/lib/blog/readingTime";
 import type { BlogPost, BlogPostWithPath } from "@/lib/blog/types";
@@ -66,6 +67,7 @@ type BlogEntry = {
 
 const BODY_BY_SLUG: Record<string, { Body: ComponentType<BlogArticleBodyProps>; plainText: string }> =
   {
+    "digital-learning-ghana-poor-internet": GhanaOnePhone,
     "waec-bece-examiner-reports-20-minute-revision-lesson": WaecRevisionLesson,
     "affiliate-marketing-ghana-trust-first-guide": AffiliateTrustGuide,
     "how-to-report-cyber-incident-ghana": GhanaCyberIncidentGuide,
