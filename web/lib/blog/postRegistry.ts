@@ -3,6 +3,23 @@ import type { BlogPost } from "./types";
 /** Metadata-only registry — article bodies live in web/content/blog/*.tsx */
 export const BLOG_POST_REGISTRY: readonly BlogPost[] = [
   {
+    "slug": "digital-learning-ghana-poor-internet",
+    "title": "When the signal drops, can the lesson go on? A classroom test from Ghana",
+    "description": "Discover how Ghanaian teachers can support digital learning during poor internet connectivity using shared devices, offline resources and GigaLearn practice.",
+    "excerpt": "From e-readers in Kade to a classroom Wi-Fi hub, two approaches to digital learning offer a practical lesson for teachers sharing one phone.",
+    "category": "Education",
+    "tags": [
+      "African Innovation",
+      "GigaLearn",
+      "Ghana Education",
+      "BECE"
+    ],
+    "author": "Giga3 AI Editorial Team",
+    "publishedAt": "2026-12-27",
+    "featuredImage": "/images/blog/digital-learning-ghana-poor-internet.svg",
+    "featuredImageAlt": "Ghanaian teacher guiding two pupils through digital exam practice using a shared tablet."
+  },
+  {
     slug: "how-to-report-cyber-incident-ghana",
     title: "How to Report a Cyber Incident in Ghana: CSA Contacts, Online Scams and Account Safety",
     seoTitle: "How to Report Cybercrime in Ghana: Verified CSA Contacts",
