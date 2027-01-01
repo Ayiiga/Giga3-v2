@@ -22,9 +22,8 @@ const AcademyHomeRoot = dynamic(
 
 export const metadata = publicMetadata({
   path: "/gigalearn/academy",
-  title: "GigaLearn Academy — Learn by Doing | Giga3 AI",
-  description:
-    "Practical AI, Web & PWA, mobile app, robotics, digital skills and teaching courses. Explore ten-lesson outlines and build useful projects with GigaLearn Academy.",
+  title: "AI Courses for Beginners | GigaLearn Academy",
+  description: "Learn to write AI prompts and check answers. Explore GigaLearn Academy lessons in artificial intelligence, app development and teaching.",
 });
 
 
@@ -126,6 +125,7 @@ export default function GigaLearnAcademyPage() {
       <QuickTools />
       <LearnDestinations />
       <AcademyCourseDirectory />
+      <p className="section-padding py-4"><Link className="underline" href="/blog/gigalearn-academy-courses-guide/">How to choose a GigaLearn Academy course</Link></p>
       <div className="marketing-stable gigalearn-stable px-3 py-3 sm:px-6 sm:py-6">
         <Suspense fallback={loading}>
           <AcademyHomeRoot />
