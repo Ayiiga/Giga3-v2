@@ -3,6 +3,28 @@ import type { BlogPost } from "./types";
 /** Metadata-only registry — article bodies live in web/content/blog/*.tsx */
 export const BLOG_POST_REGISTRY: readonly BlogPost[] = [
   {
+  "slug": "can-a-shirt-dry-in-the-shade-gigalearn",
+  "title": "Can a shirt dry in the shade? A GigaLearn lesson in checking AI answers",
+  "seoTitle": "How to Check AI Answers With GigaLearn Academy",
+  "description": "Can a wet shirt dry in the shade? Check a real Giga3 AI answer against a science source, then test the effect of moving air with two cloths.",
+  "excerpt": "Can a wet shirt dry in the shade? Check a real Giga3 AI answer against a science source, then test the effect of moving air with two cloths.",
+  "category": "Education",
+  "tags": [
+    "GigaLearn",
+    "JHS Science",
+    "AI literacy"
+  ],
+  "author": "Giga3 AI Editorial Team",
+  "publishedAt": "2027-01-01",
+  "featuredImage": "https://ayiiga3.wordpress.com/wp-content/uploads/2026/12/gigalearn-classroom.jpg",
+  "featuredImageAlt": "Ghanaian teacher guiding two pupils through digital exam practice using a shared tablet.",
+  "keywords": [
+    "evaporation in the shade",
+    "checking AI answers",
+    "JHS science Ghana"
+  ]
+},
+  {
     slug: "how-to-report-cyber-incident-ghana",
     title: "How to Report a Cyber Incident in Ghana: CSA Contacts, Online Scams and Account Safety",
     seoTitle: "How to Report Cybercrime in Ghana: Verified CSA Contacts",
@@ -811,9 +833,8 @@ export const BLOG_POST_REGISTRY: readonly BlogPost[] = [
   {
     slug: "gemini-ai-login-guide",
     title: "Google Gemini AI Login Guide: How to Sign In and Use Gemini",
-    seoTitle: "Gemini AI Login Guide: Sign In & Start Using Gemini",
-    description:
-      "Official Gemini sign-in with a Google Account, starter prompts for learning and work, age/region caveats, free vs paid plan checks, and troubleshooting from Google’s public docs.",
+    seoTitle: "Gemini AI Login Guide | How to Sign In and Fix Errors",
+    description: "Find the Google Gemini sign-in page, troubleshoot login problems and try your first prompt. Check account requirements and free or paid options.",
     excerpt:
       "Sign in at gemini.google.com, write clearer prompts, and understand how Gemini features vary by age, region, and Google AI plan — without unverified price claims.",
     category: "AI Tools",
