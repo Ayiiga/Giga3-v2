@@ -811,9 +811,8 @@ export const BLOG_POST_REGISTRY: readonly BlogPost[] = [
   {
     slug: "gemini-ai-login-guide",
     title: "Google Gemini AI Login Guide: How to Sign In and Use Gemini",
-    seoTitle: "Gemini AI Login Guide: Sign In & Start Using Gemini",
-    description:
-      "Official Gemini sign-in with a Google Account, starter prompts for learning and work, age/region caveats, free vs paid plan checks, and troubleshooting from Google’s public docs.",
+    seoTitle: "Gemini AI Login Guide | How to Sign In and Fix Errors",
+    description: "Find the Google Gemini sign-in page, troubleshoot login problems and try your first prompt. Check account requirements and free or paid options.",
     excerpt:
       "Sign in at gemini.google.com, write clearer prompts, and understand how Gemini features vary by age, region, and Google AI plan — without unverified price claims.",
     category: "AI Tools",
