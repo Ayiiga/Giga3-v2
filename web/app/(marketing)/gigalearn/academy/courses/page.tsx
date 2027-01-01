@@ -19,9 +19,8 @@ const AcademyCatalogueRoot = dynamic(
 
 export const metadata = publicMetadata({
   path: "/gigalearn/academy/courses",
-  title: "GigaLearn Academy Course Catalogue | Giga3 AI",
-  description:
-    "Explore practical courses in AI, Web & PWA development, mobile apps, robotics, cyber safety and teaching. View ten-lesson outlines and project activities.",
+  title: "AI, Coding and Robotics Courses | GigaLearn Catalogue",
+  description: "Compare AI, web development, robotics and digital safety courses. Browse lesson outlines and choose a practical project to start with.",
 });
 
 export default function GigaLearnAcademyCoursesPage() {
